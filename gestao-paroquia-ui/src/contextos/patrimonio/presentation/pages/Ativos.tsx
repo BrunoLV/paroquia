@@ -207,7 +207,7 @@ const Ativos = () => {
         onClick: () => setEditAtivo(ativo),
       });
     }
-    if (canExcluirAtivo(user, ativo.organizacaoId)) {
+    if (canExcluirAtivo(user)) {
       actions.push({
         label: 'Excluir',
         icon: <DeleteIcon fontSize="small" color="error" />,

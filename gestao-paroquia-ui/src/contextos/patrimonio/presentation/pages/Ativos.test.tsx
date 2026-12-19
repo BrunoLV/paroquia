@@ -209,16 +209,16 @@ describe('Ativos Page', () => {
     expect(screen.getByText('Tombamento: PAT-2026-0001')).toBeInTheDocument();
   });
 
-  test('diálogo de cadastro oferece unidades MATRIZ/COMUNIDADE como dona', async () => {
+  test('diálogo de cadastro oferece unidades MATRIZ/COMUNIDADE como unidade de custódia', async () => {
     await renderAtivos(adminUser);
     await selecionarOrg();
     await act(async () => {
       screen.getByRole('button', { name: /Novo Ativo/i }).click();
     });
     await screen.findByText('Novo Ativo Patrimonial');
-    const donaLabel = await screen.findByLabelText(/Organização Dona/i);
+    const custodiaLabel = await screen.findByLabelText(/Unidade de custódia/i);
     await act(async () => {
-      fireEvent.mouseDown(donaLabel);
+      fireEvent.mouseDown(custodiaLabel);
     });
     const labels = screen.getAllByRole('option').map((o) => o.textContent);
     expect(labels).toContain('Comunidade Santo Agostinho');

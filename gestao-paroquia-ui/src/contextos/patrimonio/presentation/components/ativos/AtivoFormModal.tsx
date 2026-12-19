@@ -97,7 +97,7 @@ export const AtivoFormModal: React.FC<AtivoFormModalProps> = ({
                       render={({ field }) => (
                         <FormControl fullWidth size="small" required error={Boolean(errors.organizacaoId)}>
 
-                          <SearchableSelect {...field} labelId="create-organizacao-select-label" label="Organização Dona">
+                          <SearchableSelect {...field} labelId="create-organizacao-select-label" label="Unidade de custódia">
                             {organizacoes.map((org) => (
                               <MenuItem key={org.id} value={org.id}>
                                 {org.nome}

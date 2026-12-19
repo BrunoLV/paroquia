@@ -31,6 +31,7 @@ import AssentoAverbacoesCard from '@/contextos/sacramento/presentation/component
 export interface AssentoViewAcoes {
   podeGerir: boolean;
   podeHomologar: boolean;
+  podeConsultarHistorico?: boolean;
   onEditar: (a: Assento) => void;
   onHomologar: (a: Assento) => void;
   onRetificar: (a: Assento) => void;
@@ -55,7 +56,8 @@ const formatar = (iso: string | null): string => (iso ? new Date(iso).toLocaleSt
  */
 export const AssentoViewModal: React.FC<AssentoViewModalProps> = ({ assentoId, onClose, ...acoes }) => {
   const { data: assento, isLoading } = useAssento(assentoId);
-  const { data: historico = [] } = useHistorico(assentoId, acoes.podeHomologar);
+  const mostrarHistorico = acoes.podeConsultarHistorico ?? acoes.podeHomologar;
+  const { data: historico = [] } = useHistorico(assentoId, mostrarHistorico);
   const rascunho = assento?.status === 'DRAFT';
   const selado = assento?.status === 'SEALED';
 
@@ -125,7 +127,7 @@ export const AssentoViewModal: React.FC<AssentoViewModalProps> = ({ assentoId, o
               </Card>
             )}
 
-            {acoes.podeHomologar && historico.length > 0 && (
+            {mostrarHistorico && historico.length > 0 && (
               <Card variant="outlined" sx={{ borderRadius: 2 }}>
                 <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>

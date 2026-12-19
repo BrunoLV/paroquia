@@ -126,7 +126,7 @@ export const AssentoFormModal: React.FC<AssentoFormModalProps> = ({
                       )}
                     />
                   </Grid>
-                  {podeLivroReservado && !edicao && (
+                  {podeLivroReservado && !edicao && tipo === 'MATRIMONIO' && (
                     <Grid size={{ xs: 12 }}>
                       <Controller
                         name="visibilidade"
@@ -139,7 +139,7 @@ export const AssentoFormModal: React.FC<AssentoFormModalProps> = ({
                                 onChange={(e) => field.onChange(e.target.checked ? 'RESERVADO' : 'COMUM')}
                               />
                             }
-                            label="Livro reservado (invisível à secretaria; definido apenas na lavratura)"
+                            label="Matrimônio secreto / Arquivo Secreto da Cúria (Cân. 1133; definido apenas na lavratura)"
                           />
                         )}
                       />
@@ -161,6 +161,7 @@ export const AssentoFormModal: React.FC<AssentoFormModalProps> = ({
                     <ParticipanteFields
                       key={f.id}
                       index={index}
+                      tipo={tipo}
                       papeis={PAPEIS_POR_TIPO[tipo]}
                       control={control}
                       register={register}

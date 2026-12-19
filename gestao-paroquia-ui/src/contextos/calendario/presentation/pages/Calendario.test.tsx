@@ -8,6 +8,7 @@ import {ThemeProvider} from '@mui/material/styles';
 import theme from '@/shared/presentation/theme/theme';
 import apiClient from '@/shared/infrastructure/http/client';
 import { QueryProvider } from '@/shared/presentation/context/QueryProvider';
+import { getLiturgicalSeason, getLiturgicalSeasonStyle } from '@/shared/utils/liturgicalCalendar';
 
 vi.mock('@/shared/infrastructure/http/client');
 const mockedApiClient = apiClient as jest.Mocked<typeof apiClient>;
@@ -375,8 +376,8 @@ test('toggles calendar view between Grid and List mode', async () => {
 
 test('renders liturgical season background colors and season labels on calendar day cells', async () => {
   await renderCalendar();
-  // July 2026 is in TEMPO COMUM
-  expect(screen.getAllByText(/TEMPO COMUM/i).length).toBeGreaterThan(0);
+  const expectedLabel = getLiturgicalSeasonStyle(getLiturgicalSeason(new Date())).label;
+  expect(screen.getAllByText(new RegExp(expectedLabel, 'i')).length).toBeGreaterThan(0);
 });
 
 test('renders Solenidades and Exportar buttons with their semantic icon/color', async () => {

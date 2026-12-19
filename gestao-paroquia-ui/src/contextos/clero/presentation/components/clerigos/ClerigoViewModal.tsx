@@ -195,6 +195,15 @@ export const ClerigoViewModal: React.FC<ClerigoViewModalProps> = ({
                     />
                   </Grid>
                 )}
+                {'institutoReligioso' in clerigo && (clerigo as Clerigo).institutoReligioso && (
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <InfoField
+                      label="Instituto religioso"
+                      value={(clerigo as Clerigo).institutoReligioso}
+                      icon={<VolunteerActivismIcon fontSize="small" />}
+                    />
+                  </Grid>
+                )}
                 {'cpfFormatado' in clerigo && (
                   <Grid size={{ xs: 12, sm: 3 }}>
                     <InfoField

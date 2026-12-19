@@ -41,9 +41,10 @@ describe('canManageCadastroFieis', () => {
     expect(canManageCadastroFieis(secretaria)).toBe(true);
   });
 
-  it('permite Administrador e Pároco administrar cadastros', () => {
-    expect(canManageCadastroFieis({ id: '1', username: 'admin', name: 'Admin', roles: ['ADMIN'] })).toBe(true);
+  it('permite Pároco e Bispo mas nega Administrador técnico (LGPD Art. 6º, III)', () => {
+    expect(canManageCadastroFieis({ id: '1', username: 'admin', name: 'Admin', roles: ['ADMIN'] })).toBe(false);
     expect(canManageCadastroFieis({ id: '2', username: 'paroco', name: 'Pároco', roles: ['GLOBAL_PAROCO'] })).toBe(true);
+    expect(canManageCadastroFieis({ id: '3', username: 'bispo', name: 'Bispo', roles: ['BISPO_DIOCESANO'] })).toBe(true);
   });
 
   it('nega gestão cadastral ao coordenador pastoral', () => {

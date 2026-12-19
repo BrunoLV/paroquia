@@ -24,7 +24,7 @@ const renderPage = () => render(<QueryClientProvider client={new QueryClient({de
 describe('Ficha civil de fiéis', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    useAuthMock.mockReturnValue({ user:{id:'admin',roles:['ADMIN']}, isAuthenticated:true });
+    useAuthMock.mockReturnValue({ user:{id:'paroco',roles:['PAROCO']}, isAuthenticated:true });
     vi.mocked(getFieis).mockResolvedValue([fiel] as never);
     vi.mocked(getFiel).mockResolvedValue(fiel as never);
     vi.mocked(getUnidadesTerritoriais).mockResolvedValue([{id:'matriz',nome:'Matriz',tipo:'MATRIZ'}] as never);
@@ -39,7 +39,7 @@ describe('Ficha civil de fiéis', () => {
     fireEvent.click(screen.getByText('Maria da Silva'));
     await waitFor(() => expect(screen.getByText('Dados civis')).toBeInTheDocument());
     expect(screen.getByText('País de origem')).toBeInTheDocument();
-    expect(screen.queryByText(/vida sacramental/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/vida sacramental/i)).toBeInTheDocument();
   });
 
   it('mostra pendência cadastral apenas na ficha', async () => {
