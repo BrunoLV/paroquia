@@ -114,15 +114,16 @@ class ProvisionamentoLiturgicoServiceTest {
         verify(cicloLiturgicoRepository).saveAll(captorCiclos.capture());
 
         List<CicloLiturgicoEntity> savedCycles = captorCiclos.getValue();
-        assertThat(savedCycles).hasSize(6);
+        // Advento, Natal, Tempo Comum I, Quaresma, Tríduo Pascal, Tempo Pascal, Tempo Comum II
+        assertThat(savedCycles).hasSize(7);
 
         @SuppressWarnings("unchecked")
         ArgumentCaptor<List<EventoEntity>> captorEventos = ArgumentCaptor.forClass(List.class);
         verify(eventoJpaRepository).saveAll(captorEventos.capture());
 
         List<EventoEntity> savedEvents = captorEventos.getValue();
-        // 21 marcos (9 solenidades fixas + 12 marcos móveis) x 2 organizações (Matriz + Comunidade) = 42 eventos
-        assertThat(savedEvents).hasSize(42);
+        // 24 marcos (10 solenidades fixas + 14 marcos móveis) x 2 organizações (Matriz + Comunidade) = 48 eventos
+        assertThat(savedEvents).hasSize(48);
         assertThat(savedEvents).extracting(EventoEntity::getCategoria).containsOnly(CategoriaEvento.LITURGICO);
         assertThat(savedEvents).extracting(EventoEntity::getStatus).containsOnly("CONFIRMADO");
     }

@@ -37,16 +37,17 @@ class LiturgicalGovernanceTest {
             mock(SolenidadeLiturgicaJpaRepository.class));
 
     @Test
-    @DisplayName("Deve permitir edição manual apenas para perfis PAROCO e VIGARIO")
-    void devePermitirEdicaoManualApenasParaParocoEVigario() {
-        // Permitido para PAROCO e VIGARIO
+    @DisplayName("Deve permitir edição manual apenas para perfis BISPO_DIOCESANO e PAROCO (Cân. 838 §4)")
+    void devePermitirEdicaoManualApenasParaBispoEParoco() {
+        service.validateManualMutationRights("BISPO_DIOCESANO", "corLiturgica", "ROXO", "Ajuste pastoral");
         service.validateManualMutationRights("PAROCO", "corLiturgica", "ROXO", "Ajuste pastoral");
-        service.validateManualMutationRights("VIGARIO", "corLiturgica", "ROXO", "Ajuste pastoral");
 
-        // Bloqueado para outros perfis
-        assertThatThrownBy(() -> service.validateManualMutationRights("SECRETARIA", "corLiturgica", "ROXO", "Ajuste"))
+        assertThatThrownBy(() -> service.validateManualMutationRights("VIGARIO", "corLiturgica", "ROXO", "Ajuste"))
                 .isInstanceOf(OperacaoProibidaException.class)
-                .hasMessageContaining("Apenas Pároco ou Vigário podem alterar cadastros litúrgicos");
+                .hasMessageContaining("Apenas Bispo Diocesano ou Pároco podem alterar cadastros litúrgicos");
+
+        assertThatThrownBy(() -> service.validateManualMutationRights("SECRETARIA", "corLiturgica", "ROXO", "Ajuste"))
+                .isInstanceOf(OperacaoProibidaException.class);
 
         assertThatThrownBy(() -> service.validateManualMutationRights("COORDENADOR", "corLiturgica", "ROXO", "Ajuste"))
                 .isInstanceOf(OperacaoProibidaException.class);
@@ -67,14 +68,14 @@ class LiturgicalGovernanceTest {
     }
 
     @Test
-    @DisplayName("Deve respeitar a hierarquia de pesos de precedência litúrgica (1 a 5)")
+    @DisplayName("Deve respeitar a hierarquia de pesos de precedência litúrgica (GNLYC n. 59)")
     void deveRespeitarPesosPrecedenciaLiturgica() {
         assertThat(service.resolvePrecedenciaPeso(TipoCicloLiturgico.TRIDUO_PASCAL)).isEqualTo(1);
         assertThat(service.resolvePrecedenciaPeso(TipoCicloLiturgico.SOLENIDADE)).isEqualTo(2);
+        assertThat(service.resolvePrecedenciaPeso(TipoCicloLiturgico.PASCOA)).isEqualTo(2);
         assertThat(service.resolvePrecedenciaPeso(TipoCicloLiturgico.QUARESMA)).isEqualTo(3);
         assertThat(service.resolvePrecedenciaPeso(TipoCicloLiturgico.ADVENTO)).isEqualTo(3);
-        assertThat(service.resolvePrecedenciaPeso(TipoCicloLiturgico.PASCOA)).isEqualTo(4);
-        assertThat(service.resolvePrecedenciaPeso(TipoCicloLiturgico.NATAL)).isEqualTo(4);
-        assertThat(service.resolvePrecedenciaPeso(TipoCicloLiturgico.TEMPO_COMUM)).isEqualTo(5);
+        assertThat(service.resolvePrecedenciaPeso(TipoCicloLiturgico.NATAL)).isEqualTo(3);
+        assertThat(service.resolvePrecedenciaPeso(TipoCicloLiturgico.TEMPO_COMUM)).isEqualTo(4);
     }
 }

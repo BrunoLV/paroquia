@@ -70,7 +70,7 @@ const OPERACOES_ROPA = [
   {
     processo: 'Pastoral do Dízimo e Doações Comunitárias',
     finalidade: 'Sustentação material das obras de evangelização e caridade',
-    baseLegal: 'Vínculo associativo e legítimo interesse pastoral (Art. 7º, V e IX LGPD)',
+    baseLegal: 'Consentimento específico e destacado do titular (Art. 11, I LGPD) e obrigação legal fiscal (Art. 7º, II)',
     dados: 'Nome, CPF, endereço, histórico de contribuições voluntárias',
     guarda: '5 anos (cumprimento de obrigações fiscais/tributárias)',
     seguranca: 'Dados bancários tokenizados, logs sem PII, acesso restrito à tesouraria',

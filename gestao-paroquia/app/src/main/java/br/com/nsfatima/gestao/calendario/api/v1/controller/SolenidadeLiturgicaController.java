@@ -91,7 +91,7 @@ public class SolenidadeLiturgicaController {
      * @return a solenidade litúrgica criada, com status HTTP 201
      */
     @PostMapping
-    @PreAuthorize("hasAnyRole('CLERO_PAROCO', 'GLOBAL_PAROCO', 'PAROCO')")
+    @PreAuthorize("hasAnyRole('CLERO_PAROCO', 'GLOBAL_PAROCO', 'PAROCO', 'BISPO_DIOCESANO', 'GLOBAL_BISPO_DIOCESANO')")
     @Operation(summary = "Cadastra uma nova solenidade", description = "Cria uma nova solenidade litúrgica com base nos dados informados.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Solenidade criada com sucesso",
@@ -114,7 +114,7 @@ public class SolenidadeLiturgicaController {
      * @return a solenidade litúrgica atualizada
      */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('CLERO_PAROCO', 'GLOBAL_PAROCO', 'PAROCO')")
+    @PreAuthorize("hasAnyRole('CLERO_PAROCO', 'GLOBAL_PAROCO', 'PAROCO', 'BISPO_DIOCESANO', 'GLOBAL_BISPO_DIOCESANO')")
     @Operation(summary = "Atualiza uma solenidade", description = "Atualiza os dados de uma solenidade litúrgica existente.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Solenidade atualizada com sucesso",
@@ -139,7 +139,7 @@ public class SolenidadeLiturgicaController {
      * @return {@code 204 No Content} após a remoção bem-sucedida
      */
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAnyRole('CLERO_PAROCO', 'GLOBAL_PAROCO', 'PAROCO')")
+    @PreAuthorize("hasAnyRole('CLERO_PAROCO', 'GLOBAL_PAROCO', 'PAROCO', 'BISPO_DIOCESANO', 'GLOBAL_BISPO_DIOCESANO')")
     @Operation(summary = "Remove uma solenidade", description = "Remove uma solenidade litúrgica pelo identificador.")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "Solenidade removida com sucesso"),

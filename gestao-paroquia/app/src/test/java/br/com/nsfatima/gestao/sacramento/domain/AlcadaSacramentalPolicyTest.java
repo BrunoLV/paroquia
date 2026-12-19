@@ -1,6 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.domain;
 
 import br.com.nsfatima.gestao.sacramento.domain.model.OperacaoSacramental;
+import br.com.nsfatima.gestao.sacramento.domain.model.TipoSacramento;
 import br.com.nsfatima.gestao.sacramento.domain.model.Visibilidade;
 import br.com.nsfatima.gestao.sacramento.domain.policy.AlcadaSacramentalPolicy;
 import org.junit.jupiter.api.Test;
@@ -24,8 +25,13 @@ class AlcadaSacramentalPolicyTest {
     }
 
     @Test
-    void parocoHomologa() {
+    void parocoHomologaEBispoConsultaHistorico() {
         assertThat(policy.permitida("PAROCO", OperacaoSacramental.HOMOLOGAR, Visibilidade.COMUM)).isTrue();
+        assertThat(policy.permitida("PAROCO", OperacaoSacramental.CONSULTAR_HISTORICO, Visibilidade.COMUM)).isTrue();
+        assertThat(policy.permitida("BISPO_DIOCESANO", OperacaoSacramental.CONSULTAR_HISTORICO,
+                Visibilidade.COMUM)).isTrue();
+        assertThat(policy.permitida("SECRETARIA_PAROQUIAL", OperacaoSacramental.CONSULTAR_HISTORICO,
+                Visibilidade.COMUM)).isFalse();
     }
 
     @Test
@@ -36,11 +42,22 @@ class AlcadaSacramentalPolicyTest {
     }
 
     @Test
-    void livroReservadoVedadoASecretaria() {
-        assertThat(policy.permitida("SECRETARIA_PAROQUIAL", OperacaoSacramental.LER, Visibilidade.RESERVADO)).isFalse();
-        assertThat(policy.permitida("PAROCO", OperacaoSacramental.LER, Visibilidade.RESERVADO)).isTrue();
-        assertThat(policy.permitida("BISPO_DIOCESANO", OperacaoSacramental.LER, Visibilidade.RESERVADO)).isTrue();
+    void arquivoSecretoELivroDeOrdemExclusivosDoBispo() {
+        assertThat(policy.permitida("SECRETARIA_PAROQUIAL", OperacaoSacramental.LER,
+                TipoSacramento.MATRIMONIO, Visibilidade.RESERVADO)).isFalse();
+        assertThat(policy.permitida("PAROCO", OperacaoSacramental.LER,
+                TipoSacramento.MATRIMONIO, Visibilidade.RESERVADO)).isFalse();
+        assertThat(policy.permitida("BISPO_DIOCESANO", OperacaoSacramental.LER,
+                TipoSacramento.MATRIMONIO, Visibilidade.RESERVADO)).isTrue();
+        assertThat(policy.permitida("PAROCO", OperacaoSacramental.LAVRAR_RASCUNHO,
+                TipoSacramento.ORDEM, Visibilidade.COMUM)).isFalse();
+        assertThat(policy.permitida("BISPO_DIOCESANO", OperacaoSacramental.HOMOLOGAR,
+                TipoSacramento.ORDEM, Visibilidade.COMUM)).isTrue();
         assertThat(policy.acessaLivroReservado("SECRETARIA_PAROQUIAL")).isFalse();
+        assertThat(policy.acessaLivroReservado("PAROCO")).isFalse();
+        assertThat(policy.acessaLivroReservado("BISPO_DIOCESANO")).isTrue();
+        assertThat(policy.acessaLivroOrdem("PAROCO")).isFalse();
+        assertThat(policy.acessaLivroOrdem("BISPO_DIOCESANO")).isTrue();
     }
 
     @Test

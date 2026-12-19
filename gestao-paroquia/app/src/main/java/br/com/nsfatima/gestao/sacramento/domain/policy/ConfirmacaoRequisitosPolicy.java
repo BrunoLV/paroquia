@@ -8,8 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Requisitos da Confirmação (Cânn. 895–896, 893): crismando com referência canônica ao assento de
- * batismo, um único padrinho elegível e ministro com faculdade de crismar.
+ * Requisitos da Confirmação (Cânn. 882–884, 893, 895–896): crismando com nomes dos pais e
+ * referência canônica ao assento de batismo, no máximo um padrinho elegível e ministro
+ * válido (exclusivamente Bispo ou Presbítero — Diácono não administra a Confirmação).
  */
 public final class ConfirmacaoRequisitosPolicy implements RequisitosAssentoPolicy {
 
@@ -29,8 +30,13 @@ public final class ConfirmacaoRequisitosPolicy implements RequisitosAssentoPolic
             RequisitosComuns.exigirDado(pendencias, teor, chave, "Referência ao assento de batismo incompleta: "
                     + chave);
         }
+        RequisitosComuns.exigirMinimo(pendencias, teor, 1,
+                "Nome dos pais do crismando é obrigatório (Cân. 895)",
+                PapelParticipante.PAI, PapelParticipante.MAE);
         RequisitosComuns.exigirMinistro(pendencias, teor, PapelParticipante.MINISTRO_CELEBRANTE,
-                "Ministro da crisma é obrigatório");
+                RequisitosComuns.MINISTROS_CONFIRMACAO,
+                "Ministro da crisma é obrigatório",
+                "Ministro da Confirmação deve ser BISPO ou PRESBITERO (Cân. 882)");
         if (RequisitosComuns.contar(teor, PapelParticipante.PADRINHO, PapelParticipante.MADRINHA) > 1) {
             pendencias.add("Um único padrinho canônico (Cân. 893)");
         }

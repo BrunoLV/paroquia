@@ -40,7 +40,7 @@ Permitir a gestão da participação dos leigos nas diversas frentes evangelizad
 - O vínculo a uma função exige discernimento pastoral. A `PoliticaIdoneidadeFuncao` define as pendências:
   - **Coordenação (coordenador ou vice):** formação doutrinária básica, vivência sacramental atestada, termo de proteção de menores e vulneráveis vigente e envio (missão) conferido pelo Pároco.
   - **Organismos do múnus de ensinar (catequese e formação):** vivência sacramental atestada e termo de proteção de menores vigente.
-  - **Organismos do múnus de santificar (liturgia):** vivência sacramental atestada.
+  - **Organismos do múnus de santificar (liturgia, coroinhas e acólitos):** vivência sacramental atestada e termo de proteção de menores e vulneráveis vigente (*Vos estis lux mundi* / CNBB).
 - A proposta e a homologação de mandato e a promoção a coordenador são **bloqueadas** com pendências. Para os demais membros, as pendências são informativas (indicador "Idoneidade" na lista de membros).
 - O registro é feito pelo Pároco, Bispo ou secretaria paroquial; a vivência sacramental é **atestada** pelo Pároco (o sistema não deduz sacramentos automaticamente).
 - LGPD: apenas datas são armazenadas; o termo e demais documentos permanecem fora do sistema.

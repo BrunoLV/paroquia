@@ -99,13 +99,13 @@ describe('liturgicalCalendar utils', () => {
   });
 
   describe('getPrecedenciaPeso', () => {
-    it('returns correct precedence weight ranking 1 to 5', () => {
+    it('returns correct precedence weight ranking 1 to 4 (GNLYC n. 59)', () => {
       expect(getPrecedenciaPeso('TRIDUO_PASCAL')).toBe(1);
+      expect(getPrecedenciaPeso('PASCOA')).toBe(2);
       expect(getPrecedenciaPeso('QUARESMA')).toBe(3);
       expect(getPrecedenciaPeso('ADVENTO')).toBe(3);
-      expect(getPrecedenciaPeso('PASCOA')).toBe(4);
-      expect(getPrecedenciaPeso('NATAL')).toBe(4);
-      expect(getPrecedenciaPeso('TEMPO_COMUM')).toBe(5);
+      expect(getPrecedenciaPeso('NATAL')).toBe(3);
+      expect(getPrecedenciaPeso('TEMPO_COMUM')).toBe(4);
     });
   });
 });

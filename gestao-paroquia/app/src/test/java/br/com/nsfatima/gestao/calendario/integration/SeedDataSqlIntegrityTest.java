@@ -88,8 +88,8 @@ public class SeedDataSqlIntegrityTest {
 
     @Test
     void seedDataSqlShouldExecuteWithoutErrorsAndPopulateTables() throws Exception {
-        assertEquals(40, flyway.info().applied().length,
-                "O esquema deve conter as 40 migrações Flyway versionadas (V040-V042 adicionadas pela adequação LGPD)");
+        assertEquals(41, flyway.info().applied().length,
+                "O esquema deve conter as 41 migrações Flyway versionadas (incluindo V043 canônica/litúrgica)");
 
         Path seedFilePath = Path.of("../docker/seed-data.sql");
         assertTrue(Files.exists(seedFilePath), "seed-data.sql file must exist in docker directory");

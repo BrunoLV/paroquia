@@ -59,7 +59,9 @@ public class AssentoSacramentalController {
     private static final String LEITURA = "hasAnyRole('PAROCO', 'GLOBAL_PAROCO', 'SECRETARIA_PAROQUIAL',"
             + " 'GLOBAL_SECRETARIA_PAROQUIAL', 'BISPO_DIOCESANO', 'GLOBAL_BISPO_DIOCESANO')";
     private static final String ESCRITURACAO = "hasAnyRole('PAROCO', 'GLOBAL_PAROCO', 'SECRETARIA_PAROQUIAL',"
-            + " 'GLOBAL_SECRETARIA_PAROQUIAL')";
+            + " 'GLOBAL_SECRETARIA_PAROQUIAL', 'BISPO_DIOCESANO', 'GLOBAL_BISPO_DIOCESANO')";
+    private static final String FE_PUBLICA = "hasAnyRole('PAROCO', 'GLOBAL_PAROCO', 'BISPO_DIOCESANO',"
+            + " 'GLOBAL_BISPO_DIOCESANO')";
     private static final String PAROCO = "hasAnyRole('PAROCO', 'GLOBAL_PAROCO')";
     private static final String ID_ASSENTO = "Identificador do assento sacramental";
     private static final String ID_PARTICIPANTE = "Identificador do participante";
@@ -125,8 +127,9 @@ public class AssentoSacramentalController {
     }
 
     @GetMapping("/vinculos-pendentes")
-    @PreAuthorize(PAROCO)
-    @Operation(summary = "Vínculos propostos aguardando aprovação", description = "Fila da tela de Aprovações; exclusiva do Pároco.")
+    @PreAuthorize(FE_PUBLICA)
+    @Operation(summary = "Vínculos propostos aguardando aprovação",
+            description = "Pároco vê livros paroquiais comuns; Bispo Diocesano vê Cúria/Arquivo Secreto.")
     @ApiResponses({@ApiResponse(responseCode = "200", description = R_OK),
             @ApiResponse(responseCode = "401", description = R_401), @ApiResponse(responseCode = "403", description = R_403)})
     public List<VinculoPendenteResponse> vinculosPendentes() {
@@ -166,8 +169,9 @@ public class AssentoSacramentalController {
     }
 
     @PostMapping("/{id}/homologacao")
-    @PreAuthorize(PAROCO)
-    @Operation(summary = "Homologa (sela) o assento", description = "Ato privativo do Pároco; torna o teor somente leitura.")
+    @PreAuthorize(FE_PUBLICA)
+    @Operation(summary = "Homologa (sela) o assento",
+            description = "Ato privativo do Pároco (livros comuns) ou Bispo Diocesano (Ordem/Reservado).")
     @ApiResponses({@ApiResponse(responseCode = "200", description = R_OK),
             @ApiResponse(responseCode = "401", description = R_401), @ApiResponse(responseCode = "403", description = R_403),
             @ApiResponse(responseCode = "404", description = R_404), @ApiResponse(responseCode = "409", description = R_409),
@@ -191,8 +195,8 @@ public class AssentoSacramentalController {
     }
 
     @PostMapping("/{id}/participantes/{participanteId}/vinculo/aprovacao")
-    @PreAuthorize(PAROCO)
-    @Operation(summary = "Aprova vínculo proposto pela Secretaria", description = "Ato privativo do Pároco.")
+    @PreAuthorize(FE_PUBLICA)
+    @Operation(summary = "Aprova vínculo proposto pela Secretaria", description = "Ato de fé pública.")
     @ApiResponses({@ApiResponse(responseCode = "200", description = R_OK),
             @ApiResponse(responseCode = "401", description = R_401), @ApiResponse(responseCode = "403", description = R_403),
             @ApiResponse(responseCode = "404", description = R_404), @ApiResponse(responseCode = "409", description = R_409)})
@@ -202,8 +206,8 @@ public class AssentoSacramentalController {
     }
 
     @PostMapping("/{id}/participantes/{participanteId}/vinculo/rejeicao")
-    @PreAuthorize(PAROCO)
-    @Operation(summary = "Rejeita vínculo proposto pela Secretaria", description = "Remove o ponteiro; ato do Pároco.")
+    @PreAuthorize(FE_PUBLICA)
+    @Operation(summary = "Rejeita vínculo proposto pela Secretaria", description = "Remove o ponteiro.")
     @ApiResponses({@ApiResponse(responseCode = "200", description = R_OK),
             @ApiResponse(responseCode = "401", description = R_401), @ApiResponse(responseCode = "403", description = R_403),
             @ApiResponse(responseCode = "404", description = R_404), @ApiResponse(responseCode = "409", description = R_409)})
@@ -213,8 +217,8 @@ public class AssentoSacramentalController {
     }
 
     @PostMapping("/{id}/participantes/{participanteId}/desvinculo")
-    @PreAuthorize(PAROCO)
-    @Operation(summary = "Desvincula participante", description = "Ato do Pároco; remove só o ponteiro, o texto permanece.")
+    @PreAuthorize(FE_PUBLICA)
+    @Operation(summary = "Desvincula participante", description = "Remove só o ponteiro, o texto permanece.")
     @ApiResponses({@ApiResponse(responseCode = "200", description = R_OK),
             @ApiResponse(responseCode = "401", description = R_401), @ApiResponse(responseCode = "403", description = R_403),
             @ApiResponse(responseCode = "404", description = R_404), @ApiResponse(responseCode = "409", description = R_409)})
@@ -249,7 +253,7 @@ public class AssentoSacramentalController {
 
     @PostMapping("/{id}/retificacoes")
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize(PAROCO)
+    @PreAuthorize(FE_PUBLICA)
     @Operation(summary = "Retifica termo selado por ressalva", description = "Não sobrescreve o teor original.")
     @ApiResponses({@ApiResponse(responseCode = "201", description = "Ressalva registrada"),
             @ApiResponse(responseCode = "400", description = R_400), @ApiResponse(responseCode = "401", description = R_401),
@@ -261,7 +265,7 @@ public class AssentoSacramentalController {
     }
 
     @PostMapping("/{id}/cancelamento")
-    @PreAuthorize(PAROCO)
+    @PreAuthorize(FE_PUBLICA)
     @Operation(summary = "Cancela termo", description = "Duplicidade ou erro formal grave; exige motivo. Nunca exclui.")
     @ApiResponses({@ApiResponse(responseCode = "200", description = R_OK),
             @ApiResponse(responseCode = "400", description = R_400), @ApiResponse(responseCode = "401", description = R_401),
@@ -296,7 +300,7 @@ public class AssentoSacramentalController {
     }
 
     @GetMapping("/{id}/historico")
-    @PreAuthorize(PAROCO)
+    @PreAuthorize(FE_PUBLICA)
     @Operation(summary = "Trilha de auditoria do assento", description = "Quem, perfil, IP, ação e valores prévios/posteriores.")
     @ApiResponses({@ApiResponse(responseCode = "200", description = R_OK),
             @ApiResponse(responseCode = "401", description = R_401), @ApiResponse(responseCode = "403", description = R_403),

@@ -38,45 +38,47 @@ Manter o livro de assentos da paróquia com natureza jurídica e probatória, se
 - Ao informar o cadastro na lavratura com nome em branco, o snapshot do nome é preenchido a partir dele.
 
 ### RN-SAC-03: Requisitos Canônicos na Homologação
-O Pároco só sela o termo quando a policy do sacramento não aponta pendências; todas são devolvidas juntas (`422`).
+O ator competente só sela o termo quando a policy do sacramento não aponta pendências; todas são devolvidas juntas (`422`).
 - **Universais:** livro, folha e termo; paróquia custodiante; local; data e hora da celebração. A combinação livro/folha/termo é única por sacramento entre assentos não cancelados.
-- **Batismo (Cânn. 877–878, 873–874):** exatamente um batizando com local de nascimento; cartório e termo da certidão de nascimento; ministro celebrante (BISPO, PRESBITERO ou DIACONO); filiação conforme `estadoFiliacao` — `MATRIMONIAL` (pai ou mãe), `NAO_CASADOS` (mãe obrigatória; pai somente com documento autêntico ou declaração perante o pároco, Cân. 877 §2) ou `ADOTIVA` (adotantes); no máximo um padrinho e uma madrinha.
+- **Batismo (Cânn. 861 §2, 873–874, 877–878 e Legislação Complementar da CNBB):** exatamente um batizando com local de nascimento; certidão de nascimento civil opcional; ministro celebrante (`BISPO`, `PRESBITERO`, `DIACONO` ou `MINISTRO_EXTRAORDINARIO`, em emergência/impedimento); filiação conforme `estadoFiliacao` — `MATRIMONIAL` (pai e mãe, salvo `filiacaoJustificativa`), `NAO_CASADOS` (mãe obrigatória; pai somente com documento autêntico ou declaração perante o pároco, Cân. 877 §2) ou `ADOTIVA` (adotantes obrigatórios, admitindo pais naturais opcionais conforme registro civil); no máximo um padrinho e uma madrinha.
 - **Padrinhos (Cân. 874):** católico, crismado e com ao menos 16 anos. Cristão não católico consta apenas como testemunha.
-- **Confirmação (Cânn. 895–896, 893):** exatamente um crismando; referência completa ao assento de batismo (paróquia, diocese, livro, folha, termo); um único padrinho; ministro da crisma.
-- **Matrimônio (Cânn. 1121–1123):** dois cônjuges; ao menos duas testemunhas; ministro assistente; número do processo de habilitação.
-- **Ordem (Cânn. 1053–1054):** um ordenado; bispo ordenante; grau (`DIACONATO_PERMANENTE`, `DIACONATO_TRANSITORIO` ou `PRESBITERADO`); diocese ou congregação de incardinação.
+- **Confirmação (Cânn. 882–884, 893, 895–896):** exatamente um crismando; nome de ao menos um dos pais (Cân. 895); referência completa ao assento de batismo (paróquia, diocese, livro, folha, termo); no máximo um padrinho; ministro da crisma exclusivamente `BISPO` ou `PRESBITERO` (diácono não administra a Confirmação).
+- **Matrimônio (Cânn. 1112, 1121–1123):** dois cônjuges; ao menos duas testemunhas; ministro assistente (`BISPO`, `PRESBITERO`, `DIACONO` ou `LEIGO_DELEGADO`); número do processo de habilitação; campos opcionais de delegação e dispensas canônicas.
+- **Ordem (Cânn. 1053–1054):** um ordenado; bispo ordenante; grau (`DIACONATO_PERMANENTE`, `DIACONATO_TRANSITORIO` ou `PRESBITERADO`); diocese ou congregação de incardinação. O livro de ordenações pertence à Cúria Diocesana (competência exclusiva do `BISPO_DIOCESANO`); à paróquia de batismo cabe averbar a notificação recebida.
 
-### RN-SAC-04: Alçadas (Cân. 535 §1)
+### RN-SAC-04: Alçadas (Cânn. 535, 397, 1053 §1 e 1133)
 | Operação | Secretaria | Pároco | Bispo Diocesano | Admin |
 | :--- | :---: | :---: | :---: | :---: |
-| Ler / listar | sim | sim | sim | não |
-| Lavrar e editar rascunho, digitar averbação, registrar notificação, emitir certidão | sim | sim | não | não |
-| Vincular a fiel/clérigo | propõe (pendente) | sim (direto) | não | não |
-| Aprovar ou rejeitar vínculo proposto, desvincular | não | sim | não | não |
-| Homologar assento e averbação, retificar, cancelar, consultar trilha | não | sim | não | não |
+| Ler / listar livros paroquiais comuns (`BATISMO`, `CONFIRMACAO`, `MATRIMONIO`) | sim | sim | sim | não |
+| Lavrar e editar rascunho, digitar averbação, registrar notificação, emitir certidão (comum) | sim | sim | não | não |
+| Vincular a fiel/clérigo (comum) | propõe (pendente) | sim (direto) | não | não |
+| Aprovar ou rejeitar vínculo proposto, desvincular (comum) | não | sim | não | não |
+| Homologar assento e averbação, retificar, cancelar (comum) | não | sim | não | não |
+| Consultar trilha de auditoria (comum) | não | sim | sim (Cân. 397) | não |
+| Livro de `ORDEM` (Cúria, Cân. 1053) e `RESERVADO` (Matrimônio secreto, Cân. 1133) | não | não | sim (exclusivo) | não |
 | Excluir fisicamente | proibido | proibido | proibido | proibido |
 
 - `ADMIN` nunca atua sobre atos de fé pública (RN-IAM-04).
 - Não existe verbo `DELETE`; triggers do banco vedam exclusão em todas as tabelas do livro e alteração de ressalvas e histórico.
+- Vínculo tardio de `MINISTRO_EXTRAORDINARIO` ou `LEIGO_DELEGADO` aponta para cadastro de `Fiel`; ministros ordenados apontam para `Clerigo`.
 
 ### RN-SAC-05: Averbações e Notificações
 - Averbação só existe no assento de Batismo **homologado**. A secretaria digita (`PENDENTE_HOMOLOGACAO`); somente o Pároco homologa. Não há edição nem remoção.
-- Eventos averbáveis: `CONFIRMACAO`, `MATRIMONIO`, `ORDEM`, `VOTOS_PERPETUOS`, `NULIDADE`, `ANOTACAO_DISCIPLINAR`. Averbação marcada como reservada não aparece em certidão simples.
-- Notificação canônica é registrada em Confirmação, Matrimônio e Ordem homologados; o Batismo, assento de origem, não notifica.
+- Eventos averbáveis: `CONFIRMACAO`, `MATRIMONIO`, `ORDEM`, `VOTOS_PERPETUOS`, `ADOCAO`, `MUDANCA_RITO` (Cân. 112), `NULIDADE`, `DISSOLUCAO_MATRIMONIO` (Cân. 1706) e `ANOTACAO_DISCIPLINAR`. Averbação marcada como reservada não aparece em certidão simples.
+- Notificação canônica é registrada em Confirmação, Matrimônio (comum) e Ordem homologados; o Batismo (assento de origem) e o Matrimônio secreto (`RESERVADO`, Cân. 1133) não emitem notificação.
 
 ### RN-SAC-06: Retificação e Cancelamento
-- Retificação material exige assento `SEALED`, campo, valor correto e justificativa; gera `Ressalva` atestada pelo Pároco e preserva o teor original.
-- Cancelamento (duplicidade ou erro formal grave) exige motivo, é privativo do Pároco e mantém o termo no livro como `CANCELADO`, liberando livro/folha/termo.
+- Retificação material exige assento `SEALED`, campo, valor correto e justificativa; gera `Ressalva` atestada pelo Pároco (ou Bispo Diocesano na Cúria/Arquivo Secreto) e preserva o teor original.
+- Cancelamento (duplicidade ou erro formal grave) exige motivo, é privativo da autoridade competente e mantém o termo no livro como `CANCELADO`, liberando livro/folha/termo.
 
-### RN-SAC-07: Livro Reservado (Matrimônio Secreto, Cânn. 1130–1133)
-- A visibilidade `RESERVADO` é definida apenas na lavratura e não muda.
-- Assento reservado só é lavrado, listado ou lido por Pároco e Bispo Diocesano. Para a Secretaria ele **não existe**: leitura devolve `404`, listagens o omitem e a visão por vínculo não o retorna.
-- O controle de licença do Ordinário para o Pároco é administrativo e externo ao sistema.
+### RN-SAC-07: Arquivo Secreto da Cúria (Matrimônio Secreto, Cânn. 1130–1133)
+- A visibilidade `RESERVADO` é definida apenas na lavratura, aplica-se exclusivamente a `MATRIMONIO` e não muda.
+- Assento `RESERVADO` (Cân. 1133) e livro de `ORDEM` (Cân. 1053 §1) pertencem à competência exclusiva do **`BISPO_DIOCESANO`**. Para Secretaria e Pároco eles não existem: leitura devolve `404`, listagens os omitem e a visão por vínculo não os retorna.
 
 ### RN-SAC-08: Trilha de Auditoria Estrita (Cân. 535 §4)
 - Toda mutação grava, na mesma transação, uma linha append-only em `assento_historico`: assento, ação, usuário, perfil, endereço IP, estado anterior e posterior serializados e instante UTC.
 - O log global recebe apenas identificadores opacos; nomes e documentos nunca vão para logs (PII zero).
-- A trilha é consultada exclusivamente pelo Pároco.
+- A trilha dos livros paroquiais comuns é consultada por Pároco e Bispo Diocesano (visita pastoral, Cân. 397); a de `ORDEM` e `RESERVADO`, exclusivamente pelo Bispo Diocesano.
 
 ### RN-SAC-09: LGPD e Certidões
 - A certidão só é emitida de assento `SEALED`. Em assento marcado como `dadoSensivel` (filiação adotiva) a certidão omite pai, mãe e adotantes; averbações reservadas ou pendentes de homologação também são omitidas.

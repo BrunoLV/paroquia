@@ -3,7 +3,7 @@ package br.com.nsfatima.gestao.calendario.application.service;
 import br.com.nsfatima.gestao.calendario.domain.model.CorLiturgica;
 import br.com.nsfatima.gestao.calendario.domain.model.SaidaLiturgica;
 import br.com.nsfatima.gestao.calendario.domain.model.MarcoLiturgico;
-import br.com.nsfatima.gestao.calendario.domain.model.TipoSolenidade;
+import br.com.nsfatima.gestao.calendario.domain.policy.CalendarioLiturgicoCnbbPolicy;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.entity.SolenidadeLiturgicaEntity;
 import br.com.nsfatima.gestao.support.domain.time.RelogioNegocio;
 import org.springframework.stereotype.Service;
@@ -63,6 +63,11 @@ public class MotorLiturgico {
         return calcularPascoa(year).minusDays(3);
     }
 
+    public LocalDate calcularSextaSanta(int year) {
+        // Sexta-feira da Paixão do Senhor: dois dias antes do Domingo de Páscoa.
+        return CalendarioLiturgicoCnbbPolicy.calcularSextaSanta(calcularPascoa(year));
+    }
+
     public LocalDate calcularVesperaPascoa(int year) {
         // Sábado Santo / Vigília Pascal, véspera do Domingo de Páscoa.
         return calcularPascoa(year).minusDays(1);
@@ -85,8 +90,8 @@ public class MotorLiturgico {
     }
 
     public LocalDate calcularCorpusChristi(int year) {
-        // Quinta-feira após a Santíssima Trindade no calendário tradicional; no rito atual
-        // celebrada no domingo seguinte, por isso +60 dias (Trindade +4) em vez de +57.
+        // Quinta-feira após a Santíssima Trindade (+60 dias da Páscoa), mantida como
+        // dia de preceito na data original no Brasil (CNBB, Cân. 1246 §2).
         return calcularPascoa(year).plusDays(60);
     }
 
@@ -126,16 +131,13 @@ public class MotorLiturgico {
     }
 
     public LocalDate calcularEpifania(int year) {
-        // No Brasil, Epifania é celebrada no domingo entre 2 e 8 de janeiro (nunca em data
-        // fixa); se nenhum dia nesse intervalo cair num domingo (impossível na prática, mas
-        // mantido como salvaguarda), cai de volta para a data fixa tradicional (6/jan).
-        for (int day = 2; day <= 8; day++) {
-            LocalDate d = LocalDate.of(year, 1, day);
-            if (d.getDayOfWeek() == DayOfWeek.SUNDAY) {
-                return d;
-            }
-        }
-        return LocalDate.of(year, 1, 6);
+        // No Brasil (CNBB), a Epifania é celebrada no domingo entre 2 e 8 de janeiro.
+        return CalendarioLiturgicoCnbbPolicy.calcularEpifaniaBrasil(year);
+    }
+
+    public LocalDate calcularBatismoDoSenhor(int year) {
+        // Domingo seguinte à Epifania (ou segunda-feira quando a Epifania cai em 7 ou 8/jan).
+        return CalendarioLiturgicoCnbbPolicy.calcularBatismoDoSenhorBrasil(year);
     }
 
     public int resolveAnoLiturgico(Instant eventDate) {
@@ -189,21 +191,24 @@ public class MotorLiturgico {
         Map<String, MarcoLiturgico> marcos = new LinkedHashMap<>();
 
         LocalDate pascoa = calcularPascoa(anoNominal);
+        LocalDate adventoAtual = calcularDataDomingoAdvento(anoNominal);
 
         for (SolenidadeLiturgicaEntity s : solenidadesDoBanco) {
             if (!s.isAtivo()) {
                 continue;
             }
 
-            LocalDate dataMarco;
-            if (s.getTipoSolenidade() == TipoSolenidade.FIXA) {
-                if (s.getMesFixo() == null || s.getDiaFixo() == null) {
-                    continue;
-                }
-                dataMarco = LocalDate.of(anoNominal, s.getMesFixo(), s.getDiaFixo());
-            } else {
-                int offset = s.getOffsetDiasPascoa() != null ? s.getOffsetDiasPascoa() : 0;
-                dataMarco = pascoa.plusDays(offset);
+            LocalDate dataMarco = CalendarioLiturgicoCnbbPolicy.resolverDataSolenidade(
+                    anoNominal,
+                    pascoa,
+                    adventoAtual,
+                    s.getTipoSolenidade(),
+                    s.getMesFixo(),
+                    s.getDiaFixo(),
+                    s.getOffsetDiasPascoa(),
+                    s.getRegraTransferencia());
+            if (dataMarco == null) {
+                continue;
             }
 
             CorLiturgica cor;
@@ -243,6 +248,10 @@ public class MotorLiturgico {
                 "QUINTA_SANTA", "Quinta-feira Santa",
                 calcularQuintaSanta(anoNominal),
                 CorLiturgica.BRANCO, 3.00));
+        marcos.put("SEXTA_SANTA", new MarcoLiturgico(
+                "SEXTA_SANTA", "Sexta-feira da Paixão do Senhor",
+                calcularSextaSanta(anoNominal),
+                CorLiturgica.VERMELHO, 3.00));
         marcos.put("SABADO_SANTO", new MarcoLiturgico(
                 "SABADO_SANTO", "Sábado Santo",
                 calcularVesperaPascoa(anoNominal),
@@ -279,6 +288,10 @@ public class MotorLiturgico {
                 "EPIFANIA", "Epifania do Senhor",
                 calcularEpifania(anoNominal),
                 CorLiturgica.BRANCO, 2.50));
+        marcos.put("BATISMO_DO_SENHOR", new MarcoLiturgico(
+                "BATISMO_DO_SENHOR", "Batismo do Senhor",
+                calcularBatismoDoSenhor(anoNominal),
+                CorLiturgica.BRANCO, 2.50));
 
         // Solenidades fixas (Santoral)
         marcos.put("MAE_DE_DEUS", new MarcoLiturgico(
@@ -299,15 +312,19 @@ public class MotorLiturgico {
                 CorLiturgica.BRANCO, 3.00));
         marcos.put("SAO_PEDRO_SAO_PAULO", new MarcoLiturgico(
                 "SAO_PEDRO_SAO_PAULO", "São Pedro e São Paulo, Apóstolos",
-                LocalDate.of(anoNominal, 6, 29),
+                CalendarioLiturgicoCnbbPolicy.transferirParaDomingoSeguinteCnbb(LocalDate.of(anoNominal, 6, 29)),
                 CorLiturgica.VERMELHO, 3.00));
         marcos.put("ASSUNCAO_NOSSA_SENHORA", new MarcoLiturgico(
                 "ASSUNCAO_NOSSA_SENHORA", "Assunção de Nossa Senhora",
-                LocalDate.of(anoNominal, 8, 15),
+                CalendarioLiturgicoCnbbPolicy.transferirParaDomingoSeguinteCnbb(LocalDate.of(anoNominal, 8, 15)),
+                CorLiturgica.BRANCO, 3.00));
+        marcos.put("NOSSA_SENHORA_APARECIDA", new MarcoLiturgico(
+                "NOSSA_SENHORA_APARECIDA", "Nossa Senhora da Conceição Aparecida",
+                LocalDate.of(anoNominal, 10, 12),
                 CorLiturgica.BRANCO, 3.00));
         marcos.put("TODOS_OS_SANTOS", new MarcoLiturgico(
                 "TODOS_OS_SANTOS", "Todos os Santos",
-                LocalDate.of(anoNominal, 11, 1),
+                CalendarioLiturgicoCnbbPolicy.transferirParaDomingoSeguinteCnbb(LocalDate.of(anoNominal, 11, 1)),
                 CorLiturgica.BRANCO, 3.00));
         marcos.put("IMACULADA_CONCEICAO", new MarcoLiturgico(
                 "IMACULADA_CONCEICAO", "Imaculada Conceição de Nossa Senhora",

@@ -45,11 +45,12 @@ const renderPagina = async (roles: string[]) => {
 describe('Sacramentos', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  test('lista assentos do sacramento selecionado e traz abas dos quatro sacramentos', async () => {
+  test('pároco vê os três livros paroquiais comuns (Ordem é da Cúria Diocesana)', async () => {
     await renderPagina(['PAROCO']);
     expect(screen.getByRole('heading', { name: /Sacramentos/i })).toBeInTheDocument();
-    ['Batismo', 'Confirmação', 'Matrimônio', 'Ordem Sacra'].forEach((nome) =>
+    ['Batismo', 'Confirmação', 'Matrimônio'].forEach((nome) =>
       expect(screen.getByRole('tab', { name: nome })).toBeInTheDocument());
+    expect(screen.queryByRole('tab', { name: 'Ordem Sacra' })).not.toBeInTheDocument();
     expect(screen.getByText('Maria da Silva')).toBeInTheDocument();
     expect(screen.getByText('José Souza')).toBeInTheDocument();
   });
@@ -70,8 +71,9 @@ describe('Sacramentos', () => {
     expect(screen.queryByRole('menuitem', { name: /Homologar/ })).not.toBeInTheDocument();
   });
 
-  test('bispo diocesano só consulta: sem Novo Assento', async () => {
+  test('bispo diocesano vê a aba Ordem Sacra e só consulta Batismo (sem Novo Assento)', async () => {
     await renderPagina(['BISPO_DIOCESANO']);
+    expect(screen.getByRole('tab', { name: 'Ordem Sacra' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Novo Assento' })).not.toBeInTheDocument();
   });
 });

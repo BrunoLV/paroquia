@@ -30,6 +30,15 @@ public class PatrimonioAuthorizationService {
     }
 
     /**
+     * Valida se o ator possui alçada canônica para desincorporar (baixar/alienar) um bem.
+     *
+     * @param actorContext contexto do ator autenticado
+     */
+    public void assertPodeDesincorporarPatrimonio(EventoActorContext actorContext) {
+        policy.assertPodeDesincorporarPatrimonio(actorContext.role());
+    }
+
+    /**
      * Indica se o ator é considerado de alto nível em patrimônio.
      *
      * @param actorContext contexto do ator autenticado

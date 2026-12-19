@@ -38,6 +38,7 @@ public class Clerigo {
     private EnderecoClerigo endereco;
     private GrauOrdem grauOrdem;
     private String dioceseIncardinacao;
+    private String institutoReligioso;
     private LocalDate dataOrdenacaoDiaconal;
     private LocalDate dataOrdenacaoPresbiteral;
     private LocalDate dataOrdenacaoEpiscopal;
@@ -88,6 +89,7 @@ public class Clerigo {
         this.endereco = endereco;
         this.grauOrdem = grauOrdem;
         this.dioceseIncardinacao = dioceseIncardinacao;
+        this.institutoReligioso = null;
         this.dataOrdenacaoDiaconal = dataOrdenacaoDiaconal;
         this.dataOrdenacaoPresbiteral = dataOrdenacaoPresbiteral;
         this.dataOrdenacaoEpiscopal = dataOrdenacaoEpiscopal;
@@ -143,6 +145,7 @@ public class Clerigo {
                 dados.grauOrdem(), dados.dioceseIncardinacao(),
                 dados.dataOrdenacaoDiaconal(), dados.dataOrdenacaoPresbiteral(), dados.dataOrdenacaoEpiscopal(),
                 true, null, agora, agora, ator, ator);
+        clerigo.institutoReligioso = dados.institutoReligioso();
         return clerigo;
     }
 
@@ -164,6 +167,7 @@ public class Clerigo {
         this.endereco = dados.endereco();
         this.grauOrdem = dados.grauOrdem();
         this.dioceseIncardinacao = dados.dioceseIncardinacao();
+        this.institutoReligioso = dados.institutoReligioso();
         this.dataOrdenacaoDiaconal = dados.dataOrdenacaoDiaconal();
         this.dataOrdenacaoPresbiteral = dados.dataOrdenacaoPresbiteral();
         this.dataOrdenacaoEpiscopal = dados.dataOrdenacaoEpiscopal();
@@ -258,6 +262,14 @@ public class Clerigo {
 
     public String getDioceseIncardinacao() {
         return dioceseIncardinacao;
+    }
+
+    public String getInstitutoReligioso() {
+        return institutoReligioso;
+    }
+
+    public void setInstitutoReligioso(String institutoReligioso) {
+        this.institutoReligioso = institutoReligioso;
     }
 
     public LocalDate getDataOrdenacaoDiaconal() {

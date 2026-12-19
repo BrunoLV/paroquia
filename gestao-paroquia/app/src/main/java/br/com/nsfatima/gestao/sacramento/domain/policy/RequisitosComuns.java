@@ -16,7 +16,14 @@ import java.util.Set;
 final class RequisitosComuns {
 
     static final int IDADE_MINIMA_PADRINHO = 16;
-    private static final Set<String> MINISTROS = Set.of("BISPO", "PRESBITERO", "DIACONO");
+    private static final String CONDICAO_BISPO = "BISPO";
+    private static final String CONDICAO_PRESBITERO = "PRESBITERO";
+    private static final String CONDICAO_DIACONO = "DIACONO";
+    static final Set<String> MINISTROS_BATISMO = Set.of(
+            CONDICAO_BISPO, CONDICAO_PRESBITERO, CONDICAO_DIACONO, "MINISTRO_EXTRAORDINARIO");
+    static final Set<String> MINISTROS_CONFIRMACAO = Set.of(CONDICAO_BISPO, CONDICAO_PRESBITERO);
+    static final Set<String> MINISTROS_MATRIMONIO = Set.of(
+            CONDICAO_BISPO, CONDICAO_PRESBITERO, CONDICAO_DIACONO, "LEIGO_DELEGADO");
 
     private RequisitosComuns() {
     }
@@ -52,14 +59,15 @@ final class RequisitosComuns {
         }
     }
 
-    static void exigirMinistro(List<String> pendencias, TeorAssento teor, PapelParticipante papel, String descricao) {
+    static void exigirMinistro(List<String> pendencias, TeorAssento teor, PapelParticipante papel,
+                               Set<String> condicoesValidas, String descricao, String mensagemCondicao) {
         List<Participante> ministros = teor.participantes().stream().filter(p -> p.papel() == papel).toList();
         if (ministros.isEmpty()) {
             pendencias.add(descricao);
         }
         ministros.stream()
-                .filter(p -> p.condicaoCanonica() == null || !MINISTROS.contains(p.condicaoCanonica()))
-                .forEach(p -> pendencias.add("Condição canônica do ministro deve ser BISPO, PRESBITERO ou DIACONO"));
+                .filter(p -> p.condicaoCanonica() == null || !condicoesValidas.contains(p.condicaoCanonica()))
+                .forEach(p -> pendencias.add(mensagemCondicao));
     }
 
     static void exigirDado(List<String> pendencias, TeorAssento teor, String chave, String descricao) {

@@ -26,9 +26,9 @@ Prover inventário fidedigno dos bens móveis (equipamentos eletrônicos, mobili
 ### RN-PAT-01: Tombamento Único, Gerado pelo Sistema e Imutável
 - O código de tombamento é gerado pelo sistema no cadastro, em sequência anual (`PAT-2026-0001`), é único em toda a paróquia e **nunca é digitado nem alterado**. Um código fora do padrão não é aceito por nenhum caminho de persistência.
 
-### RN-PAT-02: Imutabilidade Estrutural e Posse Fixa
-- Depois do cadastro, só a **descrição** pode ser alterada. Nome, código, categoria, datas, valor, organização proprietária e elegibilidade a reserva são fixos.
-- A posse é fixa: **não há transferência** de bens entre comunidades. Só a Matriz e as Comunidades podem possuir ativos (a separação patrimonial paroquial); uma pastoral, movimento ou conselho nunca é proprietário.
+### RN-PAT-02: Imutabilidade Estrutural e Custódia Fixa
+- Depois do cadastro, só a **descrição** pode ser alterada. Nome, código, categoria, datas, valor, unidade de custódia e elegibilidade a reserva são fixos.
+- A custódia é fixa: **não há transferência** de bens entre comunidades. A proprietária jurídica única é a Paróquia/Mitra (Cânn. 515 §3 e 532); Matriz e Comunidades atuam como **unidades territoriais de custódia**, nunca pastorais, movimentos ou conselhos.
 - O valor de aquisição não pode ser negativo.
 
 ### RN-PAT-03: Status do Bem
@@ -47,8 +47,9 @@ Prover inventário fidedigno dos bens móveis (equipamentos eletrônicos, mobili
 - O bem nunca é apagado: a exclusão é lógica. É **recusada** se houver manutenção em aberto ou reservas futuras pendentes ou confirmadas.
 - O parecer do Conselho de Assuntos Econômicos e a licença do Bispo Diocesano para a alienação de bens litúrgicos (Cân. 537) ocorrem fora do sistema; este registra apenas a desincorporação.
 
-### RN-PAT-06: Alçada de Gestão
-- Gerem ativos o Pároco, o Bispo Diocesano, a Secretaria Paroquial e os membros do Conselho de Assuntos Econômicos, que têm visão de **toda** a paróquia, e os coordenadores, restritos à **sua** unidade territorial. Os demais perfis não gerem.
+### RN-PAT-06: Alçada de Gestão e Desincorporação
+- Gerem cadastro e manutenção de ativos o Pároco, o Bispo Diocesano, a Secretaria Paroquial e os membros do Conselho de Assuntos Econômicos, com visão de **toda** a paróquia, e os coordenadores, restritos à **sua** unidade territorial de custódia. Os demais perfis não gerem.
+- A **desincorporação** (exclusão lógica/baixa patrimonial, Cânn. 532, 1171, 1284 e 1291–1295) é prerrogativa exclusiva do **Pároco** e do **Bispo Diocesano**.
 
 ---
 

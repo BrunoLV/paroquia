@@ -1,5 +1,6 @@
 package br.com.nsfatima.gestao.calendario.api.v1.dto;
 
+import br.com.nsfatima.gestao.calendario.domain.model.RegraTransferenciaLiturgica;
 import br.com.nsfatima.gestao.calendario.domain.model.TipoSolenidade;
 
 import java.util.UUID;
@@ -18,6 +19,7 @@ import java.util.UUID;
  *     (quanto maior, mais preferência sobre outras atividades no mesmo período)
  * @param ativo indica se a solenidade é considerada pelo provisionamento anual; solenidades
  *     inativas permanecem cadastradas apenas para histórico
+ * @param regraTransferencia regra canônica/CNBB de transferência dominical ou cálculo especial
  */
 public record SolenidadeLiturgicaResponseDTO(
         UUID id,
@@ -31,5 +33,6 @@ public record SolenidadeLiturgicaResponseDTO(
         Double fatorDemanda,
         Integer nivelPrioridade,
         String descricao,
-        boolean ativo
+        boolean ativo,
+        RegraTransferenciaLiturgica regraTransferencia
 ) {}

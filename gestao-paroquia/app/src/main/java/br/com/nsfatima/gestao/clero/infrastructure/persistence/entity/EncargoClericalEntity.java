@@ -10,6 +10,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 /** Histórico institucional dos encargos recebidos por um clérigo. */
@@ -33,6 +34,12 @@ public class EncargoClericalEntity extends BaseAuditableEntity {
     private boolean atual;
 
     private Instant encerradoEmUtc;
+
+    @Column(name = "numero_decreto_provisao", length = 128)
+    private String numeroDecretoProvisao;
+
+    @Column(name = "data_decreto_provisao")
+    private LocalDate dataDecretoProvisao;
 
     public UUID getId() {
         return id;
@@ -80,5 +87,21 @@ public class EncargoClericalEntity extends BaseAuditableEntity {
 
     public void setEncerradoEmUtc(Instant valor) {
         encerradoEmUtc = valor;
+    }
+
+    public String getNumeroDecretoProvisao() {
+        return numeroDecretoProvisao;
+    }
+
+    public void setNumeroDecretoProvisao(String valor) {
+        numeroDecretoProvisao = valor;
+    }
+
+    public LocalDate getDataDecretoProvisao() {
+        return dataDecretoProvisao;
+    }
+
+    public void setDataDecretoProvisao(LocalDate valor) {
+        dataDecretoProvisao = valor;
     }
 }

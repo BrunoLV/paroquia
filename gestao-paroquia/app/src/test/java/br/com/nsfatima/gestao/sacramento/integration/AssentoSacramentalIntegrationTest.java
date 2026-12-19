@@ -53,6 +53,7 @@ class AssentoSacramentalIntegrationTest {
                                       "estadoFiliacao":"MATRIMONIAL"},
                   "participantes":[
                     {"papel":"BATIZANDO","nomeHistorico":"Maria da Silva","localNascimento":"São Paulo/SP/BR"},
+                    {"papel":"PAI","nomeHistorico":"João da Silva"},
                     {"papel":"MAE","nomeHistorico":"Ana da Silva"},
                     {"papel":"MINISTRO_CELEBRANTE","nomeHistorico":"Pe. João","condicaoCanonica":"PRESBITERO"}]}}
                 """.formatted(termo);
@@ -126,12 +127,24 @@ class AssentoSacramentalIntegrationTest {
     }
 
     @Test
-    @DisplayName("livro reservado é invisível à secretaria (404) e o banco veda DELETE")
+    @DisplayName("matrimônio secreto (Cân. 1133) é exclusivo do Bispo, invisível a Pároco/Secretaria, e sem DELETE")
     void livroReservado_eSemDelete() throws Exception {
-        MvcResult r = comoParoco(post(BASE).contentType(MediaType.APPLICATION_JSON)
-                        .content(teorBatismo(UUID.randomUUID().toString().substring(0, 8))
-                                .replace("\"tipo\":\"BATISMO\"",
-                                        "\"tipo\":\"BATISMO\",\"visibilidade\":\"RESERVADO\"")))
+        String termo = UUID.randomUUID().toString().substring(0, 8);
+        String payload = """
+                {"tipo":"MATRIMONIO","visibilidade":"RESERVADO","teor":{
+                  "livro":"S1","folha":"1","termo":"%s",
+                  "paroquiaCustodiante":"Cúria Diocesana","dataCelebracao":"2026-03-01T10:00:00",
+                  "localCelebracao":"Capela Episcopal",
+                  "dadosEspecificos":{"numeroProcessoHabilitacao":"PROC-01"},
+                  "participantes":[
+                    {"papel":"CONJUGE","nomeHistorico":"Cônjuge A"},
+                    {"papel":"CONJUGE","nomeHistorico":"Cônjuge B"},
+                    {"papel":"TESTEMUNHA","nomeHistorico":"Testemunha 1"},
+                    {"papel":"TESTEMUNHA","nomeHistorico":"Testemunha 2"},
+                    {"papel":"MINISTRO_ASSISTENTE","nomeHistorico":"Dom Paulo","condicaoCanonica":"BISPO"}]}}
+                """.formatted(termo);
+        MvcResult r = mockMvc.perform(post(BASE).with(user("bispo").roles("BISPO_DIOCESANO"))
+                        .contentType(MediaType.APPLICATION_JSON).content(payload))
                 .andExpect(status().isCreated()).andReturn();
         String id = objectMapper.readTree(r.getResponse().getContentAsString()).get("id").asString();
 
@@ -141,6 +154,8 @@ class AssentoSacramentalIntegrationTest {
                 Integer.class, UUID.fromString(id))).isEqualTo(1);
 
         mockMvc.perform(get(BASE + "/" + id).with(user("secretaria").roles("SECRETARIA_PAROQUIAL")))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(get(BASE + "/" + id).with(user("paroco").roles("PAROCO")))
                 .andExpect(status().isNotFound());
     }
 

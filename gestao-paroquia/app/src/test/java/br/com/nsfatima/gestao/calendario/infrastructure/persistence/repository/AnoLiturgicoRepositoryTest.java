@@ -30,6 +30,6 @@ class AnoLiturgicoRepositoryTest {
 
         assertThat(anoLiturgico).isPresent();
         assertThat(anoLiturgico.get().getAno()).isEqualTo(2027);
-        assertThat(anoLiturgico.get().getCicloLetra()).isEqualTo("A");
+        assertThat(anoLiturgico.get().getCicloLetra()).isEqualTo("B");
     }
 }

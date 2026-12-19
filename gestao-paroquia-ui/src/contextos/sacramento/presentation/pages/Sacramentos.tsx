@@ -8,7 +8,11 @@ import VerifiedIcon from '@mui/icons-material/Verified';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import {
-  canAcessarLivroReservado, canHomologarSacramento, canManageSacramentos,
+  canAcessarLivroReservado,
+  canConsultarHistoricoSacramento,
+  canHomologarSacramento,
+  canManageCuriaSacramentos,
+  canManageSacramentos,
 } from '@/contextos/iam/presentation/auth/permissions';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import PageHeader from '@/shared/presentation/components/PageHeader';
@@ -35,9 +39,9 @@ import {
   CancelamentoDialog, RetificacaoDialog,
 } from '@/contextos/sacramento/presentation/components/MotivoDialog';
 
-const formularioVazio = (tipo: TipoSacramento): AssentoFormInput => ({
+const formularioVazio = (tipo: TipoSacramento, visibilidadeInicial: 'COMUM' | 'RESERVADO' = 'COMUM'): AssentoFormInput => ({
   tipo,
-  visibilidade: 'COMUM',
+  visibilidade: visibilidadeInicial,
   livro: '',
   folha: '',
   termo: '',
@@ -56,10 +60,20 @@ const formularioVazio = (tipo: TipoSacramento): AssentoFormInput => ({
 const Sacramentos = () => {
   const { user } = useAuth();
   const { showError } = useNotification();
-  const podeGerir = canManageSacramentos(user);
-  const podeHomologar = canHomologarSacramento(user);
+  const podeGerirParoquial = canManageSacramentos(user);
+  const podeHomologarParoquial = canHomologarSacramento(user);
+  const podeCuria = canManageCuriaSacramentos(user);
+  const podeHistorico = canConsultarHistoricoSacramento(user);
 
   const [tipo, setTipo] = useState<TipoSacramento>('BATISMO');
+  const tiposVisiveis = useMemo(
+    () => (podeCuria ? TIPOS_SACRAMENTO : TIPOS_SACRAMENTO.filter((t) => t !== 'ORDEM')),
+    [podeCuria],
+  );
+  const ehCuria = tipo === 'ORDEM';
+  const podeCriarNovo = ehCuria ? podeCuria : (tipo === 'MATRIMONIO' ? (podeGerirParoquial || podeCuria) : podeGerirParoquial);
+  const podeHomologar = ehCuria ? podeCuria : podeHomologarParoquial;
+  const visibilidadePadrao = tipo === 'MATRIMONIO' && podeCuria && !podeGerirParoquial ? 'RESERVADO' : 'COMUM';
   const [busca, setBusca] = useState('');
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -103,20 +117,28 @@ const Sacramentos = () => {
   };
 
   const acoesDaLinha = (a: AssentoResumo): TableAction[] => {
+    const assentoCuria = a.tipo === 'ORDEM' || a.visibilidade === 'RESERVADO';
+    const gerirLinha = assentoCuria ? podeCuria : podeGerirParoquial;
+    const homologarLinha = assentoCuria ? podeCuria : podeHomologarParoquial;
     const acoes: TableAction[] = [
       { label: 'Visualizar', icon: <VisibilityIcon fontSize="small" color="primary" />, onClick: () => setVisualizarId(a.id) },
     ];
-    if (podeGerir && a.status === 'DRAFT') {
+    if (gerirLinha && a.status === 'DRAFT') {
       acoes.push({ label: 'Editar rascunho', icon: <EditIcon fontSize="small" color="primary" />, onClick: () => void abrirEdicao(a.id) });
     }
-    if (podeHomologar && a.status === 'DRAFT') {
+    if (homologarLinha && a.status === 'DRAFT') {
       acoes.push({ label: 'Homologar', icon: <VerifiedIcon fontSize="small" color="success" />, onClick: () => m.homologar.mutate(a.id) });
     }
-    if (podeGerir && a.status === 'SEALED') {
+    if (gerirLinha && a.status === 'SEALED') {
       acoes.push({ label: 'Emitir certidão', icon: <DescriptionIcon fontSize="small" color="info" />, onClick: () => void abrirCertidao(a.id) });
     }
     return acoes;
   };
+
+  const assentoVisualizado = assentos.find((a) => a.id === visualizarId) ?? null;
+  const visualizadoCuria = assentoVisualizado ? (assentoVisualizado.tipo === 'ORDEM' || assentoVisualizado.visibilidade === 'RESERVADO') : ehCuria;
+  const podeGerirVisualizado = visualizadoCuria ? podeCuria : podeGerirParoquial;
+  const podeHomologarVisualizado = visualizadoCuria ? podeCuria : podeHomologarParoquial;
 
   return (
     <Stack spacing={3}>
@@ -124,7 +146,7 @@ const Sacramentos = () => {
         icon={<MenuBookIcon sx={{ fontSize: 32, color: 'primary.main' }} />}
         title="Sacramentos"
         subtitle="Livro de assentos de Batismo, Confirmação, Matrimônio e Ordem Sacra."
-        actions={podeGerir && (
+        actions={podeCriarNovo && (
           <ActionButton
             title="Novo Assento"
             icon={<PostAddIcon />}
@@ -135,7 +157,7 @@ const Sacramentos = () => {
         )}
       />
       <Tabs value={tipo} onChange={(_, v: TipoSacramento) => { setTipo(v); setPage(0); }} variant="scrollable" aria-label="Sacramentos">
-        {TIPOS_SACRAMENTO.map((t) => <Tab key={t} value={t} label={TIPO_SACRAMENTO_LABEL[t]} />)}
+        {tiposVisiveis.map((t) => <Tab key={t} value={t} label={TIPO_SACRAMENTO_LABEL[t]} />)}
       </Tabs>
       <Paper sx={{ p: 2 }}>
         <Box sx={{ maxWidth: 480 }}>
@@ -157,8 +179,9 @@ const Sacramentos = () => {
       <AssentoViewModal
         assentoId={visualizarId}
         onClose={() => setVisualizarId(null)}
-        podeGerir={podeGerir}
-        podeHomologar={podeHomologar}
+        podeGerir={podeGerirVisualizado}
+        podeHomologar={podeHomologarVisualizado}
+        podeConsultarHistorico={podeHistorico}
         onEditar={(a) => { setVisualizarId(null); setForm({ edicao: a, aberto: true }); }}
         onHomologar={(a) => m.homologar.mutate(a.id)}
         onRetificar={setRetificarAssento}
@@ -173,7 +196,7 @@ const Sacramentos = () => {
       <AssentoFormModal
         open={form.aberto}
         tipo={form.edicao?.tipo ?? tipo}
-        inicial={form.edicao ? assentoParaForm(form.edicao) : formularioVazio(tipo)}
+        inicial={form.edicao ? assentoParaForm(form.edicao) : formularioVazio(tipo, visibilidadePadrao)}
         edicao={form.edicao !== null}
         podeLivroReservado={canAcessarLivroReservado(user)}
         isPending={m.lavrar.isPending || m.atualizar.isPending}

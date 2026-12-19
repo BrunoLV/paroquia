@@ -28,7 +28,7 @@ export const participanteSchema = z
     catolico: z.boolean(),
     crismado: z.boolean(),
     idadeNaCelebracao: z.string().regex(/^\d{0,3}$/, 'Idade inválida'),
-    condicaoCanonica: z.enum(['', 'BISPO', 'PRESBITERO', 'DIACONO']),
+    condicaoCanonica: z.enum(['', 'BISPO', 'PRESBITERO', 'DIACONO', 'MINISTRO_EXTRAORDINARIO', 'LEIGO_DELEGADO']),
     fielId: z.string().optional(),
     clerigoId: z.string().optional(),
   })

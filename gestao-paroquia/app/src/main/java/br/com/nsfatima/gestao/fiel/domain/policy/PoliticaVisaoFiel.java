@@ -4,10 +4,11 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * Minimização de dados na consulta de fiéis (LGPD, RN-LGP-02): cada papel enxerga apenas o necessário à sua
- * função. Quem cuida do cadastro (Admin, Pároco, Bispo, Secretaria) vê o registro completo e não é limitado a
- * uma organização; o coordenador vê nome e meios de contato dos membros do próprio grupo; os papéis
- * consultivos (conselho, vigário) e qualquer outro papel veem apenas identificador e nome.
+ * Minimização de dados na consulta de fiéis (LGPD, Art. 6º, III, RN-LGP-02): cada papel enxerga apenas
+ * o necessário à sua função. Quem cuida do cadastro (Pároco, Bispo, Secretaria) vê o registro completo e
+ * não é limitado a uma organização; o coordenador vê nome e meios de contato dos membros do próprio grupo;
+ * o Admin técnico, os papéis consultivos (conselho, vigário) e qualquer outro papel veem apenas
+ * identificador e nome (zero PII civil para o Admin técnico).
  *
  * <p>Stateless e sem I/O; o papel desconhecido cai sempre na visão mais restrita.</p>
  */
@@ -23,7 +24,7 @@ public final class PoliticaVisaoFiel {
         NOME
     }
 
-    private static final Set<String> CADASTRO = Set.of("admin", "paroco", "bispo-diocesano", "secretaria-paroquial");
+    private static final Set<String> CADASTRO = Set.of("paroco", "bispo-diocesano", "secretaria-paroquial");
 
     private PoliticaVisaoFiel() {
     }

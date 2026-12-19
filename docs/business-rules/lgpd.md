@@ -160,6 +160,7 @@ sequenceDiagram
 
 - **Permissões de Configuração do DPO:** Exclusivas para `ROLE_PAROCO` e `ROLE_ADMIN`.
 - **Permissões de Registro de Incidentes:** Exclusivas para `ROLE_PAROCO` e `ROLE_ADMIN`.
-- **Permissões de Consulta a Dados Civis Completos:** `ROLE_PAROCO`, `ROLE_ADMIN`, `ROLE_SECRETARIA_PAROQUIAL`.
+- **Permissões de Consulta a Dados Civis Completos:** `ROLE_PAROCO`, `ROLE_BISPO_DIOCESANO`, `ROLE_SECRETARIA_PAROQUIAL` (`ROLE_ADMIN` vê apenas identificador e nome para vinculação técnica no IAM, sem PII civil — Art. 6º, III).
+- **Base legal para dados religiosos sensíveis:** fundamentados exclusivamente no Art. 11 da LGPD (consentimento específico e destacado, obrigação legal/canônica ou exercício regular de direitos), vedado o uso de legítimo interesse (Art. 7º, IX).
 - **Permissões de Consulta de Contato Pastoral:** `ROLE_COORDENADOR` (restrito aos fiéis do seu próprio grupo via anti-IDOR).
 - **Permissões de Portabilidade e Revogação:** Todo usuário autenticado acessa exclusivamente os seus próprios dados.

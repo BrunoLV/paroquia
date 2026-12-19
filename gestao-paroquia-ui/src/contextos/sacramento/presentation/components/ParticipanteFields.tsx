@@ -4,11 +4,19 @@ import { Control, Controller, FieldErrors, UseFormRegister, useWatch } from 'rea
 import { Checkbox, FormControl, FormControlLabel, Grid, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ActionButton from '@/shared/presentation/components/ActionButton';
-import { PAPEIS_CLERICAIS, PAPEL_LABEL, PapelParticipante } from '@/contextos/sacramento/domain/sacramento';
+import {
+  CONDICAO_CANONICA_LABEL,
+  CONDICOES_POR_TIPO,
+  PAPEIS_CLERICAIS,
+  PAPEL_LABEL,
+  PapelParticipante,
+  TipoSacramento,
+} from '@/contextos/sacramento/domain/sacramento';
 import { AssentoFormInput } from '@/contextos/sacramento/presentation/schemas/assentoSchema';
 
 interface ParticipanteFieldsProps {
   index: number;
+  tipo: TipoSacramento;
   papeis: PapelParticipante[];
   control: Control<AssentoFormInput>;
   register: UseFormRegister<AssentoFormInput>;
@@ -18,11 +26,11 @@ interface ParticipanteFieldsProps {
 
 /**
  * Linha de participante: dados em texto exatamente como atestados na celebração (snapshot).
- * Condição canônica só aparece para ministros; católico/crismado alimentam a elegibilidade de padrinhos
- * (Cân. 874), validada pelo Pároco na homologação.
+ * Condição canônica só aparece para ministros e respeita as normas do sacramento (ex.: Diácono
+ * não é ministro da Confirmação — Cân. 882).
  */
 export const ParticipanteFields: React.FC<ParticipanteFieldsProps> = ({
-  index, papeis, control, register, errors, onRemove,
+  index, tipo, papeis, control, register, errors, onRemove,
 }) => {
   const papel = useWatch({ control, name: `participantes.${index}.papel` });
   const erro = errors.participantes?.[index];
@@ -89,9 +97,9 @@ export const ParticipanteFields: React.FC<ParticipanteFieldsProps> = ({
 
                   <SearchableSelect {...field} labelId={`condicao-${index}`} label="Condição canônica">
                     <MenuItem value="">—</MenuItem>
-                    <MenuItem value="BISPO">Bispo</MenuItem>
-                    <MenuItem value="PRESBITERO">Presbítero</MenuItem>
-                    <MenuItem value="DIACONO">Diácono</MenuItem>
+                    {CONDICOES_POR_TIPO[tipo].map((c) => (
+                      <MenuItem key={c} value={c}>{CONDICAO_CANONICA_LABEL[c]}</MenuItem>
+                    ))}
                   </SearchableSelect>
                 </FormControl>
               )}

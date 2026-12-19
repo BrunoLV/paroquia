@@ -133,7 +133,8 @@ public class AtivoPatrimonialController {
             @ApiResponse(responseCode = "403", description = RESP_ACESSO_NEGADO)
     })
     public List<AtivoPatrimonialResponse> listarPorOrganizacao(
-            @Parameter(description = "Identificador da unidade territorial proprietária", required = true)
+            @Parameter(description = "Identificador da unidade territorial de custódia"
+                    + " (proprietária jurídica única: Paróquia/Mitra)", required = true)
             @PathVariable UUID organizacaoId) {
         return listarUseCase.executePorGrupo(organizacaoId);
     }
@@ -172,7 +173,7 @@ public class AtivoPatrimonialController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    @PreAuthorize(AUTHENTICATED)
+    @PreAuthorize("hasAnyRole('PAROCO', 'GLOBAL_PAROCO', 'BISPO_DIOCESANO', 'GLOBAL_BISPO_DIOCESANO')")
     @Operation(summary = "Exclusão lógica (soft delete) de um ativo — desincorporação patrimonial")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Ativo excluído"),

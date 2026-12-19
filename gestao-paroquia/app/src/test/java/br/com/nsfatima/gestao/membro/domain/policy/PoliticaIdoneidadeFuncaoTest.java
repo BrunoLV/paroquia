@@ -43,9 +43,9 @@ class PoliticaIdoneidadeFuncaoTest {
     }
 
     @Test
-    void membroDeLiturgiaExigeApenasVivenciaSacramental() {
+    void membroDeLiturgiaExigeVivenciaSacramentalETermoDeProtecao() {
         assertThat(PoliticaIdoneidadeFuncao.pendencias(false, SetorPastoral.SANTIFICACAO_LITURGIA,
-                IdoneidadeAgente.vazia(), HOJE)).singleElement().asString().contains("sacramental");
+                IdoneidadeAgente.vazia(), HOJE)).hasSize(2);
     }
 
     @Test

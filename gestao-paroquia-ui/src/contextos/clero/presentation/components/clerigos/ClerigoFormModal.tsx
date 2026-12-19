@@ -15,6 +15,8 @@ import type { Clerigo, ClerigoPayload } from '@/shared/domain/types/types';
 import { formatCep, formatCpf, formatPhone, formatRg } from '@/shared/utils/masks';
 import { clerigoSchema, ClerigoFormInput } from '@/contextos/clero/presentation/schemas/clerigoSchema';
 import { fetchAddressByCep } from '@/shared/infrastructure/external/viaCep';
+import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
+import { canProverFuncaoClerical } from '@/contextos/iam/presentation/auth/permissions';
 import {
   FUNCOES_ECLESIASTICAS,
   GRAUS_ORDEM,
@@ -43,6 +45,7 @@ export const ClerigoFormModal: React.FC<ClerigoFormModalProps> = ({
   onSubmit,
 }) => {
   const isEditing = Boolean(initialData);
+  const { user } = useAuth();
 
   const {
     control,
@@ -170,7 +173,11 @@ export const ClerigoFormModal: React.FC<ClerigoFormModalProps> = ({
 
                           <SearchableSelect {...field} label="Encargo atual">
                             {FUNCOES_ECLESIASTICAS.map((item) => (
-                              <MenuItem key={item.value} value={item.value}>
+                              <MenuItem
+                                key={item.value}
+                                value={item.value}
+                                disabled={!canProverFuncaoClerical(user, item.value) && initialData?.funcaoAtual !== item.value}
+                              >
                                 {item.label}
                               </MenuItem>
                             ))}
@@ -188,6 +195,32 @@ export const ClerigoFormModal: React.FC<ClerigoFormModalProps> = ({
                       error={Boolean(errors.dioceseIncardinacao)}
                       helperText={errors.dioceseIncardinacao?.message}
                       {...register('dioceseIncardinacao')}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      label="Instituto religioso (opcional)"
+                      {...register('institutoReligioso')}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      label="Nº decreto de provisão (opcional)"
+                      {...register('numeroDecretoProvisao')}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      type="date"
+                      label="Data do decreto de provisão"
+                      slotProps={{ inputLabel: { shrink: true } }}
+                      {...register('dataDecretoProvisao')}
                     />
                   </Grid>
                   <Grid size={{ xs: 12, sm: 3 }}>

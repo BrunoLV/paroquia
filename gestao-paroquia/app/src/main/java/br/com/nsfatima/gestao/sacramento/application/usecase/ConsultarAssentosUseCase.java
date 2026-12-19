@@ -38,7 +38,9 @@ public class ConsultarAssentosUseCase {
     public List<AssentoResumoResponse> listar(TipoSacramento tipo) {
         EventoActorContext ator = actorResolver.resolveRequired();
         acesso.exigir(ator, OperacaoSacramental.LER, Visibilidade.COMUM);
-        return repository.listar(tipo, acesso.incluirReservados(ator)).stream().map(AssentoResumoResponse::de).toList();
+        return repository.listar(tipo, acesso.incluirReservados(ator)).stream()
+                .filter(a -> acesso.visivelParaAtor(a, ator))
+                .map(AssentoResumoResponse::de).toList();
     }
 
     @Transactional(readOnly = true)
@@ -53,13 +55,14 @@ public class ConsultarAssentosUseCase {
         EventoActorContext ator = actorResolver.resolveRequired();
         acesso.exigir(ator, OperacaoSacramental.LER, Visibilidade.COMUM);
         return repository.buscarPorVinculo(pessoaId, acesso.incluirReservados(ator)).stream()
+                .filter(a -> acesso.visivelParaAtor(a, ator))
                 .map(a -> AssentoResumoResponse.de(a, pessoaId)).toList();
     }
 
     @Transactional(readOnly = true)
     public List<HistoricoResponse> historico(UUID id) {
         EventoActorContext ator = actorResolver.resolveRequired();
-        acesso.carregar(id, ator, OperacaoSacramental.HOMOLOGAR);
+        acesso.carregar(id, ator, OperacaoSacramental.CONSULTAR_HISTORICO);
         return historicoRepository.listarPorAssento(id).stream().map(HistoricoResponse::de).toList();
     }
 }

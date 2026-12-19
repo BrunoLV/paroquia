@@ -52,7 +52,8 @@ public class AtualizarRascunhoUseCase {
         Set<String> pendentesAntes = notificacaoVinculo.pendentes(assento);
 
         TeorAssento teor = teorFactory.criar(request.teor(),
-                acesso.podeAprovarVinculo(ator, assento.getVisibilidade()), assento.getTeor().participantes());
+                acesso.podeAprovarVinculo(ator, assento.getTipo(), assento.getVisibilidade()),
+                assento.getTeor().participantes());
         unicidade.garantir(assento.getTipo(), teor, id);
         assento.substituirTeor(teor);
         AssentoSacramental salvo = repository.save(assento);

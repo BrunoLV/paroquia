@@ -71,10 +71,8 @@ export function getLiturgicalSeason(dateInput: Date): LiturgicalSeason {
   const adventStart = calculateAdventStart(year);
   const christmas = new Date(year, 11, 25);
 
-  // Baptism of the Lord (End of Christmas season, approx Jan 8-13)
-  const jan6 = new Date(year, 0, 6);
-  const dayOfJan6 = jan6.getDay();
-  const baptismOfLord = new Date(year, 0, 6 + (dayOfJan6 === 0 ? 7 : 7 - dayOfJan6));
+  // Batismo do Senhor no Brasil (fim do Tempo do Natal — GNLYC / Diretório da CNBB)
+  const baptismOfLord = calcularBatismoDoSenhorBrasil(year);
 
   // Check Christmas season from previous year ending in Jan of current year
   if (date.getMonth() === 0 && date <= baptismOfLord) {
@@ -173,21 +171,21 @@ export function getLiturgicalCycleLetter(year: number): 'A' | 'B' | 'C' {
 }
 
 /**
- * Returns the precedence weight (1 to 5, lower = higher priority).
+ * Returns the precedence weight (1 to 4, lower = higher priority — GNLYC n. 59).
  */
 export function getPrecedenciaPeso(season: LiturgicalSeason): number {
   switch (season) {
     case 'TRIDUO_PASCAL':
       return 1;
-    case 'QUARESMA':
-    case 'ADVENTO':
-      return 3;
     case 'PASCOA':
+      return 2;
+    case 'ADVENTO':
+    case 'QUARESMA':
     case 'NATAL':
-      return 4;
+      return 3;
     case 'TEMPO_COMUM':
     default:
-      return 5;
+      return 4;
   }
 }
 
@@ -213,6 +211,13 @@ export function getCorLiturgicaHex(cor: SolemnityInfo['corLiturgica']): string {
   return CORES_LITURGICAS_HEX[cor];
 }
 
+export type RegraTransferenciaLiturgica =
+  | 'NENHUMA'
+  | 'DOMINGO_ENTRE_2_E_8_JAN'
+  | 'DOMINGO_SEGUINTE_CNBB'
+  | 'ULTIMO_DOMINGO_ANO_LITURGICO'
+  | 'BATISMO_DO_SENHOR';
+
 export interface ApiSolenidadeDTO {
   id: string;
   chave: string;
@@ -226,7 +231,26 @@ export interface ApiSolenidadeDTO {
   nivelPrioridade: number;
   descricao?: string;
   ativo: boolean;
+  regraTransferencia?: RegraTransferenciaLiturgica;
 }
+
+const calcularEpifaniaBrasil = (year: number): Date => {
+  for (let dia = 2; dia <= 8; dia++) {
+    const d = new Date(year, 0, dia);
+    if (d.getDay() === 0) return d;
+  }
+  return new Date(year, 0, 6);
+};
+
+const calcularBatismoDoSenhorBrasil = (year: number): Date => {
+  const epifania = calcularEpifaniaBrasil(year);
+  return new Date(year, epifania.getMonth(), epifania.getDate() + (epifania.getDate() >= 7 ? 1 : 7));
+};
+
+const transferirParaDomingoSeguinteCnbb = (data: Date): Date => {
+  const dow = data.getDay();
+  return dow === 0 ? data : new Date(data.getFullYear(), data.getMonth(), data.getDate() + (7 - dow));
+};
 
 /**
  * Builds solemnity info dynamically from DB entities returned by the API.
@@ -237,6 +261,7 @@ export function buildSolemnitiesFromApi(items: ApiSolenidadeDTO[], year: number)
   }
 
   const easter = calculateEaster(year);
+  const advent = calculateAdventStart(year);
   const addDays = (base: Date, days: number) => {
     return new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
   };
@@ -244,12 +269,24 @@ export function buildSolemnitiesFromApi(items: ApiSolenidadeDTO[], year: number)
   return items
     .filter((item) => item.ativo)
     .map((item) => {
+      const regra = item.regraTransferencia ?? 'NENHUMA';
       let date: Date;
-      if (item.tipoSolenidade === 'FIXA' && item.mesFixo && item.diaFixo) {
-        date = new Date(year, item.mesFixo - 1, item.diaFixo);
+      if (regra === 'DOMINGO_ENTRE_2_E_8_JAN') {
+        date = calcularEpifaniaBrasil(year);
+      } else if (regra === 'BATISMO_DO_SENHOR') {
+        date = calcularBatismoDoSenhorBrasil(year);
+      } else if (regra === 'ULTIMO_DOMINGO_ANO_LITURGICO') {
+        date = addDays(advent, -7);
       } else {
-        const offset = item.offsetDiasPascoa || 0;
-        date = addDays(easter, offset);
+        if (item.tipoSolenidade === 'FIXA' && item.mesFixo && item.diaFixo) {
+          date = new Date(year, item.mesFixo - 1, item.diaFixo);
+        } else {
+          const offset = item.offsetDiasPascoa || 0;
+          date = addDays(easter, offset);
+        }
+        if (regra === 'DOMINGO_SEGUINTE_CNBB') {
+          date = transferirParaDomingoSeguinteCnbb(date);
+        }
       }
       return {
         chave: item.chave,
@@ -288,12 +325,15 @@ export function getSolemnitiesForYear(year: number): SolemnityInfo[] {
 
   const fixas: SolemnityInfo[] = [
     { chave: 'MAE_DE_DEUS', nome: 'Santa Maria, Mãe de Deus', date: new Date(year, 0, 1), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
+    { chave: 'EPIFANIA', nome: 'Epifania do Senhor', date: calcularEpifaniaBrasil(year), corLiturgica: 'BRANCO', fatorDemanda: 2.5, tipo: 'MOVEL' },
+    { chave: 'BATISMO_DO_SENHOR', nome: 'Batismo do Senhor', date: calcularBatismoDoSenhorBrasil(year), corLiturgica: 'BRANCO', fatorDemanda: 2.5, tipo: 'MOVEL' },
     { chave: 'SAO_JOSE', nome: 'São José, Esposo de Maria', date: new Date(year, 2, 19), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
     { chave: 'ANUNCIACAO', nome: 'Anunciação do Senhor', date: new Date(year, 2, 25), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
     { chave: 'NATIVIDADE_JOAO_BATISTA', nome: 'Natividade de S. João Batista', date: new Date(year, 5, 24), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
-    { chave: 'SAO_PEDRO_SAO_PAULO', nome: 'São Pedro e São Paulo', date: new Date(year, 5, 29), corLiturgica: 'VERMELHO', fatorDemanda: 3.0, tipo: 'FIXA' },
-    { chave: 'ASSUNCAO_NOSSA_SENHORA', nome: 'Assunção de Nossa Senhora', date: new Date(year, 7, 15), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
-    { chave: 'TODOS_OS_SANTOS', nome: 'Todos os Santos', date: new Date(year, 10, 1), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
+    { chave: 'SAO_PEDRO_SAO_PAULO', nome: 'São Pedro e São Paulo', date: transferirParaDomingoSeguinteCnbb(new Date(year, 5, 29)), corLiturgica: 'VERMELHO', fatorDemanda: 3.0, tipo: 'FIXA' },
+    { chave: 'ASSUNCAO_NOSSA_SENHORA', nome: 'Assunção de Nossa Senhora', date: transferirParaDomingoSeguinteCnbb(new Date(year, 7, 15)), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
+    { chave: 'NOSSA_SENHORA_APARECIDA', nome: 'Nossa Senhora da Conceição Aparecida', date: new Date(year, 9, 12), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
+    { chave: 'TODOS_OS_SANTOS', nome: 'Todos os Santos', date: transferirParaDomingoSeguinteCnbb(new Date(year, 10, 1)), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
     { chave: 'IMACULADA_CONCEICAO', nome: 'Imaculada Conceição', date: new Date(year, 11, 8), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
     { chave: 'NATAL_DO_SENHOR', nome: 'Natal do Senhor', date: new Date(year, 11, 25), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
   ];

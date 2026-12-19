@@ -21,6 +21,7 @@ import br.com.nsfatima.gestao.organizacao.domain.model.TipoUnidadeTerritorial;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.entity.UnidadeTerritorialEntity;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.repository.UnidadeTerritorialJpaRepository;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.security.access.AccessDeniedException;
@@ -67,7 +68,8 @@ public class GerenciarClerigoUseCase {
         Clerigo agregado = Clerigo.cadastrar(UUID.randomUUID(), dados(request), actor, Instant.now());
         ClerigoEntity clerigo = mapper.toEntity(agregado);
         clerigos.save(clerigo);
-        atualizarEncargo(clerigo.getId(), request.funcaoAtual(), papelAtor);
+        atualizarEncargo(clerigo.getId(), request.funcaoAtual(), papelAtor,
+                request.numeroDecretoProvisao(), request.dataDecretoProvisao());
         return resposta(clerigo);
     }
 
@@ -107,7 +109,8 @@ public class GerenciarClerigoUseCase {
         Clerigo agregado = mapper.toDomain(clerigo);
         agregado.atualizarCadastro(dados(request), actor, Instant.now());
         mapper.aplicar(agregado, clerigo);
-        atualizarEncargo(id, request.funcaoAtual(), papelAtor);
+        atualizarEncargo(id, request.funcaoAtual(), papelAtor,
+                request.numeroDecretoProvisao(), request.dataDecretoProvisao());
         return resposta(clerigo);
     }
 
@@ -158,7 +161,9 @@ public class GerenciarClerigoUseCase {
                         e.getFuncao(),
                         e.isAtual(),
                         e.getCriadoEmUtc(),
-                        e.getEncerradoEmUtc()))
+                        e.getEncerradoEmUtc(),
+                        e.getNumeroDecretoProvisao(),
+                        e.getDataDecretoProvisao()))
                 .toList();
     }
 
@@ -192,10 +197,12 @@ public class GerenciarClerigoUseCase {
                 r.nomeCivil(), r.nomeEclesiastico(), r.dataNascimento(), r.paisOrigem(),
                 r.cpf(), r.rg(), r.documentoEstrangeiro(), r.email(), r.celular(), r.isWhatsapp(),
                 r.telefoneFixo(), endereco, r.grauOrdem(), r.dioceseIncardinacao(),
-                r.dataOrdenacaoDiaconal(), r.dataOrdenacaoPresbiteral(), r.dataOrdenacaoEpiscopal());
+                r.dataOrdenacaoDiaconal(), r.dataOrdenacaoPresbiteral(), r.dataOrdenacaoEpiscopal(),
+                r.institutoReligioso());
     }
 
-    private void atualizarEncargo(UUID clerigoId, FuncaoEclesiastica funcao, String papelAtor) {
+    private void atualizarEncargo(UUID clerigoId, FuncaoEclesiastica funcao, String papelAtor,
+                                  String numeroDecretoProvisao, LocalDate dataDecretoProvisao) {
         if (funcao == null) {
             return;
         }
@@ -224,13 +231,20 @@ public class GerenciarClerigoUseCase {
         encargo.setUnidadeTerritorialId(unidadeSede);
         encargo.setFuncao(funcao);
         encargo.setAtual(true);
+        encargo.setNumeroDecretoProvisao(numeroDecretoProvisao);
+        encargo.setDataDecretoProvisao(dataDecretoProvisao);
         encargos.save(encargo);
     }
 
     private void exigirProvisao(UUID clerigoId, FuncaoEclesiastica funcao, String papelAtor) {
-        if (!PoliticaProvisaoEncargo.temAlcada(papelAtor)) {
+        if (!PoliticaProvisaoEncargo.podeConferirFuncao(papelAtor, funcao)) {
+            if (PoliticaProvisaoEncargo.exigeProvisaoEpiscopal(funcao)) {
+                throw new AccessDeniedException(
+                        "A provisão de Bispo Diocesano, Pároco ou Administrador Paroquial é privativa"
+                                + " do Bispo Diocesano (Cânn. 523 e 539).");
+            }
             throw new AccessDeniedException(
-                    "Apenas o Pároco ou o Bispo Diocesano podem conferir ou alterar a função de um clérigo");
+                    "Apenas o Pároco ou o Bispo Diocesano podem conferir ou registrar a função de um clérigo.");
         }
         if (PoliticaProvisaoEncargo.exigeTitularUnico(funcao)) {
             boolean outroTitular = PoliticaProvisaoEncargo.funcoesDeParoco().stream()

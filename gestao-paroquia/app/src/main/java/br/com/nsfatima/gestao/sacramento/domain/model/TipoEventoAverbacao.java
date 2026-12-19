@@ -6,6 +6,9 @@ public enum TipoEventoAverbacao {
     MATRIMONIO,
     ORDEM,
     VOTOS_PERPETUOS,
+    ADOCAO,
+    MUDANCA_RITO,
     NULIDADE,
+    DISSOLUCAO_MATRIMONIO,
     ANOTACAO_DISCIPLINAR
 }

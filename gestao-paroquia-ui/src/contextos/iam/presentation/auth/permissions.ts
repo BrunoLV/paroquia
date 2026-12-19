@@ -53,7 +53,7 @@ export const isAdmin = (user: User | null): boolean => hasRole(user, 'ADMIN');
  */
 export const canManageCadastroFieis = (user: User | null): boolean => {
   if (!user) return false;
-  return hasRole(user, 'ADMIN', 'PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL');
+  return hasRole(user, 'PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL');
 };
 
 /**
@@ -168,8 +168,8 @@ export const canManageManutencaoAtivo = (user: User | null, organizacaoId: strin
   return false;
 };
 
-/** Excluir (soft delete) um ativo segue a mesma regra de escopo de `canManageManutencaoAtivo`. */
-export const canExcluirAtivo = canManageManutencaoAtivo;
+/** Excluir/desincorporar um ativo é ato de administração ordinária/extraordinária do Pároco ou Bispo (Cânn. 532, 1291–1295). */
+export const canExcluirAtivo = (user: User | null): boolean => isParoco(user);
 
 /**
  * Alçada decisória final sobre solicitações de aprovação de eventos e projetos:
@@ -316,6 +316,18 @@ export const isUnlinkedUser = (user: User | null): boolean => {
 };
 
 /**
+ * Quem pode conferir ou registrar uma função clerical (Cânn. 523, 539 e 547):
+ * Pároco, Administrador Paroquial e Bispo Diocesano são de provisão episcopal privativa.
+ */
+export const canProverFuncaoClerical = (user: User | null, funcao?: string | null): boolean => {
+  if (!user) return false;
+  if (funcao === 'BISPO_DIOCESANO' || funcao === 'PAROCO' || funcao === 'ADMINISTRADOR_PAROQUIAL') {
+    return hasRole(user, 'BISPO_DIOCESANO');
+  }
+  return isParoco(user);
+};
+
+/**
  * Escrituração preparatória de assentos sacramentais (rascunho, vínculo, averbação, certidão):
  * Pároco e Secretaria Paroquial. ADMIN não atua em atos de fé pública (RN-IAM-04).
  */
@@ -324,22 +336,34 @@ export const canManageSacramentos = (user: User | null): boolean => {
   return hasRole(user, 'PAROCO', 'SECRETARIA_PAROQUIAL');
 };
 
+/** Modo Cúria / Arquivo Secreto (Ordem Cân. 1053 e Matrimônio Secreto Cân. 1133): exclusivo do Bispo Diocesano. */
+export const canManageCuriaSacramentos = (user: User | null): boolean => {
+  if (!user) return false;
+  return hasRole(user, 'BISPO_DIOCESANO');
+};
+
 /** Leitura do livro sacramental: Pároco, Secretaria e Bispo Diocesano (visitas pastorais, Cân. 535 §4). */
 export const canViewSacramentos = (user: User | null): boolean => {
   if (!user) return false;
   return hasRole(user, 'PAROCO', 'SECRETARIA_PAROQUIAL', 'BISPO_DIOCESANO');
 };
 
-/** Fé pública: homologar, retificar, cancelar e consultar a trilha do assento — exclusivamente o Pároco (Cân. 535 §1). */
+/** Fé pública dos livros paroquiais comuns: homologar, retificar e cancelar — exclusivamente o Pároco (Cân. 535 §1). */
 export const canHomologarSacramento = (user: User | null): boolean => {
   if (!user) return false;
   return hasRole(user, 'PAROCO');
 };
 
-/** Livro reservado (matrimônio secreto): Pároco sob licença e Bispo Diocesano; nunca a Secretaria. */
-export const canAcessarLivroReservado = (user: User | null): boolean => {
+/** Consulta à trilha de auditoria do livro sacramental: Pároco e Bispo Diocesano (Cân. 535 §4 e Cân. 397). */
+export const canConsultarHistoricoSacramento = (user: User | null): boolean => {
   if (!user) return false;
   return hasRole(user, 'PAROCO', 'BISPO_DIOCESANO');
+};
+
+/** Livro reservado (matrimônio secreto, Cân. 1133) e arquivo secreto da Cúria: exclusivo do Bispo Diocesano. */
+export const canAcessarLivroReservado = (user: User | null): boolean => {
+  if (!user) return false;
+  return hasRole(user, 'BISPO_DIOCESANO');
 };
 
 /**

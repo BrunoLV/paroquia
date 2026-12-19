@@ -10,7 +10,7 @@ import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyl
 import { getFieis } from '@/contextos/fiel/infrastructure/http/fieis';
 import { listarClerigos } from '@/contextos/clero/infrastructure/http/clerigos';
 import {
-  PAPEL_LABEL, PAPEIS_CLERICAIS, PapelParticipante, Participante,
+  CONDICOES_LEIGAS_MINISTERIAIS, PAPEL_LABEL, PAPEIS_CLERICAIS, PapelParticipante, Participante,
 } from '@/contextos/sacramento/domain/sacramento';
 
 interface Candidato {
@@ -52,7 +52,12 @@ export const VinculoDialog: React.FC<VinculoDialogProps> = ({
 
   const papeis = Array.from(new Set(semVinculo.map((p) => p.papel)));
   const posicoes = semVinculo.filter((p) => p.papel === papel);
-  const clerical = papel !== '' && PAPEIS_CLERICAIS.includes(papel);
+  const participanteSelecionado = posicoes.find((p) => p.id === participanteId) ?? null;
+  const condicaoLeiga = Boolean(
+    participanteSelecionado?.condicaoCanonica
+      && CONDICOES_LEIGAS_MINISTERIAIS.includes(participanteSelecionado.condicaoCanonica),
+  );
+  const clerical = papel !== '' && PAPEIS_CLERICAIS.includes(papel) && !condicaoLeiga;
 
   useEffect(() => {
     if (!open) return;

@@ -107,7 +107,7 @@ public class VincularParticipanteUseCase {
         AssentoSacramental assento = acesso.carregar(assentoId, ator, operacao);
         String antes = auditoria.capturar(assento);
         Set<String> pendentesAntes = notificacaoVinculo.pendentes(assento);
-        op.accept(assento, !acesso.podeAprovarVinculo(ator, assento.getVisibilidade()));
+        op.accept(assento, !acesso.podeAprovarVinculo(ator, assento.getTipo(), assento.getVisibilidade()));
         AssentoSacramental salvo = repository.save(assento);
         auditoria.registrar(ator, acao, antes, salvo);
         notificacaoVinculo.notificarNovos(ator.actor(), pendentesAntes, salvo);

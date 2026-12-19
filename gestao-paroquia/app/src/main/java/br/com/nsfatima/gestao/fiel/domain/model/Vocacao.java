@@ -10,6 +10,7 @@ import java.util.Locale;
  */
 public enum Vocacao {
     LEIGO,
+    CATECUMENO,
     SACERDOTE,
     DIACONO,
     RELIGIOSO;

@@ -28,10 +28,38 @@ export type TipoEventoAverbacao =
   | 'MATRIMONIO'
   | 'ORDEM'
   | 'VOTOS_PERPETUOS'
+  | 'ADOCAO'
+  | 'MUDANCA_RITO'
   | 'NULIDADE'
+  | 'DISSOLUCAO_MATRIMONIO'
   | 'ANOTACAO_DISCIPLINAR';
 
-export type CondicaoCanonica = 'BISPO' | 'PRESBITERO' | 'DIACONO';
+export type CondicaoCanonica =
+  | 'BISPO'
+  | 'PRESBITERO'
+  | 'DIACONO'
+  | 'MINISTRO_EXTRAORDINARIO'
+  | 'LEIGO_DELEGADO';
+
+export const CONDICOES_LEIGAS_MINISTERIAIS: CondicaoCanonica[] = [
+  'MINISTRO_EXTRAORDINARIO',
+  'LEIGO_DELEGADO',
+];
+
+export const CONDICAO_CANONICA_LABEL: Record<CondicaoCanonica, string> = {
+  BISPO: 'Bispo',
+  PRESBITERO: 'Presbítero',
+  DIACONO: 'Diácono',
+  MINISTRO_EXTRAORDINARIO: 'Ministro extraordinário / emergência (Cân. 861 §2)',
+  LEIGO_DELEGADO: 'Leigo delegado (Cân. 1112)',
+};
+
+export const CONDICOES_POR_TIPO: Record<TipoSacramento, CondicaoCanonica[]> = {
+  BATISMO: ['BISPO', 'PRESBITERO', 'DIACONO', 'MINISTRO_EXTRAORDINARIO'],
+  CONFIRMACAO: ['BISPO', 'PRESBITERO'],
+  MATRIMONIO: ['BISPO', 'PRESBITERO', 'DIACONO', 'LEIGO_DELEGADO'],
+  ORDEM: ['BISPO'],
+};
 
 export const TIPOS_SACRAMENTO: TipoSacramento[] = ['BATISMO', 'CONFIRMACAO', 'MATRIMONIO', 'ORDEM'];
 
@@ -78,7 +106,10 @@ export const TIPO_EVENTO_AVERBACAO_LABEL: Record<TipoEventoAverbacao, string> = 
   MATRIMONIO: 'Matrimônio',
   ORDEM: 'Ordem',
   VOTOS_PERPETUOS: 'Votos perpétuos',
+  ADOCAO: 'Adoção',
+  MUDANCA_RITO: 'Mudança de rito (Igreja sui iuris)',
   NULIDADE: 'Declaração de nulidade',
+  DISSOLUCAO_MATRIMONIO: 'Dissolução matrimonial',
   ANOTACAO_DISCIPLINAR: 'Anotação disciplinar',
 };
 
@@ -91,8 +122,8 @@ export interface CampoEspecifico {
 /** Campos próprios de cada sacramento, validados pelo backend na homologação. */
 export const CAMPOS_ESPECIFICOS: Record<TipoSacramento, CampoEspecifico[]> = {
   BATISMO: [
-    { chave: 'certidaoNascimentoCartorio', label: 'Cartório da certidão de nascimento' },
-    { chave: 'certidaoNascimentoTermo', label: 'Termo da certidão de nascimento' },
+    { chave: 'certidaoNascimentoCartorio', label: 'Cartório da certidão de nascimento (opcional)' },
+    { chave: 'certidaoNascimentoTermo', label: 'Termo da certidão de nascimento (opcional)' },
     {
       chave: 'estadoFiliacao',
       label: 'Estado da filiação',
@@ -102,6 +133,7 @@ export const CAMPOS_ESPECIFICOS: Record<TipoSacramento, CampoEspecifico[]> = {
         { valor: 'ADOTIVA', label: 'Filiação adotiva' },
       ],
     },
+    { chave: 'filiacaoJustificativa', label: 'Justificativa de filiação (se aplicável)' },
   ],
   CONFIRMACAO: [
     { chave: 'batismoParoquia', label: 'Paróquia do batismo' },
@@ -110,7 +142,11 @@ export const CAMPOS_ESPECIFICOS: Record<TipoSacramento, CampoEspecifico[]> = {
     { chave: 'batismoFolha', label: 'Folha do batismo' },
     { chave: 'batismoTermo', label: 'Termo do batismo' },
   ],
-  MATRIMONIO: [{ chave: 'numeroProcessoHabilitacao', label: 'Nº do processo de habilitação' }],
+  MATRIMONIO: [
+    { chave: 'numeroProcessoHabilitacao', label: 'Nº do processo de habilitação' },
+    { chave: 'delegacaoAssistencia', label: 'Delegação de assistência (opcional)' },
+    { chave: 'dispensasCanonica', label: 'Dispensas canônicas concedidas (opcional)' },
+  ],
   ORDEM: [
     {
       chave: 'grau',

@@ -43,7 +43,8 @@ public class ClerigoMapper {
                 clerigo.getDataOrdenacaoPresbiteral(),
                 clerigo.getDataOrdenacaoEpiscopal(),
                 funcao,
-                clerigo.isAtivo());
+                clerigo.isAtivo(),
+                clerigo.getInstitutoReligioso());
     }
 
     public ClerigoInstitucionalResponse institucional(ClerigoEntity clerigo, FuncaoEclesiastica funcao) {
@@ -60,13 +61,15 @@ public class ClerigoMapper {
         if (e == null) {
             return null;
         }
-        return new Clerigo(
+        Clerigo clerigo = new Clerigo(
                 e.getId(), e.getNomeCivil(), e.getNomeEclesiastico(), e.getDataNascimento(), e.getPaisOrigem(),
                 e.getCpf(), e.getRg(), e.getDocumentoEstrangeiro(), e.getEmail(), e.getCelular(), e.isWhatsapp(),
                 e.getTelefoneFixo(), toEnderecoDomain(e), e.getGrauOrdem(), e.getDioceseIncardinacao(),
                 e.getDataOrdenacaoDiaconal(), e.getDataOrdenacaoPresbiteral(), e.getDataOrdenacaoEpiscopal(),
                 e.isAtivo(), e.getDeletedAt(), e.getCriadoEmUtc(), e.getAtualizadoEmUtc(),
                 e.getCriadoPor(), e.getAtualizadoPor());
+        clerigo.setInstitutoReligioso(e.getInstitutoReligioso());
+        return clerigo;
     }
 
     /** Nova entidade a partir de um agregado recém-cadastrado. */
@@ -102,6 +105,7 @@ public class ClerigoMapper {
         }
         e.setGrauOrdem(c.getGrauOrdem());
         e.setDioceseIncardinacao(c.getDioceseIncardinacao());
+        e.setInstitutoReligioso(c.getInstitutoReligioso());
         e.setDataOrdenacaoDiaconal(c.getDataOrdenacaoDiaconal());
         e.setDataOrdenacaoPresbiteral(c.getDataOrdenacaoPresbiteral());
         e.setDataOrdenacaoEpiscopal(c.getDataOrdenacaoEpiscopal());

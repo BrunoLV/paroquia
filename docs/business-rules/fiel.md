@@ -12,10 +12,10 @@ Manter o livro de registro pastoral, sacramental e cadastral dos membros da comu
 ## 2. Agregados, Entidades e Value Objects Principais
 - **`Fiel` (Raiz de Agregado):** identificado por UUID. É a pessoa física (o paroquiano), independente de qualquer credencial de acesso. Possui dados civis (nome, CPF ou documento estrangeiro, data de nascimento, sexo, estado civil, contato, endereço), a vocação (`Vocacao`), as preferências de comunicação, o consentimento LGPD e, para menor de idade, o nome e o CPF do responsável.
 - **`VidaSacramental` (Value Object):** o registro de Batismo, Primeira Comunhão, Crisma e Matrimônio, com as referências aos livros paroquiais. Os assentos com fé pública pertencem ao módulo `sacramento`.
-- **`ConsentimentoLgpd` (Value Object):** termo de consentimento ou base legal (legítimo interesse pastoral, cumprimento de obrigação legal ou execução de contrato), data do aceite e finalidade.
+- **`ConsentimentoLgpd` (Value Object):** termo de consentimento ou base legal aplicável (consentimento específico e destacado para dado religioso sensível — Art. 11, I —, cumprimento de obrigação legal/canônica — Art. 11, II, "a" — ou execução de contrato/vínculo quando couber), data do aceite e finalidade.
 - **`Dependente` e `TipoRelacionamentoFamiliar`:** os vínculos familiares entre fiéis, com `Parentesco` (`FILHO`, `ENTEADO`, `TUTELADO` e `OUTRO`) e o cônjuge.
-- **`EstadoCivil` (Enum):** `SOLTEIRO`, `CASADO_IGREJA`, `CASADO_CIVIL`, `VIUVO`, `DIVORCIADO` e outros.
-- **`Vocacao` (Enum):** `LEIGO`, `SACERDOTE`, `DIACONO` e `RELIGIOSO`.
+- **`EstadoCivil` (Enum):** `SOLTEIRO`, `CASADO_IGREJA`, `CASADO_CIVIL`, `CASADO_RELIGIOSO_E_CIVIL`, `VIUVO`, `DIVORCIADO`, `DIVORCIADO_NOVA_UNIAO`, `MATRIMONIO_DECLARADO_NULO` e `UNIAO_ESTAVEL`.
+- **`Vocacao` (Enum):** `LEIGO`, `CATECUMENO` (Cân. 206), `SACERDOTE`, `DIACONO` e `RELIGIOSO`.
 
 ---
 
@@ -27,9 +27,10 @@ Manter o livro de registro pastoral, sacramental e cadastral dos membros da comu
 - **Prevenção contra IDOR:** Todo acesso a dados de fiel exige validação de permissão no backend antes de expor os dados.
 
 ### RN-FIE-05: Visão da Consulta por Papel
-- **Registro completo e sem limite de organização:** Admin, Pároco, Bispo Diocesano e Secretaria Paroquial — um vínculo pastoral que eles tenham não restringe a consulta.
+- **Registro completo e sem limite de organização:** Pároco, Bispo Diocesano e Secretaria Paroquial — um vínculo pastoral que eles tenham não restringe a consulta.
 - **Nome e contato, só do próprio grupo:** o coordenador vê os membros ativos de sua organização; sem organização, não recebe fiel algum.
-- **Somente identificador e nome:** papéis consultivos (secretário e membros de conselho, vigário) e qualquer outro papel não previsto; quando o papel tem organização, a consulta fica restrita aos membros dela.
+- **Somente identificador e nome:** `ADMIN` técnico (sem acesso a PII civil, LGPD Art. 6º, III), papéis consultivos (secretário e membros de conselho, vigário) e qualquer outro papel não previsto; quando o papel tem organização, a consulta fica restrita aos membros dela.
+- **Escrita:** restrita a Pároco, Bispo Diocesano, Vigário e Secretaria Paroquial (`ADMIN` não cria, edita nem inativa fiéis).
 
 ### RN-FIE-02: Paridade Clérigo/Fiel
 - Clérigos (padres, diáconos, bispos) e leigos recebem **exatamente o mesmo nível de proteção de privacidade**. Dados civis de clérigos não podem ser expostos publicamente em listagens de pastoral ou governo, ficando restritos a modais de governança/RH autorizados.

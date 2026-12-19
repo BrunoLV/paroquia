@@ -152,7 +152,7 @@ export const AtivoViewModal: React.FC<AtivoViewModalProps> = ({
                   <ChurchIcon color="primary" sx={{ fontSize: 40 }} />
                   <Stack spacing={0.5}>
                     <Typography variant="caption" color="text.secondary">
-                      ORGANIZAÇÃO DONA
+                      UNIDADE DE CUSTÓDIA
                     </Typography>
                     <Typography variant="h6" sx={{ fontWeight: 600 }}>
                       {organizacaoNome}

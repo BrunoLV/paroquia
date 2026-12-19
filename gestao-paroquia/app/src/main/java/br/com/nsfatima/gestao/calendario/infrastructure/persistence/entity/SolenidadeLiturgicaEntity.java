@@ -1,5 +1,6 @@
 package br.com.nsfatima.gestao.calendario.infrastructure.persistence.entity;
 
+import br.com.nsfatima.gestao.calendario.domain.model.RegraTransferenciaLiturgica;
 import br.com.nsfatima.gestao.calendario.domain.model.TipoSolenidade;
 import br.com.nsfatima.gestao.support.infrastructure.persistence.entity.BaseAuditableEntity;
 import jakarta.persistence.Column;
@@ -70,6 +71,11 @@ public class SolenidadeLiturgicaEntity extends BaseAuditableEntity {
      * geração sem remover o registro histórico. */
     @Column(nullable = false)
     private boolean ativo = true;
+
+    /** Regra canônica/CNBB de transferência ou cálculo especial da data (Cân. 1246 §2). */
+    @Enumerated(EnumType.STRING)
+    @Column(name = "regra_transferencia", nullable = false, length = 40)
+    private RegraTransferenciaLiturgica regraTransferencia = RegraTransferenciaLiturgica.NENHUMA;
 
     public UUID getId() {
         return id;
@@ -165,5 +171,14 @@ public class SolenidadeLiturgicaEntity extends BaseAuditableEntity {
 
     public void setAtivo(boolean ativo) {
         this.ativo = ativo;
+    }
+
+    public RegraTransferenciaLiturgica getRegraTransferencia() {
+        return regraTransferencia;
+    }
+
+    public void setRegraTransferencia(RegraTransferenciaLiturgica regraTransferencia) {
+        this.regraTransferencia = regraTransferencia != null
+                ? regraTransferencia : RegraTransferenciaLiturgica.NENHUMA;
     }
 }
