@@ -8,6 +8,28 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-19
+
+### Adicionado
+- **Migração `V043__conformidade_canonica_liturgica.sql`:** alargamento de `assento_participantes.condicao_canonica` (`VARCHAR(32)`), coluna `regra_transferencia` em `tb_solenidade_liturgica`, solenidades `SEXTA_SANTA` e `NOSSA_SENHORA_APARECIDA` (Calendário Próprio da CNBB), `numero_decreto_provisao`/`data_decreto_provisao` em `encargos_clericais` e `instituto_religioso` em `clerigos` (todos com `COMMENT ON`).
+- **Policies litúrgicas puras:** `RegraTransferenciaLiturgica`, `CalendarioLiturgicoCnbbPolicy` (transferências dominicais da CNBB, Epifania e Batismo do Senhor no Brasil) e `PrecedenciaLiturgicaPolicy` (GNLYC n. 59).
+- **Novas categorias canônicas:** averbações `ADOCAO`, `MUDANCA_RITO` e `DISSOLUCAO_MATRIMONIO`; operação `CONSULTAR_HISTORICO` para visita pastoral (Cânn. 397 e 535 §4); estados civis `CASADO_RELIGIOSO_E_CIVIL`, `DIVORCIADO_NOVA_UNIAO` e `MATRIMONIO_DECLARADO_NULO`; vocação `CATECUMENO` (Cân. 206).
+- **Testes canônicos:** `CalendarioLiturgicoCnbbPolicyTest`, `RequisitosAssentoPolicyCanonicoTest` e `DesincorporacaoPatrimonioPolicyTest`.
+
+### Modificado
+- **Seed (`docker/seed-data.sql`):** preservação das tabelas litúrgicas institucionais (`anos_liturgicos`, `tb_ciclo_liturgico`, `tb_solenidade_liturgica`) no `TRUNCATE`, alinhamento dos ciclos `ano % 3`, inclusão de `regra_transferencia` CNBB + `NOSSA_SENHORA_APARECIDA` (`ON CONFLICT DO NOTHING`) e inclusão de `PAI`/`MAE` no assento homologado de Confirmação `5a000000-0000-0000-0000-000000000005` (Cân. 895).
+- **Frontend (`gestao-paroquia-ui`):** espelhamento das alçadas curiais (`ORDEM` e `RESERVADO` exclusivos de `BISPO_DIOCESANO`), precedência/transferências CNBB em `liturgicalCalendar.ts`, vocação `CATECUMENO`, campos de decreto/instituto religioso no cadastro de clérigos, terminologia "Unidade de custódia" no patrimônio e ajuste do ROPA em `PrivacidadeDpoTab.tsx` (sem "legítimo interesse" para dado religioso sensível).
+- **Living Documentation (`docs/business-rules/`):** atualização em tempo presente de `sacramento.md`, `calendario.md`, `clero.md`, `fiel.md`, `membro.md`, `patrimonio.md`, `lgpd.md`, `conselho.md` e `organizacao.md`.
+- **Testes de backend:** `out-of-order: true` exclusivamente em `src/test/resources/application.yml` para determinismo de ordem `@DataJpaTest`/`@SpringBootTest` frente à migração Java `V041` (produção mantém `out-of-order: false`); remoção de FQCNs inline em `AprovacaoIntegrationTest` e refreeze controlado dos 2 stores legados do ArchUnit (zero novos acoplamentos).
+
+### Corrigido
+- **Sacramentos (CIC 1983 / CNBB):** `ORDEM` (Cân. 1053) e `RESERVADO` / matrimônio secreto (Cân. 1133) restritos exclusivamente a `BISPO_DIOCESANO`, invisíveis a `PAROCO` e `SECRETARIA_PAROQUIAL`; `RESERVADO` permitido apenas em `MATRIMONIO` e com bloqueio de notificação; ministros segregados por sacramento (`MINISTRO_EXTRAORDINARIO` no Batismo, bloqueio de `DIACONO` na Confirmação, `LEIGO_DELEGADO` no Matrimônio); certidão civil deixa de bloquear Batismo (Cân. 877 §1); filiação adotiva conforme CNBB Cân. 877 §3; exigência de `PAI`/`MAE` na Confirmação (Cân. 895); `RegistrarNotificacaoCanonicaUseCase` permite ao Bispo notificar a paróquia de batismo em `ORDEM` selada (Cân. 1054).
+- **Calendário Litúrgico (GNLYC / IGMR / CNBB):** correção da letra do ciclo anual (`ano % 3`: `2026=A`, `2027=B`, `2028=C`), substituição da cor inválida `DOURADO` por `BRANCO` (IGMR n. 346), 7 ciclos GNLYC incluindo `TRIDUO_PASCAL` e `TEMPO_COMUM` (Parte I/II), remoção da novena hardcoded de Fátima e alçada de mutação manual ajustada (`BISPO_DIOCESANO` e `PAROCO`, bloqueando `VIGARIO`).
+- **Clero, Membro e Patrimônio:** provisão de `BISPO_DIOCESANO`, `PAROCO` e `ADMINISTRADOR_PAROQUIAL` restrita a `BISPO_DIOCESANO` (Cânn. 523 e 539); termo de proteção de menores estendido a `SANTIFICACAO_LITURGIA` (*Vos estis lux mundi* / CNBB); desincorporação patrimonial restrita a `PAROCO` e `BISPO_DIOCESANO` (Cânn. 532, 1171, 1284 e 1291–1295).
+
+### Segurança / LGPD
+- **Minimização de dados (`fiel`):** perfil `ADMIN` passa a receber apenas `Visao.NOME` (zero PII civil, LGPD Art. 6º, III) e perde acesso de escrita em `FielController`.
+
 ## [0.13.0] - 2026-10-26
 
 ### Adicionado
