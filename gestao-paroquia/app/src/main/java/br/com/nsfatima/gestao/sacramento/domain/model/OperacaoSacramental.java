@@ -12,5 +12,6 @@ public enum OperacaoSacramental {
     HOMOLOGAR,
     HOMOLOGAR_AVERBACAO,
     RETIFICAR,
-    CANCELAR
+    CANCELAR,
+    CONSULTAR_HISTORICO
 }

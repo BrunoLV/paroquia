@@ -16,11 +16,19 @@ public interface AutorizacaoPatrimonioPolicy {
     boolean isAtorDeAltoNivel(String rawRole);
 
     /**
-     * Valida se o ator tem permissão para gerir bens da unidade territorial informada.
+     * Valida se o ator tem permissão para gerir bens da unidade territorial de custódia informada.
      *
      * @param rawRole papel global ou organizacional do ator
      * @param atorOrganizacaoId ID da organização vinculada ao ator
-     * @param organizacaoId ID da unidade territorial proprietária do ativo
+     * @param organizacaoId ID da unidade territorial de custódia do ativo
      */
     void assertPodeGerirPatrimonio(String rawRole, UUID atorOrganizacaoId, UUID organizacaoId);
+
+    /**
+     * Valida se o ator tem alçada canônica para desincorporar (alienar/baixar) bens da paróquia
+     * (Cânn. 532, 1171, 1284 e 1291–1295): exclusivamente Pároco e Bispo Diocesano.
+     *
+     * @param rawRole papel global ou organizacional do ator
+     */
+    void assertPodeDesincorporarPatrimonio(String rawRole);
 }

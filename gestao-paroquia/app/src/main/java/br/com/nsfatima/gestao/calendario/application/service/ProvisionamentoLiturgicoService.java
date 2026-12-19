@@ -6,6 +6,7 @@ import br.com.nsfatima.gestao.calendario.domain.model.SaidaLiturgica;
 import br.com.nsfatima.gestao.calendario.domain.type.CategoriaEvento;
 import br.com.nsfatima.gestao.calendario.domain.model.MarcoLiturgico;
 import br.com.nsfatima.gestao.calendario.domain.model.TipoCicloLiturgico;
+import br.com.nsfatima.gestao.calendario.domain.policy.PrecedenciaLiturgicaPolicy;
 import br.com.nsfatima.gestao.calendario.domain.type.EventoStatusInput;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.entity.AnoLiturgicoEntity;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.entity.CicloLiturgicoEntity;
@@ -33,6 +34,8 @@ import java.util.UUID;
 public class ProvisionamentoLiturgicoService {
 
     private static final String COR_BRANCO = "BRANCO";
+    private static final String MARCO_QUINTA_SANTA = "QUINTA_SANTA";
+    private static final String MARCO_PASCOA = "PASCOA";
 
     private final AnoLiturgicoRepository anoLiturgicoRepository;
     private final CicloLiturgicoRepository cicloLiturgicoRepository;
@@ -93,46 +96,62 @@ public class ProvisionamentoLiturgicoService {
         List<CicloLiturgicoEntity> ciclos = new ArrayList<>();
         Map<String, MarcoLiturgico> marcos = output.marcosCalculados();
 
-        // 1. Advento
+        LocalDate batismoSenhor = motorLiturgico.calcularBatismoDoSenhor(year);
         LocalDate adventoInicio = output.dataInicio();
+        LocalDate cinzasData = marcos.containsKey("QUARTA_CINZAS")
+                ? marcos.get("QUARTA_CINZAS").data() : motorLiturgico.calcularQuartaDeCinzas(year);
+        LocalDate quintaSantaData = marcos.containsKey(MARCO_QUINTA_SANTA)
+                ? marcos.get(MARCO_QUINTA_SANTA).data() : motorLiturgico.calcularQuintaSanta(year);
+        LocalDate pascoaData = marcos.containsKey(MARCO_PASCOA)
+                ? marcos.get(MARCO_PASCOA).data() : motorLiturgico.calcularPascoa(year);
+        LocalDate pentecostesData = marcos.containsKey("PENTECOSTES")
+                ? marcos.get("PENTECOSTES").data() : motorLiturgico.calcularPentecostes(year);
+
+        // 1. Advento (1º Domingo do Advento até 24/12 — GNLYC n. 39)
         ciclos.add(createCiclo("Advento " + year, TipoCicloLiturgico.ADVENTO, "ROXO",
                 adventoInicio.getMonthValue(), adventoInicio.getDayOfMonth(), 12, 24, 1.8,
                 "Tempo de preparação e expectativa do nascimento de Cristo", year));
 
-        // 2. Natal
+        // 2. Natal (25/12 até o Batismo do Senhor — GNLYC n. 33)
         ciclos.add(createCiclo("Tempo do Natal " + year, TipoCicloLiturgico.NATAL, COR_BRANCO,
-                12, 25, 1, 10, 2.0,
-                "Celebração do Nascimento do Senhor e Epifania", year));
+                12, 25, batismoSenhor.getMonthValue(), batismoSenhor.getDayOfMonth(), 2.0,
+                "Celebração do Nascimento do Senhor até o Batismo do Senhor", year));
 
-        // 3. Quaresma
-        MarcoLiturgico cinzas = marcos.get("QUARTA_CINZAS");
-        MarcoLiturgico sabadoSanto = marcos.get("SABADO_SANTO");
-        if (cinzas != null && sabadoSanto != null) {
-            ciclos.add(createCiclo("Quaresma " + year, TipoCicloLiturgico.QUARESMA, "ROXO",
-                    cinzas.data().getMonthValue(), cinzas.data().getDayOfMonth(),
-                    sabadoSanto.data().getMonthValue(), sabadoSanto.data().getDayOfMonth(), 2.2,
-                    "Tempo de penitência, conversão e Oração", year));
+        // 3. Tempo Comum — Parte I (dia seguinte ao Batismo do Senhor até a véspera de Cinzas — GNLYC n. 44)
+        LocalDate inicioComumI = batismoSenhor.plusDays(1);
+        LocalDate fimComumI = cinzasData.minusDays(1);
+        if (!inicioComumI.isAfter(fimComumI)) {
+            ciclos.add(createCiclo("Tempo Comum (Parte I) " + year, TipoCicloLiturgico.TEMPO_COMUM, "VERDE",
+                    inicioComumI.getMonthValue(), inicioComumI.getDayOfMonth(),
+                    fimComumI.getMonthValue(), fimComumI.getDayOfMonth(), 1.0,
+                    "Primeira parte do Tempo Comum até a véspera da Quarta-feira de Cinzas", year));
         }
 
-        // 4. Tempo Pascal
-        MarcoLiturgico easter = marcos.get("PASCOA");
-        MarcoLiturgico pentecostes = marcos.get("PENTECOSTES");
-        if (easter != null && pentecostes != null) {
-            ciclos.add(createCiclo("Tempo Pascal " + year, TipoCicloLiturgico.PASCOA, COR_BRANCO,
-                    easter.data().getMonthValue(), easter.data().getDayOfMonth(),
-                    pentecostes.data().getMonthValue(), pentecostes.data().getDayOfMonth(), 2.5,
-                    "Cinquenta dias de alegria da Ressurreição até Pentecostes", year));
-        }
+        // 4. Quaresma (Quarta-feira de Cinzas até a Quinta-feira Santa — GNLYC n. 28)
+        ciclos.add(createCiclo("Quaresma " + year, TipoCicloLiturgico.QUARESMA, "ROXO",
+                cinzasData.getMonthValue(), cinzasData.getDayOfMonth(),
+                quintaSantaData.getMonthValue(), quintaSantaData.getDayOfMonth(), 2.2,
+                "Tempo de penitência, conversão e oração até a Missa da Ceia do Senhor", year));
 
-        // 5. Tempo Comum
-        ciclos.add(createCiclo("Tempo Comum " + year, TipoCicloLiturgico.TEMPO_COMUM, "VERDE",
-                1, 11, 11, 27, 1.0,
-                "Caminhada ordinária da Igreja", year));
+        // 5. Tríduo Pascal (Quinta-feira Santa ao Domingo de Páscoa — GNLYC n. 18)
+        ciclos.add(createCiclo("Tríduo Pascal " + year, TipoCicloLiturgico.TRIDUO_PASCAL, COR_BRANCO,
+                quintaSantaData.getMonthValue(), quintaSantaData.getDayOfMonth(),
+                pascoaData.getMonthValue(), pascoaData.getDayOfMonth(), 3.0,
+                "Tríduo Pascal da Paixão, Morte e Ressurreição do Senhor", year));
 
-        // 6. Festa Padroeira
-        ciclos.add(createCiclo("Festa Padroeira " + year, TipoCicloLiturgico.FESTA_PADROEIRA, COR_BRANCO,
-                5, 4, 5, 13, 3.0,
-                "Novena e Festa da Padroeira Nossa Senhora de Fátima", year));
+        // 6. Tempo Pascal (Domingo de Páscoa a Pentecostes — GNLYC n. 22)
+        ciclos.add(createCiclo("Tempo Pascal " + year, TipoCicloLiturgico.PASCOA, COR_BRANCO,
+                pascoaData.getMonthValue(), pascoaData.getDayOfMonth(),
+                pentecostesData.getMonthValue(), pentecostesData.getDayOfMonth(), 2.5,
+                "Cinquenta dias de alegria da Ressurreição até Pentecostes", year));
+
+        // 7. Tempo Comum — Parte II (após Pentecostes até o fim do Ano Litúrgico — GNLYC n. 44)
+        LocalDate inicioComumII = pentecostesData.plusDays(1);
+        LocalDate fimAno = output.dataFim();
+        ciclos.add(createCiclo("Tempo Comum (Parte II) " + year, TipoCicloLiturgico.TEMPO_COMUM, "VERDE",
+                inicioComumII.getMonthValue(), inicioComumII.getDayOfMonth(),
+                fimAno.getMonthValue(), fimAno.getDayOfMonth(), 1.0,
+                "Segunda parte do Tempo Comum até a véspera do 1º Domingo do Advento", year));
 
         cicloLiturgicoRepository.saveAll(ciclos);
 
@@ -210,29 +229,21 @@ public class ProvisionamentoLiturgicoService {
     }
 
     /**
-     * Retorna o peso de precedência litúrgica (1 a 5, menor número = maior prioridade).
+     * Retorna o peso de precedência litúrgica (1 a 4, menor número = maior prioridade — GNLYC n. 59).
      */
     public int resolvePrecedenciaPeso(TipoCicloLiturgico tipoCiclo) {
-        if (tipoCiclo == null) {
-            return 5;
-        }
-        return switch (tipoCiclo) {
-            case TRIDUO_PASCAL -> 1;
-            case SOLENIDADE, FESTA_PADROEIRA -> 2;
-            case QUARESMA, ADVENTO -> 3;
-            case NATAL, PASCOA -> 4;
-            case TEMPO_COMUM -> 5;
-        };
+        return PrecedenciaLiturgicaPolicy.peso(tipoCiclo);
     }
 
     /**
-     * Valida direitos de alteração manual: permite EXCLUSIVAMENTE para PAROCO ou VIGARIO.
+     * Valida direitos de alteração manual: permite EXCLUSIVAMENTE para BISPO_DIOCESANO ou PAROCO
+     * (Cân. 838 §4 — moderador da liturgia na diocese e cura pastoral da paróquia).
      */
     public void validateManualMutationRights(
             String userRole, String campoModificado, String novoValor, String justificativaPastoral) {
-        String roleUpper = userRole != null ? userRole.toUpperCase().replace("ROLE_", "") : "";
-        if (!"PAROCO".equals(roleUpper) && !"VIGARIO".equals(roleUpper)) {
-            throw new OperacaoProibidaException("Apenas Pároco ou Vigário podem alterar cadastros litúrgicos.");
+        String roleUpper = userRole != null ? userRole.toUpperCase().replace("ROLE_", "").replace("GLOBAL_", "") : "";
+        if (!"PAROCO".equals(roleUpper) && !"BISPO_DIOCESANO".equals(roleUpper)) {
+            throw new OperacaoProibidaException("Apenas Bispo Diocesano ou Pároco podem alterar cadastros litúrgicos.");
         }
 
         if (campoModificado != null) {

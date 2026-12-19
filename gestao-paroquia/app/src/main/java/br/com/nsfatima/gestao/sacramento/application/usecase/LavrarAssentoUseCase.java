@@ -52,9 +52,10 @@ public class LavrarAssentoUseCase {
     public AssentoResponse execute(LavrarAssentoRequest request) {
         EventoActorContext ator = actorResolver.resolveRequired();
         Visibilidade visibilidade = Objects.requireNonNullElse(request.visibilidade(), Visibilidade.COMUM);
-        acesso.exigir(ator, OperacaoSacramental.LAVRAR_RASCUNHO, visibilidade);
+        acesso.exigir(ator, OperacaoSacramental.LAVRAR_RASCUNHO, request.tipo(), visibilidade);
 
-        TeorAssento teor = teorFactory.criar(request.teor(), acesso.podeAprovarVinculo(ator, visibilidade), List.of());
+        TeorAssento teor = teorFactory.criar(request.teor(),
+                acesso.podeAprovarVinculo(ator, request.tipo(), visibilidade), List.of());
         unicidade.garantir(request.tipo(), teor, null);
         AssentoSacramental assento = AssentoSacramental.lavrar(AssentoSacramentalId.gerar(), request.tipo(),
                 visibilidade, teor, ator.actor(), Instant.now());

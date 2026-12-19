@@ -62,7 +62,7 @@ class GerenciarClerigoUseCaseTest {
 
         ClerigoRequest request = requisicao(FuncaoEclesiastica.PAROCO);
 
-        ClerigoResponse response = useCase.criar(request, "paroco-user", "paroco");
+        ClerigoResponse response = useCase.criar(request, "bispo-user", "bispo-diocesano");
 
         assertThat(response.nomeCivil()).isEqualTo("João da Silva");
         assertThat(response.nomeEclesiastico()).isEqualTo("Padre João");
@@ -282,9 +282,24 @@ class GerenciarClerigoUseCaseTest {
         when(encargos.findByClerigoIdAndAtualTrue(id)).thenReturn(List.of(anterior));
         when(unidades.findByTipoAndAtivoTrue(TipoUnidadeTerritorial.MATRIZ)).thenReturn(List.of(unidade));
 
-        useCase.atualizar(id, requisicao(FuncaoEclesiastica.PAROCO), "paroco", "paroco");
+        useCase.atualizar(id, requisicao(FuncaoEclesiastica.PAROCO), "bispo", "bispo-diocesano");
 
         assertThat(anterior.isAtual()).isFalse();
+        verify(encargos).save(any(EncargoClericalEntity.class));
+    }
+
+    @Test
+    void parocoNaoNomeiaOutroParocoMasRegistraAuxiliar() {
+        UUID id = UUID.randomUUID();
+        when(clerigos.findById(id)).thenReturn(Optional.of(clerigoAtivo(id)));
+        assertThatThrownBy(() -> useCase.atualizar(id, requisicao(FuncaoEclesiastica.PAROCO), "paroco", "paroco"))
+                .isInstanceOf(AccessDeniedException.class)
+                .hasMessageContaining("Bispo Diocesano");
+
+        UnidadeTerritorialEntity unidade = new UnidadeTerritorialEntity();
+        unidade.setId(UUID.randomUUID());
+        when(unidades.findByTipoAndAtivoTrue(TipoUnidadeTerritorial.MATRIZ)).thenReturn(List.of(unidade));
+        useCase.atualizar(id, requisicao(FuncaoEclesiastica.VIGARIO_PAROQUIAL), "paroco", "paroco");
         verify(encargos).save(any(EncargoClericalEntity.class));
     }
 
@@ -316,7 +331,8 @@ class GerenciarClerigoUseCaseTest {
                 inv.getArgument(0) == FuncaoEclesiastica.PAROCO
                         ? List.of(encargoAtual(outroParoco, FuncaoEclesiastica.PAROCO)) : List.of());
 
-        assertThatThrownBy(() -> useCase.atualizar(id, requisicao(FuncaoEclesiastica.PAROCO), "paroco", "paroco"))
+        assertThatThrownBy(() -> useCase.atualizar(id, requisicao(FuncaoEclesiastica.PAROCO),
+                        "bispo", "bispo-diocesano"))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("Pároco");
 

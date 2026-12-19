@@ -58,14 +58,13 @@ class FielControllerVisaoTest {
     }
 
     @Test
-    void adminComVinculoVeRegistroCompletoDeQualquerFielSemChecarGrupo() {
-        ator("admin", orgId);
-        UUID fielId = UUID.randomUUID();
+    void adminComVinculoRecebeApenasNomeSemPiiCivil() {
+        ator("admin", null);
+        List<FielNomeResponse> nomes = List.of(new FielNomeResponse(UUID.randomUUID(), "Maria"));
+        when(listar.executeNomes()).thenReturn(nomes);
 
-        controller.obter(fielId);
-
-        verify(obter).execute(fielId);
-        verify(membros, never()).findByFielIdAndOrganizacaoIdAndAtivoTrue(fielId, orgId);
+        assertThat(controller.listar()).isEqualTo(nomes);
+        verify(listar, never()).execute();
     }
 
     @Test

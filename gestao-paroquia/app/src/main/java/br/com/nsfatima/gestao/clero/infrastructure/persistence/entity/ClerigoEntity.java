@@ -100,6 +100,9 @@ public class ClerigoEntity extends BaseAuditableEntity {
     @Column(nullable = false)
     private String dioceseIncardinacao;
 
+    @Column(name = "instituto_religioso", length = 160)
+    private String institutoReligioso;
+
     private LocalDate dataOrdenacaoDiaconal;
     private LocalDate dataOrdenacaoPresbiteral;
     private LocalDate dataOrdenacaoEpiscopal;
@@ -349,6 +352,14 @@ public class ClerigoEntity extends BaseAuditableEntity {
 
     public void setDioceseIncardinacao(String valor) {
         dioceseIncardinacao = valor;
+    }
+
+    public String getInstitutoReligioso() {
+        return institutoReligioso;
+    }
+
+    public void setInstitutoReligioso(String valor) {
+        institutoReligioso = valor;
     }
 
     public LocalDate getDataOrdenacaoDiaconal() {

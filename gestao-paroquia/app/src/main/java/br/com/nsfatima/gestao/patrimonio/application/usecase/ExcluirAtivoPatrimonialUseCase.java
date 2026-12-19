@@ -57,7 +57,7 @@ public class ExcluirAtivoPatrimonialUseCase {
                 .orElseThrow(() -> new AtivoPatrimonialNaoEncontradoException("Ativo não encontrado: " + ativoId));
 
         EventoActorContext actor = actorContextResolver.resolveRequired();
-        authorizationService.assertPodeGerirPatrimonio(actor, ativo.getOrganizacaoId());
+        authorizationService.assertPodeDesincorporarPatrimonio(actor);
 
         if (manutencaoRepository.existeEmAbertoPorAtivo(ativo.getId())) {
             throw new AtivoExclusaoBloqueadaException(

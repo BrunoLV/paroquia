@@ -25,5 +25,33 @@ public record ClerigoRequest(
         LocalDate dataOrdenacaoDiaconal,
         LocalDate dataOrdenacaoPresbiteral,
         LocalDate dataOrdenacaoEpiscopal,
-        FuncaoEclesiastica funcaoAtual) {
+        FuncaoEclesiastica funcaoAtual,
+        String institutoReligioso,
+        String numeroDecretoProvisao,
+        LocalDate dataDecretoProvisao) {
+
+    public ClerigoRequest(
+            String nomeCivil,
+            String nomeEclesiastico,
+            LocalDate dataNascimento,
+            String paisOrigem,
+            String cpf,
+            String rg,
+            String documentoEstrangeiro,
+            String email,
+            String celular,
+            boolean isWhatsapp,
+            String telefoneFixo,
+            EnderecoClerigoDto endereco,
+            GrauOrdem grauOrdem,
+            String dioceseIncardinacao,
+            LocalDate dataOrdenacaoDiaconal,
+            LocalDate dataOrdenacaoPresbiteral,
+            LocalDate dataOrdenacaoEpiscopal,
+            FuncaoEclesiastica funcaoAtual) {
+        this(nomeCivil, nomeEclesiastico, dataNascimento, paisOrigem, cpf, rg, documentoEstrangeiro,
+                email, celular, isWhatsapp, telefoneFixo, endereco, grauOrdem, dioceseIncardinacao,
+                dataOrdenacaoDiaconal, dataOrdenacaoPresbiteral, dataOrdenacaoEpiscopal, funcaoAtual,
+                null, null, null);
+    }
 }

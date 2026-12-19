@@ -72,6 +72,10 @@ public class AssentoSacramental {
     /** Lavra um novo rascunho; Penitência não é um {@link TipoSacramento} e portanto inexiste aqui. */
     public static AssentoSacramental lavrar(AssentoSacramentalId id, TipoSacramento tipo, Visibilidade visibilidade,
                                             TeorAssento teor, String lavradoPor, Instant agora) {
+        if (visibilidade == Visibilidade.RESERVADO && tipo != TipoSacramento.MATRIMONIO) {
+            throw new IllegalArgumentException(
+                    "Livro reservado aplica-se exclusivamente a Matrimônio secreto (Cânn. 1130–1133).");
+        }
         return new AssentoSacramental(id, tipo, visibilidade, LocalDate.now(), lavradoPor, agora, StatusAssento.DRAFT,
                 teor, null, null, null, null, null, List.of(), List.of(), List.of());
     }
@@ -189,6 +193,10 @@ public class AssentoSacramental {
     public NotificacaoCanonica registrarNotificacao(NotificacaoCanonica notificacao) {
         if (tipo == TipoSacramento.BATISMO) {
             throw new AssentoImutavelException("Batismo é o assento de origem e não notifica outra paróquia.");
+        }
+        if (visibilidade == Visibilidade.RESERVADO) {
+            throw new AssentoImutavelException(
+                    "Matrimônio secreto não é notificado ao livro público de batizados (Cân. 1133).");
         }
         if (status != StatusAssento.SEALED) {
             throw new AssentoImutavelException("Notificação canônica exige assento homologado.");

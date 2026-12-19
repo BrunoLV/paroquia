@@ -1,6 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.domain.model;
 
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 
 /**
@@ -11,7 +12,7 @@ import java.util.UUID;
  * @param catolico condição canônica atestada (usada na elegibilidade de padrinho, Cân. 874)
  * @param crismado idem; padrinho exige crisma
  * @param idadeNaCelebracao idade atestada na data do ato
- * @param condicaoCanonica para ministros: BISPO, PRESBITERO ou DIACONO
+ * @param condicaoCanonica para ministros: BISPO, PRESBITERO, DIACONO, MINISTRO_EXTRAORDINARIO ou LEIGO_DELEGADO
  * @param vinculoPendente vínculo proposto pela Secretaria, ainda não aprovado pelo Pároco
  */
 public record Participante(
@@ -27,6 +28,9 @@ public record Participante(
         UUID fielId,
         UUID clerigoId,
         boolean vinculoPendente) {
+
+    private static final Set<String> CONDICOES_LEIGAS_MINISTERIAIS =
+            Set.of("MINISTRO_EXTRAORDINARIO", "LEIGO_DELEGADO");
 
     /** Participante sem vínculo pendente (snapshot recém-lavrado ou vínculo já aprovado). */
     public Participante(UUID id, PapelParticipante papel, String nomeHistorico, String documento,
@@ -48,13 +52,25 @@ public record Participante(
     }
 
     /**
+     * Indica se o vínculo tardio desta participação exige cadastro de clérigo. Ministros
+     * extraordinários (Batismo, Cân. 861 §2) e leigos delegados (Matrimônio, Cân. 1112) são
+     * vinculados a cadastro de fiel.
+     *
+     * @return {@code true} se o participante deve apontar para um clérigo
+     */
+    public boolean requerClerigo() {
+        return papel.aceitaClerigo()
+                && (condicaoCanonica == null || !CONDICOES_LEIGAS_MINISTERIAIS.contains(condicaoCanonica));
+    }
+
+    /**
      * Vincula ao cadastro de fiel, preservando integralmente o snapshot textual.
      *
      * @param pendente {@code true} quando proposto pela Secretaria, aguardando aprovação do Pároco
      */
     public Participante comFiel(UUID novoFielId, boolean pendente) {
         Objects.requireNonNull(novoFielId, "Fiel é obrigatório para vincular.");
-        if (papel.aceitaClerigo()) {
+        if (requerClerigo()) {
             throw new IllegalArgumentException("O papel " + papel + " é vinculado a cadastro de clérigo.");
         }
         return new Participante(id, papel, nomeHistorico, documento, localNascimento, catolico, crismado,
@@ -68,7 +84,7 @@ public record Participante(
      */
     public Participante comClerigo(UUID novoClerigoId, boolean pendente) {
         Objects.requireNonNull(novoClerigoId, "Clérigo é obrigatório para vincular.");
-        if (!papel.aceitaClerigo()) {
+        if (!requerClerigo()) {
             throw new IllegalArgumentException("O papel " + papel + " é vinculado a cadastro de fiel.");
         }
         return new Participante(id, papel, nomeHistorico, documento, localNascimento, catolico, crismado,

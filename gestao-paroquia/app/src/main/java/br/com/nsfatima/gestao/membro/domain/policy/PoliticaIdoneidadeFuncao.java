@@ -12,8 +12,8 @@ import java.util.List;
  *
  * <p>Regras: quem coordena precisa de formação doutrinária básica, vivência sacramental atestada, termo de
  * proteção de menores vigente e envio (missão) conferido pelo Pároco; membros de organismos do múnus de ensinar
- * (catequese e formação) precisam de vivência sacramental atestada e termo de proteção de menores; membros do
- * múnus de santificar (liturgia) precisam de vivência sacramental atestada.</p>
+ * (catequese e formação) e do múnus de santificar (liturgia, coroinhas e acólitos) precisam de vivência
+ * sacramental atestada e termo de proteção de menores vigente (Vos estis lux mundi / CNBB).</p>
  */
 public final class PoliticaIdoneidadeFuncao {
 
@@ -41,7 +41,7 @@ public final class PoliticaIdoneidadeFuncao {
         if ((coordenacao || ensina || santifica) && idoneidade.vivenciaSacramentalAtestadaEm() == null) {
             pendencias.add("Vivência sacramental não atestada pelo Pároco.");
         }
-        if ((coordenacao || ensina) && !idoneidade.termoVigenteEm(hoje)) {
+        if ((coordenacao || ensina || santifica) && !idoneidade.termoVigenteEm(hoje)) {
             pendencias.add("Termo de proteção de menores e vulneráveis ausente ou vencido.");
         }
         if (coordenacao && idoneidade.enviadoEm() == null) {

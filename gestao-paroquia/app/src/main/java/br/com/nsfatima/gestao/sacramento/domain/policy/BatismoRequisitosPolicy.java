@@ -8,9 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Requisitos do Batismo (Cânn. 877–878, 873–874): batizando com local de nascimento, vínculo civil,
- * filiação conforme o estado ({@code estadoFiliacao}: MATRIMONIAL, NAO_CASADOS ou ADOTIVA), no máximo
- * um padrinho e uma madrinha elegíveis.
+ * Requisitos do Batismo (Cânn. 861 §2, 873–874, 877–878 e Legislação Complementar da CNBB):
+ * batizando com local de nascimento, ministro ordinário ou extraordinário (em emergência ou
+ * impedimento), filiação conforme {@code estadoFiliacao} (MATRIMONIAL, NAO_CASADOS ou ADOTIVA)
+ * e no máximo um padrinho e uma madrinha elegíveis. A certidão civil é opcional (Cân. 877 §1).
  */
 public final class BatismoRequisitosPolicy implements RequisitosAssentoPolicy {
 
@@ -29,12 +30,11 @@ public final class BatismoRequisitosPolicy implements RequisitosAssentoPolicy {
                 .filter(p -> p.papel() == PapelParticipante.BATIZANDO)
                 .filter(p -> p.localNascimento() == null || p.localNascimento().isBlank())
                 .forEach(p -> pendencias.add("Local de nascimento do batizando é obrigatório"));
-        RequisitosComuns.exigirDado(pendencias, teor, "certidaoNascimentoCartorio",
-                "Cartório da certidão de nascimento é obrigatório");
-        RequisitosComuns.exigirDado(pendencias, teor, "certidaoNascimentoTermo",
-                "Termo da certidão de nascimento é obrigatório");
         RequisitosComuns.exigirMinistro(pendencias, teor, PapelParticipante.MINISTRO_CELEBRANTE,
-                "Ministro celebrante é obrigatório");
+                RequisitosComuns.MINISTROS_BATISMO,
+                "Ministro celebrante é obrigatório",
+                "Condição canônica do ministro do Batismo deve ser BISPO, PRESBITERO, DIACONO ou"
+                        + " MINISTRO_EXTRAORDINARIO (Cân. 861 §2)");
         filiacao(pendencias, teor);
         if (RequisitosComuns.contar(teor, PapelParticipante.PADRINHO) > 1
                 || RequisitosComuns.contar(teor, PapelParticipante.MADRINHA) > 1) {
@@ -47,8 +47,20 @@ public final class BatismoRequisitosPolicy implements RequisitosAssentoPolicy {
     private static void filiacao(List<String> pendencias, TeorAssento teor) {
         String estado = teor.dadosEspecificos().getOrDefault("estadoFiliacao", "");
         switch (estado) {
-            case "MATRIMONIAL" -> RequisitosComuns.exigirMinimo(pendencias, teor, 1,
-                    "Filiação matrimonial exige nome do pai ou da mãe", PapelParticipante.PAI, PapelParticipante.MAE);
+            case "MATRIMONIAL" -> {
+                String justificativa = teor.dadosEspecificos().getOrDefault("filiacaoJustificativa", "");
+                if (justificativa.isBlank()) {
+                    if (RequisitosComuns.contar(teor, PapelParticipante.PAI) < 1
+                            || RequisitosComuns.contar(teor, PapelParticipante.MAE) < 1) {
+                        pendencias.add("Filiação matrimonial exige nome do pai e da mãe,"
+                                + " salvo justificativa informada (Cân. 877 §1)");
+                    }
+                } else {
+                    RequisitosComuns.exigirMinimo(pendencias, teor, 1,
+                            "Filiação matrimonial exige ao menos pai ou mãe",
+                            PapelParticipante.PAI, PapelParticipante.MAE);
+                }
+            }
             case "NAO_CASADOS" -> {
                 RequisitosComuns.exigirMinimo(pendencias, teor, 1,
                         "Filiação de pais não casados exige o nome da mãe (Cân. 877 §2)", PapelParticipante.MAE);

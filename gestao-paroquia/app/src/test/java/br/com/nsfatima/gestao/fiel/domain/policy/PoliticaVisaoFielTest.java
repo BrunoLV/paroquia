@@ -11,7 +11,7 @@ class PoliticaVisaoFielTest {
 
     @ParameterizedTest
     @CsvSource({
-            "admin,COMPLETA", "paroco,COMPLETA", "bispo-diocesano,COMPLETA", "secretaria-paroquial,COMPLETA",
+            "admin,NOME", "paroco,COMPLETA", "bispo-diocesano,COMPLETA", "secretaria-paroquial,COMPLETA",
             "ROLE_PAROCO,COMPLETA", "coordenador,CONTATO", "secretario-conselho,NOME",
             "membro-conselho-pastoral,NOME", "vigario,NOME", "desconhecido,NOME"})
     void cadaPapelRecebeSuaVisao(String papel, Visao esperada) {

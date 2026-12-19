@@ -8,8 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Requisitos do Matrimônio (Cânn. 1121–1123): dois cônjuges, ao menos duas testemunhas, ministro
- * assistente e número do processo de habilitação.
+ * Requisitos do Matrimônio (Cânn. 1112, 1121–1123): dois cônjuges, ao menos duas testemunhas,
+ * ministro assistente (Bispo, Presbítero, Diácono ou leigo delegado) e número do processo de
+ * habilitação.
  */
 public final class MatrimonioRequisitosPolicy implements RequisitosAssentoPolicy {
 
@@ -27,7 +28,10 @@ public final class MatrimonioRequisitosPolicy implements RequisitosAssentoPolicy
         RequisitosComuns.exigirMinimo(pendencias, teor, 2, "Ao menos duas testemunhas (Cân. 1108)",
                 PapelParticipante.TESTEMUNHA);
         RequisitosComuns.exigirMinistro(pendencias, teor, PapelParticipante.MINISTRO_ASSISTENTE,
-                "Ministro assistente é obrigatório");
+                RequisitosComuns.MINISTROS_MATRIMONIO,
+                "Ministro assistente é obrigatório",
+                "Condição canônica do ministro assistente deve ser BISPO, PRESBITERO, DIACONO ou"
+                        + " LEIGO_DELEGADO (Cân. 1112)");
         RequisitosComuns.exigirDado(pendencias, teor, "numeroProcessoHabilitacao",
                 "Número do processo de habilitação é obrigatório");
         return pendencias;

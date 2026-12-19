@@ -16,6 +16,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.time.Duration;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 import org.springframework.test.context.jdbc.Sql;
@@ -63,15 +66,18 @@ class AprovacaoIntegrationTest {
         String orgId = "00000000-0000-0000-0000-000000000001";
 
         // 1. Request Event Creation (Requires Aprovacao)
+        Instant inicioFuturo = Instant.now().plus(Duration.ofDays(30))
+                .truncatedTo(ChronoUnit.SECONDS);
+        Instant fimFuturo = inicioFuturo.plus(Duration.ofHours(2));
         String createEventPayload = """
                 {
                   "titulo": "Evento Pendente",
                   "organizacaoResponsavelId": "%s",
-                  "inicio": "2026-12-01T10:00:00Z",
-                  "fim": "2026-12-01T12:00:00Z",
+                  "inicio": "%s",
+                  "fim": "%s",
                   "status": "CONFIRMADO"
                 }
-                """.formatted(orgId);
+                """.formatted(orgId, inicioFuturo, fimFuturo);
 
         MvcResult createResult = mockMvc.perform(post("/api/v1/eventos")
                         .header("Idempotency-Key", UUID.randomUUID().toString())

@@ -24,6 +24,9 @@ spring:
     default-schema: calendario
     locations: classpath:db/migration
     ignore-migration-patterns: "*:missing"
+    # Slices @DataJpaTest não carregam o bean JavaMigration V041; permite que @SpringBootTest aplique V041
+    # caso um slice JPA inicialize antes o container compartilhado (produção mantém out-of-order: false).
+    out-of-order: true
 
 logging:
   level:

@@ -36,7 +36,7 @@ public class RegistrarNotificacaoCanonicaUseCase {
     @Transactional
     public AssentoResponse execute(UUID id, NotificacaoRequest request) {
         EventoActorContext ator = actorResolver.resolveRequired();
-        AssentoSacramental assento = acesso.carregar(id, ator, OperacaoSacramental.AVERBAR_DIGITAR);
+        AssentoSacramental assento = acesso.carregar(id, ator, OperacaoSacramental.LAVRAR_RASCUNHO);
         String antes = auditoria.capturar(assento);
         assento.registrarNotificacao(new NotificacaoCanonica(UUID.randomUUID(), request.destinatarioParoquia(),
                 request.emitidaEm(), request.enviadaEm(), ator.actor()));

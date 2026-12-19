@@ -52,6 +52,16 @@ public final class PadraoAutorizacaoPatrimonioPolicy implements AutorizacaoPatri
         }
     }
 
+    @Override
+    public void assertPodeDesincorporarPatrimonio(String rawRole) {
+        PapelGlobal papelGlobal = PapelGlobal.fromStoredValue(rawRole);
+        if (papelGlobal != PapelGlobal.PAROCO && papelGlobal != PapelGlobal.BISPO_DIOCESANO) {
+            throw new OperacaoProibidaException(
+                    "Desincorporação de bens patrimoniais é privativa do Pároco ou do Bispo Diocesano"
+                            + " (Cânn. 532 e 1291–1295).");
+        }
+    }
+
     private boolean isEditorRole(String rawRole) {
         PapelGlobal papelGlobal = PapelGlobal.fromStoredValue(rawRole);
         if (papelGlobal != null && GLOBAL_EDITOR_ROLES.contains(papelGlobal)) {

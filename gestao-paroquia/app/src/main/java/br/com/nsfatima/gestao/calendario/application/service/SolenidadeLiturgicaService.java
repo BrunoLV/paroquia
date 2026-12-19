@@ -75,6 +75,7 @@ public class SolenidadeLiturgicaService {
         entity.setNivelPrioridade(req.nivelPrioridade() != null ? req.nivelPrioridade() : 2);
         entity.setDescricao(req.descricao());
         entity.setAtivo(req.ativo() != null ? req.ativo() : true);
+        entity.setRegraTransferencia(req.regraTransferencia());
 
         SolenidadeLiturgicaEntity saved = repository.save(entity);
         return toResponse(saved);
@@ -127,6 +128,9 @@ public class SolenidadeLiturgicaService {
         if (req.ativo() != null) {
             entity.setAtivo(req.ativo());
         }
+        if (req.regraTransferencia() != null) {
+            entity.setRegraTransferencia(req.regraTransferencia());
+        }
 
         SolenidadeLiturgicaEntity saved = repository.save(entity);
         return toResponse(saved);
@@ -160,7 +164,8 @@ public class SolenidadeLiturgicaService {
                 e.getFatorDemanda(),
                 e.getNivelPrioridade(),
                 e.getDescricao(),
-                e.isAtivo()
+                e.isAtivo(),
+                e.getRegraTransferencia()
         );
     }
 }

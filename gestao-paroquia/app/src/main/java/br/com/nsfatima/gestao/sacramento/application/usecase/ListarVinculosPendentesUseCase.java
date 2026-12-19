@@ -9,6 +9,7 @@ import br.com.nsfatima.gestao.sacramento.application.service.AssentoAcessoServic
 import br.com.nsfatima.gestao.sacramento.domain.model.AssentoSacramental;
 import br.com.nsfatima.gestao.sacramento.domain.model.OperacaoSacramental;
 import br.com.nsfatima.gestao.sacramento.domain.model.Participante;
+import br.com.nsfatima.gestao.sacramento.domain.model.TipoSacramento;
 import br.com.nsfatima.gestao.sacramento.domain.model.Visibilidade;
 import br.com.nsfatima.gestao.sacramento.domain.repository.AssentoSacramentalRepository;
 import org.springframework.stereotype.Service;
@@ -36,8 +37,14 @@ public class ListarVinculosPendentesUseCase {
     @Transactional(readOnly = true)
     public List<VinculoPendenteResponse> execute() {
         EventoActorContext ator = actorResolver.resolveRequired();
-        acesso.exigir(ator, OperacaoSacramental.APROVAR_VINCULO, Visibilidade.COMUM);
-        return repository.listarComVinculoPendente(acesso.incluirReservados(ator)).stream()
+        boolean curia = acesso.incluirReservados(ator);
+        if (!curia) {
+            acesso.exigir(ator, OperacaoSacramental.APROVAR_VINCULO, Visibilidade.COMUM);
+        }
+        return repository.listarComVinculoPendente(curia).stream()
+                .filter(a -> curia
+                        ? (a.getTipo() == TipoSacramento.ORDEM || a.getVisibilidade() == Visibilidade.RESERVADO)
+                        : (a.getTipo() != TipoSacramento.ORDEM && a.getVisibilidade() == Visibilidade.COMUM))
                 .flatMap(a -> a.getTeor().participantes().stream().filter(Participante::vinculoPendente)
                         .map(p -> paraResposta(a, p)))
                 .toList();
