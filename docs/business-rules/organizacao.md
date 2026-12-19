@@ -31,9 +31,10 @@ O módulo gerencia a comunhão pastoral, a legitimidade canônica e a administra
 ## 3. Regras de Negócio Invariantes
 
 ### RN-ORG-01: Articulação Orgânica ao Conselho Pastoral (Cân. 536)
-- Pastorais, movimentos e serviços paroquiais têm como organização-mãe um conselho **pastoral** (`CPP` ou `CPC`) ativo, expressão da comunhão pastoral e da corresponsabilidade no plano pastoral.
+- Pastorais, movimentos e serviços paroquiais têm como organização-mãe um conselho **pastoral** (`CPP` ou `CPC`) ativo, expressão da comunhão pastoral e da corresponsabilidade no plano pastoral (quando instituído pelo Bispo Diocesano, Cân. 536 §1).
 - O `CAEP` é de natureza temporal e nunca é organização-mãe de um organismo pastoral.
 - Um conselho tem como organização-mãe uma Matriz ou Comunidade ativa. Uma organização nunca é sua própria mãe.
+- A duração máxima de mandato aplicada pelo sistema (3 anos) observa o padrão paroquial corrente, devendo ser ajustada aos estatutos diocesanos ou próprios de associações privadas de fiéis (Cân. 324).
 
 ### RN-ORG-02: Tipologia e Invariantes por Tipo
 - `PASTORAL`: vínculo obrigatório com o catálogo oficial (item do tipo pastoral) e múnus obrigatório.

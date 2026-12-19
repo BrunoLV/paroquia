@@ -35,8 +35,15 @@ Permitir o planejamento, agendamento e execução de todas as atividades celebra
 ### RN-CAL-02: Evento Adicionado Fora do Planejamento (`ADICIONADO_EXTRA`)
 - O evento criado fora do provisionamento anual regular, com o ano litúrgico já fechado, recebe o status `ADICIONADO_EXTRA`, e a **justificativa é obrigatória**. Esse status admite apenas o cancelamento.
 
-### RN-CAL-03: Cálculo e Sincronização do Calendário Litúrgico
-- As datas móveis do ano litúrgico (Páscoa, Cinzas, Pentecostes, Corpus Christi, etc.) são calculadas com exatidão matemática via algoritmo canônico de **Meeus/Jones/Butcher**.
+### RN-CAL-03: Cálculo e Sincronização do Calendário Litúrgico (GNLYC & CNBB)
+- As datas móveis do ano litúrgico (Páscoa, Cinzas, Sexta-feira da Paixão, Pentecostes, Corpus Christi etc.) são calculadas pelo algoritmo canônico de **Meeus/Jones/Butcher** e pelas regras puras de `CalendarioLiturgicoCnbbPolicy`.
+- **Calendário Próprio do Brasil (CNBB, Cân. 1246 §2):**
+  - Preceito mantido na data original: Santa Maria, Mãe de Deus (`01/01`), Corpus Christi (quinta-feira, `Páscoa + 60`), Imaculada Conceição (`08/12`) e Natal (`25/12`).
+  - Padroeira do Brasil: Nossa Senhora da Conceição Aparecida (`12/10`).
+  - Transferidas para o domingo: Epifania (domingo entre 2 e 8/jan), Ascensão (`Páscoa + 42`), São Pedro e São Paulo (`29/06`), Assunção (`15/08`) e Todos os Santos (`01/11`).
+  - Batismo do Senhor: domingo após a Epifania (ou segunda-feira se a Epifania cair em 7 ou 8/jan).
+- **Tempos litúrgicos (GNLYC nn. 18–44):** Advento (1º Dom. até 24/12), Natal (25/12 até Batismo do Senhor), Tempo Comum Parte I (dia seguinte ao Batismo do Senhor até véspera de Cinzas), Quaresma (Cinzas até Quinta-feira Santa), Tríduo Pascal (Quinta-feira Santa ao Domingo de Páscoa), Tempo Pascal (Páscoa a Pentecostes) e Tempo Comum Parte II (após Pentecostes até a véspera do 1º Dom. do Advento).
+- **Precedência (GNLYC n. 59):** `PrecedenciaLiturgicaPolicy` ordena Tríduo Pascal (1) → Solenidade / Páscoa / Festa da Padroeira (2) → Advento / Quaresma / Natal (3) → Tempo Comum (4).
 - **Padronização de Título de Modal/Catálogo:** A exibição do catálogo anual de solenidades segue estritamente a fórmula canônica: `Catálogo Litúrgico & Solenidades - {Ciclo} - {Ano}` (ex.: `Catálogo Litúrgico & Solenidades - Ano A - 2026`).
 
 
@@ -75,7 +82,7 @@ stateDiagram-v2
 ```
 
 1. **Submissão de Evento:** o ator com alçada cria, altera ou cancela o evento diretamente; sem alçada suficiente, ou quando a mudança é sensível, a solicitação segue para a esteira de aprovação do Pároco (`AprovadorPapel.PAROCO`).
-2. **Gestão do Catálogo Litúrgico e Solenidades:** a cargo do Pároco, governo litúrgico paroquial.
+2. **Gestão do Catálogo Litúrgico e Solenidades:** a cargo do Bispo Diocesano (moderador da liturgia na diocese, Cân. 838 §4) e do Pároco.
 3. **Visualização:** grade mensal com cores por categoria e alternância para lista corrida (agenda).
 4. **Exportação** (ano, mês ou período; mês e ano em dias civis de Brasília): exportação oficial da grade e das celebrações em PowerPoint (PPTX), PDF e Word (DOCX).
 

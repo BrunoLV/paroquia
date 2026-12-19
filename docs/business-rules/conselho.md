@@ -57,7 +57,7 @@ Os colegiados têm base explícita na CNBB e no Direito Canônico. Os demais tip
 ## 4. Regras de Negócio Invariantes
 
 ### RN-CON-01: Presidência Canônica Nativa e Voto Consultivo (Cân. 536 §2 e Cân. 537)
-- O Pároco (ou Administrador Paroquial) preside nativamente os conselhos da paróquia. Os conselhos têm **estritamente voto consultivo**: a votação registrada é a posição do colegiado para orientar o Pároco, e o resultado de cada deliberação é um **parecer**, não uma decisão com força própria.
+- O Pároco (ou Administrador Paroquial) preside nativamente os conselhos da paróquia. Os conselhos têm **estritamente voto consultivo**: a votação registrada é a posição do colegiado para orientar o Pároco, e o resultado de cada deliberação é um **parecer**, não uma decisão com força própria. O quórum é apurado conforme a regra interna adotada pela paróquia, sujeita às normas do estatuto diocesano (Cânn. 127 e 536–537).
 
 ### RN-CON-02: Segregação entre Redator e Homologador
 - A redação da ata, o registro das deliberações e a submissão competem ao **redator do tipo de reunião**, no órgão convocante. O Pároco não redige.
