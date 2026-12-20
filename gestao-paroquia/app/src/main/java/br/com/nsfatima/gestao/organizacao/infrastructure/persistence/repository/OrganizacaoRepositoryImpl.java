@@ -1,10 +1,10 @@
 package br.com.nsfatima.gestao.organizacao.infrastructure.persistence.repository;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.entity.FielEntity;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielJpaRepository;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.repository.MembroGrupoJpaRepository;
 import br.com.nsfatima.gestao.organizacao.domain.model.Organizacao;
+import br.com.nsfatima.gestao.organizacao.domain.port.VerificadorEventosOrganizacaoPort;
 import br.com.nsfatima.gestao.organizacao.domain.repository.OrganizacaoRepository;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.entity.OrganizacaoEntity;
 import org.springframework.stereotype.Repository;
@@ -30,17 +30,17 @@ public class OrganizacaoRepositoryImpl implements OrganizacaoRepository {
 
     private final OrganizacaoJpaRepository organizacaoJpaRepository;
     private final MembroGrupoJpaRepository membroGrupoJpaRepository;
-    private final EventoJpaRepository eventoJpaRepository;
+    private final VerificadorEventosOrganizacaoPort verificadorEventosOrganizacao;
     private final FielJpaRepository fielRepository;
 
     public OrganizacaoRepositoryImpl(
             OrganizacaoJpaRepository organizacaoJpaRepository,
             MembroGrupoJpaRepository membroGrupoJpaRepository,
-            EventoJpaRepository eventoJpaRepository,
+            VerificadorEventosOrganizacaoPort verificadorEventosOrganizacao,
             FielJpaRepository fielRepository) {
         this.organizacaoJpaRepository = organizacaoJpaRepository;
         this.membroGrupoJpaRepository = membroGrupoJpaRepository;
-        this.eventoJpaRepository = eventoJpaRepository;
+        this.verificadorEventosOrganizacao = verificadorEventosOrganizacao;
         this.fielRepository = fielRepository;
     }
 
@@ -76,7 +76,7 @@ public class OrganizacaoRepositoryImpl implements OrganizacaoRepository {
     @Override
     public boolean hasDependencies(UUID id) {
         return membroGrupoJpaRepository.existsByOrganizacaoId(id)
-                || eventoJpaRepository.existsByOrganizacaoResponsavelId(id);
+                || verificadorEventosOrganizacao.existeEventoPorOrganizacaoResponsavel(id);
     }
 
     @Override

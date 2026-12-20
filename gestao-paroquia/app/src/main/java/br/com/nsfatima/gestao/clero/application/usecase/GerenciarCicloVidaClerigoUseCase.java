@@ -3,9 +3,8 @@ package br.com.nsfatima.gestao.clero.application.usecase;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.entity.ClerigoEntity;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.repository.ClerigoJpaRepository;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.RelacionamentoFamiliarJpaRepository;
-import br.com.nsfatima.gestao.governanca.domain.model.TipoTitularConsentimento;
-import br.com.nsfatima.gestao.governanca.infrastructure.persistence.repository.HistoricoConsentimentoJpaRepository;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
+import br.com.nsfatima.gestao.support.application.port.out.RegistroConsentimentoPort;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,7 +29,7 @@ public class GerenciarCicloVidaClerigoUseCase {
     private final ClerigoJpaRepository clerigoRepository;
     private final UsuarioJpaRepository usuarioRepository;
     private final RelacionamentoFamiliarJpaRepository relacionamentoRepository;
-    private final HistoricoConsentimentoJpaRepository historicoRepository;
+    private final RegistroConsentimentoPort registroConsentimento;
     private final Clock clock;
 
     @Autowired
@@ -38,8 +37,8 @@ public class GerenciarCicloVidaClerigoUseCase {
             ClerigoJpaRepository clerigoRepository,
             UsuarioJpaRepository usuarioRepository,
             RelacionamentoFamiliarJpaRepository relacionamentoRepository,
-            HistoricoConsentimentoJpaRepository historicoRepository) {
-        this(clerigoRepository, usuarioRepository, relacionamentoRepository, historicoRepository,
+            RegistroConsentimentoPort registroConsentimento) {
+        this(clerigoRepository, usuarioRepository, relacionamentoRepository, registroConsentimento,
                 Clock.systemUTC());
     }
 
@@ -47,12 +46,12 @@ public class GerenciarCicloVidaClerigoUseCase {
             ClerigoJpaRepository clerigoRepository,
             UsuarioJpaRepository usuarioRepository,
             RelacionamentoFamiliarJpaRepository relacionamentoRepository,
-            HistoricoConsentimentoJpaRepository historicoRepository,
+            RegistroConsentimentoPort registroConsentimento,
             Clock clock) {
         this.clerigoRepository = clerigoRepository;
         this.usuarioRepository = usuarioRepository;
         this.relacionamentoRepository = relacionamentoRepository;
-        this.historicoRepository = historicoRepository;
+        this.registroConsentimento = registroConsentimento;
         this.clock = clock;
     }
 
@@ -71,7 +70,7 @@ public class GerenciarCicloVidaClerigoUseCase {
         Instant agora = Instant.now(clock);
         clerigo.anonimizar();
         relacionamentoRepository.findVigentesDaPessoa(id).forEach(r -> r.setDeletedAt(agora));
-        historicoRepository.anonimizarDadosPessoais(TipoTitularConsentimento.CLERIGO.name(), id);
+        registroConsentimento.anonimizarDadosPessoais(RegistroConsentimentoPort.TipoTitular.CLERIGO, id);
         usuarioRepository.findByClerigoId(id).ifPresent(usuario -> {
             usuario.anonimizarConta();
             usuarioRepository.save(usuario);

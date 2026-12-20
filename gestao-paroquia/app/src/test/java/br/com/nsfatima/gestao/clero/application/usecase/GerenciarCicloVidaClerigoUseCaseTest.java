@@ -4,9 +4,9 @@ import br.com.nsfatima.gestao.clero.infrastructure.persistence.entity.ClerigoEnt
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.repository.ClerigoJpaRepository;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.entity.RelacionamentoFamiliarEntity;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.RelacionamentoFamiliarJpaRepository;
-import br.com.nsfatima.gestao.governanca.infrastructure.persistence.repository.HistoricoConsentimentoJpaRepository;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.UsuarioEntity;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
+import br.com.nsfatima.gestao.support.application.port.out.RegistroConsentimentoPort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -33,7 +33,7 @@ class GerenciarCicloVidaClerigoUseCaseTest {
     @Mock private ClerigoJpaRepository clerigoRepository;
     @Mock private UsuarioJpaRepository usuarioRepository;
     @Mock private RelacionamentoFamiliarJpaRepository relacionamentoRepository;
-    @Mock private HistoricoConsentimentoJpaRepository historicoRepository;
+    @Mock private RegistroConsentimentoPort registroConsentimento;
 
     private final Clock clock = Clock.fixed(Instant.parse("2026-06-01T00:00:00Z"), ZoneOffset.UTC);
 
@@ -68,7 +68,7 @@ class GerenciarCicloVidaClerigoUseCaseTest {
         when(usuarioRepository.findByClerigoId(clerigo.getId())).thenReturn(Optional.of(conta));
 
         new GerenciarCicloVidaClerigoUseCase(
-                clerigoRepository, usuarioRepository, relacionamentoRepository, historicoRepository, clock)
+                clerigoRepository, usuarioRepository, relacionamentoRepository, registroConsentimento, clock)
                 .anonimizarCadastrosVencidos();
 
         assertThat(clerigo.getNomeCivil()).isNull();
@@ -85,7 +85,8 @@ class GerenciarCicloVidaClerigoUseCaseTest {
         assertThat(relacao.getDeletedAt()).isEqualTo(Instant.now(clock));
         assertThat(conta.isEnabled()).isFalse();
         assertThat(conta.getUsername()).doesNotContain("jose");
-        verify(historicoRepository).anonimizarDadosPessoais("CLERIGO", clerigo.getId());
+        verify(registroConsentimento).anonimizarDadosPessoais(
+                RegistroConsentimentoPort.TipoTitular.CLERIGO, clerigo.getId());
         verify(clerigoRepository).save(clerigo);
     }
 
