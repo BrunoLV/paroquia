@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.projeto.application.service;
 
 import br.com.nsfatima.gestao.calendario.domain.exception.OperacaoProibidaException;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import br.com.nsfatima.gestao.projeto.domain.policy.AutorizacaoProjetoPolicy;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
@@ -10,7 +10,7 @@ import java.util.UUID;
 
 /**
  * Serviço de aplicação que orquestra a autorização de projetos, adaptando o contexto de segurança
- * {@link EventoActorContext} para a política de domínio pura {@link AutorizacaoProjetoPolicy}.
+ * {@link AtorContexto} para a política de domínio pura {@link AutorizacaoProjetoPolicy}.
  */
 @Service
 public class ProjetoAuthorizationService {
@@ -27,7 +27,7 @@ public class ProjetoAuthorizationService {
      * @param actorContext contexto do ator autenticado
      * @param organizacaoResponsavelId organização alvo
      */
-    public void assertCanCreate(EventoActorContext actorContext, UUID organizacaoResponsavelId) {
+    public void assertCanCreate(AtorContexto actorContext, UUID organizacaoResponsavelId) {
         try {
             policy.assertCanCreate(
                     actorContext.role(),
@@ -45,7 +45,7 @@ public class ProjetoAuthorizationService {
      * @param actorContext contexto do ator autenticado
      * @param projectOrganizacaoResponsavelId organização dona do projeto
      */
-    public void assertCanEdit(EventoActorContext actorContext, UUID projectOrganizacaoResponsavelId) {
+    public void assertCanEdit(AtorContexto actorContext, UUID projectOrganizacaoResponsavelId) {
         policy.assertCanEdit(
                 actorContext.role(),
                 actorContext.organizationType(),
@@ -59,7 +59,7 @@ public class ProjetoAuthorizationService {
      * @param actorContext contexto do ator autenticado
      * @return true se for ator de alto nível
      */
-    public boolean isAtorDeAltoNivel(EventoActorContext actorContext) {
+    public boolean isAtorDeAltoNivel(AtorContexto actorContext) {
         return policy.isAtorDeAltoNivel(actorContext.role(), actorContext.organizationType());
     }
 
@@ -69,7 +69,7 @@ public class ProjetoAuthorizationService {
      * @param actorContext contexto do ator autenticado
      * @param projectOrganizacaoResponsavelId organização dona do projeto
      */
-    public void assertCanStartOrConclude(EventoActorContext actorContext, UUID projectOrganizacaoResponsavelId) {
+    public void assertCanStartOrConclude(AtorContexto actorContext, UUID projectOrganizacaoResponsavelId) {
         policy.assertCanStartOrConclude(
                 actorContext.role(),
                 actorContext.organizationType(),
@@ -83,7 +83,7 @@ public class ProjetoAuthorizationService {
      * @param actorContext contexto do ator autenticado
      * @param projectOrganizacaoResponsavelId organização dona do projeto
      */
-    public void assertCanCancel(EventoActorContext actorContext, UUID projectOrganizacaoResponsavelId) {
+    public void assertCanCancel(AtorContexto actorContext, UUID projectOrganizacaoResponsavelId) {
         policy.assertCanCancel(
                 actorContext.role(),
                 actorContext.organizationType(),

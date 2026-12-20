@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AssentoResponse;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.RetificacaoRequest;
 import br.com.nsfatima.gestao.sacramento.application.service.AssentoAcessoService;
@@ -19,12 +19,12 @@ import java.util.UUID;
 @Service
 public class RetificarAssentoUseCase {
 
-    private final EventoActorContextResolver actorResolver;
+    private final ResolvedorAtorPort actorResolver;
     private final AssentoAcessoService acesso;
     private final AssentoSacramentalRepository repository;
     private final SacramentoAuditoriaService auditoria;
 
-    public RetificarAssentoUseCase(EventoActorContextResolver actorResolver, AssentoAcessoService acesso,
+    public RetificarAssentoUseCase(ResolvedorAtorPort actorResolver, AssentoAcessoService acesso,
                                    AssentoSacramentalRepository repository, SacramentoAuditoriaService auditoria) {
         this.actorResolver = actorResolver;
         this.acesso = acesso;
@@ -34,7 +34,7 @@ public class RetificarAssentoUseCase {
 
     @Transactional
     public AssentoResponse execute(UUID id, RetificacaoRequest request) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         AssentoSacramental assento = acesso.carregar(id, ator, OperacaoSacramental.RETIFICAR);
         String antes = auditoria.capturar(assento);
         assento.retificar(request.campo(), request.valorOriginal(), request.valorCorrigido(),

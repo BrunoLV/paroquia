@@ -5,7 +5,6 @@ import {
   atualizarIdentidadeVisual,
   atualizarLogoParoquia,
   normalizarConfiguracao,
-  ParoquiaConfiguracao,
 } from './configuracaoParoquia';
 
 vi.mock('@/shared/infrastructure/http/client');

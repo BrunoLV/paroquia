@@ -1,6 +1,5 @@
 package br.com.nsfatima.gestao.reserva.infrastructure.config;
 
-import br.com.nsfatima.gestao.reserva.domain.policy.PadraoReservaAutorizacaoPolicy;
 import br.com.nsfatima.gestao.reserva.domain.policy.ReservaAutorizacaoPolicy;
 import br.com.nsfatima.gestao.reserva.domain.repository.ReservaRepository;
 import br.com.nsfatima.gestao.reserva.domain.service.ReservaAuthorizationService;
@@ -27,6 +26,6 @@ public class ReservaDomainConfig {
 
     @Bean
     public ReservaAutorizacaoPolicy reservaAutorizacaoPolicy() {
-        return new PadraoReservaAutorizacaoPolicy();
+        return new ReservaAutorizacaoPolicy();
     }
 }

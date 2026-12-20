@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.dashboard.api.v1.controller;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.AniversarianteDTO;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.DashboardComunidadeDTO;
 import br.com.nsfatima.gestao.dashboard.application.usecase.ObterRetencaoPastoraisUseCase;
@@ -35,12 +35,12 @@ public class DashboardComunidadeController {
 
     private final ListarAniversariantesUseCase listarAniversariantesUseCase;
     private final ObterRetencaoPastoraisUseCase getRetencaoPastoraisUseCase;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
 
     public DashboardComunidadeController(
             ListarAniversariantesUseCase listarAniversariantesUseCase,
             ObterRetencaoPastoraisUseCase getRetencaoPastoraisUseCase,
-            EventoActorContextResolver actorContextResolver) {
+            ResolvedorAtorPort actorContextResolver) {
         this.listarAniversariantesUseCase = listarAniversariantesUseCase;
         this.getRetencaoPastoraisUseCase = getRetencaoPastoraisUseCase;
         this.actorContextResolver = actorContextResolver;
@@ -91,7 +91,7 @@ public class DashboardComunidadeController {
     public DashboardComunidadeDTO obterComunidade(
             @Parameter(description = "Organização a filtrar; ausente usa o escopo do ator")
             @RequestParam(required = false) UUID organizacaoId) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         return getRetencaoPastoraisUseCase.execute(context, organizacaoId);
     }
 }

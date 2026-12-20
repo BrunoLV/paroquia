@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.patrimonio.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.patrimonio.api.v1.dto.AtivoPatrimonialResponse;
 import br.com.nsfatima.gestao.patrimonio.api.v1.dto.CadastrarAtivoPatrimonialRequest;
 import br.com.nsfatima.gestao.patrimonio.domain.model.AtivoPatrimonial;
@@ -30,7 +30,7 @@ import java.time.Year;
 public class CadastrarAtivoPatrimonialUseCase {
 
     private final AtivoPatrimonialRepository repository;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final PatrimonioAuthorizationService authorizationService;
     private final UnidadeTerritorialJpaRepository unidadeTerritorialRepository;
     private final PropriedadeUnidadeTerritorialPolicy propriedadeUnidadeTerritorialPolicy;
@@ -38,7 +38,7 @@ public class CadastrarAtivoPatrimonialUseCase {
     private final PatrimonioAuditPublisher auditPublisher;
 
     public CadastrarAtivoPatrimonialUseCase(AtivoPatrimonialRepository repository,
-                                            EventoActorContextResolver actorContextResolver,
+                                            ResolvedorAtorPort actorContextResolver,
                                             PatrimonioAuthorizationService authorizationService,
                                             UnidadeTerritorialJpaRepository unidadeTerritorialRepository,
                                             PropriedadeUnidadeTerritorialPolicy propriedadeUnidadeTerritorialPolicy,
@@ -55,7 +55,7 @@ public class CadastrarAtivoPatrimonialUseCase {
 
     @Transactional
     public AtivoPatrimonialResponse execute(CadastrarAtivoPatrimonialRequest request) {
-        EventoActorContext actor = actorContextResolver.resolveRequired();
+        AtorContexto actor = actorContextResolver.resolverObrigatorio();
         authorizationService.assertPodeGerirPatrimonio(actor, request.organizacaoId());
         UnidadeTerritorialEntity proprietaria = unidadeTerritorialRepository.findById(request.organizacaoId())
                 .orElseThrow(() -> new AtivoOrganizacaoInvalidaException(

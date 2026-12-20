@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.fiel.api.v1.controller;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.NotificacaoResponse;
 import br.com.nsfatima.gestao.fiel.application.usecase.GerenciarNotificacaoUseCase;
 import io.swagger.v3.oas.annotations.Operation;
@@ -29,9 +29,9 @@ import org.springframework.web.bind.annotation.RestController;
 public class NotificacaoController {
 
     private final GerenciarNotificacaoUseCase useCase;
-    private final EventoActorContextResolver ator;
+    private final ResolvedorAtorPort ator;
 
-    public NotificacaoController(GerenciarNotificacaoUseCase useCase, EventoActorContextResolver ator) {
+    public NotificacaoController(GerenciarNotificacaoUseCase useCase, ResolvedorAtorPort ator) {
         this.useCase = useCase;
         this.ator = ator;
     }
@@ -46,7 +46,7 @@ public class NotificacaoController {
             @ApiResponse(responseCode = "401", description = "Não autenticado")
     })
     public List<NotificacaoResponse> listar() {
-        return useCase.listar(ator.resolveRequired().usuarioId());
+        return useCase.listar(ator.resolverObrigatorio().usuarioId());
     }
 
     @PostMapping("/{id}/marcar-lida")
@@ -60,6 +60,6 @@ public class NotificacaoController {
     })
     public void marcarLida(
             @Parameter(description = "Identificador único da notificação") @PathVariable UUID id) {
-        useCase.marcarLida(id, ator.resolveRequired().usuarioId());
+        useCase.marcarLida(id, ator.resolverObrigatorio().usuarioId());
     }
 }

@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.clero.api.v1.controller;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.clero.api.v1.dto.ClerigoInstitucionalResponse;
 import br.com.nsfatima.gestao.clero.api.v1.dto.ClerigoRequest;
 import br.com.nsfatima.gestao.clero.api.v1.dto.ClerigoResponse;
@@ -46,13 +46,13 @@ public class ClerigoController {
     private final GerenciarClerigoUseCase useCase;
     private final GerenciarAjusteClericalUseCase ajusteUseCase;
     private final GerenciarRelacionamentoFamiliarUseCase familiaUseCase;
-    private final EventoActorContextResolver actor;
+    private final ResolvedorAtorPort actor;
 
     public ClerigoController(
             GerenciarClerigoUseCase useCase,
             GerenciarAjusteClericalUseCase ajusteUseCase,
             GerenciarRelacionamentoFamiliarUseCase familiaUseCase,
-            EventoActorContextResolver actor) {
+            ResolvedorAtorPort actor) {
         this.useCase = useCase;
         this.ajusteUseCase = ajusteUseCase;
         this.familiaUseCase = familiaUseCase;
@@ -95,7 +95,7 @@ public class ClerigoController {
             @ApiResponse(responseCode = "404", description = "Clérigo não vinculado ao usuário")
     })
     public ClerigoResponse perfilProprio() {
-        return useCase.obterPorUsuario(actor.resolveRequired().usuarioId());
+        return useCase.obterPorUsuario(actor.resolverObrigatorio().usuarioId());
     }
 
     @GetMapping("/{id}")
@@ -125,7 +125,7 @@ public class ClerigoController {
             @ApiResponse(responseCode = "403", description = "Acesso negado")
     })
     public ClerigoResponse criar(@RequestBody @Valid ClerigoRequest request) {
-        var context = actor.resolveRequired();
+        var context = actor.resolverObrigatorio();
         return useCase.criar(request, context.actor(), context.role());
     }
 
@@ -143,7 +143,7 @@ public class ClerigoController {
     public ClerigoResponse atualizar(
             @Parameter(description = "Identificador único do clérigo") @PathVariable UUID id,
             @RequestBody @Valid ClerigoRequest request) {
-        var context = actor.resolveRequired();
+        var context = actor.resolverObrigatorio();
         return useCase.atualizar(id, request, context.actor(), context.role());
     }
 
@@ -159,7 +159,7 @@ public class ClerigoController {
     })
     public void inativar(
             @Parameter(description = "Identificador único do clérigo") @PathVariable UUID id) {
-        var context = actor.resolveRequired();
+        var context = actor.resolverObrigatorio();
         useCase.inativar(id, context.actor(), context.usuarioId());
     }
 
@@ -204,7 +204,7 @@ public class ClerigoController {
             @ApiResponse(responseCode = "401", description = "Não autenticado")
     })
     public UUID solicitarAjuste(@RequestBody @Valid SolicitarAjusteClericalRequest request) {
-        return ajusteUseCase.solicitar(actor.resolveRequired().usuarioId(), request);
+        return ajusteUseCase.solicitar(actor.resolverObrigatorio().usuarioId(), request);
     }
 
     @PostMapping("/solicitacoes-ajuste/{id}/decisao")
@@ -221,7 +221,7 @@ public class ClerigoController {
     public void decidirAjuste(
             @Parameter(description = "Identificador único da solicitação") @PathVariable UUID id,
             @RequestBody @Valid DecidirAjusteClericalRequest request) {
-        ajusteUseCase.decidir(id, actor.resolveRequired().usuarioId(), request.aprovar(), request.justificativa());
+        ajusteUseCase.decidir(id, actor.resolverObrigatorio().usuarioId(), request.aprovar(), request.justificativa());
     }
 
     @GetMapping("/{clerigoId}/familiares")
@@ -261,7 +261,7 @@ public class ClerigoController {
                 request.pessoaDestinoId(),
                 request.tipoPessoaDestinoEfetivo(),
                 request.tipo(),
-                actor.resolveRequired().usuarioId());
+                actor.resolverObrigatorio().usuarioId());
     }
 
     @DeleteMapping("/{clerigoId}/familiares/{relacaoId}")
@@ -277,6 +277,6 @@ public class ClerigoController {
     public void removerFamiliar(
             @Parameter(description = "Identificador único do clérigo") @PathVariable UUID clerigoId,
             @Parameter(description = "Identificador único da relação familiar") @PathVariable UUID relacaoId) {
-        familiaUseCase.remover(relacaoId, actor.resolveRequired().usuarioId());
+        familiaUseCase.remover(relacaoId, actor.resolverObrigatorio().usuarioId());
     }
 }

@@ -7,6 +7,9 @@ import br.com.nsfatima.gestao.iam.infrastructure.security.LeitorVinculoExterno;
 import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
 import br.com.nsfatima.gestao.organizacao.domain.model.PapelOrganizacional;
 import br.com.nsfatima.gestao.organizacao.domain.model.TipoOrganizacao;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.domain.security.AutoridadeNormalizer;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -29,7 +32,7 @@ import java.util.stream.Collectors;
  * {@code Authentication} bruta.
  */
 @Component
-public class EventoActorContextResolver {
+public class EventoActorContextResolver implements ResolvedorAtorPort {
 
     private static final String ORG_ADMIN = "ADMIN";
     private static final String ORG_CLERO = "CLERO";
@@ -62,6 +65,18 @@ public class EventoActorContextResolver {
      * @throws PapelEscopoInvalidoException se o único papel do usuário não for compatível com o tipo
      *     de organização do seu vínculo
      */
+    @Override
+    public AtorContexto resolverObrigatorio() {
+        EventoActorContext ctx = resolveRequired();
+        return new AtorContexto(
+                ctx.actor(),
+                ctx.role(),
+                ctx.organizationType(),
+                ctx.organizationId(),
+                ctx.usuarioId(),
+                ctx.igrejaVinculoId());
+    }
+
     public EventoActorContext resolveRequired() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null
@@ -84,11 +99,8 @@ public class EventoActorContextResolver {
                     .filter(Objects::nonNull)
                     .collect(Collectors.toSet());
 
-            boolean isAdmin = autorizacoes.contains(ORG_ADMIN)
-                    || autorizacoes.contains("ROLE_ADMIN")
-                    || autorizacoes.contains("ROLE_GLOBAL_ADMIN");
-
-            if (isAdmin) {
+            if (AutoridadeNormalizer.contemQualquer(
+                    autorizacoes, ORG_ADMIN, "ROLE_ADMIN", "ROLE_GLOBAL_ADMIN")) {
                 return new EventoActorContext(
                         authentication.getName(),
                         PapelGlobal.ADMIN.storedValue(),
@@ -98,12 +110,8 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isParoco = autorizacoes.contains("ROLE_GLOBAL_PAROCO")
-                    || autorizacoes.contains("ROLE_CLERO_PAROCO")
-                    || autorizacoes.contains("PAROCO")
-                    || autorizacoes.contains("ROLE_PAROCO");
-
-            if (isParoco) {
+            if (AutoridadeNormalizer.contemQualquer(
+                    autorizacoes, "ROLE_GLOBAL_PAROCO", "ROLE_CLERO_PAROCO", "PAROCO", "ROLE_PAROCO")) {
                 return new EventoActorContext(
                         authentication.getName(),
                         PapelGlobal.PAROCO.storedValue(),
@@ -113,12 +121,12 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isBispo = autorizacoes.contains("ROLE_GLOBAL_BISPO_DIOCESANO")
-                    || autorizacoes.contains("ROLE_CLERO_BISPO_DIOCESANO")
-                    || autorizacoes.contains("BISPO_DIOCESANO")
-                    || autorizacoes.contains("ROLE_BISPO_DIOCESANO");
-
-            if (isBispo) {
+            if (AutoridadeNormalizer.contemQualquer(
+                    autorizacoes,
+                    "ROLE_GLOBAL_BISPO_DIOCESANO",
+                    "ROLE_CLERO_BISPO_DIOCESANO",
+                    "BISPO_DIOCESANO",
+                    "ROLE_BISPO_DIOCESANO")) {
                 return new EventoActorContext(
                         authentication.getName(),
                         PapelGlobal.BISPO_DIOCESANO.storedValue(),
@@ -128,12 +136,8 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isVigario = autorizacoes.contains("ROLE_GLOBAL_VIGARIO")
-                    || autorizacoes.contains("ROLE_CLERO_VIGARIO")
-                    || autorizacoes.contains("VIGARIO")
-                    || autorizacoes.contains("ROLE_VIGARIO");
-
-            if (isVigario) {
+            if (AutoridadeNormalizer.contemQualquer(
+                    autorizacoes, "ROLE_GLOBAL_VIGARIO", "ROLE_CLERO_VIGARIO", "VIGARIO", "ROLE_VIGARIO")) {
                 return new EventoActorContext(
                         authentication.getName(),
                         PapelGlobal.VIGARIO.storedValue(),
@@ -143,12 +147,12 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isDiacono = autorizacoes.contains("ROLE_GLOBAL_DIACONO_PAROQUIAL")
-                    || autorizacoes.contains("ROLE_CLERO_DIACONO_PAROQUIAL")
-                    || autorizacoes.contains("DIACONO_PAROQUIAL")
-                    || autorizacoes.contains("ROLE_DIACONO_PAROQUIAL");
-
-            if (isDiacono) {
+            if (AutoridadeNormalizer.contemQualquer(
+                    autorizacoes,
+                    "ROLE_GLOBAL_DIACONO_PAROQUIAL",
+                    "ROLE_CLERO_DIACONO_PAROQUIAL",
+                    "DIACONO_PAROQUIAL",
+                    "ROLE_DIACONO_PAROQUIAL")) {
                 return new EventoActorContext(
                         authentication.getName(),
                         PapelGlobal.DIACONO_PAROQUIAL.storedValue(),
@@ -158,11 +162,11 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isSecretaria = autorizacoes.contains("ROLE_GLOBAL_SECRETARIA_PAROQUIAL")
-                    || autorizacoes.contains("SECRETARIA_PAROQUIAL")
-                    || autorizacoes.contains("ROLE_SECRETARIA_PAROQUIAL");
-
-            if (isSecretaria) {
+            if (AutoridadeNormalizer.contemQualquer(
+                    autorizacoes,
+                    "ROLE_GLOBAL_SECRETARIA_PAROQUIAL",
+                    "SECRETARIA_PAROQUIAL",
+                    "ROLE_SECRETARIA_PAROQUIAL")) {
                 return new EventoActorContext(
                         authentication.getName(),
                         PapelGlobal.SECRETARIA_PAROQUIAL.storedValue(),
@@ -172,10 +176,8 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isFiel = autorizacoes.contains("ROLE_GLOBAL_FIEL")
-                    || autorizacoes.contains("FIEL")
-                    || autorizacoes.contains("ROLE_FIEL")
-                    || autorizacoes.contains("ROLE_USER")
+            boolean isFiel = AutoridadeNormalizer.contemQualquer(
+                    autorizacoes, "ROLE_GLOBAL_FIEL", "FIEL", "ROLE_FIEL", "ROLE_USER")
                     || usuarioDetails.getVinculos().isEmpty();
 
             boolean hasValidOrganizationalVinculo = usuarioDetails.getVinculos().stream()

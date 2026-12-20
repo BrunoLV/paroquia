@@ -8,8 +8,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.clero.api.v1.dto.ClerigoInstitucionalResponse;
 import br.com.nsfatima.gestao.clero.api.v1.dto.ClerigoRequest;
 import br.com.nsfatima.gestao.clero.api.v1.dto.ClerigoResponse;
@@ -39,7 +39,7 @@ class ClerigoControllerTest {
     @Mock private GerenciarClerigoUseCase useCase;
     @Mock private GerenciarAjusteClericalUseCase ajusteUseCase;
     @Mock private GerenciarRelacionamentoFamiliarUseCase familiaUseCase;
-    @Mock private EventoActorContextResolver actor;
+    @Mock private ResolvedorAtorPort actor;
 
     private MockMvc mockMvc;
     private ObjectMapper objectMapper;
@@ -85,8 +85,8 @@ class ClerigoControllerTest {
     @Test
     void deveCriarClerigo() throws Exception {
         UUID userId = UUID.randomUUID();
-        when(actor.resolveRequired()).thenReturn(
-                new EventoActorContext("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
+        when(actor.resolverObrigatorio()).thenReturn(
+                new AtorContexto("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
 
         ClerigoRequest request = new ClerigoRequest(
                 "João da Silva",
@@ -118,8 +118,8 @@ class ClerigoControllerTest {
     void deveInativarClerigo() throws Exception {
         UUID id = UUID.randomUUID();
         UUID userId = UUID.randomUUID();
-        when(actor.resolveRequired()).thenReturn(
-                new EventoActorContext("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
+        when(actor.resolverObrigatorio()).thenReturn(
+                new AtorContexto("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
 
         mockMvc.perform(delete("/api/v1/clerigos/" + id))
                 .andExpect(status().isNoContent());
@@ -145,8 +145,8 @@ class ClerigoControllerTest {
     @Test
     void deveObterPerfilProprio() throws Exception {
         UUID userId = UUID.randomUUID();
-        when(actor.resolveRequired()).thenReturn(
-                new EventoActorContext("padre", "ROLE_CLERIGO", "PAROQUIA", null, userId, null));
+        when(actor.resolverObrigatorio()).thenReturn(
+                new AtorContexto("padre", "ROLE_CLERIGO", "PAROQUIA", null, userId, null));
         when(useCase.obterPorUsuario(userId)).thenReturn(new ClerigoResponse(
                 UUID.randomUUID(), "João", "Padre João", LocalDate.of(1980, 1, 1), "BRA",
                 "123.456.789-01", null, null, "padre@test.com", "(11) 99999-8888",
@@ -162,8 +162,8 @@ class ClerigoControllerTest {
     void deveAtualizarClerigo() throws Exception {
         UUID id = UUID.randomUUID();
         UUID userId = UUID.randomUUID();
-        when(actor.resolveRequired()).thenReturn(
-                new EventoActorContext("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
+        when(actor.resolverObrigatorio()).thenReturn(
+                new AtorContexto("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
 
         ClerigoRequest request = new ClerigoRequest(
                 "João da Silva",
@@ -194,8 +194,8 @@ class ClerigoControllerTest {
     @Test
     void deveSolicitarAjuste() throws Exception {
         UUID userId = UUID.randomUUID();
-        when(actor.resolveRequired()).thenReturn(
-                new EventoActorContext("padre", "ROLE_CLERIGO", "PAROQUIA", null, userId, null));
+        when(actor.resolverObrigatorio()).thenReturn(
+                new AtorContexto("padre", "ROLE_CLERIGO", "PAROQUIA", null, userId, null));
 
         mockMvc.perform(post("/api/v1/clerigos/solicitacoes-ajuste")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -208,8 +208,8 @@ class ClerigoControllerTest {
     void deveDecidirAjuste() throws Exception {
         UUID id = UUID.randomUUID();
         UUID userId = UUID.randomUUID();
-        when(actor.resolveRequired()).thenReturn(
-                new EventoActorContext("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
+        when(actor.resolverObrigatorio()).thenReturn(
+                new AtorContexto("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
 
         mockMvc.perform(post("/api/v1/clerigos/solicitacoes-ajuste/" + id + "/decisao")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -222,8 +222,8 @@ class ClerigoControllerTest {
         UUID clerigoId = UUID.randomUUID();
         UUID relacaoId = UUID.randomUUID();
         UUID userId = UUID.randomUUID();
-        when(actor.resolveRequired()).thenReturn(
-                new EventoActorContext("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
+        when(actor.resolverObrigatorio()).thenReturn(
+                new AtorContexto("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
 
         mockMvc.perform(get("/api/v1/clerigos/" + clerigoId + "/familiares"))
                 .andExpect(status().isOk());

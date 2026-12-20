@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.fiel.api.v1.controller;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.clero.domain.model.TipoPessoaFamiliar;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.CriarRelacionamentoFamiliarRequest;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.RelacionamentoFamiliarResponse;
@@ -34,11 +34,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class RelacionamentoFamiliarController {
 
     private final GerenciarRelacionamentoFamiliarUseCase useCase;
-    private final EventoActorContextResolver ator;
+    private final ResolvedorAtorPort ator;
 
     public RelacionamentoFamiliarController(
             GerenciarRelacionamentoFamiliarUseCase useCase,
-            EventoActorContextResolver ator) {
+            ResolvedorAtorPort ator) {
         this.useCase = useCase;
         this.ator = ator;
     }
@@ -80,7 +80,7 @@ public class RelacionamentoFamiliarController {
                 request.pessoaDestinoId(),
                 request.tipoPessoaDestinoEfetivo(),
                 request.tipo(),
-                ator.resolveRequired().usuarioId());
+                ator.resolverObrigatorio().usuarioId());
     }
 
     @DeleteMapping("/{relacaoId}")
@@ -95,6 +95,6 @@ public class RelacionamentoFamiliarController {
     })
     public void remover(
             @Parameter(description = "Identificador único da relação familiar") @PathVariable UUID relacaoId) {
-        useCase.remover(relacaoId, ator.resolveRequired().usuarioId());
+        useCase.remover(relacaoId, ator.resolverObrigatorio().usuarioId());
     }
 }

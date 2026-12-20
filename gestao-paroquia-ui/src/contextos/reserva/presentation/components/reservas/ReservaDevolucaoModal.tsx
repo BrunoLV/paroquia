@@ -65,7 +65,6 @@ export const ReservaDevolucaoModal: React.FC<ReservaDevolucaoModalProps> = ({
           </DialogContentText>
           <TextField
             {...register('checkAvarias')}
-            autoFocus
             fullWidth
             size="small"
             multiline

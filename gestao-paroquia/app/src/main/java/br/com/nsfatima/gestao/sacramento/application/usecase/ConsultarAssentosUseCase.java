@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AssentoResponse;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AssentoResumoResponse;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.HistoricoResponse;
@@ -21,12 +21,12 @@ import java.util.UUID;
 @Service
 public class ConsultarAssentosUseCase {
 
-    private final EventoActorContextResolver actorResolver;
+    private final ResolvedorAtorPort actorResolver;
     private final AssentoAcessoService acesso;
     private final AssentoSacramentalRepository repository;
     private final HistoricoAssentoRepository historicoRepository;
 
-    public ConsultarAssentosUseCase(EventoActorContextResolver actorResolver, AssentoAcessoService acesso,
+    public ConsultarAssentosUseCase(ResolvedorAtorPort actorResolver, AssentoAcessoService acesso,
                                     AssentoSacramentalRepository repository, HistoricoAssentoRepository historico) {
         this.actorResolver = actorResolver;
         this.acesso = acesso;
@@ -36,7 +36,7 @@ public class ConsultarAssentosUseCase {
 
     @Transactional(readOnly = true)
     public List<AssentoResumoResponse> listar(TipoSacramento tipo) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         acesso.exigir(ator, OperacaoSacramental.LER, Visibilidade.COMUM);
         return repository.listar(tipo, acesso.incluirReservados(ator)).stream()
                 .filter(a -> acesso.visivelParaAtor(a, ator))
@@ -45,14 +45,14 @@ public class ConsultarAssentosUseCase {
 
     @Transactional(readOnly = true)
     public AssentoResponse buscar(UUID id) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         return AssentoResponse.de(acesso.carregar(id, ator, OperacaoSacramental.LER));
     }
 
     /** Visão 360º: assentos vinculados a um fiel ou clérigo. */
     @Transactional(readOnly = true)
     public List<AssentoResumoResponse> porPessoa(UUID pessoaId) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         acesso.exigir(ator, OperacaoSacramental.LER, Visibilidade.COMUM);
         return repository.buscarPorVinculo(pessoaId, acesso.incluirReservados(ator)).stream()
                 .filter(a -> acesso.visivelParaAtor(a, ator))
@@ -61,7 +61,7 @@ public class ConsultarAssentosUseCase {
 
     @Transactional(readOnly = true)
     public List<HistoricoResponse> historico(UUID id) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         acesso.carregar(id, ator, OperacaoSacramental.CONSULTAR_HISTORICO);
         return historicoRepository.listarPorAssento(id).stream().map(HistoricoResponse::de).toList();
     }

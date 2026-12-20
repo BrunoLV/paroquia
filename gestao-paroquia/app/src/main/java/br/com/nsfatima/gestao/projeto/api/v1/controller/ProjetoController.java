@@ -1,7 +1,6 @@
 package br.com.nsfatima.gestao.projeto.api.v1.controller;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
-import br.com.nsfatima.gestao.aprovacao.domain.model.AprovacaoStatus;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.projeto.api.v1.dto.ProjetoAprovacaoResponse;
 import br.com.nsfatima.gestao.projeto.api.v1.dto.CriarProjetoRequest;
 import br.com.nsfatima.gestao.projeto.api.v1.dto.ProjetoDecisaoRequest;
@@ -13,9 +12,9 @@ import br.com.nsfatima.gestao.projeto.application.usecase.CriarProjetoUseCase;
 import br.com.nsfatima.gestao.projeto.application.usecase.ListarProjetosUseCase;
 import br.com.nsfatima.gestao.projeto.application.usecase.TransicionarProjetoUseCase;
 import br.com.nsfatima.gestao.projeto.application.usecase.AtualizarProjetoUseCase;
+import br.com.nsfatima.gestao.projeto.domain.repository.ConsultaSolicitacaoProjetoPort;
+import br.com.nsfatima.gestao.projeto.domain.repository.SolicitacaoProjetoResumo;
 import br.com.nsfatima.gestao.projeto.infrastructure.observability.ProjetoAuditPublisher;
-import br.com.nsfatima.gestao.projeto.infrastructure.persistence.mapper.ProjetoMapper;
-import br.com.nsfatima.gestao.projeto.infrastructure.persistence.repository.ProjetoSolicitacaoAprovacaoJpaRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -52,9 +51,8 @@ public class ProjetoController {
     private final ProjetoAgregacaoService projetoAgregacaoService;
     private final TransicionarProjetoUseCase transicionarProjetoUseCase;
     private final ProjetoAuditPublisher auditPublisher;
-    private final EventoActorContextResolver actorContextResolver;
-    private final ProjetoSolicitacaoAprovacaoJpaRepository aprovacaoRepository;
-    private final ProjetoMapper mapper;
+    private final ResolvedorAtorPort actorContextResolver;
+    private final ConsultaSolicitacaoProjetoPort consultaSolicitacaoProjeto;
 
     /**
      * Inicializa o controller de projetos com suas dependências necessárias para orquestração de casos de uso e
@@ -67,8 +65,7 @@ public class ProjetoController {
      * @param transicionarProjetoUseCase  Caso de uso para transição e aprovação de projetos
      * @param auditPublisher            Publicador de eventos de auditoria para rastreabilidade de ações
      * @param actorContextResolver      Resolvedor de contexto do usuário/ator da requisição
-     * @param aprovacaoRepository        Repositório para solicitações de aprovação
-     * @param mapper                    Mapeador de projetos
+     * @param consultaSolicitacaoProjeto Porta de leitura das solicitações de aprovação
      */
     public ProjetoController(
             CriarProjetoUseCase criarProjetoUseCase,
@@ -77,9 +74,8 @@ public class ProjetoController {
             ProjetoAgregacaoService projetoAgregacaoService,
             TransicionarProjetoUseCase transicionarProjetoUseCase,
             ProjetoAuditPublisher auditPublisher,
-            EventoActorContextResolver actorContextResolver,
-            ProjetoSolicitacaoAprovacaoJpaRepository aprovacaoRepository,
-            ProjetoMapper mapper) {
+            ResolvedorAtorPort actorContextResolver,
+            ConsultaSolicitacaoProjetoPort consultaSolicitacaoProjeto) {
         this.criarProjetoUseCase = criarProjetoUseCase;
         this.listarProjetosUseCase = listarProjetosUseCase;
         this.atualizarProjetoUseCase = atualizarProjetoUseCase;
@@ -87,8 +83,7 @@ public class ProjetoController {
         this.transicionarProjetoUseCase = transicionarProjetoUseCase;
         this.auditPublisher = auditPublisher;
         this.actorContextResolver = actorContextResolver;
-        this.aprovacaoRepository = aprovacaoRepository;
-        this.mapper = mapper;
+        this.consultaSolicitacaoProjeto = consultaSolicitacaoProjeto;
     }
 
     /**
@@ -112,7 +107,7 @@ public class ProjetoController {
             @ApiResponse(responseCode = "403", description = "Acesso negado")
     })
     public ResponseEntity<?> criar(@RequestBody @Valid CriarProjetoRequest request) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         var result = criarProjetoUseCase.criar(request);
         if (result.isPendenteAprovacao()) {
             auditPublisher.publish(context.actor(),
@@ -169,7 +164,7 @@ public class ProjetoController {
     public ProjetoResponse atualizar(
             @Parameter(description = "ID único do projeto") @PathVariable UUID projetoId,
             @RequestBody @Valid AtualizarProjetoRequest request) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         var response = atualizarProjetoUseCase.execute(projetoId, request);
         auditPublisher.publish(context.actor(), "update-project", projetoId.toString(), RESULT_SUCCESS);
         return response;
@@ -250,7 +245,7 @@ public class ProjetoController {
             @Parameter(description = "ID único do projeto", required = true)
             @PathVariable UUID projetoId,
             @RequestBody CancelarProjetoRequest request) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         var result = transicionarProjetoUseCase.cancelar(projetoId, request.cancelarEventosVinculados());
         if (result.isPendenteAprovacao()) {
             auditPublisher.publish(context.actor(),
@@ -293,12 +288,22 @@ public class ProjetoController {
     public List<ProjetoAprovacaoResponse> listarSolicitacoes(
             @Parameter(description = "Filtro opcional por status da solicitação")
             @RequestParam(required = false) String status) {
-        var solicitacoes = status != null ?
-                aprovacaoRepository.findByStatus(AprovacaoStatus.fromJson(status)) :
-                aprovacaoRepository.findAll();
-        return solicitacoes.stream()
-                .map(mapper::toAprovacaoResponse)
+        return consultaSolicitacaoProjeto.listar(status).stream()
+                .map(this::toAprovacaoResponse)
                 .toList();
+    }
+
+    private ProjetoAprovacaoResponse toAprovacaoResponse(SolicitacaoProjetoResumo r) {
+        return new ProjetoAprovacaoResponse(
+                r.id(),
+                r.projetoId(),
+                r.tipoSolicitacao(),
+                r.status(),
+                r.solicitanteId(),
+                r.criadoEmUtc(),
+                r.decididoEmUtc(),
+                r.actionPayloadJson(),
+                r.cancelarEventosVinculados());
     }
 
     public record CancelarProjetoRequest(boolean cancelarEventosVinculados) {

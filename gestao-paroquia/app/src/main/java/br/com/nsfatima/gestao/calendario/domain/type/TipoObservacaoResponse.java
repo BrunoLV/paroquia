@@ -1,7 +1,5 @@
 package br.com.nsfatima.gestao.calendario.domain.type;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.observability.LegacyEnumInconsistencyPublisher;
-
 /**
  * Tipo de observação de evento conforme exposto em respostas da API. Espelha
  * {@link TipoObservacaoInput} e acrescenta {@code UNKNOWN_LEGACY} para representar,
@@ -50,7 +48,7 @@ public enum TipoObservacaoResponse {
      */
     public static TipoObservacaoResponse fromStoredValue(
             String rawValue,
-            LegacyEnumInconsistencyPublisher publisher,
+            ObservadorInconsistenciaEnum publisher,
             String aggregateId) {
         if (rawValue != null) {
             for (TipoObservacaoResponse value : values()) {

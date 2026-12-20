@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.patrimonio.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.patrimonio.api.v1.dto.EditarDescricaoAtivoRequest;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoPatrimonialNaoEncontradoException;
 import br.com.nsfatima.gestao.patrimonio.domain.model.AtivoCategoria;
@@ -32,7 +32,7 @@ import static org.mockito.Mockito.when;
 class EditarDescricaoAtivoUseCaseTest {
 
     @Mock private AtivoPatrimonialRepository repository;
-    @Mock private EventoActorContextResolver actorContextResolver;
+    @Mock private ResolvedorAtorPort actorContextResolver;
     @Mock private PatrimonioAuthorizationService authorizationService;
 
     private final UUID ativoId = UUID.randomUUID();
@@ -51,8 +51,8 @@ class EditarDescricaoAtivoUseCaseTest {
     void atualizaDescricao() {
         when(repository.findById(new AtivoPatrimonialId(ativoId))).thenReturn(Optional.of(ativo(null)));
         when(repository.save(any())).thenAnswer(inv -> inv.getArgument(0));
-        lenient().when(actorContextResolver.resolveRequired())
-                .thenReturn(new EventoActorContext("a", "admin", "CLERO", null, UUID.randomUUID(), null));
+        lenient().when(actorContextResolver.resolverObrigatorio())
+                .thenReturn(new AtorContexto("a", "admin", "CLERO", null, UUID.randomUUID(), null));
 
         var response = useCase().execute(ativoId, new EditarDescricaoAtivoRequest("nova descrição"));
 

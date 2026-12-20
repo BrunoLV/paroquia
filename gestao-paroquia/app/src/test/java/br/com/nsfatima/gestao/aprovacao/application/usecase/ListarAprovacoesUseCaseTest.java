@@ -6,8 +6,8 @@ import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.entity.Aprova
 import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.mapper.AprovacaoMapper;
 import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.repository.AprovacaoJpaRepository;
 import br.com.nsfatima.gestao.calendario.infrastructure.observability.LegacyEnumInconsistencyPublisher;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageImpl;
@@ -34,22 +34,22 @@ class ListarAprovacoesUseCaseTest {
     private static final Pageable PAGINA = PageRequest.of(0, 10);
 
     private AprovacaoJpaRepository repository;
-    private EventoActorContextResolver actorResolver;
+    private ResolvedorAtorPort actorResolver;
     private ListarAprovacoesUseCase useCase;
     private final UUID usuarioId = UUID.randomUUID();
 
     @BeforeEach
     void setUp() {
         repository = mock(AprovacaoJpaRepository.class);
-        actorResolver = mock(EventoActorContextResolver.class);
+        actorResolver = mock(ResolvedorAtorPort.class);
         AprovacaoMapper mapper = new AprovacaoMapper(mock(LegacyEnumInconsistencyPublisher.class));
         useCase = new ListarAprovacoesUseCase(repository, mapper, actorResolver,
                 new ValidarAprovacaoUseCase(repository));
     }
 
     private void autenticarComo(String papel, UUID id) {
-        when(actorResolver.resolveRequired())
-                .thenReturn(new EventoActorContext("ator", papel, "CLERO", null, id, null));
+        when(actorResolver.resolverObrigatorio())
+                .thenReturn(new AtorContexto("ator", papel, "CLERO", null, id, null));
     }
 
     private AprovacaoEntity aprovacao(String solicitanteId) {

@@ -90,7 +90,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           };
           setUser(currentUser);
         }
-      } catch (error) {
+      } catch {
         setUser(null);
       } finally {
         setIsLoading(false);
@@ -103,44 +103,40 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const login = async (username: string, password: string) => {
-    try {
-      const response = await apiClient.post<LoginResponse>('/autenticacao/login', {
-        username,
-        password,
-      });
+    const response = await apiClient.post<LoginResponse>('/autenticacao/login', {
+      username,
+      password,
+    });
 
-      const responseData = response.data;
-      let newUser: User;
+    const responseData = response.data;
+    let newUser: User;
 
-      if (responseData && responseData.user) {
-        const u = responseData.user;
-        newUser = {
-          id: u.id || u.usuarioId || '',
-          username: u.username || '',
-          name: u.name || u.username || '',
-          roles: u.roles || [],
-          organizations: u.organizations || []
-        };
-      } else {
-        newUser = {
-          id: responseData.usuarioId || responseData.id || '',
-          username: responseData.username || '',
-          name: responseData.name || responseData.username || '',
-          roles: responseData.roles || [],
-          organizations: responseData.organizations || []
-        };
-      }
-
-      setUser(newUser);
-    } catch (error) {
-      throw error;
+    if (responseData && responseData.user) {
+      const u = responseData.user;
+      newUser = {
+        id: u.id || u.usuarioId || '',
+        username: u.username || '',
+        name: u.name || u.username || '',
+        roles: u.roles || [],
+        organizations: u.organizations || []
+      };
+    } else {
+      newUser = {
+        id: responseData.usuarioId || responseData.id || '',
+        username: responseData.username || '',
+        name: responseData.name || responseData.username || '',
+        roles: responseData.roles || [],
+        organizations: responseData.organizations || []
+      };
     }
+
+    setUser(newUser);
   };
 
   const logout = async () => {
     try {
       await apiClient.post('/autenticacao/logout');
-    } catch (error) {
+    } catch {
     } finally {
       setUser(null);
     }

@@ -57,11 +57,11 @@ export const useCalendarData = ({
   const ativosQuery = useQuery({ queryKey: ['ativos'], queryFn: getAtivos });
   const anosParoquiaisQuery = useQuery({ queryKey: ['anos-paroquiais'], queryFn: getAnosParoquiais });
 
-  const organizations: Organizacao[] = organizacoesQuery.data ?? [];
+  const organizations: Organizacao[] = useMemo(() => organizacoesQuery.data ?? [], [organizacoesQuery.data]);
   const locais = locaisQuery.data ?? [];
   const projetos = projetosQuery.data ?? [];
   const ativos = ativosQuery.data ?? [];
-  const anosParoquiais = anosParoquiaisQuery.data ?? [];
+  const anosParoquiais = useMemo(() => anosParoquiaisQuery.data ?? [], [anosParoquiaisQuery.data]);
 
   const { data: apiSolenidades = [] } = useQuery({
     queryKey: ['solenidadesLiturgicasAtivas'],
@@ -125,7 +125,10 @@ export const useCalendarData = ({
     },
     enabled: !semOrganizacaoParaFiltrar,
   });
-  const events = semOrganizacaoParaFiltrar ? [] : (eventosQuery.data ?? []);
+  const events = useMemo(
+    () => (semOrganizacaoParaFiltrar ? [] : (eventosQuery.data ?? [])),
+    [semOrganizacaoParaFiltrar, eventosQuery.data]
+  );
 
   const aprovacoesPendentesQuery = useQuery({
     queryKey: ['aprovacoes-pendentes-calendario'],
@@ -138,7 +141,7 @@ export const useCalendarData = ({
       return [];
     },
   });
-  const aprovacoesPendentes = aprovacoesPendentesQuery.data ?? [];
+  const aprovacoesPendentes = useMemo(() => aprovacoesPendentesQuery.data ?? [], [aprovacoesPendentesQuery.data]);
 
   const isLoading = eventosQuery.isFetching
     || locaisQuery.isFetching
@@ -208,7 +211,7 @@ export const useCalendarData = ({
             solicitantePendenteId: a.solicitanteId,
             tipoSolicitacaoPendente: a.tipoSolicitacao,
           };
-        } catch (e) {
+        } catch {
           return null;
         }
       })

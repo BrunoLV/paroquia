@@ -4,8 +4,8 @@ import br.com.nsfatima.gestao.aprovacao.api.v1.dto.AprovacaoResponse;
 import br.com.nsfatima.gestao.aprovacao.domain.model.AprovacaoStatus;
 import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.mapper.AprovacaoMapper;
 import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.repository.AprovacaoJpaRepository;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
@@ -28,11 +28,11 @@ public class ListarAprovacoesUseCase {
 
     private final AprovacaoJpaRepository repository;
     private final AprovacaoMapper mapper;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final ValidarAprovacaoUseCase validarAprovacaoUseCase;
 
     public ListarAprovacoesUseCase(AprovacaoJpaRepository repository, AprovacaoMapper mapper,
-                                   EventoActorContextResolver actorContextResolver,
+                                   ResolvedorAtorPort actorContextResolver,
                                    ValidarAprovacaoUseCase validarAprovacaoUseCase) {
         this.repository = repository;
         this.mapper = mapper;
@@ -53,7 +53,7 @@ public class ListarAprovacoesUseCase {
      */
     @Transactional(readOnly = true)
     public Page<AprovacaoResponse> execute(UUID eventoId, String status, Pageable pageable) {
-        EventoActorContext ator = actorContextResolver.resolveRequired();
+        AtorContexto ator = actorContextResolver.resolverObrigatorio();
         boolean decide = validarAprovacaoUseCase.podeDecidir(ator.role());
         String solicitante = decide ? null : identificar(ator);
         return repository.findByFilterDoSolicitante(eventoId, AprovacaoStatus.fromJson(status), solicitante, pageable)
@@ -72,7 +72,7 @@ public class ListarAprovacoesUseCase {
      */
     @Transactional(readOnly = true)
     public List<AprovacaoResponse> listarOcorrencias(UUID aprovacaoPaiId) {
-        EventoActorContext ator = actorContextResolver.resolveRequired();
+        AtorContexto ator = actorContextResolver.resolverObrigatorio();
         boolean decide = validarAprovacaoUseCase.podeDecidir(ator.role());
         if (!decide) {
             String proprio = identificar(ator);
@@ -89,7 +89,7 @@ public class ListarAprovacoesUseCase {
                 .toList();
     }
 
-    private static String identificar(EventoActorContext ator) {
+    private static String identificar(AtorContexto ator) {
         if (ator.usuarioId() == null) {
             throw new AccessDeniedException("Usuário não identificado");
         }

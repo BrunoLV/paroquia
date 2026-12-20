@@ -222,8 +222,6 @@ export function useOrganogramaExport(): UseOrganogramaExportReturn {
 
         const filename = customFilename || generateFilename('paroquia', format);
         downloadFile(dataUrl, filename);
-      } catch (error: unknown) {
-        throw error;
       } finally {
         // 3. Restaurar fielmente todos os estilos originais dos elementos
         modifiedElements.forEach(({ el, origZoom, origOverflowX, origOverflowY, origOverflow, origWidth, origMaxWidth }) => {

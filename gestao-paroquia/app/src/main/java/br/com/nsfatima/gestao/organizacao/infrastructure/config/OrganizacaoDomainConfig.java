@@ -1,7 +1,6 @@
 package br.com.nsfatima.gestao.organizacao.infrastructure.config;
 
 import br.com.nsfatima.gestao.organizacao.domain.policy.AutorizacaoEscopoUsuarioPolicy;
-import br.com.nsfatima.gestao.organizacao.domain.policy.PadraoAutorizacaoEscopoUsuarioPolicy;
 import br.com.nsfatima.gestao.organizacao.domain.repository.OrganizacaoRepository;
 import br.com.nsfatima.gestao.organizacao.domain.repository.PastoralMovimentoOficialRepository;
 import br.com.nsfatima.gestao.organizacao.application.service.ValidadorHierarquiaOrganizacional;
@@ -26,6 +25,6 @@ public class OrganizacaoDomainConfig {
 
     @Bean
     public AutorizacaoEscopoUsuarioPolicy autorizacaoEscopoUsuarioPolicy() {
-        return new PadraoAutorizacaoEscopoUsuarioPolicy();
+        return new AutorizacaoEscopoUsuarioPolicy();
     }
 }

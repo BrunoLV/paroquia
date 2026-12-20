@@ -7,8 +7,8 @@
  *    - `domain/` e `application/` não conhecem React, MUI, TanStack Query, Zod nem Axios;
  *    - Axios só vive em `infrastructure/` (adapters HTTP de cada contexto e `shared/infrastructure`).
  *
- * Regras rebaixadas a `warn` abaixo cobrem dívida legada medida na introdução do lint; cada uma
- * tem o motivo ao lado e deve voltar a `error` quando o backlog zerar (o CI não bloqueia em warn).
+ * Política de zero warnings: `npm run lint` executa `eslint . --max-warnings=0` e falha em
+ * qualquer erro ou aviso no ambiente local, pre-commit e CI.
  */
 import js from '@eslint/js';
 import globals from 'globals';
@@ -51,15 +51,10 @@ export default tseslint.config(
       'no-console': ['error', { allow: ['warn', 'error'] }],
       // Legado: catch vazio intencional (best effort em logout/mapeamentos); o resto de no-empty continua erro.
       'no-empty': ['error', { allowEmptyCatch: true }],
-      // Legado: try/catch que só relança em Aprovacoes/AuthContext/useOrganogramaExport; limpar em refactor dedicado.
-      'no-useless-catch': 'warn',
-      // autoFocus em campo principal de Dialog é decisão de UX do Design System (foco inicial previsível);
-      // aviso mantém visibilidade sem bloquear. Revisar contra DESIGN_SYSTEM.md antes de voltar a error.
-      'jsx-a11y/no-autofocus': 'warn',
-      // Legado: any/unknown sem narrowing é proibido pelo AGENTS.md, mas ainda existe em código antigo.
-      '@typescript-eslint/no-explicit-any': 'warn',
-      // Legado: variáveis e catch não usados em código antigo; limpar gradualmente.
-      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      'no-useless-catch': 'error',
+      'jsx-a11y/no-autofocus': 'error',
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       // Axios só em infrastructure (adapters de contexto e shared/infrastructure).
       'no-restricted-imports': [
         'error',

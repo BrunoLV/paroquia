@@ -10,7 +10,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class PadraoAutorizacaoEscopoUsuarioPolicyTest {
 
-    private final PadraoAutorizacaoEscopoUsuarioPolicy policy = new PadraoAutorizacaoEscopoUsuarioPolicy();
+    private final AutorizacaoEscopoUsuarioPolicy policy = new AutorizacaoEscopoUsuarioPolicy();
     private final UUID matrizId = UUID.randomUUID();
     private final UUID comunidadeBId = UUID.randomUUID();
 

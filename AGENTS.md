@@ -33,6 +33,14 @@ Este documento define as regras Mandatórias, Invariantes de arquitetura do mono
    * A Policy devolve uma decisão ou Value Object; nunca altera entidade/agregado por setters.
    * A mutação é comandada pelo próprio agregado por método semântico, como `aggregate.applyRule(policy)`.
 
+### 2.1.1. Governança DRY, KISS, YAGNI e SOLID
+
+Diretrizes permanentes para todo código novo ou refatorado (fonte única: [`.agents/rules/qualidade-arquitetura.md`](.agents/rules/qualidade-arquitetura.md)):
+* **DRY:** Reutilize o Shared Kernel em `support/` (`AutoridadeNormalizer`, `AtorContexto`, `ResolvedorAtorPort`) e `AuditoriaPort` no backend; no frontend, unifique criação/edição em `*FormModal` + hook + schema Zod único.
+* **KISS & SRP:** Mantenha classes/telas coesas (backend ≤ 500 linhas / métodos ≤ 20 linhas; telas densas como orquestradoras finas + subcomponentes em `components/`; dependências primitivas em `useEffect`).
+* **YAGNI:** Proibidas interfaces fantasma (`Padrao*Policy` ou `*Impl` de implementação única em `domain/policy/`); SpotBugs sem dívida real em `spotbugs-filter.xml`; zero código morto.
+* **SOLID & Gates:** ArchUnit estrito nas 3 regras descongeladas (`domain` puro, `api` sem `*JpaRepository`, `@RestController` sem `@Entity`) e ESLint frontend com `eslint . --max-warnings=0`.
+
 ### 2.2. Regras Mandatórias de Fluxo de Desenvolvimento (Plan & Execution)
 
 **Diretiva global de UI:** Todas as listas de valores permitem pesquisa por autocomplete, inclusive filtros, seleção múltipla e Linhas por página. Agentes aplicam a seção 2.1 de [`gestao-paroquia-ui/DESIGN_SYSTEM.md`](gestao-paroquia-ui/DESIGN_SYSTEM.md) e [`.agents/rules/frontend-design-system.md`](.agents/rules/frontend-design-system.md). Proibidos seletores sem pesquisa, independentemente do número de opções.
@@ -55,7 +63,7 @@ Este documento define as regras Mandatórias, Invariantes de arquitetura do mono
    * Esse diretório contém somente regras de negócio e fluxos operacionais. Diretivas técnicas e visuais pertencem ao Design System e às instruções dos agentes.
    * Cada implementação que afete regras de negócio, fluxos ou políticas **DEVE OBRIGATORIAMENTE** atualizar `docs/business-rules/<modulo>.md` no mesmo ciclo de desenvolvimento.
 4. **VERSIONAMENTO SEMÂNTICO & `CHANGELOG.md`:**
-   * Versão base atual: `0.12.1`. Ao concluir cada entrega, questione o usuário se fecha versão do sistema.
+   * Consulte a versão corrente em `CHANGELOG.md`, `gestao-paroquia/app/build.gradle.kts` e `gestao-paroquia-ui/package.json`. Ao concluir cada entrega, questione o usuário se fecha versão do sistema.
    * Se SIM: incremente a versão no `build.gradle.kts` e `package.json` e crie a seção `[X.Y.Z] - AAAA-MM-DD` no `CHANGELOG.md`.
    * Se NÃO: registre sob `[Unreleased]` no `CHANGELOG.md`.
 5. **CONVENTIONAL COMMITS & PULL REQUEST:**
@@ -71,6 +79,7 @@ Antes de gerar ou refatorar qualquer arquivo, o agente **DEVE** identificar a na
 | Escopo / Gatilho | Skills Mandatórias | Diretrizes Críticas |
 | :--- | :--- | :--- |
 | **Planejamento, Execução e Workflow Geral (ALWAYS-ON)** | [`fluxo-desenvolvimento`](file:///home/bruno-luiz-viana/DEV/WORKSPACE/JAVA/paroquia/.agents/skills/fluxo-desenvolvimento/SKILL.md) | • **Agnóstica a qualquer IA (Claude, Gemini, Antigravity, Cursor, Copilot).**<br>• Consulta obrigatória a `docs/business-rules/` no modo Plan.<br>• GitHub Flow: checkout `master` atualizada -> criação de branch semântica.<br>• Living Documentation: atualizar `docs/business-rules/<modulo>.md` ao alterar negócio; diretivas visuais ficam no Design System.<br>• Pergunta obrigatória de encerramento de versão + atualização de `CHANGELOG.md` e build files.<br>• Conventional Commits e submissão via Pull Request padronizado. |
+| **Qualidade e Arquitetura: DRY, KISS, YAGNI e SOLID (ALWAYS-ON)** | [`.agents/rules/qualidade-arquitetura.md`](file:///home/bruno-luiz-viana/DEV/WORKSPACE/JAVA/paroquia/.agents/rules/qualidade-arquitetura.md) | • Shared Kernel `support/` (`AutoridadeNormalizer`, `AtorContexto`, `ResolvedorAtorPort`) e `AuditoriaPort`.<br>• Modais unificados `*FormModal` + hook + Zod; telas orquestradoras finas; `useEffect` com deps primitivas.<br>• Sem interfaces fantasma (`Padrao*Policy`/`*Impl` em `domain/policy/`).<br>• ArchUnit estrito (3 regras descongeladas), SpotBugs 0 dívida real, ESLint `--max-warnings=0`. |
 | **Manipulação de PII, Usuários, Fiéis ou Clérigos** | [`lgpd-privacy-by-design`](file:///home/bruno-luiz-viana/DEV/WORKSPACE/JAVA/paroquia/.agents/skills/lgpd-privacy-by-design/SKILL.md) | • **Paridade Clérigo/Fiel:** regras idênticas de privacidade para clérigos e leigos.<br>• PII Zero em logs.<br>• Criptografia em repouso de dados civis e prevenção contra IDOR.<br>• DTOs segregados por permissão. |
 | **Modelagem de Domínio Java & Regras de Negócio** | [`ddd`](file:///home/bruno-luiz-viana/DEV/WORKSPACE/JAVA/paroquia/.agents/skills/ddd/SKILL.md)<br>[`solid`](file:///home/bruno-luiz-viana/DEV/WORKSPACE/JAVA/paroquia/.agents/skills/solid/SKILL.md)<br>[`java`](file:///home/bruno-luiz-viana/DEV/WORKSPACE/JAVA/paroquia/.agents/skills/java/SKILL.md) | • Domínio em Java puro sem frameworks (zero anotações Spring/JPA em `domain/`).<br>• Identificadores fortemente tipados com `record` (ex: `FielId`).<br>• Agregados associam-se apenas por ID.<br>• Mutações de estado limitadas a 1 agregado por transação.<br>• Sealed Hierarchies com Pattern Matching sem `default` artificial. |
 | **Implementação de Código Java 25 Geral** | [`java`](file:///home/bruno-luiz-viana/DEV/WORKSPACE/JAVA/paroquia/.agents/skills/java/SKILL.md)<br>[`solid`](file:///home/bruno-luiz-viana/DEV/WORKSPACE/JAVA/paroquia/.agents/skills/solid/SKILL.md) | • `record` imutável para DTOs/VOs com validação no construtor compacto.<br>• Proibido `float`/`double` para valores financeiros (use `BigDecimal`).<br>• Virtual Threads para I/O sem `synchronized` (anti-pinning).<br>• `Optional` restrito a retornos de métodos; coleções retornam vazias, nunca `null`.<br>• **Zero imports inline:** proibido usar nomes totalmente qualificados (FQCNs) no corpo do código; declare todos os imports explicitamente no topo do arquivo sem wildcards. |

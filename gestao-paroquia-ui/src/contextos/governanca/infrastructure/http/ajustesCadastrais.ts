@@ -9,8 +9,8 @@ export interface PreferenciasPrivacidadePayload {
   permitirDivulgacaoAniversario?: boolean;
 }
 
-export const exportarMeusDados = async (): Promise<any> => {
-  const response = await apiClient.get('/meu-perfil/portabilidade');
+export const exportarMeusDados = async (): Promise<Record<string, unknown>> => {
+  const response = await apiClient.get<Record<string, unknown>>('/meu-perfil/portabilidade');
   return response.data;
 };
 

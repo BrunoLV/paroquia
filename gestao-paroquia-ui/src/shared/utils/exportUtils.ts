@@ -202,7 +202,7 @@ export const generateStructuredPDF = async (
       theme: 'grid',
     });
 
-    currentY = (doc as any).lastAutoTable.finalY + 8;
+    currentY = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 8;
 
     // Eventos por Organização
     doc.setTextColor(...primaryColor);
@@ -225,7 +225,7 @@ export const generateStructuredPDF = async (
       theme: 'grid',
     });
 
-    currentY = (doc as any).lastAutoTable.finalY + 8;
+    currentY = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 8;
 
     // Projetos Ativos
     doc.setTextColor(...primaryColor);
@@ -251,7 +251,7 @@ export const generateStructuredPDF = async (
       theme: 'grid',
     });
 
-    currentY = (doc as any).lastAutoTable.finalY + 8;
+    currentY = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 8;
 
     // Atividades e Eventos no Período
     if (metrics.eventosSemana && metrics.eventosSemana.length > 0) {
@@ -307,7 +307,7 @@ export const generateStructuredPDF = async (
 
     doc.save(filename);
     return true;
-  } catch (error) {
+  } catch {
     return false;
   }
 };
@@ -366,7 +366,7 @@ export const generateStrategicStructuredPDF = async (
       theme: 'grid',
     });
 
-    currentY = (doc as any).lastAutoTable.finalY + 8;
+    currentY = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 8;
 
     // 2. Conclusão & Abandono de Projetos
     doc.setTextColor(...primaryColor);
@@ -390,7 +390,7 @@ export const generateStrategicStructuredPDF = async (
       theme: 'grid',
     });
 
-    currentY = (doc as any).lastAutoTable.finalY + 8;
+    currentY = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 8;
 
     // 3. SLA, Impacto Social, Concorrência & Ociosidade
     doc.setTextColor(...primaryColor);
@@ -429,7 +429,7 @@ export const generateStrategicStructuredPDF = async (
 
     doc.save(filename);
     return true;
-  } catch (error) {
+  } catch {
     return false;
   }
 };
@@ -658,7 +658,7 @@ export const generateWordDocument = async (
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
     return true;
-  } catch (error) {
+  } catch {
     return false;
   }
 };
@@ -803,7 +803,7 @@ export const generateStrategicWordDocument = async (
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
     return true;
-  } catch (error) {
+  } catch {
     return false;
   }
 };

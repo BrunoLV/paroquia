@@ -1,7 +1,5 @@
 package br.com.nsfatima.gestao.calendario.domain.type;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.observability.LegacyEnumInconsistencyPublisher;
-
 /**
  * Tipo de solicitação de aprovação conforme exposto em respostas da API. Espelha
  * {@link TipoSolicitacaoInput} e acrescenta {@code UNKNOWN_LEGACY} para representar,
@@ -49,7 +47,7 @@ public enum TipoSolicitacaoResponse {
      */
     public static TipoSolicitacaoResponse fromStoredValue(
             String rawValue,
-            LegacyEnumInconsistencyPublisher publisher,
+            ObservadorInconsistenciaEnum publisher,
             String aggregateId) {
         if (rawValue != null) {
             for (TipoSolicitacaoResponse value : values()) {

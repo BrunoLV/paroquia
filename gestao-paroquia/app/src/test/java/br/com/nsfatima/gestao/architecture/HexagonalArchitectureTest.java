@@ -17,9 +17,9 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
  * 3. Adaptadores de entrada ({@code api}) e saída ({@code infrastructure}) dependem das camadas internas,
  *    nunca o contrário.
  *
- * <p>As regras com legado conhecido (dependências de {@code application}/{@code api} em persistência e as
- * dependências de domínio de calendário em observabilidade) são congeladas com {@code FreezingArchRule}:
- * as violações existentes ficam em {@code src/test/resources/archunit_store} e qualquer violação nova falha.
+ * <p>As regras de {@code domain} e {@code api} estão descongeladas e estritas (zero violações permitidas).
+ * Apenas {@code application} mantém legado congelado com {@code FreezingArchRule} em
+ * {@code src/test/resources/archunit_store}, que só pode encolher.
  */
 @AnalyzeClasses(packages = "br.com.nsfatima.gestao", importOptions = {ImportOption.DoNotIncludeTests.class})
 public class HexagonalArchitectureTest {
@@ -29,12 +29,11 @@ public class HexagonalArchitectureTest {
 
     @ArchTest
     public static final ArchRule domain_nao_deve_depender_de_camadas_externas =
-            FreezingArchRule.freeze(
-                    noClasses()
-                            .that().resideInAPackage("..domain..")
-                            .should().dependOnClassesThat()
-                            .resideInAnyPackage("..application..", "..api..", "..infrastructure..")
-                            .as("domain nao deve depender de camadas externas"));
+            noClasses()
+                    .that().resideInAPackage("..domain..")
+                    .should().dependOnClassesThat()
+                    .resideInAnyPackage("..application..", "..api..", "..infrastructure..")
+                    .as("domain nao deve depender de camadas externas");
 
     @ArchTest
     public static final ArchRule domain_nao_deve_depender_de_frameworks_externos =
@@ -60,10 +59,9 @@ public class HexagonalArchitectureTest {
 
     @ArchTest
     public static final ArchRule api_nao_deve_acessar_repositorios_jpa_diretamente =
-            FreezingArchRule.freeze(
-                    noClasses()
-                            .that().resideInAPackage("..api..")
-                            .should().dependOnClassesThat()
-                            .resideInAPackage("..infrastructure.persistence.repository..")
-                            .as("api nao deve acessar repositorios jpa diretamente"));
+            noClasses()
+                    .that().resideInAPackage("..api..")
+                    .should().dependOnClassesThat()
+                    .resideInAPackage("..infrastructure.persistence.repository..")
+                    .as("api nao deve acessar repositorios jpa diretamente");
 }

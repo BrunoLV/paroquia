@@ -121,7 +121,6 @@ export const AtivoEditModal: React.FC<AtivoEditModalProps> = ({ open, ativo, isP
                   multiline
                   minRows={3}
                   size="small"
-                  autoFocus
                   error={Boolean(errors.descricao)}
                   helperText={errors.descricao?.message}
                   {...register('descricao')}

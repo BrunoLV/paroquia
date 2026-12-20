@@ -31,7 +31,7 @@ test('apiClient response interceptor handles 401', async () => {
   
   try {
     await onResponseError(error);
-  } catch (e) {
+  } catch {
     // Verify that window.location.href has NOT been changed to '/acesso'
     expect(window.location.href).not.toBe('/acesso');
   }

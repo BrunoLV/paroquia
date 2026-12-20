@@ -58,16 +58,6 @@
         <Bug pattern="SE_BAD_FIELD"/>
     </Match>
     <Match>
-        <!-- DÉBITO REAL: nulo passado a parâmetro não-nulo do publisher de auditoria; corrigir no módulo fiel. -->
-        <Class name="br.com.nsfatima.gestao.fiel.application.usecase.GerenciarRelacionamentoFamiliarUseCase"/>
-        <Bug pattern="NP_NULL_PARAM_DEREF"/>
-    </Match>
-    <Match>
-        <!-- DÉBITO REAL: correlation id vindo do header da requisição é devolvido no header da resposta; validar/sanitizar. -->
-        <Class name="br.com.nsfatima.gestao.observabilidade.infrastructure.filter.CorrelationIdFilter"/>
-        <Bug pattern="HRS_REQUEST_PARAMETER_TO_HTTP_HEADER"/>
-    </Match>
-    <Match>
         <!-- Suporte de teste monta corpo JSON com "\n" literal; irrelevante fora de String.format de produção. -->
         <Class name="br.com.nsfatima.gestao.calendario.support.SecurityTestSupport"/>
         <Bug pattern="VA_FORMAT_STRING_USES_NEWLINE"/>

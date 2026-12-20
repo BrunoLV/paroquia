@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.patrimonio.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.patrimonio.api.v1.dto.AtivoPatrimonialResponse;
 import br.com.nsfatima.gestao.patrimonio.api.v1.dto.EditarDescricaoAtivoRequest;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoPatrimonialNaoEncontradoException;
@@ -23,11 +23,11 @@ import java.util.UUID;
 public class EditarDescricaoAtivoUseCase {
 
     private final AtivoPatrimonialRepository repository;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final PatrimonioAuthorizationService authorizationService;
 
     public EditarDescricaoAtivoUseCase(AtivoPatrimonialRepository repository,
-                                       EventoActorContextResolver actorContextResolver,
+                                       ResolvedorAtorPort actorContextResolver,
                                        PatrimonioAuthorizationService authorizationService) {
         this.repository = repository;
         this.actorContextResolver = actorContextResolver;
@@ -38,7 +38,7 @@ public class EditarDescricaoAtivoUseCase {
     public AtivoPatrimonialResponse execute(UUID ativoId, EditarDescricaoAtivoRequest request) {
         AtivoPatrimonial ativo = carregar(ativoId);
 
-        EventoActorContext actor = actorContextResolver.resolveRequired();
+        AtorContexto actor = actorContextResolver.resolverObrigatorio();
         authorizationService.assertPodeGerirPatrimonio(actor, ativo.getOrganizacaoId());
 
         ativo.atualizarDescricao(request.descricao(), Instant.now());

@@ -10,7 +10,7 @@ import br.com.nsfatima.gestao.aprovacao.application.usecase.DecidirSolicitacaoAp
 import br.com.nsfatima.gestao.aprovacao.application.usecase.ListarAprovacoesUseCase;
 import br.com.nsfatima.gestao.aprovacao.application.usecase.ReexecutarAprovacaoUseCase;
 import br.com.nsfatima.gestao.calendario.infrastructure.observability.EventoAuditPublisher;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -57,7 +57,7 @@ public class AprovacaoController {
             ListarAprovacoesUseCase listarAprovacoesUseCase,
             ReexecutarAprovacaoUseCase reexecutarAprovacaoUseCase,
             EventoAuditPublisher eventoAuditPublisher,
-            EventoActorContextResolver actorContextResolver) {
+            ResolvedorAtorPort actorContextResolver) {
         this.criarSolicitacaoAprovacaoUseCase = criarSolicitacaoAprovacaoUseCase;
         this.decidirSolicitacaoAprovacaoUseCase = decidirSolicitacaoAprovacaoUseCase;
         this.listarAprovacoesUseCase = listarAprovacoesUseCase;

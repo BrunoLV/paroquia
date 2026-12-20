@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.patrimonio.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.patrimonio.application.port.out.ConsultaReservaDeAtivoPort;
 import br.com.nsfatima.gestao.patrimonio.domain.event.AtivoExcluidoEvent;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoExclusaoBloqueadaException;
@@ -29,7 +29,7 @@ public class ExcluirAtivoPatrimonialUseCase {
     private final AtivoPatrimonialRepository ativoRepository;
     private final AtivoManutencaoRepository manutencaoRepository;
     private final ConsultaReservaDeAtivoPort consultaReservaPort;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final PatrimonioAuthorizationService authorizationService;
     private final PatrimonioAuditPublisher auditPublisher;
     private final ApplicationEventPublisher eventPublisher;
@@ -37,7 +37,7 @@ public class ExcluirAtivoPatrimonialUseCase {
     public ExcluirAtivoPatrimonialUseCase(AtivoPatrimonialRepository ativoRepository,
                                           AtivoManutencaoRepository manutencaoRepository,
                                           ConsultaReservaDeAtivoPort consultaReservaPort,
-                                          EventoActorContextResolver actorContextResolver,
+                                          ResolvedorAtorPort actorContextResolver,
                                           PatrimonioAuthorizationService authorizationService,
                                           PatrimonioAuditPublisher auditPublisher,
                                           ApplicationEventPublisher eventPublisher) {
@@ -56,7 +56,7 @@ public class ExcluirAtivoPatrimonialUseCase {
                 .filter(a -> !a.estaExcluido())
                 .orElseThrow(() -> new AtivoPatrimonialNaoEncontradoException("Ativo não encontrado: " + ativoId));
 
-        EventoActorContext actor = actorContextResolver.resolveRequired();
+        AtorContexto actor = actorContextResolver.resolverObrigatorio();
         authorizationService.assertPodeDesincorporarPatrimonio(actor);
 
         if (manutencaoRepository.existeEmAbertoPorAtivo(ativo.getId())) {

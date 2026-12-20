@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.patrimonio.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.patrimonio.api.v1.dto.AtivoPatrimonialResponse;
 import br.com.nsfatima.gestao.patrimonio.domain.event.ManutencaoAtivoConcluidaEvent;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoManutencaoInvalidaException;
@@ -29,13 +29,13 @@ public class ConcluirManutencaoAtivoUseCase {
 
     private final AtivoPatrimonialRepository ativoRepository;
     private final AtivoManutencaoRepository manutencaoRepository;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final PatrimonioAuthorizationService authorizationService;
     private final ApplicationEventPublisher eventPublisher;
 
     public ConcluirManutencaoAtivoUseCase(AtivoPatrimonialRepository ativoRepository,
                                           AtivoManutencaoRepository manutencaoRepository,
-                                          EventoActorContextResolver actorContextResolver,
+                                          ResolvedorAtorPort actorContextResolver,
                                           PatrimonioAuthorizationService authorizationService,
                                           ApplicationEventPublisher eventPublisher) {
         this.ativoRepository = ativoRepository;
@@ -51,7 +51,7 @@ public class ConcluirManutencaoAtivoUseCase {
                 .filter(a -> !a.estaExcluido())
                 .orElseThrow(() -> new AtivoPatrimonialNaoEncontradoException("Ativo não encontrado: " + ativoId));
 
-        EventoActorContext actor = actorContextResolver.resolveRequired();
+        AtorContexto actor = actorContextResolver.resolverObrigatorio();
         authorizationService.assertPodeGerirPatrimonio(actor, ativo.getOrganizacaoId());
 
         AtivoManutencao manutencao = manutencaoRepository.findEmAbertoPorAtivo(ativo.getId())

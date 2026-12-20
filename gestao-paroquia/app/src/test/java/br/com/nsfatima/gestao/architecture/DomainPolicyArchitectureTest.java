@@ -15,6 +15,8 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
  * 1. Toda Policy é estritamente stateless e zero-I/O: não pode injetar repositórios, APIs, banco de dados ou cache.
  * 2. Nenhuma classe de Policy no domínio pode carregar anotações do Spring Framework (ex: {@code @Service}, {@code @Component}).
  * 3. Classes que implementam ou representam regras de política devem residir nos pacotes {@code domain.policy}.
+ * 4. YAGNI: políticas no domínio não usam pares interface fantasma ({@code Padrao*Policy} ou {@code *Impl});
+ *    regras sem polimorfismo real devem ser {@code public final class <NomePolicy>}.
  */
 @AnalyzeClasses(packages = "br.com.nsfatima.gestao", importOptions = {ImportOption.DoNotIncludeTests.class})
 public class DomainPolicyArchitectureTest {
@@ -44,4 +46,11 @@ public class DomainPolicyArchitectureTest {
                     .that().resideInAPackage("..domain..policy..")
                     .should().dependOnClassesThat()
                     .resideInAPackage("..infrastructure..");
+
+    @ArchTest
+    public static final ArchRule policies_do_dominio_nao_devem_usar_interface_fantasma_padrao_ou_impl =
+            noClasses()
+                    .that().resideInAPackage("..domain..policy..")
+                    .should().haveSimpleNameStartingWith("Padrao")
+                    .orShould().haveSimpleNameEndingWith("Impl");
 }

@@ -67,8 +67,9 @@ const PainelConflitosAprovacao: FC<PainelConflitosAprovacaoProps> = ({ conflitos
     }
   };
 
-  const temConflitoRecurso = conflitos.some((c: any) => {
-    const t = (c.tipo || c.tipoConflito || '').toUpperCase();
+  const temConflitoRecurso = conflitos.some((c) => {
+    const tipoConflito = (c as ConflitoEventoItem & { tipoConflito?: string }).tipoConflito;
+    const t = (c.tipo || tipoConflito || '').toUpperCase();
     return t === 'LOCAL' || t === 'ATIVO';
   });
 

@@ -38,11 +38,8 @@ import {
 } from '@/shared/domain/types/types';
 import { getSituacaoAtivoMeta } from '@/shared/utils/statusMeta/situacaoStatus';
 import {
-  FielCreateModal,
-} from '@/contextos/fiel/presentation/components/fieis/FielCreateModal';
-import {
-  FielEditModal,
-} from '@/contextos/fiel/presentation/components/fieis/FielEditModal';
+  FielFormModal,
+} from '@/contextos/fiel/presentation/components/fieis/FielFormModal';
 import {
   FielInativarConfirmDialog,
 } from '@/contextos/fiel/presentation/components/fieis/FielInativarConfirmDialog';
@@ -333,12 +330,12 @@ const Fieis: React.FC = () => {
       </TableContainer>
 
       {/* Modal de Criação */}
-      <FielCreateModal
+      <FielFormModal
         open={novo}
         unidades={unidades.data ?? []}
         isPending={criar.isPending}
         onClose={() => setNovo(false)}
-        onSave={(payload) => criar.mutate(payload)}
+        onSave={(payload) => criar.mutate(payload as CreateFielPayload)}
       />
 
       {/* Modal de Visualização da Ficha */}
@@ -358,7 +355,7 @@ const Fieis: React.FC = () => {
       />
 
       {/* Modal de Edição */}
-      <FielEditModal
+      <FielFormModal
         open={Boolean(editando)}
         fiel={editando}
         unidades={unidades.data ?? []}
@@ -367,7 +364,7 @@ const Fieis: React.FC = () => {
         isPending={salvarCadastro.isPending}
         isVinculoPending={criarFamiliarMutation.isPending}
         onClose={() => setEditando(null)}
-        onSave={(payload) => salvarCadastro.mutate(payload)}
+        onSave={(payload) => salvarCadastro.mutate(payload as UpdateFielPayload)}
         onVincularFamiliar={(destinoId, tipoRelacao) =>
           criarFamiliarMutation.mutate({ destinoId, tipoRelacao })
         }

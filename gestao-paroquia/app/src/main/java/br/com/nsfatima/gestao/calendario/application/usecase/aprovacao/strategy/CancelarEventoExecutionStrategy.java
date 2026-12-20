@@ -9,7 +9,7 @@ import br.com.nsfatima.gestao.calendario.api.v1.dto.evento.EventoCanceladoRespon
 import br.com.nsfatima.gestao.calendario.application.usecase.evento.CancelarEventoUseCase;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -63,7 +63,7 @@ public class CancelarEventoExecutionStrategy implements EstrategiaExecucaoAprova
      */
     @Override
     public DecisaoAprovacaoResponse.ActionExecution execute(AprovacaoEntity aprovacao,
-                                                             EventoActorContext actorContext) {
+                                                             AtorContexto actorContext) {
 
         AprovacaoAcaoPayload payload = aprovacaoAcaoPayloadMapper.toPayload(aprovacao.getActionPayloadJson());
         UUID eventoId = payload.eventoId() != null ? payload.eventoId() : aprovacao.getEventoId();

@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "br.com.nsfatima"
-version = "0.13.2"
+version = "0.13.3"
 
 
 checkstyle {

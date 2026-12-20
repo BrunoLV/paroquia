@@ -12,8 +12,8 @@ import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.mapper.Aprova
 import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.repository.AprovacaoJpaRepository;
 import br.com.nsfatima.gestao.calendario.infrastructure.observability.LegacyEnumInconsistencyPublisher;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -33,14 +33,14 @@ import static org.mockito.ArgumentMatchers.any;
 class AprovacaoExecutionResilienceTest {
 
     private AprovacaoJpaRepository repository;
-    private EventoActorContextResolver actorContextResolver;
+    private ResolvedorAtorPort actorContextResolver;
     private DecidirSolicitacaoAprovacaoUseCase decideUseCase;
     private List<EstrategiaExecucaoAprovacao> strategies;
 
     @BeforeEach
     void setUp() {
         repository = mock(AprovacaoJpaRepository.class);
-        actorContextResolver = mock(EventoActorContextResolver.class);
+        actorContextResolver = mock(ResolvedorAtorPort.class);
         ApplicationEventPublisher eventPublisher = mock(ApplicationEventPublisher.class);
         ValidarAprovacaoUseCase validarAprovacaoUseCase = mock(ValidarAprovacaoUseCase.class);
         AprovacaoAcaoPayloadMapper payloadMapper = mock(AprovacaoAcaoPayloadMapper.class);
@@ -82,7 +82,7 @@ class AprovacaoExecutionResilienceTest {
         entity.setStatus(AprovacaoStatus.PENDENTE);
 
         when(repository.findById(id)).thenReturn(Optional.of(entity));
-        when(actorContextResolver.resolveRequired()).thenReturn(new EventoActorContext("admin",
+        when(actorContextResolver.resolverObrigatorio()).thenReturn(new AtorContexto("admin",
                 "admin", "admin", null, null, null));
 
 

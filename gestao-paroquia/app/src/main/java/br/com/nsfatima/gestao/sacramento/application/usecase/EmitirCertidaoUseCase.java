@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.CertidaoResponse;
 import br.com.nsfatima.gestao.sacramento.application.service.AssentoAcessoService;
 import br.com.nsfatima.gestao.sacramento.application.service.SacramentoAuditoriaService;
@@ -43,11 +43,11 @@ public class EmitirCertidaoUseCase {
     private static final Pattern FILIACAO_NO_CAMPO =
             Pattern.compile("filia|\\bpai\\b|\\bm[aã]e\\b|adot|genitor", Pattern.CASE_INSENSITIVE);
 
-    private final EventoActorContextResolver actorResolver;
+    private final ResolvedorAtorPort actorResolver;
     private final AssentoAcessoService acesso;
     private final SacramentoAuditoriaService auditoria;
 
-    public EmitirCertidaoUseCase(EventoActorContextResolver actorResolver, AssentoAcessoService acesso,
+    public EmitirCertidaoUseCase(ResolvedorAtorPort actorResolver, AssentoAcessoService acesso,
                                  SacramentoAuditoriaService auditoria) {
         this.actorResolver = actorResolver;
         this.acesso = acesso;
@@ -56,7 +56,7 @@ public class EmitirCertidaoUseCase {
 
     @Transactional
     public CertidaoResponse execute(UUID id) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         AssentoSacramental assento = acesso.carregar(id, ator, OperacaoSacramental.EMITIR_CERTIDAO);
         if (assento.getStatus() != StatusAssento.SEALED) {
             throw new AssentoImutavelException("Certidão só pode ser emitida de assento homologado.");

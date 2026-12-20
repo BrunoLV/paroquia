@@ -2,6 +2,7 @@ package br.com.nsfatima.gestao.governanca.domain.repository;
 
 import br.com.nsfatima.gestao.governanca.domain.model.AnoParoquial;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -10,6 +11,8 @@ import java.util.Optional;
 public interface AnoParoquialRepository {
 
     Optional<AnoParoquial> buscarPorAno(int ano);
+
+    List<AnoParoquial> listarTodos();
 
     AnoParoquial salvar(AnoParoquial anoParoquial);
 

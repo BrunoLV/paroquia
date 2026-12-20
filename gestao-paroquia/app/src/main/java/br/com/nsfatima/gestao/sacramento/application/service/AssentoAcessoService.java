@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application.service;
 
 import br.com.nsfatima.gestao.calendario.domain.exception.OperacaoProibidaException;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import br.com.nsfatima.gestao.sacramento.domain.exception.AssentoNaoEncontradoException;
 import br.com.nsfatima.gestao.sacramento.domain.model.AssentoSacramental;
 import br.com.nsfatima.gestao.sacramento.domain.model.AssentoSacramentalId;
@@ -29,7 +29,7 @@ public class AssentoAcessoService {
         this.alcada = alcada;
     }
 
-    public AssentoSacramental carregar(UUID id, EventoActorContext ator, OperacaoSacramental operacao) {
+    public AssentoSacramental carregar(UUID id, AtorContexto ator, OperacaoSacramental operacao) {
         AssentoSacramental assento = repository.findById(new AssentoSacramentalId(id))
                 .filter(a -> visivelParaAtor(a, ator))
                 .orElseThrow(() -> new AssentoNaoEncontradoException("Assento sacramental não encontrado."));
@@ -37,35 +37,35 @@ public class AssentoAcessoService {
         return assento;
     }
 
-    public void exigir(EventoActorContext ator, OperacaoSacramental operacao,
+    public void exigir(AtorContexto ator, OperacaoSacramental operacao,
                        TipoSacramento tipo, Visibilidade visibilidade) {
         if (!alcada.permitida(ator.role(), operacao, tipo, visibilidade)) {
             throw new OperacaoProibidaException("Perfil sem alçada para a operação sacramental " + operacao + ".");
         }
     }
 
-    public void exigir(EventoActorContext ator, OperacaoSacramental operacao, Visibilidade visibilidade) {
+    public void exigir(AtorContexto ator, OperacaoSacramental operacao, Visibilidade visibilidade) {
         exigir(ator, operacao, TipoSacramento.BATISMO, visibilidade);
     }
 
     /** Indica se o ator aprova vínculos diretamente no assento do tipo/visibilidade informados. */
-    public boolean podeAprovarVinculo(EventoActorContext ator, TipoSacramento tipo, Visibilidade visibilidade) {
+    public boolean podeAprovarVinculo(AtorContexto ator, TipoSacramento tipo, Visibilidade visibilidade) {
         return alcada.permitida(ator.role(), OperacaoSacramental.APROVAR_VINCULO, tipo, visibilidade);
     }
 
-    public boolean podeAprovarVinculo(EventoActorContext ator, Visibilidade visibilidade) {
+    public boolean podeAprovarVinculo(AtorContexto ator, Visibilidade visibilidade) {
         return podeAprovarVinculo(ator, TipoSacramento.BATISMO, visibilidade);
     }
 
-    public boolean incluirReservados(EventoActorContext ator) {
+    public boolean incluirReservados(AtorContexto ator) {
         return alcada.acessaLivroReservado(ator.role());
     }
 
-    public boolean incluirOrdem(EventoActorContext ator) {
+    public boolean incluirOrdem(AtorContexto ator) {
         return alcada.acessaLivroOrdem(ator.role());
     }
 
-    public boolean visivelParaAtor(AssentoSacramental assento, EventoActorContext ator) {
+    public boolean visivelParaAtor(AssentoSacramental assento, AtorContexto ator) {
         if (assento.getVisibilidade() == Visibilidade.RESERVADO && !alcada.acessaLivroReservado(ator.role())) {
             return false;
         }

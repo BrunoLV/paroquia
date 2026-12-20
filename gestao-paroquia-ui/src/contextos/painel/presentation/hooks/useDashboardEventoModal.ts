@@ -74,7 +74,7 @@ export const useDashboardEventoModal = () => {
       if (Array.isArray(locaisRes.data)) setLocais(locaisRes.data);
       if (Array.isArray(projetosRes.data)) setProjetos(projetosRes.data);
       await fetchEvents();
-    } catch (err) {
+    } catch {
       setError('Não foi possível carregar os dados do dashboard.');
     } finally {
       setIsLoading(false);

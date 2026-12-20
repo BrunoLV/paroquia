@@ -8,6 +8,21 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.13.3] - 2026-12-20
+
+### Modificado
+- **Backend — Arquitetura Hexagonal e ArchUnit:** criação de `ObservadorInconsistenciaEnum` em `calendario.domain.type` desacoplando 4 enums de `LegacyEnumInconsistencyPublisher`; remoção de acesso direto a repositórios e entidades JPA nos 7 controllers (`AnoParoquialController`, `MandatoCoordenacaoController`, `FielController`, `AjusteCadastralController`, `AuthController`, `ProjetoController`, `UnidadeTerritorialController`) e de `AuditoriaPersistenceService` em `AuthController` via portas puras de domínio (`ConsultaNomeFielPort`, `PreferenciasPrivacidadeFielPort`, `ConsultaVinculoMembroPort`, `ConsultaFielDoUsuarioPort`, `ConsultaCredencialUsuarioPort`, `ConsultaSolicitacaoProjetoPort`, `UnidadeTerritorialOperacoesPort`, `AuditoriaPort`). Descongeladas 3 regras ArchUnit (`domain` `9 → 0`, `api` `28 → 0`, `controllers` `52 → 0`).
+- **Backend — Kernel Compartilhado de Segurança (`support/`):** promoção de `AutoridadeNormalizer`, `AtorContexto` e `ResolvedorAtorPort` para o shared kernel; reutilização em `EventoActorContextResolver`, `AtorAutenticadoAdapter` e `ReservaSecurityAdapter`; migração de 63 arquivos fora de `calendario` (store `ea6d3ee8`: `1.584 → 1.267`, `-20%`; ciclos `e8896aec`: `23 → 21`).
+- **Backend — YAGNI e SpotBugs:** colapso de 8 pares interface/`Padrao*Policy` de implementação única em classes concretas `public final class <NomePolicy>`; remoção das 2 supressões reais de `spotbugs-filter.xml` (`GerenciarRelacionamentoFamiliarUseCase` e `CorrelationIdFilter`).
+- **Backend — Decomposição SRP:** `ExportadorCalendarioPdf` (`632 → 124` linhas) dividido em `ExportadorCalendarioPdfEstilo`, `ExportadorCalendarioPdfGrade`, `ExportadorCalendarioPdfCartao` e `ExportadorCalendarioPdfPaginaListener`; `DecidirSolicitacaoAprovacaoUseCase` (`575 → 523` linhas) com extração de `DecisaoAprovacaoPolicy` e `AprovacaoAcaoPayload.herdarDadosDe`.
+- **Frontend — DRY (`FielFormModal`) e ESLint estrito:** unificação de `FielCreateModal` + `FielEditModal` (`1.726` linhas) em `FielFormModal`, `useFielForm` e `FielFamiliaSection`, e unificação de `fielCreateSchema`/`fielEditSchema` em `fielFormSchema`; zerados os 53 warnings do ESLint com promoção de `no-useless-catch`, `jsx-a11y/no-autofocus`, `@typescript-eslint/no-explicit-any` e `@typescript-eslint/no-unused-vars` para `error`.
+- **Frontend — Decomposição SRP:** `PrivacidadeDpoTab` (`862 → 16` linhas, 4 seções em `dpo/`), `Aprovacoes` (`1.168 → 457` linhas, 3 tabelas, 2 drawers e `aprovacaoUtils`) e `Configuracoes` (`1.301 → 151` linhas, 4 abas e `UsuarioVinculosModal`).
+- **Harness — Reforço DRY, KISS, YAGNI e SOLID:** criação da regra ALWAYS-ON `.agents/rules/qualidade-arquitetura.md`; atualização de `AGENTS.md` (raiz, backend e frontend), `.github/copilot-instructions.md` e `.github/pull-request.instructions.md`; endurecimento de `npm run lint` com `eslint . --max-warnings=0`, novo hook `frontend-eslint` em `.pre-commit-config.yaml` e regra YAGNI em `DomainPolicyArchitectureTest` bloqueando `Padrao*` e `*Impl` em `..domain..policy..`.
+
+### Corrigido
+- **Backend (`CorrelationIdFilter`):** sanitização explícita por whitelist (`StringBuilder`) eliminando apontamento `HRS_REQUEST_PARAMETER_TO_HTTP_HEADER` no SpotBugs.
+- **Frontend (`LocalFormModal` / `Organograma`):** eliminação de loop potencial de `useEffect` via primitiva `primeiraUnidadeId` em `LocalFormModal.tsx` e tipagem estrita `OrganogramaChartNode` em `Organograma.tsx` (além da declaração genérica de `@dabeng/react-orgchart`).
+
 ## [0.13.2] - 2026-12-20
 
 ### Segurança / LGPD

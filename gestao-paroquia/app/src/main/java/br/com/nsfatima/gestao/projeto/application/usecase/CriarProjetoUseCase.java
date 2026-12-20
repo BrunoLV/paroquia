@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.projeto.application.usecase;
 
 import br.com.nsfatima.gestao.aprovacao.domain.model.AprovacaoStatus;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.governanca.domain.model.AnoParoquialStatus;
 import br.com.nsfatima.gestao.governanca.infrastructure.persistence.repository.AnoParoquialJpaRepository;
 import br.com.nsfatima.gestao.organizacao.domain.model.TipoOrganizacao;
@@ -43,7 +43,7 @@ public class CriarProjetoUseCase {
     private final ProjetoEventoJpaRepository repository;
     private final ProjetoMapper mapper;
     private final ProjetoAuditPublisher auditPublisher;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final ProjetoAuthorizationService authorizationService;
     private final AnoParoquialJpaRepository anoParoquialRepository;
     private final ProjetoSolicitacaoAprovacaoJpaRepository aprovacaoRepository;
@@ -54,7 +54,7 @@ public class CriarProjetoUseCase {
             ProjetoEventoJpaRepository repository,
             ProjetoMapper mapper,
             ProjetoAuditPublisher auditPublisher,
-            EventoActorContextResolver actorContextResolver,
+            ResolvedorAtorPort actorContextResolver,
             ProjetoAuthorizationService authorizationService,
             AnoParoquialJpaRepository anoParoquialRepository,
             ProjetoSolicitacaoAprovacaoJpaRepository aprovacaoRepository,
@@ -81,7 +81,7 @@ public class CriarProjetoUseCase {
      */
     @Transactional
     public ResultadoCriacaoProjeto criar(CriarProjetoRequest request) {
-        var actorContext = actorContextResolver.resolveRequired();
+        var actorContext = actorContextResolver.resolverObrigatorio();
         authorizationService.assertCanCreate(actorContext, request.organizacaoResponsavelId());
 
         if (request.fim().isBefore(request.inicio())) {

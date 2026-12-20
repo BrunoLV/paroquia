@@ -19,8 +19,8 @@ import br.com.nsfatima.gestao.calendario.domain.type.FormatoEvento;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoHorarioEvento;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
 import br.com.nsfatima.gestao.calendario.infrastructure.observability.LegacyEnumInconsistencyPublisher;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -51,7 +51,7 @@ class DecidirSolicitacaoAprovacaoConflitoInvarianteTest {
     private AprovacaoMapper aprovacaoMapper;
 
     @Mock
-    private EventoActorContextResolver actorContextResolver;
+    private ResolvedorAtorPort actorContextResolver;
 
     @Mock
     private ValidarAprovacaoUseCase validarAprovacaoUseCase;
@@ -137,8 +137,8 @@ class DecidirSolicitacaoAprovacaoConflitoInvarianteTest {
         );
 
         when(aprovacaoJpaRepository.findById(aprovacaoId)).thenReturn(Optional.of(entity));
-        when(actorContextResolver.resolveRequired())
-                .thenReturn(new EventoActorContext("admin", "admin", "admin", null, null, null));
+        when(actorContextResolver.resolverObrigatorio())
+                .thenReturn(new AtorContexto("admin", "admin", "admin", null, null, null));
     }
 
     @Test

@@ -1,16 +1,15 @@
 package br.com.nsfatima.gestao.governanca.api.v1.controller;
 
 import br.com.nsfatima.gestao.calendario.infrastructure.config.CacheConfig;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.governanca.api.v1.dto.AnoParoquialResponse;
 import br.com.nsfatima.gestao.governanca.api.v1.dto.AtualizarAnoParoquialRequest;
 import br.com.nsfatima.gestao.governanca.application.usecase.AlterarStatusAnoParoquialUseCase;
 import br.com.nsfatima.gestao.governanca.domain.model.AnoParoquial;
 import br.com.nsfatima.gestao.governanca.domain.model.AnoParoquialStatus;
 import br.com.nsfatima.gestao.governanca.domain.policy.AutorizacaoAnoParoquialPolicy;
-import br.com.nsfatima.gestao.governanca.infrastructure.persistence.entity.AnoParoquialEntity;
-import br.com.nsfatima.gestao.governanca.infrastructure.persistence.repository.AnoParoquialJpaRepository;
+import br.com.nsfatima.gestao.governanca.domain.repository.AnoParoquialRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -47,24 +46,24 @@ import java.util.stream.Collectors;
 @Tag(name = "Gestão de Ano Paroquial", description = "Endpoints para controlar a trava do calendário anual")
 public class AnoParoquialController {
 
-    private final AnoParoquialJpaRepository repository;
+    private final AnoParoquialRepository repository;
     private final AutorizacaoAnoParoquialPolicy autorizacaoPolicy;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final AlterarStatusAnoParoquialUseCase alterarStatusUseCase;
 
     /**
      * Inicializa o controller de governança anual com as dependências para controle de acesso, persistência e
      * transição de ano.
      *
-     * @param repository           Repositório JPA para consulta do histórico de anos paroquiais
+     * @param repository           Porta de domínio para consulta do histórico de anos paroquiais
      * @param autorizacaoPolicy Policy para validação da autoridade canônica do ator
      * @param actorContextResolver Resolvedor de contexto do ator da requisição
      * @param alterarStatusUseCase Caso de uso que aplica as transições de status do ano paroquial
      */
     public AnoParoquialController(
-            AnoParoquialJpaRepository repository,
+            AnoParoquialRepository repository,
             AutorizacaoAnoParoquialPolicy autorizacaoPolicy,
-            EventoActorContextResolver actorContextResolver,
+            ResolvedorAtorPort actorContextResolver,
             AlterarStatusAnoParoquialUseCase alterarStatusUseCase) {
         this.repository = repository;
         this.autorizacaoPolicy = autorizacaoPolicy;
@@ -93,7 +92,7 @@ public class AnoParoquialController {
     })
     @Cacheable(value = CacheConfig.ANO_PAROQUIAL_CACHE)
     public List<AnoParoquialResponse> listar() {
-        return repository.findAll().stream()
+        return repository.listarTodos().stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());
     }
@@ -122,7 +121,7 @@ public class AnoParoquialController {
     public ResponseEntity<AnoParoquialResponse> buscar(
             @Parameter(description = "Ano paroquial (ex: 2026)", required = true)
             @PathVariable Integer ano) {
-        return repository.findByAno(ano)
+        return repository.buscarPorAno(ano)
                 .map(entity -> ResponseEntity.ok(toResponse(entity)))
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -156,21 +155,13 @@ public class AnoParoquialController {
             @PathVariable Integer ano,
             @Valid @RequestBody AtualizarAnoParoquialRequest request) {
 
-        EventoActorContext actorContext = actorContextResolver.resolveRequired();
+        AtorContexto actorContext = actorContextResolver.resolverObrigatorio();
         autorizacaoPolicy.assertPodeGerir(actorContext.role(), actorContext.organizationType());
 
         AnoParoquialStatus alvo = AnoParoquialStatus.fromJson(request.status());
         AnoParoquial anoParoquial = alterarStatusUseCase.alterarStatus(ano, alvo);
 
         return ResponseEntity.ok(toResponse(anoParoquial));
-    }
-
-    private AnoParoquialResponse toResponse(AnoParoquialEntity entity) {
-        return new AnoParoquialResponse(
-                entity.getAno(),
-                entity.getStatus().name(),
-                entity.getDataFechamentoUtc(),
-                entity.getUpdatedAt());
     }
 
     private AnoParoquialResponse toResponse(AnoParoquial anoParoquial) {

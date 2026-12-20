@@ -145,7 +145,7 @@ export const useEventoCrud = (refetchCalendario: () => void) => {
         // mudança para as demais ocorrências futuras da recorrência. Default
         // SOMENTE_ESTE cobre o caso de evento não-recorrente (selectedEditScope nunca é
         // definido nesse caminho, ver handleOpenEdit).
-        const { recurrence, ...eventBaseData } = data;
+        const { recurrence: _recurrence, ...eventBaseData } = data;
         const updateData = {
           ...eventBaseData,
           ativoIds: Array.isArray(data.ativoIds) ? data.ativoIds : [],

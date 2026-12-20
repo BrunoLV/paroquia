@@ -1,7 +1,5 @@
 package br.com.nsfatima.gestao.calendario.domain.type;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.observability.LegacyEnumInconsistencyPublisher;
-
 /**
  * Frequência de recorrência de um evento conforme exposta em respostas da API.
  * Espelha {@link FrequenciaRecorrenciaInput} e acrescenta {@code UNKNOWN_LEGACY}
@@ -41,7 +39,7 @@ public enum FrequenciaRecorrenciaResponse {
      */
     public static FrequenciaRecorrenciaResponse fromStoredValue(
             String rawValue,
-            LegacyEnumInconsistencyPublisher publisher,
+            ObservadorInconsistenciaEnum publisher,
             String aggregateId) {
         if (rawValue != null) {
             for (FrequenciaRecorrenciaResponse value : values()) {

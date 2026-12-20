@@ -10,8 +10,8 @@ import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.repository.Ap
 import br.com.nsfatima.gestao.calendario.domain.type.AprovadorPapel;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
 import br.com.nsfatima.gestao.calendario.infrastructure.observability.EventoAuditPublisher;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.organizacao.domain.model.TipoOrganizacao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -30,14 +30,14 @@ import java.util.UUID;
 public class CriarSolicitacaoAprovacaoUseCase {
 
     private final AprovacaoJpaRepository aprovacaoJpaRepository;
-    private final EventoActorContextResolver eventoActorContextResolver;
+    private final ResolvedorAtorPort eventoActorContextResolver;
     private final EventoAuditPublisher eventoAuditPublisher;
     private final AprovacaoMapper aprovacaoMapper;
     private final AprovacaoMetricsPublisher metricsPublisher;
 
     public CriarSolicitacaoAprovacaoUseCase(
             AprovacaoJpaRepository aprovacaoJpaRepository,
-            EventoActorContextResolver eventoActorContextResolver,
+            ResolvedorAtorPort eventoActorContextResolver,
             EventoAuditPublisher eventoAuditPublisher,
             AprovacaoMapper aprovacaoMapper) {
         this(aprovacaoJpaRepository, eventoActorContextResolver, eventoAuditPublisher, aprovacaoMapper, null);
@@ -46,7 +46,7 @@ public class CriarSolicitacaoAprovacaoUseCase {
     @Autowired
     public CriarSolicitacaoAprovacaoUseCase(
             AprovacaoJpaRepository aprovacaoJpaRepository,
-            EventoActorContextResolver eventoActorContextResolver,
+            ResolvedorAtorPort eventoActorContextResolver,
             EventoAuditPublisher eventoAuditPublisher,
             AprovacaoMapper aprovacaoMapper,
             @Autowired(required = false) AprovacaoMetricsPublisher metricsPublisher) {
@@ -68,7 +68,7 @@ public class CriarSolicitacaoAprovacaoUseCase {
      */
     @Transactional
     public AprovacaoResponse criar(UUID eventoId, TipoSolicitacaoInput tipoSolicitacao) {
-        EventoActorContext actorContext = eventoActorContextResolver.resolveRequired();
+        AtorContexto actorContext = eventoActorContextResolver.resolverObrigatorio();
         AprovadorPapel aprovadorPapel = AprovadorPapel.resolveForAprovacao(actorContext.role(),
                 actorContext.organizationType());
 

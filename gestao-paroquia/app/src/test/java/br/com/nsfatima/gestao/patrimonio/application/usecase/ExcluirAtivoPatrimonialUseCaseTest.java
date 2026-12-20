@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.patrimonio.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.patrimonio.application.port.out.ConsultaReservaDeAtivoPort;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoExclusaoBloqueadaException;
 import br.com.nsfatima.gestao.patrimonio.domain.model.AtivoCategoria;
@@ -40,7 +40,7 @@ class ExcluirAtivoPatrimonialUseCaseTest {
     @Mock private AtivoPatrimonialRepository ativoRepository;
     @Mock private AtivoManutencaoRepository manutencaoRepository;
     @Mock private ConsultaReservaDeAtivoPort consultaReservaPort;
-    @Mock private EventoActorContextResolver actorContextResolver;
+    @Mock private ResolvedorAtorPort actorContextResolver;
     @Mock private PatrimonioAuthorizationService authorizationService;
     @Mock private PatrimonioAuditPublisher auditPublisher;
     @Mock private ApplicationEventPublisher eventPublisher;
@@ -57,8 +57,8 @@ class ExcluirAtivoPatrimonialUseCaseTest {
                 UUID.randomUUID(), true, AtivoStatus.DISPONIVEL, UUID.randomUUID(), Instant.now(), Instant.now(),
                 null, 0L);
         when(ativoRepository.findById(new AtivoPatrimonialId(ativoId))).thenReturn(Optional.of(ativo));
-        lenient().when(actorContextResolver.resolveRequired())
-                .thenReturn(new EventoActorContext("a", "admin", "CLERO", null, UUID.randomUUID(), null));
+        lenient().when(actorContextResolver.resolverObrigatorio())
+                .thenReturn(new AtorContexto("a", "admin", "CLERO", null, UUID.randomUUID(), null));
     }
 
     @Test

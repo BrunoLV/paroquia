@@ -3,6 +3,7 @@ package br.com.nsfatima.gestao.reserva.infrastructure.security;
 import br.com.nsfatima.gestao.iam.infrastructure.security.LeitorVinculoExterno;
 import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
 import br.com.nsfatima.gestao.reserva.domain.service.ReservaAuthorizationService.UsuarioActor;
+import br.com.nsfatima.gestao.support.domain.security.AutoridadeNormalizer;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -28,6 +29,7 @@ public class ReservaSecurityAdapter {
 
         List<String> roles = userDetails.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
+                .map(AutoridadeNormalizer::semPrefixoRole)
                 .toList();
 
         List<UUID> coords = new ArrayList<>();

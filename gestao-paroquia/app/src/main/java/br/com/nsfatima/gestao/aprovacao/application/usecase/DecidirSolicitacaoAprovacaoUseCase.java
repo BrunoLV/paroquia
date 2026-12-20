@@ -14,6 +14,7 @@ import br.com.nsfatima.gestao.calendario.domain.exception.ViolacaoRegraNegocioEx
 import br.com.nsfatima.gestao.aprovacao.domain.model.Aprovacao;
 import br.com.nsfatima.gestao.aprovacao.domain.model.AprovacaoStatus;
 import br.com.nsfatima.gestao.aprovacao.domain.model.TipoFalhaAprovacao;
+import br.com.nsfatima.gestao.aprovacao.domain.policy.DecisaoAprovacaoPolicy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.entity.AprovacaoEntity;
@@ -23,8 +24,8 @@ import br.com.nsfatima.gestao.aprovacao.application.service.AprovacaoRecalculoCo
 import br.com.nsfatima.gestao.calendario.application.dto.ConflitoEventoItemDto;
 import br.com.nsfatima.gestao.calendario.application.service.DetectorConflitoEventoService;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -54,7 +55,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
 
     private final AprovacaoJpaRepository aprovacaoJpaRepository;
     private final AprovacaoMapper aprovacaoMapper;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final ValidarAprovacaoUseCase validarAprovacaoUseCase;
     private final AprovacaoAcaoPayloadMapper aprovacaoAcaoPayloadMapper;
     private final AprovacaoAuditPublisher auditPublisher;
@@ -68,7 +69,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     public DecidirSolicitacaoAprovacaoUseCase(
             AprovacaoJpaRepository aprovacaoJpaRepository,
             AprovacaoMapper aprovacaoMapper,
-            EventoActorContextResolver actorContextResolver,
+            ResolvedorAtorPort actorContextResolver,
             ValidarAprovacaoUseCase validarAprovacaoUseCase,
             AprovacaoAcaoPayloadMapper aprovacaoAcaoPayloadMapper,
             AprovacaoAuditPublisher auditPublisher,
@@ -93,7 +94,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     public DecidirSolicitacaoAprovacaoUseCase(
             AprovacaoJpaRepository aprovacaoJpaRepository,
             AprovacaoMapper aprovacaoMapper,
-            EventoActorContextResolver actorContextResolver,
+            ResolvedorAtorPort actorContextResolver,
             ValidarAprovacaoUseCase validarAprovacaoUseCase,
             AprovacaoAcaoPayloadMapper aprovacaoAcaoPayloadMapper,
             AprovacaoAuditPublisher auditPublisher,
@@ -112,7 +113,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
         Aprovacao aprovacao = aprovacaoMapper.toDomain(entity);
         aprovacao.assegurarDecidivel(inicioAcao(entity, request.status() == AprovacaoStatus.APROVADA), Instant.now());
 
-        EventoActorContext actorContext = actorContextResolver.resolveRequired();
+        AtorContexto actorContext = actorContextResolver.resolverObrigatorio();
         validarAprovacaoUseCase.validarPapelDecisaoAprovacao(actorContext.role(), actorContext.organizationType());
 
         String aprovadorId = actorContext.usuarioId() != null ? actorContext.usuarioId().toString() : "system";
@@ -193,13 +194,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
      * A reprovação exige parecer fundamentado (RN-APR-02).
      */
     private void validarDecisao(DecidirAprovacaoRequest request) {
-        if (request.status() != AprovacaoStatus.APROVADA && request.status() != AprovacaoStatus.REPROVADA) {
-            throw new IllegalArgumentException("A decisão deve ser APROVADA ou REPROVADA");
-        }
-        if (request.status() == AprovacaoStatus.REPROVADA
-                && (request.observacao() == null || request.observacao().isBlank())) {
-            throw new IllegalArgumentException("A reprovação exige parecer fundamentado (observação)");
-        }
+        DecisaoAprovacaoPolicy.validarDecisao(request.status(), request.observacao());
     }
 
     /**
@@ -216,39 +211,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
             AprovacaoAcaoPayload payloadFilha = aprovacaoAcaoPayloadMapper.toPayload(filha.getActionPayloadJson());
             AprovacaoAcaoPayload payloadPai = aprovacaoAcaoPayloadMapper.toPayload(pai.getActionPayloadJson());
             if (payloadFilha != null && payloadPai != null) {
-                UUID grupoId = payloadFilha.organizacaoResponsavelId() != null
-                        ? payloadFilha.organizacaoResponsavelId()
-                        : payloadPai.organizacaoResponsavelId();
-                var categoria = payloadFilha.categoria() != null
-                        ? payloadFilha.categoria()
-                        : payloadPai.categoria();
-                var status = payloadFilha.status() != null
-                        ? payloadFilha.status()
-                        : payloadPai.status();
-                AprovacaoAcaoPayload enriched = new AprovacaoAcaoPayload(
-                        payloadFilha.idempotencyKey(),
-                        payloadFilha.eventoId(),
-                        payloadFilha.titulo(),
-                        payloadFilha.descricao(),
-                        categoria,
-                        grupoId,
-                        payloadFilha.projetoId() != null ? payloadFilha.projetoId() : payloadPai.projetoId(),
-                        payloadFilha.inicio(),
-                        payloadFilha.fim(),
-                        status,
-                        payloadFilha.adicionadoExtraJustificativa(),
-                        payloadFilha.canceladoMotivo(),
-                        payloadFilha.motivo(),
-                        payloadFilha.participantes(),
-                        payloadFilha.localId() != null ? payloadFilha.localId() : payloadPai.localId(),
-                        payloadFilha.igrejaVinculoId() != null
-                                ? payloadFilha.igrejaVinculoId() : payloadPai.igrejaVinculoId(),
-                        payloadFilha.ativoId(),
-                        payloadFilha.ativoNome(),
-                        payloadFilha.ativoIds(),
-                        payloadFilha.justificativa()
-                );
-                filha.setActionPayloadJson(aprovacaoAcaoPayloadMapper.toJson(enriched));
+                filha.setActionPayloadJson(aprovacaoAcaoPayloadMapper.toJson(payloadFilha.herdarDadosDe(payloadPai)));
             }
         } catch (RuntimeException ex) {
             if (estrito) {
@@ -261,7 +224,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     }
 
     private void consolidarStatusPaiSeTodasFilhasDecididas(
-            UUID paiId, String aprovadorId, EventoActorContext actorContext) {
+            UUID paiId, String aprovadorId, AtorContexto actorContext) {
         List<AprovacaoEntity> filhas = aprovacaoJpaRepository.findByAprovacaoPaiIdOrderByDataOcorrenciaUtcAsc(paiId);
         boolean hasPendentes = filhas.stream().anyMatch(f -> f.getStatus() == AprovacaoStatus.PENDENTE);
         if (hasPendentes) {
@@ -290,7 +253,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
             UUID masterId,
             AprovacaoStatus status,
             String aprovadorId,
-            EventoActorContext actorContext,
+            AtorContexto actorContext,
             String observacao) {
         List<AprovacaoEntity> filhas = aprovacaoJpaRepository.findByAprovacaoPaiIdOrderByDataOcorrenciaUtcAsc(masterId);
         for (AprovacaoEntity filha : filhas) {
@@ -353,7 +316,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     }
 
     private DecisaoAprovacaoResponse processRejection(Aprovacao aprovacao, AprovacaoEntity entity,
-                                                      EventoActorContext actorContext) {
+                                                      AtorContexto actorContext) {
         aprovacaoJpaRepository.save(entity);
 
         Map<String, Object> metadata = new HashMap<>();
@@ -395,7 +358,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     }
 
     private DecisaoAprovacaoResponse processAprovacao(Aprovacao aprovacao, AprovacaoEntity entity,
-                                                      EventoActorContext actorContext) {
+                                                      AtorContexto actorContext) {
         TipoSolicitacaoInput tipo = TipoSolicitacaoInput.fromJson(aprovacao.getTipoSolicitacao());
         EstrategiaExecucaoAprovacao strategy = strategies.stream()
                 .filter(s -> s.supports(tipo))
@@ -415,7 +378,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
 
     private void finalizeSuccessfulExecution(Aprovacao aprovacao, AprovacaoEntity entity,
                                              DecisaoAprovacaoResponse.ActionExecution execution,
-                                             EventoActorContext actorContext, TipoSolicitacaoInput tipo) {
+                                             AtorContexto actorContext, TipoSolicitacaoInput tipo) {
         Instant executedAt = Instant.now();
         aprovacao.registrarExecucaoConcluida(executedAt);
         aprovacaoMapper.aplicar(aprovacao, entity);
@@ -506,7 +469,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     }
 
     private void handleExecutionFailure(Aprovacao aprovacao, AprovacaoEntity entity, RuntimeException ex,
-                                        EventoActorContext actorContext, TipoSolicitacaoInput tipo) {
+                                        AtorContexto actorContext, TipoSolicitacaoInput tipo) {
         boolean isNegocio = isFalhaNegocio(ex);
         TipoFalhaAprovacao tipoFalha =
                 isNegocio ? TipoFalhaAprovacao.NEGOCIO_CADASTRAL : TipoFalhaAprovacao.SISTEMICA_APLICACAO;
@@ -543,26 +506,11 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     }
 
     private boolean isFalhaNegocio(RuntimeException ex) {
-        if (ex instanceof ViolacaoRegraNegocioException) {
-            return true;
-        }
-        String className = ex.getClass().getSimpleName();
-        if (className.contains("Conflito") || className.contains("Negocio") || className.contains("Invalido")) {
-            return true;
-        }
-        String msg = ex.getMessage() != null ? ex.getMessage().toLowerCase() : "";
-        return msg.contains("conflito") || msg.contains("expirad")
-                || msg.contains("inválid") || msg.contains("invalido");
+        return ex instanceof ViolacaoRegraNegocioException || DecisaoAprovacaoPolicy.isFalhaNegocio(ex);
     }
 
     private String extrairDetalheErro(RuntimeException ex) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(ex.getClass().getName()).append(": ").append(ex.getMessage());
-        if (ex.getCause() != null) {
-            sb.append(" | Causa: ").append(ex.getCause().getClass().getName())
-                    .append(": ").append(ex.getCause().getMessage());
-        }
-        return sb.toString();
+        return DecisaoAprovacaoPolicy.extrairDetalheErro(ex);
     }
 
     private void publishDecisionEvent(AprovacaoEntity entity, String errorMessage) {

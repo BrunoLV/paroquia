@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AssentoResponse;
 import br.com.nsfatima.gestao.sacramento.application.service.AssentoAcessoService;
 import br.com.nsfatima.gestao.sacramento.application.service.RequisitosAssentoRegistry;
@@ -19,13 +19,13 @@ import java.util.UUID;
 @Service
 public class HomologarAssentoUseCase {
 
-    private final EventoActorContextResolver actorResolver;
+    private final ResolvedorAtorPort actorResolver;
     private final AssentoAcessoService acesso;
     private final RequisitosAssentoRegistry requisitos;
     private final AssentoSacramentalRepository repository;
     private final SacramentoAuditoriaService auditoria;
 
-    public HomologarAssentoUseCase(EventoActorContextResolver actorResolver, AssentoAcessoService acesso,
+    public HomologarAssentoUseCase(ResolvedorAtorPort actorResolver, AssentoAcessoService acesso,
                                    RequisitosAssentoRegistry requisitos, AssentoSacramentalRepository repository,
                                    SacramentoAuditoriaService auditoria) {
         this.actorResolver = actorResolver;
@@ -37,7 +37,7 @@ public class HomologarAssentoUseCase {
 
     @Transactional
     public AssentoResponse execute(UUID id) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         AssentoSacramental assento = acesso.carregar(id, ator, OperacaoSacramental.HOMOLOGAR);
         String antes = auditoria.capturar(assento);
         assento.homologar(requisitos.para(assento.getTipo()), ator.actor(), Instant.now());

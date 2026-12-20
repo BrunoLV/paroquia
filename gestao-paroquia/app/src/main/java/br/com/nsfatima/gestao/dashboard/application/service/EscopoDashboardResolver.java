@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.dashboard.application.service;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
@@ -29,7 +29,7 @@ public class EscopoDashboardResolver {
      * @return organização efetiva do cálculo ({@link Optional#empty()} = visão global)
      * @throws AccessDeniedException se o ator não tiver acesso à organização solicitada
      */
-    public Optional<UUID> resolver(EventoActorContext actorContext, UUID organizacaoIdSolicitado) {
+    public Optional<UUID> resolver(AtorContexto actorContext, UUID organizacaoIdSolicitado) {
         UUID escopoDoAtor = actorContext.organizationId();
         if (escopoDoAtor == null) {
             return Optional.ofNullable(organizacaoIdSolicitado);
