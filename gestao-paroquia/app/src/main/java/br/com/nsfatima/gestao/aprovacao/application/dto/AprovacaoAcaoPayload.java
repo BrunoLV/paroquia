@@ -163,4 +163,32 @@ public record AprovacaoAcaoPayload(
                 eventoId, titulo, descricao, categoria, organizacaoResponsavelId, projetoId, inicio, fim, status,
                 adicionadoExtraJustificativa, canceladoMotivo, motivo, participantes, localId, null, null, null);
     }
+
+    /** Completa campos ausentes desta ocorrência filha com os dados de referência da série pai. */
+    public AprovacaoAcaoPayload herdarDadosDe(AprovacaoAcaoPayload pai) {
+        if (pai == null) {
+            return this;
+        }
+        return new AprovacaoAcaoPayload(
+                idempotencyKey,
+                eventoId,
+                titulo,
+                descricao,
+                categoria != null ? categoria : pai.categoria(),
+                organizacaoResponsavelId != null ? organizacaoResponsavelId : pai.organizacaoResponsavelId(),
+                projetoId != null ? projetoId : pai.projetoId(),
+                inicio,
+                fim,
+                status != null ? status : pai.status(),
+                adicionadoExtraJustificativa,
+                canceladoMotivo,
+                motivo,
+                participantes,
+                localId != null ? localId : pai.localId(),
+                igrejaVinculoId != null ? igrejaVinculoId : pai.igrejaVinculoId(),
+                ativoId,
+                ativoNome,
+                ativoIds,
+                justificativa);
+    }
 }

@@ -14,6 +14,7 @@ import br.com.nsfatima.gestao.calendario.domain.exception.ViolacaoRegraNegocioEx
 import br.com.nsfatima.gestao.aprovacao.domain.model.Aprovacao;
 import br.com.nsfatima.gestao.aprovacao.domain.model.AprovacaoStatus;
 import br.com.nsfatima.gestao.aprovacao.domain.model.TipoFalhaAprovacao;
+import br.com.nsfatima.gestao.aprovacao.domain.policy.DecisaoAprovacaoPolicy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.entity.AprovacaoEntity;
@@ -193,13 +194,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
      * A reprovação exige parecer fundamentado (RN-APR-02).
      */
     private void validarDecisao(DecidirAprovacaoRequest request) {
-        if (request.status() != AprovacaoStatus.APROVADA && request.status() != AprovacaoStatus.REPROVADA) {
-            throw new IllegalArgumentException("A decisão deve ser APROVADA ou REPROVADA");
-        }
-        if (request.status() == AprovacaoStatus.REPROVADA
-                && (request.observacao() == null || request.observacao().isBlank())) {
-            throw new IllegalArgumentException("A reprovação exige parecer fundamentado (observação)");
-        }
+        DecisaoAprovacaoPolicy.validarDecisao(request.status(), request.observacao());
     }
 
     /**
@@ -216,39 +211,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
             AprovacaoAcaoPayload payloadFilha = aprovacaoAcaoPayloadMapper.toPayload(filha.getActionPayloadJson());
             AprovacaoAcaoPayload payloadPai = aprovacaoAcaoPayloadMapper.toPayload(pai.getActionPayloadJson());
             if (payloadFilha != null && payloadPai != null) {
-                UUID grupoId = payloadFilha.organizacaoResponsavelId() != null
-                        ? payloadFilha.organizacaoResponsavelId()
-                        : payloadPai.organizacaoResponsavelId();
-                var categoria = payloadFilha.categoria() != null
-                        ? payloadFilha.categoria()
-                        : payloadPai.categoria();
-                var status = payloadFilha.status() != null
-                        ? payloadFilha.status()
-                        : payloadPai.status();
-                AprovacaoAcaoPayload enriched = new AprovacaoAcaoPayload(
-                        payloadFilha.idempotencyKey(),
-                        payloadFilha.eventoId(),
-                        payloadFilha.titulo(),
-                        payloadFilha.descricao(),
-                        categoria,
-                        grupoId,
-                        payloadFilha.projetoId() != null ? payloadFilha.projetoId() : payloadPai.projetoId(),
-                        payloadFilha.inicio(),
-                        payloadFilha.fim(),
-                        status,
-                        payloadFilha.adicionadoExtraJustificativa(),
-                        payloadFilha.canceladoMotivo(),
-                        payloadFilha.motivo(),
-                        payloadFilha.participantes(),
-                        payloadFilha.localId() != null ? payloadFilha.localId() : payloadPai.localId(),
-                        payloadFilha.igrejaVinculoId() != null
-                                ? payloadFilha.igrejaVinculoId() : payloadPai.igrejaVinculoId(),
-                        payloadFilha.ativoId(),
-                        payloadFilha.ativoNome(),
-                        payloadFilha.ativoIds(),
-                        payloadFilha.justificativa()
-                );
-                filha.setActionPayloadJson(aprovacaoAcaoPayloadMapper.toJson(enriched));
+                filha.setActionPayloadJson(aprovacaoAcaoPayloadMapper.toJson(payloadFilha.herdarDadosDe(payloadPai)));
             }
         } catch (RuntimeException ex) {
             if (estrito) {
@@ -543,26 +506,11 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     }
 
     private boolean isFalhaNegocio(RuntimeException ex) {
-        if (ex instanceof ViolacaoRegraNegocioException) {
-            return true;
-        }
-        String className = ex.getClass().getSimpleName();
-        if (className.contains("Conflito") || className.contains("Negocio") || className.contains("Invalido")) {
-            return true;
-        }
-        String msg = ex.getMessage() != null ? ex.getMessage().toLowerCase() : "";
-        return msg.contains("conflito") || msg.contains("expirad")
-                || msg.contains("inválid") || msg.contains("invalido");
+        return ex instanceof ViolacaoRegraNegocioException || DecisaoAprovacaoPolicy.isFalhaNegocio(ex);
     }
 
     private String extrairDetalheErro(RuntimeException ex) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(ex.getClass().getName()).append(": ").append(ex.getMessage());
-        if (ex.getCause() != null) {
-            sb.append(" | Causa: ").append(ex.getCause().getClass().getName())
-                    .append(": ").append(ex.getCause().getMessage());
-        }
-        return sb.toString();
+        return DecisaoAprovacaoPolicy.extrairDetalheErro(ex);
     }
 
     private void publishDecisionEvent(AprovacaoEntity entity, String errorMessage) {
