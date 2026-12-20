@@ -66,9 +66,10 @@ Resumo do que ele cobre: layout de página (`PageHeader`, `Stack spacing={3}`), 
 * **Estrutura de Importações:**
   * Utilize invariavelmente aliases absolutos: `@/contextos`, `@/shared` e `@/app`.
   * Proibidas importações relativas profundas (`../../../../components`).
-* **DRY, KISS, YAGNI e SRP ([`.agents/rules/qualidade-arquitetura.md`](../.agents/rules/qualidade-arquitetura.md)):**
+* **DRY, KISS, YAGNI, SRP e Clean Code ([`.agents/rules/qualidade-arquitetura.md`](../.agents/rules/qualidade-arquitetura.md)):**
   * **DRY de formulários/modais:** Unifique criação e edição em um único `*FormModal` parametrizado com hook customizado e schema Zod único; proibido duplicar `*CreateModal.tsx`/`*EditModal.tsx`.
   * **SRP em telas densas:** Páginas atuam como orquestradoras finas, delegando abas, tabelas, seções e drawers para `components/` adjacentes.
+  * **Clean Code & modularidade:** Proibido acumular múltiplos domínios/formatos em `*Utils` ou barris monolíticos (> 400 linhas); memoize callbacks de React Contexts (`useCallback` + `useMemo`); zero `eslint-disable` para `react-hooks/exhaustive-deps`.
   * **Efeitos previsíveis:** Em `useEffect`, derive dependências primitivas em vez de arrays ou objetos recriados a cada render.
 
 ## 4.1. Arquitetura DDD e Hexagonal
@@ -86,7 +87,7 @@ Resumo do que ele cobre: layout de página (`PageHeader`, `Stack spacing={3}`), 
 
 ## 5. Governança de Qualidade, Linting e Execução
 
-* **Garantia de Zero Warnings:** O código produzido **NÃO DEVE** gerar nenhum warning ou erro no ESLint (`npm run lint` executa `eslint . --max-warnings=0`, com `no-explicit-any`, `no-unused-vars`, `no-useless-catch` e `jsx-a11y/no-autofocus` como `error`), Prettier ou `tsc --noEmit`.
+* **Garantia de Zero Warnings:** O código produzido **NÃO DEVE** gerar nenhum warning ou erro no ESLint (`npm run lint` executa `eslint . --max-warnings=0`, com `no-empty` sem `allowEmptyCatch`, `no-explicit-any`, `no-unused-vars`, `no-useless-catch` e `jsx-a11y/no-autofocus` como `error`), Prettier ou `tsc --noEmit`.
 * **Segurança e Higiene de Console:** Proibido comitar declarações de `console.log` ou expor tokens e identificadores em rotas e formulários inseguros.
 
 ---
