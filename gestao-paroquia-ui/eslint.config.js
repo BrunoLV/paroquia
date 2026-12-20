@@ -54,11 +54,17 @@ export default tseslint.config(
       'jsx-a11y/no-autofocus': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
-      // Axios só em infrastructure (adapters de contexto e shared/infrastructure).
+      // Axios e apiClient são exclusivos de infrastructure/ (adapters de contexto e shared/infrastructure).
       'no-restricted-imports': [
         'error',
         {
-          paths: [{ name: 'axios', message: 'Axios é exclusivo de infrastructure/ (AGENTS.md §4.1).' }],
+          paths: [
+            { name: 'axios', message: 'Axios é exclusivo de infrastructure/ (AGENTS.md §4.1).' },
+            {
+              name: '@/shared/infrastructure/http/client',
+              message: 'apiClient é exclusivo de infrastructure/ (AGENTS.md §4.1).',
+            },
+          ],
         },
       ],
     },

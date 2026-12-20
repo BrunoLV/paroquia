@@ -3,19 +3,20 @@ import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import { isGlobalCreator } from '@/contextos/iam/presentation/auth/permissions';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
-import apiClient from '@/shared/infrastructure/http/client';
 import { getOrganizacoes } from '@/contextos/organizacao/infrastructure/http/organizacoes';
 import { getAtivos } from '@/contextos/patrimonio/infrastructure/http/ativos';
 import { getAnosParoquiais } from '@/contextos/governanca/infrastructure/http/anosParoquiais';
+import { getLocais } from '@/contextos/local/infrastructure/http/locais';
+import { listarProjetos } from '@/contextos/projeto/infrastructure/http/projetos';
+import { getAprovacoes } from '@/contextos/aprovacao/infrastructure/http/aprovacoes';
+import { listEventos, ListEventosParams } from '@/contextos/calendario/infrastructure/http/eventos';
 import { fetchSolenidadesLiturgicasAtivas } from '@/contextos/calendario/infrastructure/http/solenidades';
-import { AprovacaoResponse, Evento, Local, Organizacao, Projeto } from '@/shared/domain/types/types';
+import { AprovacaoResponse, Evento, Organizacao } from '@/shared/domain/types/types';
 import {
   buildSolemnitiesFromApi,
   getLiturgicalCycleLetter,
 } from '@/shared/utils/liturgicalCalendar';
 import { isSameDay } from '@/shared/utils/calendarHelpers';
-
-type EventosApiResponse = { content: Evento[] } | Evento[];
 
 interface UseCalendarDataParams {
   startOfGrid: Date;
@@ -48,11 +49,11 @@ export const useCalendarData = ({
   const organizacoesQuery = useQuery({ queryKey: ['organizacoes'], queryFn: getOrganizacoes });
   const locaisQuery = useQuery({
     queryKey: ['locais'],
-    queryFn: async () => (await apiClient.get<Local[]>('/locais')).data ?? [],
+    queryFn: async () => (await getLocais()) ?? [],
   });
   const projetosQuery = useQuery({
     queryKey: ['projetos'],
-    queryFn: async () => (await apiClient.get<Projeto[]>('/projetos')).data ?? [],
+    queryFn: listarProjetos,
   });
   const ativosQuery = useQuery({ queryKey: ['ativos'], queryFn: getAtivos });
   const anosParoquiaisQuery = useQuery({ queryKey: ['anos-paroquiais'], queryFn: getAnosParoquiais });
@@ -101,7 +102,7 @@ export const useCalendarData = ({
     queryKey: ['eventos-calendario', startOfGrid.toISOString(), endOfGrid.toISOString(), selectedOrgFilter, selectedCategoryFilter, userOrgIds.join(','), user ? isGlobalCreator(user) : null],
     queryFn: async () => {
       const isLargeRange = (endOfGrid.getTime() - startOfGrid.getTime()) > 60 * 24 * 3600 * 1000;
-      const params: Record<string, unknown> = {
+      const params: ListEventosParams = {
         dataInicio: startOfGrid.toISOString(),
         dataFim: endOfGrid.toISOString(),
         size: isLargeRange ? 1000 : 200,
@@ -114,14 +115,7 @@ export const useCalendarData = ({
       if (selectedCategoryFilter) {
         params.categoria = selectedCategoryFilter;
       }
-      const res = await apiClient.get<EventosApiResponse>('/eventos', {
-        params,
-        // Ensure arrays are serialized as organizacaoIds=id1&organizacaoIds=id2
-        paramsSerializer: { indexes: null },
-      });
-      if (res.data && !Array.isArray(res.data) && Array.isArray(res.data.content)) return res.data.content;
-      if (Array.isArray(res.data)) return res.data;
-      return [];
+      return listEventos(params);
     },
     enabled: !semOrganizacaoParaFiltrar,
   });
@@ -133,11 +127,9 @@ export const useCalendarData = ({
   const aprovacoesPendentesQuery = useQuery({
     queryKey: ['aprovacoes-pendentes-calendario'],
     queryFn: async () => {
-      const res = await apiClient.get<{ content: AprovacaoResponse[] } | AprovacaoResponse[]>('/aprovacoes', {
-        params: { status: 'PENDENTE', size: 100 },
-      });
-      if (res.data && !Array.isArray(res.data) && Array.isArray(res.data.content)) return res.data.content;
-      if (Array.isArray(res.data)) return res.data;
+      const data = await getAprovacoes('PENDENTE', 0, 100) as { content?: AprovacaoResponse[] } | AprovacaoResponse[];
+      if (data && !Array.isArray(data) && Array.isArray(data.content)) return data.content;
+      if (Array.isArray(data)) return data;
       return [];
     },
   });

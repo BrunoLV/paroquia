@@ -3,9 +3,15 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import type { ApiHttpError } from '@/shared/infrastructure/http/apiError';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
-import apiClient from '@/shared/infrastructure/http/client';
 import logger from '@/shared/infrastructure/logging/logger';
-import { getRecorrencia } from '@/contextos/calendario/infrastructure/http/eventos';
+import {
+  atualizarEvento,
+  cancelarEvento,
+  criarEvento,
+  getRecorrencia,
+  salvarRecorrencia,
+  verificarConflitosEvento,
+} from '@/contextos/calendario/infrastructure/http/eventos';
 import { extractErrorMessage } from '@/shared/utils/errorUtils';
 import { Evento, ReservaConflitoDetalhe } from '@/shared/domain/types/types';
 import { EscopoEdicao } from '@/contextos/calendario/presentation/components/DialogEscopoEdicao';
@@ -110,7 +116,7 @@ export const useEventoCrud = (refetchCalendario: () => void) => {
   // (diálogo de conflito 409, escopo de recorrência) difíceis de expressar só em onSuccess/onError.
   const updateEventoMutation = useMutation({
     mutationFn: ({ id, updateData }: { id: string; updateData: Record<string, unknown> }) =>
-      apiClient.patch(`/eventos/${id}`, updateData),
+      atualizarEvento(id, updateData),
   });
 
   const createEventoMutation = useMutation({
@@ -120,20 +126,17 @@ export const useEventoCrud = (refetchCalendario: () => void) => {
           ? crypto.randomUUID()
           : Math.random().toString(36).substring(2) + Date.now().toString(36);
 
-      const res = await apiClient.post<{ id?: string; solicitacaoAprovacaoId?: string; status?: string }>('/eventos', requestData, {
-        headers: { 'Idempotency-Key': idempotencyKey },
-      });
+      const res = await criarEvento(requestData, idempotencyKey);
 
       if (recurrence && res.data?.id) {
-        await apiClient.put(`/eventos/${res.data.id}/recorrencia`, recurrence);
+        await salvarRecorrencia(res.data.id, recurrence);
       }
       return res;
     },
   });
 
   const cancelEventoMutation = useMutation({
-    mutationFn: ({ id, motivo }: { id: string; motivo: string }) =>
-      apiClient.post<{ id?: string; status?: string; solicitacaoAprovacaoId?: string }>(`/eventos/${id}/cancelar`, { motivo }),
+    mutationFn: ({ id, motivo }: { id: string; motivo: string }) => cancelarEvento(id, motivo),
   });
 
   const handleEventSubmit = async (data: Record<string, unknown>) => {
@@ -176,9 +179,9 @@ export const useEventoCrud = (refetchCalendario: () => void) => {
         // Verificação preventiva de conflito para dar feedback humanizado ao usuário antes de salvar
         if (!data.liberarConflitoAgenda) {
           try {
-            const checkRes = await apiClient.post<ReservaConflitoDetalhe[]>('/eventos/verificar-conflitos', requestData);
-            if (checkRes.data && checkRes.data.length > 0) {
-              setConflitoRecursoDetalhes(checkRes.data);
+            const conflitos = await verificarConflitosEvento(requestData);
+            if (conflitos.length > 0) {
+              setConflitoRecursoDetalhes(conflitos);
               setConflitoRecursoMensagem(
                 'Identificamos conflitos com eventos ou reservas já aprovados para este espaço ou horário. Você pode ajustar os horários ou submeter para deliberação do Conselho.'
               );
