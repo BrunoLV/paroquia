@@ -1,5 +1,5 @@
 # Pre-commit configuration for Monorepo Paróquia
-# Governa integridade de formatação e regras de qualidade (Checkstyle, PMD, TypeScript)
+# Governa integridade de formatação e regras de qualidade (Checkstyle, PMD, ESLint, TypeScript)
 default_install_hook_types: [pre-commit]
 default_stages: [pre-commit]
 
@@ -11,6 +11,13 @@ repos:
         entry: bash -c 'cd gestao-paroquia && ./gradlew checkstyleMain checkstyleTest pmdMain pmdTest'
         language: system
         files: ^gestao-paroquia/app/src/.*\.java$
+        pass_filenames: false
+
+      - id: frontend-eslint
+        name: Frontend ESLint (gestao-paroquia-ui)
+        entry: bash -c 'cd gestao-paroquia-ui && npm run lint'
+        language: system
+        files: ^gestao-paroquia-ui/src/.*\.(ts|tsx)$
         pass_filenames: false
 
       - id: frontend-typecheck

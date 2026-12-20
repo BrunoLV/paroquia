@@ -11,7 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings=0",
     "format:check": "prettier --check eslint.config.js vite.config.ts tsconfig.test.json .prettierrc.json src/shared/infrastructure/http/apiError.ts src/app/vitest-env.d.ts src/contextos/projeto/presentation/hooks src/contextos/membro/infrastructure/http/membros.test.ts src/contextos/importacao/infrastructure/http/importacao.test.ts src/contextos/patrimonio/presentation/schemas/ativoSchema.test.ts src/contextos/projeto/presentation/schemas/projetoSchema.test.ts",
     "typecheck:tests": "tsc -p tsconfig.test.json",
     "format": "prettier --write"

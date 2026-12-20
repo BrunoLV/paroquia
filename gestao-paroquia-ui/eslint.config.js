@@ -7,8 +7,8 @@
  *    - `domain/` e `application/` não conhecem React, MUI, TanStack Query, Zod nem Axios;
  *    - Axios só vive em `infrastructure/` (adapters HTTP de cada contexto e `shared/infrastructure`).
  *
- * Regras rebaixadas a `warn` abaixo cobrem dívida legada medida na introdução do lint; cada uma
- * tem o motivo ao lado e deve voltar a `error` quando o backlog zerar (o CI não bloqueia em warn).
+ * Política de zero warnings: `npm run lint` executa `eslint . --max-warnings=0` e falha em
+ * qualquer erro ou aviso no ambiente local, pre-commit e CI.
  */
 import js from '@eslint/js';
 import globals from 'globals';
