@@ -14,10 +14,12 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
-import java.util.Locale;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 /**
  * Deriva o {@link EventoActorContext} do ator autenticado atual a partir do
@@ -77,10 +79,14 @@ public class EventoActorContextResolver {
                     .map(LeitorVinculoExterno.Vinculo::igrejaVinculoId)
                     .orElse(null);
 
-            boolean isAdmin = usuarioDetails.getAuthorities().stream()
-                    .anyMatch(a -> Objects.requireNonNull(a.getAuthority()).equals(ORG_ADMIN)
-                            || a.getAuthority().equals("ROLE_ADMIN")
-                            || a.getAuthority().equals("ROLE_GLOBAL_ADMIN"));
+            Set<String> autorizacoes = usuarioDetails.getAuthorities().stream()
+                    .map(GrantedAuthority::getAuthority)
+                    .filter(Objects::nonNull)
+                    .collect(Collectors.toSet());
+
+            boolean isAdmin = autorizacoes.contains(ORG_ADMIN)
+                    || autorizacoes.contains("ROLE_ADMIN")
+                    || autorizacoes.contains("ROLE_GLOBAL_ADMIN");
 
             if (isAdmin) {
                 return new EventoActorContext(
@@ -92,11 +98,10 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isParoco = usuarioDetails.getAuthorities().stream()
-                    .anyMatch(a -> Objects.requireNonNull(a.getAuthority()).equals("ROLE_GLOBAL_PAROCO")
-                            || a.getAuthority().equals("ROLE_CLERO_PAROCO")
-                            || a.getAuthority().equals("PAROCO")
-                            || a.getAuthority().equals("ROLE_PAROCO"));
+            boolean isParoco = autorizacoes.contains("ROLE_GLOBAL_PAROCO")
+                    || autorizacoes.contains("ROLE_CLERO_PAROCO")
+                    || autorizacoes.contains("PAROCO")
+                    || autorizacoes.contains("ROLE_PAROCO");
 
             if (isParoco) {
                 return new EventoActorContext(
@@ -108,11 +113,10 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isBispo = usuarioDetails.getAuthorities().stream()
-                    .anyMatch(a -> Objects.requireNonNull(a.getAuthority()).equals("ROLE_GLOBAL_BISPO_DIOCESANO")
-                            || a.getAuthority().equals("ROLE_CLERO_BISPO_DIOCESANO")
-                            || a.getAuthority().equals("BISPO_DIOCESANO")
-                            || a.getAuthority().equals("ROLE_BISPO_DIOCESANO"));
+            boolean isBispo = autorizacoes.contains("ROLE_GLOBAL_BISPO_DIOCESANO")
+                    || autorizacoes.contains("ROLE_CLERO_BISPO_DIOCESANO")
+                    || autorizacoes.contains("BISPO_DIOCESANO")
+                    || autorizacoes.contains("ROLE_BISPO_DIOCESANO");
 
             if (isBispo) {
                 return new EventoActorContext(
@@ -124,11 +128,10 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isVigario = usuarioDetails.getAuthorities().stream()
-                    .anyMatch(a -> Objects.requireNonNull(a.getAuthority()).equals("ROLE_GLOBAL_VIGARIO")
-                            || a.getAuthority().equals("ROLE_CLERO_VIGARIO")
-                            || a.getAuthority().equals("VIGARIO")
-                            || a.getAuthority().equals("ROLE_VIGARIO"));
+            boolean isVigario = autorizacoes.contains("ROLE_GLOBAL_VIGARIO")
+                    || autorizacoes.contains("ROLE_CLERO_VIGARIO")
+                    || autorizacoes.contains("VIGARIO")
+                    || autorizacoes.contains("ROLE_VIGARIO");
 
             if (isVigario) {
                 return new EventoActorContext(
@@ -140,11 +143,10 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isDiacono = usuarioDetails.getAuthorities().stream()
-                    .anyMatch(a -> Objects.requireNonNull(a.getAuthority()).equals("ROLE_GLOBAL_DIACONO_PAROQUIAL")
-                            || a.getAuthority().equals("ROLE_CLERO_DIACONO_PAROQUIAL")
-                            || a.getAuthority().equals("DIACONO_PAROQUIAL")
-                            || a.getAuthority().equals("ROLE_DIACONO_PAROQUIAL"));
+            boolean isDiacono = autorizacoes.contains("ROLE_GLOBAL_DIACONO_PAROQUIAL")
+                    || autorizacoes.contains("ROLE_CLERO_DIACONO_PAROQUIAL")
+                    || autorizacoes.contains("DIACONO_PAROQUIAL")
+                    || autorizacoes.contains("ROLE_DIACONO_PAROQUIAL");
 
             if (isDiacono) {
                 return new EventoActorContext(
@@ -156,10 +158,9 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isSecretaria = usuarioDetails.getAuthorities().stream()
-                    .anyMatch(a -> Objects.requireNonNull(a.getAuthority()).equals("ROLE_GLOBAL_SECRETARIA_PAROQUIAL")
-                            || a.getAuthority().equals("SECRETARIA_PAROQUIAL")
-                            || a.getAuthority().equals("ROLE_SECRETARIA_PAROQUIAL"));
+            boolean isSecretaria = autorizacoes.contains("ROLE_GLOBAL_SECRETARIA_PAROQUIAL")
+                    || autorizacoes.contains("SECRETARIA_PAROQUIAL")
+                    || autorizacoes.contains("ROLE_SECRETARIA_PAROQUIAL");
 
             if (isSecretaria) {
                 return new EventoActorContext(
@@ -171,11 +172,10 @@ public class EventoActorContextResolver {
                         primaryIgrejaId);
             }
 
-            boolean isFiel = usuarioDetails.getAuthorities().stream()
-                    .anyMatch(a -> Objects.requireNonNull(a.getAuthority()).equals("ROLE_GLOBAL_FIEL")
-                            || a.getAuthority().equals("FIEL")
-                            || a.getAuthority().equals("ROLE_FIEL")
-                            || a.getAuthority().equals("ROLE_USER"))
+            boolean isFiel = autorizacoes.contains("ROLE_GLOBAL_FIEL")
+                    || autorizacoes.contains("FIEL")
+                    || autorizacoes.contains("ROLE_FIEL")
+                    || autorizacoes.contains("ROLE_USER")
                     || usuarioDetails.getVinculos().isEmpty();
 
             boolean hasValidOrganizationalVinculo = usuarioDetails.getVinculos().stream()

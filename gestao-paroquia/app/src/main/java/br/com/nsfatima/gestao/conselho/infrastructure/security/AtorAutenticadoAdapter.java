@@ -61,7 +61,11 @@ public class AtorAutenticadoAdapter implements AtorAutenticadoPort {
     private static Set<PapelGlobal> papeisGlobais(Authentication autenticacao) {
         Set<PapelGlobal> papeis = EnumSet.noneOf(PapelGlobal.class);
         for (GrantedAuthority autoridade : autenticacao.getAuthorities()) {
-            PapelGlobal papel = PapelGlobal.fromStoredValue(semPrefixo(autoridade.getAuthority()));
+            String valor = autoridade.getAuthority();
+            if (valor == null) {
+                continue;
+            }
+            PapelGlobal papel = PapelGlobal.fromStoredValue(semPrefixo(valor));
             if (papel != null) {
                 papeis.add(papel);
             }

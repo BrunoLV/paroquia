@@ -7,7 +7,8 @@ import br.com.nsfatima.gestao.calendario.application.usecase.configuracao.Atuali
 import br.com.nsfatima.gestao.calendario.application.usecase.configuracao.ObterConfiguracaoParoquiaUseCase;
 import br.com.nsfatima.gestao.calendario.application.usecase.configuracao.ObterLogoParoquiaUseCase;
 import br.com.nsfatima.gestao.calendario.domain.model.VarianteFundoLogo;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,7 +42,7 @@ class ParoquiaConfiguracaoControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    private final ObjectMapper objectMapper = new ObjectMapper().findAndRegisterModules();
+    private final ObjectMapper objectMapper = JsonMapper.builder().findAndAddModules().build();
 
     @MockitoBean
     private ObterConfiguracaoParoquiaUseCase obterConfiguracaoParoquiaUseCase;
