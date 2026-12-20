@@ -1,40 +1,49 @@
-import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
 import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {useMutation, useQuery} from '@tanstack/react-query';
-import { Alert, Box, Card, Checkbox, CircularProgress, Container, Dialog, DialogActions, DialogContent, DialogTitle, Divider, Drawer, FormControl, FormControlLabel, Grid, LinearProgress, MenuItem, Paper, Skeleton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from '@mui/material';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import {
+  Box,
+  Card,
+  Container,
+  Paper,
+  Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from '@mui/material';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
-import BlockIcon from '@mui/icons-material/Block';
-import BusinessIcon from '@mui/icons-material/Business';
-import CalendarIcon from '@mui/icons-material/CalendarToday';
-import CancelIcon from '@mui/icons-material/Cancel';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import CloseIcon from '@mui/icons-material/Close';
 import EditIcon from '@mui/icons-material/Edit';
-import InfoIcon from '@mui/icons-material/Info';
-import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import PostAddIcon from '@mui/icons-material/PostAdd';
-import SaveIcon from '@mui/icons-material/Save';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import WarningIcon from '@mui/icons-material/Warning';
-import {useAuth} from '@/contextos/iam/presentation/auth/AuthContext';
+import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import PageHeader from '@/shared/presentation/components/PageHeader';
 import ActionButton from '@/shared/presentation/components/ActionButton';
-import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import TableActionMenu from '@/shared/presentation/components/TableActionMenu';
 import StatusIcon from '@/shared/presentation/components/StatusIcon';
 import { getProjetoStatusMeta } from '@/shared/utils/statusMeta/projetoStatus';
 import {
-    canManageProjetos as userCanManageProjetos,
-    canTransitionProjeto as userCanTransitionProjeto,
-    isGlobalCreator as userIsGlobalCreator
+  canManageProjetos as userCanManageProjetos,
+  canTransitionProjeto as userCanTransitionProjeto,
+  isGlobalCreator as userIsGlobalCreator,
 } from '@/contextos/iam/presentation/auth/permissions';
 import { getOrganizacoes } from '@/contextos/organizacao/infrastructure/http/organizacoes';
-import {Projeto} from '@/shared/domain/types/types';
-import {useNotification} from '@/shared/presentation/context/NotificationContext';
+import { Projeto } from '@/shared/domain/types/types';
+import { useNotification } from '@/shared/presentation/context/NotificationContext';
 import { extractErrorMessage } from '@/shared/utils/errorUtils';
-import {cancelarProjeto, concluirProjeto, iniciarProjeto, salvarProjeto} from '@/contextos/projeto/infrastructure/http/projetos';
-import {useProjetoResumo, useProjetos} from '@/contextos/projeto/presentation/hooks/useProjetosQueries';
+import {
+  cancelarProjeto,
+  concluirProjeto,
+  iniciarProjeto,
+  salvarProjeto,
+} from '@/contextos/projeto/infrastructure/http/projetos';
+import { useProjetoResumo, useProjetos } from '@/contextos/projeto/presentation/hooks/useProjetosQueries';
+import { ProjetoFormModal } from '@/contextos/projeto/presentation/components/projetos/ProjetoFormModal';
+import { ProjetoDetalheDrawer } from '@/contextos/projeto/presentation/components/projetos/ProjetoDetalheDrawer';
+import { ProjetoTransicaoDialog } from '@/contextos/projeto/presentation/components/projetos/ProjetoTransicaoDialog';
 
 const Projetos = () => {
   const { user } = useAuth();
@@ -361,344 +370,48 @@ const Projetos = () => {
           </TableContainer>
       )}
 
-      {/* CREATE & EDIT DIALOG */}
-      <Dialog open={dialogOpen} onClose={() => setDialogOpen(false)} maxWidth="sm" fullWidth sx={{ '& .MuiDialog-paper': {  } }}>
-        <form onSubmit={(e) => { e.preventDefault(); handleSave(); }} noValidate>
-          <DialogTitle>
-            {isEditMode ? 'Editar Projeto' : 'Cadastrar Projeto'}
-          </DialogTitle>
-          <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-            <Stack spacing={2.5} sx={{ mt: 1 }}>
-              <TextField
-                label="Nome do Projeto"
-                required
-                fullWidth
-                value={formNome}
-                onChange={(e) => setFormNome(e.target.value)}
-                slotProps={{ htmlInput: { maxLength: 160 } }}
-                size="small"
-              />
+      <ProjetoFormModal
+        open={dialogOpen}
+        isEditMode={isEditMode}
+        formNome={formNome}
+        formDescricao={formDescricao}
+        formOrgId={formOrgId}
+        formInicio={formInicio}
+        formFim={formFim}
+        formStatus={formStatus}
+        organizacoes={getSelectableOrgs()}
+        onClose={() => setDialogOpen(false)}
+        onSave={handleSave}
+        onNomeChange={setFormNome}
+        onDescricaoChange={setFormDescricao}
+        onOrgIdChange={setFormOrgId}
+        onInicioChange={setFormInicio}
+        onFimChange={setFormFim}
+        onStatusChange={setFormStatus}
+      />
 
-              <TextField
-                label="Descrição"
-                fullWidth
-                multiline
-                rows={3}
-                value={formDescricao}
-                onChange={(e) => setFormDescricao(e.target.value)}
-                slotProps={{ htmlInput: { maxLength: 2000 } }}
-                size="small"
-              />
-
-              <FormControl fullWidth required size="small">
-
-                <SearchableSelect
-                  labelId="org-responsavel-label"
-                  id="org-responsavel-select"
-                  value={formOrgId}
-                  label="Organização Responsável"
-                  onChange={(e) => setFormOrgId(e.target.value)}
-                >
-                  {getSelectableOrgs().map((org) => (
-                    <MenuItem key={org.id} value={org.id}>
-                      {org.nome}
-                    </MenuItem>
-                  ))}
-                </SearchableSelect>
-              </FormControl>
-
-              <Grid container spacing={2}>
-                <Grid size={{ xs: 6 }}>
-                  <TextField
-                    label="Data de Início"
-                    type="date"
-                    required
-                    fullWidth
-                    value={formInicio}
-                    onChange={(e) => setFormInicio(e.target.value)}
-                    slotProps={{ inputLabel: { shrink: true } }}
-                    size="small"
-                  />
-                </Grid>
-                <Grid size={{ xs: 6 }}>
-                  <TextField
-                    label="Data de Término"
-                    type="date"
-                    required
-                    fullWidth
-                    value={formFim}
-                    onChange={(e) => setFormFim(e.target.value)}
-                    slotProps={{ inputLabel: { shrink: true } }}
-                    size="small"
-                  />
-                </Grid>
-              </Grid>
-
-              {isEditMode && (
-                <FormControl fullWidth size="small">
-
-                  <SearchableSelect
-                    labelId="status-label"
-                    value={formStatus}
-                    label="Status"
-                    onChange={(e) => setFormStatus(e.target.value as Projeto['status'])}
-                  >
-                    <MenuItem value="ABERTO">Aberto</MenuItem>
-                    <MenuItem value="EM_ANDAMENTO">Em Andamento</MenuItem>
-                    <MenuItem value="CANCELADO">Cancelado</MenuItem>
-                    <MenuItem value="CONCLUIDO">Concluído</MenuItem>
-                  </SearchableSelect>
-                </FormControl>
-              )}
-            </Stack>
-          </DialogContent>
-          <DialogActions>
-            <ActionButton title="Cancelar" icon={<CloseIcon />} onClick={() => setDialogOpen(false)} color="secondary" />
-            <ActionButton title="Salvar" icon={<SaveIcon />} type="submit" color="primary" />
-          </DialogActions>
-        </form>
-      </Dialog>
-
-      {/* DETAIL SIDEBAR DRAWER */}
-      <Drawer
-        anchor="right"
-        open={selectedProject !== null}
+      <ProjetoDetalheDrawer
+        project={selectedProject}
+        resumo={resumo}
+        isLoadingResumo={isLoadingResumo}
+        orgName={selectedProject ? getOrgName(selectedProject.organizacaoResponsavelId) : ''}
+        canManage={canManageProjetos()}
+        canTransition={selectedProject ? canTransitionProjeto(selectedProject) : false}
+        formatDate={formatDate}
         onClose={() => setSelectedProject(null)}
-        sx={{
-          '& .MuiDrawer-paper': { width: { xs: '100%', sm: 480, md: 540 }, p: 3, boxSizing: 'border-box' }
-        }}
-      >
-        {selectedProject && (
-          <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 3 }}>
-            <Box>
-              <Typography variant="h5" sx={{ fontWeight: 700, color: 'primary.main', mb: 0.5 }}>
-                Detalhes do Projeto
-              </Typography>
-              <Typography variant="body2" color="textSecondary">
-                Visão consolidada de dados e indicadores.
-              </Typography>
-            </Box>
+        onEdit={handleOpenEdit}
+        onTransition={handleOpenTransition}
+      />
 
-            <Divider />
-
-            {/* Basic Info */}
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <Box>
-                <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700, display: 'block', mb: 0.5 }}>
-                  NOME
-                </Typography>
-                <Typography variant="body1" sx={{ fontWeight: 600 }}>{selectedProject.nome}</Typography>
-              </Box>
-
-              {selectedProject.descricao && (
-                <Box>
-                  <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700, display: 'block', mb: 0.5 }}>
-                    DESCRIÇÃO
-                  </Typography>
-                  <Typography variant="body2">{selectedProject.descricao}</Typography>
-                </Box>
-              )}
-
-              <Box sx={{ display: 'flex', gap: 3 }}>
-                <Box>
-                  <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700, display: 'block', mb: 0.5 }}>
-                    INÍCIO
-                  </Typography>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                    <CalendarIcon fontSize="small" color="action" sx={{ fontSize: '1rem' }} />
-                    <Typography variant="body2">{formatDate(selectedProject.inicio)}</Typography>
-                  </Box>
-                </Box>
-                <Box>
-                  <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700, display: 'block', mb: 0.5 }}>
-                    TÉRMINO
-                  </Typography>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                    <CalendarIcon fontSize="small" color="action" sx={{ fontSize: '1rem' }} />
-                    <Typography variant="body2">{formatDate(selectedProject.fim)}</Typography>
-                  </Box>
-                </Box>
-              </Box>
-
-              <Box sx={{ display: 'flex', gap: 3 }}>
-                <Box>
-                  <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700, display: 'block', mb: 0.5 }}>
-                    RESPONSÁVEL
-                  </Typography>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                    <BusinessIcon fontSize="small" color="action" sx={{ fontSize: '1rem' }} />
-                    <Typography variant="body2">{getOrgName(selectedProject.organizacaoResponsavelId)}</Typography>
-                  </Box>
-                </Box>
-                <Box>
-                  <Typography variant="caption" color="textSecondary" sx={{ fontWeight: 700, display: 'block', mb: 0.5 }}>
-                    STATUS
-                  </Typography>
-                  <StatusIcon {...getProjetoStatusMeta(selectedProject.status)} variant="outlined" />
-                </Box>
-              </Box>
-            </Box>
-
-            <Divider />
-
-            {/* Metrics and indicators summary */}
-            <Box sx={{ flexGrow: 1 }}>
-              <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary', mb: 2 }}>
-                Painel de Indicadores
-              </Typography>
-
-              {isLoadingResumo ? (
-                <Box sx={{ display: 'flex', justifyContent: 'center', my: 5 }}>
-                  <CircularProgress size={30} />
-                </Box>
-              ) : resumo ? (
-                <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-
-                  {/* Saúde Temporal */}
-                  <Box>
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                        Saúde Temporal (Tempo Decorrido)
-                      </Typography>
-                      <Typography variant="body2" color="primary" sx={{ fontWeight: 700 }}>
-                        {resumo.saudeTemporal.percentualTempoDecorrido.toFixed(1)}%
-                      </Typography>
-                    </Box>
-                    <LinearProgress
-                      variant="determinate"
-                      value={Math.min(resumo.saudeTemporal.percentualTempoDecorrido, 100)}
-                      color={resumo.saudeTemporal.emRisco ? 'error' : 'primary'}
-                      sx={{ height: 8 }}
-                    />
-                    {resumo.saudeTemporal.emRisco && (
-                      <Alert severity="warning" icon={<WarningIcon />} sx={{ mt: 1.5, py: 0.5 }}>
-                        Projeto em risco: prazo apertado com pendências.
-                      </Alert>
-                    )}
-                  </Box>
-
-                  {/* Status Execução */}
-                  <Box>
-                    <Typography variant="body2" sx={{ fontWeight: 600, mb: 1.5 }}>
-                      Status de Execução de Eventos
-                    </Typography>
-                    <Grid container spacing={2}>
-                      <Grid size={{ xs: 4 }}>
-                        <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center' }}>
-                          <Typography variant="caption" color="textSecondary" sx={{ display: 'block' }}>TOTAL</Typography>
-                          <Typography variant="h5" sx={{ fontWeight: 700 }}>{resumo.statusExecucao.totalEventos}</Typography>
-                        </Paper>
-                      </Grid>
-                      <Grid size={{ xs: 4 }}>
-                        <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', borderColor: 'success.light' }}>
-                          <Typography variant="caption" color="success.main" sx={{ display: 'block' }}>REALIZADOS</Typography>
-                          <Typography variant="h5" sx={{ fontWeight: 700, color: 'success.main' }}>{resumo.statusExecucao.eventosRealizados}</Typography>
-                        </Paper>
-                      </Grid>
-                      <Grid size={{ xs: 4 }}>
-                        <Paper variant="outlined" sx={{ p: 1.5, textAlign: 'center', borderColor: 'warning.light' }}>
-                          <Typography variant="caption" color="warning.main" sx={{ display: 'block' }}>PENDENTES</Typography>
-                          <Typography variant="h5" sx={{ fontWeight: 700, color: 'warning.main' }}>{resumo.statusExecucao.eventosPendentes}</Typography>
-                        </Paper>
-                      </Grid>
-                    </Grid>
-                  </Box>
-
-                  {/* Mapa Colaboração */}
-                  <Box>
-                    <Typography variant="body2" sx={{ fontWeight: 600, mb: 1 }}>
-                      Mapa de Colaboração (Pastorais/Grupos)
-                    </Typography>
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                      {resumo.mapaColaboracao.envolvidos.length === 0 ? (
-                        <Typography variant="caption" color="textSecondary">
-                          Nenhuma pastoral envolvida diretamente.
-                        </Typography>
-                      ) : (
-                        resumo.mapaColaboracao.envolvidos.map((env) => (
-                          <StatusIcon key={env} color="default" icon={<InfoIcon />} label={env} tooltip="Pastoral/grupo envolvido no projeto" />
-                        ))
-                      )}
-                    </Box>
-                  </Box>
-                </Box>
-              ) : (
-                <Alert severity="error">Não foi possível carregar os indicadores do projeto.</Alert>
-              )}
-            </Box>
-
-            <Divider />
-
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1.5, pt: 1 }}>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, alignItems: 'center' }}>
-                {canManageProjetos() && selectedProject.status !== 'CANCELADO' && selectedProject.status !== 'CONCLUIDO' && (
-                  <ActionButton title="Editar" icon={<EditIcon />} color="primary" onClick={() => handleOpenEdit(selectedProject)} />
-                )}
-                {selectedProject.status === 'ABERTO' && canTransitionProjeto(selectedProject) && (
-                  <ActionButton title="Iniciar Projeto" icon={<PlayArrowIcon />} color="success" onClick={() => handleOpenTransition('INICIAR')} />
-                )}
-                {selectedProject.status === 'EM_ANDAMENTO' && canTransitionProjeto(selectedProject) && (
-                  <ActionButton title="Concluir Projeto" icon={<CheckCircleIcon />} color="primary" onClick={() => handleOpenTransition('CONCLUIR')} />
-                )}
-                {(selectedProject.status === 'ABERTO' || selectedProject.status === 'EM_ANDAMENTO') && canTransitionProjeto(selectedProject) && (
-                  <ActionButton title="Cancelar Projeto" icon={<CancelIcon />} color="error" onClick={() => handleOpenTransition('CANCELAR')} />
-                )}
-              </Box>
-              <ActionButton title="Fechar" icon={<CloseIcon />} color="secondary" onClick={() => setSelectedProject(null)} />
-            </Box>
-          </Box>
-        )}
-      </Drawer>
-      {/* STATUS TRANSITION DIALOG */}
-      <Dialog
+      <ProjetoTransicaoDialog
         open={transitionDialogOpen}
-        onClose={() => !isTransitioning && setTransitionDialogOpen(false)}
-        maxWidth="xs"
-        fullWidth
-        sx={{ '& .MuiDialog-paper': {  } }}
-      >
-        <DialogTitle>
-          {transitionType === 'INICIAR' && 'Iniciar Projeto'}
-          {transitionType === 'CONCLUIR' && 'Concluir Projeto'}
-          {transitionType === 'CANCELAR' && 'Cancelar Projeto'}
-        </DialogTitle>
-        <DialogContent>
-          <Typography variant="body2" sx={{ mb: transitionType === 'CANCELAR' ? 2 : 0 }}>
-            {transitionType === 'INICIAR' && 'Tem certeza de que deseja iniciar este projeto? O status passará para Em Andamento.'}
-            {transitionType === 'CONCLUIR' && 'Tem certeza de que deseja concluir este projeto? O status passará para Concluído e não será mais possível vincular eventos a ele.'}
-            {transitionType === 'CANCELAR' && 'Tem certeza de que deseja cancelar este projeto?'}
-          </Typography>
-          {transitionType === 'CANCELAR' && (
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={cancelarEventos}
-                  onChange={(e) => setCancelarEventos(e.target.checked)}
-                  color="primary"
-                />
-              }
-              label="Deseja cancelar também todos os eventos vinculados a este projeto?"
-              sx={{ '& .MuiFormControlLabel-label': { fontSize: '0.875rem' } }}
-            />
-          )}
-        </DialogContent>
-        <DialogActions>
-          <ActionButton
-            title="Cancelar"
-            icon={<CloseIcon />}
-            onClick={() => setTransitionDialogOpen(false)}
-            color="secondary"
-            disabled={isTransitioning}
-          />
-          <ActionButton
-            title={transitionType === 'CANCELAR' ? 'Confirmar Cancelamento' : transitionType === 'INICIAR' ? 'Iniciar Projeto' : 'Concluir Projeto'}
-            icon={isTransitioning ? <CircularProgress size={20} color="inherit" /> : (transitionType === 'CANCELAR' ? <BlockIcon /> : transitionType === 'INICIAR' ? <PlayArrowIcon /> : <CheckCircleIcon />)}
-            onClick={handleTransitionSubmit}
-            color={transitionType === 'CANCELAR' ? 'error' : 'primary'}
-            disabled={isTransitioning}
-          />
-        </DialogActions>
-      </Dialog>
+        transitionType={transitionType}
+        cancelarEventos={cancelarEventos}
+        isTransitioning={isTransitioning}
+        onClose={() => setTransitionDialogOpen(false)}
+        onCancelarEventosChange={setCancelarEventos}
+        onConfirm={handleTransitionSubmit}
+      />
     </Container>
   );
 };

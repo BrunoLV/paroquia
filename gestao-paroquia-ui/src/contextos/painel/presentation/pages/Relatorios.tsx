@@ -1,29 +1,26 @@
-import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
-import React, {useMemo, useState} from 'react';
-import { Alert, alpha, Box, Card, CardContent, Grid, LinearProgress, Paper, Skeleton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, Tabs, Tab } from '@mui/material';
+import React, { useMemo, useState } from 'react';
+import { Alert, alpha, Box, Card, CardContent, Grid, Skeleton, Tabs, Tab, Typography } from '@mui/material';
 import MetricasEstrategicasTab from '@/contextos/painel/presentation/components/relatorios/MetricasEstrategicasTab';
 import AssessmentIcon from '@mui/icons-material/Assessment';
 import ProjectIcon from '@mui/icons-material/Assignment';
 import AutoGraphIcon from '@mui/icons-material/AutoGraph';
 import EventIcon from '@mui/icons-material/Event';
 import FilterIcon from '@mui/icons-material/FilterList';
-import ListIcon from '@mui/icons-material/FormatListBulleted';
 import PendingIcon from '@mui/icons-material/PendingActions';
-import WarningIcon from '@mui/icons-material/Warning';
-import {useQuery} from '@tanstack/react-query';
-import {getDashboardMetrics} from '@/contextos/painel/infrastructure/http/dashboard';
-import {getOrganizacoes} from '@/contextos/organizacao/infrastructure/http/organizacoes';
+import { useQuery } from '@tanstack/react-query';
+import { getDashboardMetrics } from '@/contextos/painel/infrastructure/http/dashboard';
+import { getOrganizacoes } from '@/contextos/organizacao/infrastructure/http/organizacoes';
 import apiClient from '@/shared/infrastructure/http/client';
-import {DashboardMetrics, Organizacao, WeeklyEvent} from '@/shared/domain/types/types';
+import { DashboardMetrics, Organizacao, WeeklyEvent } from '@/shared/domain/types/types';
 import ReportFilters from '@/contextos/painel/presentation/components/relatorios/ReportFilters';
 import ReportExportButtons from '@/contextos/painel/presentation/components/relatorios/ReportExportButtons';
+import { RelatoriosProjetosSection } from '@/contextos/painel/presentation/components/relatorios/RelatoriosProjetosSection';
+import { RelatoriosEventosTabela } from '@/contextos/painel/presentation/components/relatorios/RelatoriosEventosTabela';
 import EventDistributionPieChart from '@/contextos/painel/presentation/components/painel/EventDistributionPieChart';
 import EventVolumeBarChart from '@/contextos/painel/presentation/components/relatorios/EventVolumeBarChart';
 import { usePainelMetricasEstrategicas } from '@/contextos/painel/presentation/hooks/useMetricasEstrategicas';
-import {useNotification} from '@/shared/presentation/context/NotificationContext';
+import { useNotification } from '@/shared/presentation/context/NotificationContext';
 import PageHeader from '@/shared/presentation/components/PageHeader';
-import StatusIcon from '@/shared/presentation/components/StatusIcon';
-import { getProjetoStatusMeta, type ProjetoStatus } from '@/shared/utils/statusMeta/projetoStatus';
 
 const Relatorios: React.FC = () => {
   const { showError, showSuccess } = useNotification();
@@ -412,199 +409,19 @@ const Relatorios: React.FC = () => {
         </Grid>
       </Grid>
 
-      {/* Projetos Status & Progress Section */}
-      <Grid container spacing={3} sx={{ mt: 1 }}>
-        <Grid size={{ xs: 12 }}>
-          <Card elevation={0} sx={{ p: 3, border: '1px solid', borderColor: 'divider' }}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <ProjectIcon sx={{ color: 'primary.main', fontSize: 20 }} />
-                <Typography variant="h6" sx={{ fontWeight: 700, color: 'text.primary' }}>
-                  Acompanhamento de Projetos Ativos & Status
-                </Typography>
-              </Box>
+      <RelatoriosProjetosSection
+        projetos={filteredMetrics.projetosAtivosDetalhes ?? []}
+        statusBreakdown={projectStatusBreakdown}
+      />
 
-              {projectStatusBreakdown.length > 0 && (
-                <Stack direction="row" spacing={1}>
-                  {projectStatusBreakdown.map((b, i) => (
-                    <StatusIcon
-                      key={i}
-                      label={`${b.status}: ${b.count}`}
-                      color="primary"
-                      icon={<ListIcon />}
-                      tooltip={`${b.count} projeto(s) com status ${b.status}`}
-                      sx={{ fontWeight: 600 }}
-                    />
-                  ))}
-                </Stack>
-              )}
-            </Box>
-
-            {filteredMetrics.projetosAtivosDetalhes && filteredMetrics.projetosAtivosDetalhes.length > 0 ? (
-              <Grid container spacing={2} sx={{ mt: 0.5 }}>
-                {filteredMetrics.projetosAtivosDetalhes.map((proj, idx) => (
-                  <Grid key={idx} size={{ xs: 12, md: 6 }}>
-                    <Box
-                      sx={{
-                        p: 2.25,
-                        border: '1px solid',
-                        borderColor: proj.emRisco ? 'error.light' : 'divider',
-                        bgcolor: proj.emRisco ? (theme) => alpha(theme.palette.error.main, 0.08) : 'background.paper',
-                        borderRadius: 1.5,
-                        height: '100%',
-                        boxSizing: 'border-box',
-                        position: 'relative',
-                        overflow: 'hidden',
-                        '&::before': proj.emRisco ? {
-                          content: '""',
-                          position: 'absolute',
-                          left: 0,
-                          top: 0,
-                          bottom: 0,
-                          width: '4px',
-                          backgroundColor: 'error.main',
-                        } : undefined,
-                      }}
-                    >
-                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                        <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'primary.main' }}>
-                          {proj.nome}
-                        </Typography>
-                        <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                          {proj.emRisco && (
-                            <StatusIcon
-                              icon={<WarningIcon />}
-                              label="Em Risco"
-                              color="error"
-                              tooltip="Projeto com prazo ou entrega em risco"
-                            />
-                          )}
-                          <StatusIcon {...getProjetoStatusMeta(proj.status as ProjetoStatus)} size="small" sx={{ height: 22, fontSize: '0.7rem' }} />
-                        </Stack>
-                      </Box>
-
-                      <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.8 }}>
-                        <Typography variant="caption" color="text.secondary">
-                          Eventos: {proj.eventosRealizados} / {proj.totalEventos} realizados
-                        </Typography>
-                        <Typography variant="caption" sx={{ fontWeight: 600 }}>
-                          {Math.round(proj.percentualTempoDecorrido)}% tempo decorrido
-                        </Typography>
-                      </Box>
-
-                      <LinearProgress
-                        variant="determinate"
-                        value={Math.min(100, Math.max(0, proj.percentualTempoDecorrido))}
-                        sx={{
-                          height: 8,
-                          bgcolor: 'grey.300',
-                          '& .MuiLinearProgress-bar': {
-                            bgcolor: proj.emRisco ? 'error.main' : 'primary.main',
-                          },
-                        }}
-                      />
-
-                      {proj.envolvidos && proj.envolvidos.length > 0 && (
-                        <Box sx={{ mt: 1.5, display: 'flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap' }}>
-                          <Typography variant="caption" color="text.secondary" sx={{ mr: 0.5 }}>
-                            Envolvidos:
-                          </Typography>
-                          {proj.envolvidos.map((env, eIdx) => (
-                            <StatusIcon key={eIdx} color="default" icon={<ListIcon />} label={env} tooltip="Envolvido no projeto" />
-                          ))}
-                        </Box>
-                      )}
-                    </Box>
-                  </Grid>
-                ))}
-              </Grid>
-            ) : (
-              <Box sx={{ py: 4, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
-                <ProjectIcon sx={{ fontSize: 36, color: 'action.disabled' }} />
-                <Typography variant="body2" color="text.secondary">
-                  Nenhum projeto ativo no momento.
-                </Typography>
-              </Box>
-            )}
-          </Card>
-        </Grid>
-      </Grid>
-
-      {/* Events Table / Timeline Section */}
-      <Card
-        elevation={0}
-        sx={{
-          mt: 4,
-          p: 3,
-
-          border: '1px solid',
-          borderColor: 'divider',
-        }}
-      >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-          <AssessmentIcon sx={{ color: 'primary.main' }} />
-          <Typography variant="h6" sx={{ fontWeight: 700, color: 'primary.main' }}>
-            Atividades Recentes & Eventos {isFiltered ? 'no Período' : 'da Semana'}
-          </Typography>
-        </Box>
-
-        {filteredMetrics.eventosSemana && filteredMetrics.eventosSemana.length > 0 ? (
-          <TableContainer component={Paper} elevation={0} sx={{ border: '1px solid', borderColor: 'divider' }}>
-            <Table size="small">
-              <TableHead sx={{ backgroundColor: 'action.hover' }}>
-                <TableRow>
-                  <TableCell sx={{ fontWeight: 700 }}>Título do Evento</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Organização</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Local</TableCell>
-                  <TableCell sx={{ fontWeight: 700 }}>Data / Horário</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {filteredMetrics.eventosSemana
-                  .slice(reportsPage * reportsRowsPerPage, reportsPage * reportsRowsPerPage + reportsRowsPerPage)
-                  .map((ev, idx) => (
-                    <TableRow key={idx} hover>
-                      <TableCell sx={{ fontWeight: 600 }}>{ev.titulo}</TableCell>
-                      <TableCell>{ev.organizacaoNome || '-'}</TableCell>
-                      <TableCell>{ev.localNome || '-'}</TableCell>
-                      <TableCell>
-                        {new Date(ev.inicio).toLocaleString('pt-BR', {
-                          day: '2-digit',
-                          month: '2-digit',
-                          year: 'numeric',
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-              </TableBody>
-              <SearchableTablePagination colSpan={4}
-                rowsPerPageOptions={[5, 10, 25]}
-                count={filteredMetrics.eventosSemana.length}
-                rowsPerPage={reportsRowsPerPage}
-                page={reportsPage}
-                onPageChange={(_, newPage) => setReportsPage(newPage)}
-                onRowsPerPageChange={(e) => {
-                  setReportsRowsPerPage(parseInt(e.target.value, 10));
-                  setReportsPage(0);
-                }}
-                labelRowsPerPage="Linhas por página:"
-                labelDisplayedRows={({ from, to, count }) =>
-                  `${from}–${to} de ${count !== -1 ? count : `mais de ${to}`}`
-                }
-              />
-            </Table>
-          </TableContainer>
-        ) : (
-          <Box sx={{ py: 4, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
-            <EventIcon sx={{ fontSize: 36, color: 'action.disabled' }} />
-            <Typography variant="body2" color="text.secondary">
-              Nenhum evento encontrado no período selecionado.
-            </Typography>
-          </Box>
-        )}
-      </Card>
+      <RelatoriosEventosTabela
+        eventos={filteredMetrics.eventosSemana ?? []}
+        isFiltered={isFiltered}
+        page={reportsPage}
+        rowsPerPage={reportsRowsPerPage}
+        onPageChange={setReportsPage}
+        onRowsPerPageChange={setReportsRowsPerPage}
+      />
       </>
       )}
     </Box>
