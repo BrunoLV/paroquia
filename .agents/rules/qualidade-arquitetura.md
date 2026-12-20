@@ -12,7 +12,7 @@ Esta regra é **ALWAYS-ON (PERMANENTE)** e é a fonte única de verdade para DRY
   * `support.domain.security.AtorContexto`
   * `support.application.port.out.ResolvedorAtorPort`
 * **Proibido** duplicar parsing de `GrantedAuthority`/`ROLE_` ou importar `calendario.infrastructure.security.*` fora de `calendario`.
-* **Auditoria desacoplada:** Controllers e casos de uso que precisam registrar auditoria consomem a porta de domínio `AuditoriaPort`; é proibido injetar `AuditoriaPersistenceService` em `@RestController`.
+* **Auditoria desacoplada:** Controllers e casos de uso que precisam registrar auditoria consomem a porta `support.application.port.out.AuditoriaPort`; é proibido injetar `AuditoriaPersistenceService` fora de `observabilidade`.
 
 ### Frontend (`gestao-paroquia-ui/`)
 * **Formulários e modais unificados:** Criação e edição da mesma entidade compartilham um único componente parametrizado (`*FormModal`), hook customizado (ex.: `use<Entidade>Form`) e schema Zod unificado (`<entidade>FormSchema`). **Proibido** manter pares duplicados `*CreateModal.tsx` / `*EditModal.tsx`.
@@ -74,3 +74,19 @@ Esta regra é **ALWAYS-ON (PERMANENTE)** e é a fonte única de verdade para DRY
 * **Modularidade e nomenclatura:**
   * Nomes revelam intenção na Linguagem Ubíqua; proibido acumular múltiplos domínios ou formatos em arquivos `*Utils` ou barris gigantes (**≤ 400 linhas**; fatiar por formato/domínio com barrel de re-export fino quando necessário).
   * Memoize funções expostas por React Contexts (`useCallback` + `useMemo`) para evitar loops de `useEffect` em consumidores e testes.
+
+---
+
+## 6. Clean Architecture & Hexagonal Architecture
+
+* **Regra da Dependência (sentido único para dentro):** `api` / `infrastructure` -> `application` -> `domain`. O núcleo `domain` permanece Java/TypeScript puro, sem frameworks, DTOs HTTP ou entidades JPA.
+* **Shared Kernel (`support/`) puro:** `br.com.nsfatima.gestao.support..` **nunca** pode depender de nenhum bounded context (contrato comum via interfaces puras como `PrincipalAutenticado`, `AuditoriaPort` e `RegistroConsentimentoPort`). Enforçado sem congelamento por `ModularMonolithArchitectureTest.support_nao_deve_depender_de_bounded_contexts`.
+* **Colaboração inter-contextos exclusivamente por Portas e Adapters:**
+  * Proibido injetar `*JpaRepository` ou `*Entity` de outro bounded context em `application/` ou `infrastructure/`.
+  * Exponha portas puras no dono (`domain/port/`) ou no Shared Kernel (`support/application/port/out/`) e implemente em `infrastructure/acl/` ou `infrastructure/persistence/adapter/` do contexto proprietário.
+  * **Zero ciclos bidirecionais:** não reintroduza dependências mútuas entre bounded contexts (`contextos_nao_devem_depender_mutuamente` só pode encolher).
+* **Política de catraca (*ratcheting*) no ArchUnit:**
+  * `HexagonalArchitectureTest.application_de_contextos_saneados_nao_deve_depender_de_api_nem_de_persistencia` bloqueia sem congelamento qualquer regressão em `observabilidade.application..` e `reserva.application..`.
+  * Todo novo contexto cuja camada `application/` for saneada **DEVE** ser adicionado imediatamente a essa allowlist estrita.
+* **Hexagonal no Frontend (`gestao-paroquia-ui/`):**
+  * `presentation/` **nunca** importa `axios` nem `@/shared/infrastructure/http/client` (`apiClient`) diretamente — enforçado via ESLint `no-restricted-imports` (`eslint . --max-warnings=0`). Toda chamada HTTP reside em `infrastructure/http/` do contexto proprietário.

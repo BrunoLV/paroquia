@@ -9,7 +9,7 @@ Paginação segue a seção 7: `SearchableTablePagination` dentro do `Table`, ap
 
 Ações de linha usam exclusivamente `TableActionMenu`, inclusive ação única: botão pequeno delineado com `⋮` vertical, sem texto visível, tooltip/nome acessível “Ações”. Preservar permissões e estados; executar `tableActionsArchitecture.test.ts` e testes de teclado/foco do menu.
 1. Leia o arquivo `AGENTS.md` localizado na raiz deste repositório para compreender a arquitetura e diretrizes.
-2. Cumpra rigorosamente a regra ALWAYS-ON em `.agents/rules/qualidade-arquitetura.md` (DRY, KISS, YAGNI, SOLID, Clean Code, funções pequenas, aninhamento ≤ 3, ≤ 5 params, zero `catch` vazio, zero `@SuppressWarnings("null")`/`eslint-disable`, ArchUnit estrito, PMD Clean Code, SpotBugs sem dívida real e ESLint com `0` erros e `0` warnings).
+2. Cumpra rigorosamente a regra ALWAYS-ON em `.agents/rules/qualidade-arquitetura.md` (DRY, KISS, YAGNI, SOLID, Clean Code, Clean Architecture & Hexagonal Architecture: funções pequenas, aninhamento ≤ 3, ≤ 5 params, zero `catch` vazio, zero `@SuppressWarnings("null")`/`eslint-disable`, `support/` puro, colaboração inter-contextos via portas/adapters, ArchUnit estrito, PMD Clean Code, SpotBugs sem dívida real e ESLint `0` erros/`0` warnings incluindo bloqueio de `axios` e `apiClient` fora de `infrastructure/`).
 3. Cumpra rigorosamente a regra ALWAYS-ON em `.agents/rules/fluxo-desenvolvimento.md`:
    - No planejamento: Consulte as regras do módulo em `docs/business-rules/<modulo>.md`.
    - Na execução: Utilize GitHub Flow com branch semântica saindo de `master` atualizada.

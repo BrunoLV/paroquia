@@ -40,7 +40,7 @@ Diretrizes permanentes para todo código novo ou refatorado (fonte única: [`.ag
 * **KISS & SRP:** Mantenha classes/telas coesas (backend ≤ 500 linhas / métodos ≤ 20 linhas; telas densas como orquestradoras finas + subcomponentes em `components/`; dependências primitivas em `useEffect`).
 * **YAGNI:** Proibidas interfaces fantasma (`Padrao*Policy` ou `*Impl` de implementação única em `domain/policy/`); SpotBugs sem dívida real em `spotbugs-filter.xml`; zero código morto.
 * **Clean Code:** Aninhamento ≤ 3 (*guard clauses*), ≤ 5 parâmetros posicionais (usar `record` de comando), zero `catch` vazio (PMD `EmptyCatchBlock` + ESLint `'no-empty': 'error'`), `PreserveStackTrace`, zero `@SuppressWarnings("null")`/`eslint-disable`/depreciações e sem `*Utils`/barris monolíticos (> 400 linhas).
-* **SOLID & Gates:** ArchUnit estrito nas 3 regras descongeladas (`domain` puro, `api` sem `*JpaRepository`, `@RestController` sem `@Entity`), 8 regras PMD Clean Code ativas e ESLint frontend com `eslint . --max-warnings=0`.
+* **SOLID & Gates:** ArchUnit estrito nas regras descongeladas (`domain` puro, `api` sem `*JpaRepository`, `@RestController` sem `@Entity`, `support/` sem dependência de bounded contexts e `application/` saneada de `observabilidade`/`reserva`), 8 regras PMD Clean Code ativas e ESLint frontend com `eslint . --max-warnings=0` (incluindo bloqueio de `axios` e `apiClient` fora de `infrastructure/`).
 
 ### 2.2. Regras Mandatórias de Fluxo de Desenvolvimento (Plan & Execution)
 
