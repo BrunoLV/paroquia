@@ -1,7 +1,7 @@
 {
   "gestao-paroquia-ui/package.json": {
-    "mtime": 1797699277.0880044,
-    "ast_hash": "b8b648de3ff08bd6fee143774854640f",
+    "mtime": 1797785593.512539,
+    "ast_hash": "7c11d326402f4fff79ae4c2bcb07ba9b",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/public/manifest.json": {
@@ -15,13 +15,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/vite.config.ts": {
-    "mtime": 1797783180.351601,
+    "mtime": 1797785593.51287,
     "ast_hash": "853a87ed9778c21483cb0cc1263d4b6a",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/build.gradle.kts": {
-    "mtime": 1797698931.4672744,
-    "ast_hash": "215080d0d22b809f6d2624b5cd95ec63",
+    "mtime": 1797785593.51287,
+    "ast_hash": "44582eb967cf37d02d48a234450e6208",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/GestaoParoquiaApplication.java": {
@@ -30,8 +30,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/api/v1/controller/AprovacaoController.java": {
-    "mtime": 1790083076.3727665,
-    "ast_hash": "191c099ec0f12f8051d9f6cd7e4ac93e",
+    "mtime": 1797787078.2571776,
+    "ast_hash": "eb82564f32e4aa347849d205a6b70611",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/api/v1/controller/AprovacaoExceptionHandler.java": {
@@ -50,8 +50,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/application/dto/AprovacaoAcaoPayload.java": {
-    "mtime": 1791431082.200478,
-    "ast_hash": "a076ad1a747a0932cf80165ea9b1488c",
+    "mtime": 1797788089.5201485,
+    "ast_hash": "a2b0d79ecf49de8316c8d9fd6d091176",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/application/listener/AprovacaoNotificationListener.java": {
@@ -65,8 +65,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/application/usecase/strategy/EstrategiaExecucaoAprovacao.java": {
-    "mtime": 1789826695.6032135,
-    "ast_hash": "edb7a84e5b600b90d4a44e6168ac5c3a",
+    "mtime": 1797787078.259953,
+    "ast_hash": "e976551263915b1e69472a8551eb6b3d",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/domain/event/AprovacaoDecisaoEvent.java": {
@@ -370,8 +370,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/type/EventoStatusResponse.java": {
-    "mtime": 1786036367.2843144,
-    "ast_hash": "136d4ffdcf37a977b144ef561c40b866",
+    "mtime": 1797786327.5305386,
+    "ast_hash": "3c9b357c2d6ed4c9e184b7d023814ec2",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/type/FrequenciaRecorrenciaInput.java": {
@@ -380,8 +380,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/type/FrequenciaRecorrenciaResponse.java": {
-    "mtime": 1786036367.2843144,
-    "ast_hash": "49b5038cd71afde6a2f4e6eefc041ffd",
+    "mtime": 1797786327.5845387,
+    "ast_hash": "13be738ce2d0ab21ce291c53110bdf3f",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/type/Granularidade.java": {
@@ -405,8 +405,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/type/TipoObservacaoResponse.java": {
-    "mtime": 1786036367.2843144,
-    "ast_hash": "9c3d9f354f4699a9646111a35a0288ec",
+    "mtime": 1797786327.639539,
+    "ast_hash": "7b4a7897e9b8249176b93d050428ef9f",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/type/TipoSolicitacaoInput.java": {
@@ -415,8 +415,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/type/TipoSolicitacaoResponse.java": {
-    "mtime": 1786036367.2843144,
-    "ast_hash": "46f7e278bde6a1dfb282553d8f6f6b18",
+    "mtime": 1797786327.7030807,
+    "ast_hash": "aa6dc7d1ee7c492f494c5fed6d0f2aaf",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/config/CacheConfig.java": {
@@ -450,8 +450,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/observability/LegacyEnumInconsistencyPublisher.java": {
-    "mtime": 1789023657.7775667,
-    "ast_hash": "69f7e3f622f40df1abbb16947c3abbc6",
+    "mtime": 1797786327.4715383,
+    "ast_hash": "8e8ca1ff0419131cfe26f332fa241054",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/observability/ObservacaoAuditPublisher.java": {
@@ -600,8 +600,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/security/EventoActorContextResolver.java": {
-    "mtime": 1797699639.8076296,
-    "ast_hash": "2c202ab9420c45db5d29adc294d068fa",
+    "mtime": 1797787060.7746544,
+    "ast_hash": "f14d681e23e4b9165af0957321f05b5f",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/security/JsonAuthenticationOutcomeProcessor.java": {
@@ -640,13 +640,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/api/v1/controller/DashboardComunidadeController.java": {
-    "mtime": 1791431082.206478,
-    "ast_hash": "046223b403221e7bded2144d4cc8ad21",
+    "mtime": 1797787078.2604606,
+    "ast_hash": "2e0aa2eacbfdafdacaeb3879f02a505a",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/api/v1/controller/DashboardLogisticaController.java": {
-    "mtime": 1791431082.206478,
-    "ast_hash": "ee60a2e4f6404911b4d4d9208ea9626c",
+    "mtime": 1797787078.2607071,
+    "ast_hash": "193d194666155202eae3154eabe35342",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/api/v1/dto/AniversarianteDTO.java": {
@@ -730,8 +730,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/application/service/EscopoDashboardResolver.java": {
-    "mtime": 1791431082.207478,
-    "ast_hash": "376015c8d1f8fc894dce12ac4ea62128",
+    "mtime": 1797787078.261574,
+    "ast_hash": "af0a95c07495717c8c5345eddc4e5329",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/application/service/package-info.java": {
@@ -770,8 +770,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/api/v1/controller/FielController.java": {
-    "mtime": 1797698931.4686086,
-    "ast_hash": "777e368fa7cf74f32ba0f5131b96ca5a",
+    "mtime": 1797787078.2632117,
+    "ast_hash": "b1226f5bd9efa9a0a90d7d955df0b92a",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/api/v1/dto/ConsentimentoLgpdDto.java": {
@@ -870,8 +870,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/governanca/api/v1/controller/AnoParoquialController.java": {
-    "mtime": 1790525732.6249423,
-    "ast_hash": "7dfc40ebf785d159097d4faa7e4753f2",
+    "mtime": 1797787078.2654688,
+    "ast_hash": "706e721c94ff5296166df45df0cdd789",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/governanca/api/v1/dto/AnoParoquialResponse.java": {
@@ -900,8 +900,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/iam/api/v1/controller/AuthController.java": {
-    "mtime": 1797694062.622295,
-    "ast_hash": "f74492abc026901e5650b9e3767174e0",
+    "mtime": 1797787042.1936057,
+    "ast_hash": "b70f045f903e6e37092d462d0ab2c7b9",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/iam/api/v1/controller/PapelGlobalController.java": {
@@ -1070,8 +1070,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/membro/api/v1/controller/MembroController.java": {
-    "mtime": 1791431082.210478,
-    "ast_hash": "aca731fb618fcdc198bea6176375d6ab",
+    "mtime": 1797787078.2657917,
+    "ast_hash": "2721e5555697bbfec78d33e644b94275",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/membro/api/v1/dto/MembroRequest.java": {
@@ -1165,8 +1165,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/api/v1/controller/UnidadeTerritorialController.java": {
-    "mtime": 1790770991.1711795,
-    "ast_hash": "5111048331b997de6eea5dfce753e9ee",
+    "mtime": 1797787042.283606,
+    "ast_hash": "43a43b864593ab8b79aad9d4e5d3c488",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/api/v1/dto/AdicionarVinculoRequest.java": {
@@ -1365,8 +1365,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/api/v1/controller/ProjetoController.java": {
-    "mtime": 1789828362.7610738,
-    "ast_hash": "59b1d6f4e6ab20a9bc65e466f4fe747e",
+    "mtime": 1797787078.2672377,
+    "ast_hash": "5df3090be3949980b6d37136cc5072b7",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/api/v1/dto/MapaColaboracaoDTO.java": {
@@ -1520,8 +1520,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/aprovacao/application/usecase/AprovacaoExecutionResilienceTest.java": {
-    "mtime": 1789826774.1049306,
-    "ast_hash": "e60a04276460d2e05d98ed5b4060542d",
+    "mtime": 1797787078.2719502,
+    "ast_hash": "204e1b11f929ea31d9599c0e4117ae54",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/calendario/api/dto/aprovacao/AprovacaoDtoValidationTest.java": {
@@ -2310,8 +2310,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/dashboard/application/service/EscopoDashboardResolverTest.java": {
-    "mtime": 1788820337.4627216,
-    "ast_hash": "f488f208fc0b3c53234a567b07f02672",
+    "mtime": 1797787078.2782304,
+    "ast_hash": "f46876148cc270eecc92d24dc5a1a0d0",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/dashboard/application/usecase/ListarAniversariantesUseCaseTest.java": {
@@ -2550,7 +2550,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/gradlew": {
-    "mtime": 1797699287.730023,
+    "mtime": 1797784268.5782454,
     "ast_hash": "a43be8432bac3ffd05b3769aa42fe996",
     "semantic_hash": ""
   },
@@ -2685,8 +2685,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/api/v1/controller/AjusteCadastralController.java": {
-    "mtime": 1792890439.5533426,
-    "ast_hash": "9c75e27ef8b8b8ddced5a3714176cfc8",
+    "mtime": 1797787078.2629814,
+    "ast_hash": "72a73bcb5cde2f49cc0306396a924d5e",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/api/v1/dto/DecidirAjusteCadastralRequest.java": {
@@ -2700,7 +2700,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/application/usecase/GerenciarAjusteCadastralUseCase.java": {
-    "mtime": 1797694062.6190183,
+    "mtime": 1797786994.9944682,
     "ast_hash": "cd2c60d1b16de96f7541150432892253",
     "semantic_hash": ""
   },
@@ -2715,8 +2715,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/api/v1/controller/RelacionamentoFamiliarController.java": {
-    "mtime": 1789325315.6073246,
-    "ast_hash": "43c5faf23f6b133c0809f0197e96d458",
+    "mtime": 1797787078.2644203,
+    "ast_hash": "3c9a55a6d99a942c37538941645f8e80",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/api/v1/dto/CriarRelacionamentoFamiliarRequest.java": {
@@ -2750,8 +2750,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/api/v1/controller/NotificacaoController.java": {
-    "mtime": 1789325317.4483254,
-    "ast_hash": "0c999e566cf930877b518d58de82684a",
+    "mtime": 1797787078.2642205,
+    "ast_hash": "f6d7c280ac4aaf7e403e2d24d30c4428",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/api/v1/dto/NotificacaoResponse.java": {
@@ -2810,8 +2810,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/clero/api/v1/controller/ClerigoController.java": {
-    "mtime": 1797694062.6160183,
-    "ast_hash": "14be3e82bc33b036e96ac72687d583ef",
+    "mtime": 1797787078.260219,
+    "ast_hash": "38cfee0671bdeac469e341fbd4ff62ca",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/clero/api/v1/dto/ClerigoInstitucionalResponse.java": {
@@ -2925,8 +2925,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/clero/api/v1/controller/ClerigoControllerTest.java": {
-    "mtime": 1797699258.0809717,
-    "ast_hash": "080f1a4b75331dc77b4280993293beab",
+    "mtime": 1797787078.2773952,
+    "ast_hash": "df1c5d069b66ea510af02dfcc58aa144",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/clero/application/usecase/GerenciarAjusteClericalUseCaseTest.java": {
@@ -3160,8 +3160,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/reserva/infrastructure/config/ReservaDomainConfig.java": {
-    "mtime": 1789229641.962043,
-    "ast_hash": "221134ff4f01d73811f85e4d8aa343f8",
+    "mtime": 1797786584.702314,
+    "ast_hash": "aba69c791e3e6f622ec05252f1e291a2",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/reserva/infrastructure/persistence/entity/ReservaEntity.java": {
@@ -3185,8 +3185,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/reserva/infrastructure/security/ReservaSecurityAdapter.java": {
-    "mtime": 1797694062.6520185,
-    "ast_hash": "5394efa82fc2bcd8eeae0eeba309f327",
+    "mtime": 1797787060.8676546,
+    "ast_hash": "d25bad554ce32fdd32a5f64ab6088c01",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/reserva/domain/model/ReservaTest.java": {
@@ -3245,28 +3245,28 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/application/usecase/CadastrarAtivoPatrimonialUseCase.java": {
-    "mtime": 1791431082.216478,
-    "ast_hash": "9f708766accca3a0a9dd49bccde5325e",
+    "mtime": 1797787078.2661855,
+    "ast_hash": "e76846b3514f1c328d3a7ab02105f41d",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/application/usecase/ConcluirManutencaoAtivoUseCase.java": {
-    "mtime": 1791431082.217478,
-    "ast_hash": "d0f22896ef49f847bbb06a2d3c0c68ba",
+    "mtime": 1797787078.2663755,
+    "ast_hash": "9cf0fcf1645d225877abd4232cdec76a",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/application/usecase/EditarDescricaoAtivoUseCase.java": {
-    "mtime": 1791431082.217478,
-    "ast_hash": "a9fa4ccb8f1f3abca32fc2d06f1e6874",
+    "mtime": 1797787078.2665584,
+    "ast_hash": "5b65deeda3c740dfb3c02d697e548a58",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/application/usecase/EnviarAtivoParaManutencaoUseCase.java": {
-    "mtime": 1797694062.6280184,
-    "ast_hash": "bb3766ebf4fa905ae2e9f7f752720c5b",
+    "mtime": 1797787078.266763,
+    "ast_hash": "7f36571d80958efb3ea9cd6a9fe7e199",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/application/usecase/ExcluirAtivoPatrimonialUseCase.java": {
-    "mtime": 1797698931.4689455,
-    "ast_hash": "4674b57ba0cadc4c1408fc33a4aaa307",
+    "mtime": 1797787078.266971,
+    "ast_hash": "892f627f05a1946361b9b4ac0b50b11a",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/application/usecase/ListarHistoricoManutencaoAtivoUseCase.java": {
@@ -3425,8 +3425,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/application/usecase/EnviarAtivoParaManutencaoUseCaseTest.java": {
-    "mtime": 1797694062.74105,
-    "ast_hash": "7db645d8324d71406ef0f3a6a6c88790",
+    "mtime": 1797787078.2813716,
+    "ast_hash": "bd9ead029f282df796d862b8025b03a6",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/domain/model/AtivoManutencaoTest.java": {
@@ -3440,23 +3440,23 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/application/usecase/CadastrarAtivoPatrimonialUseCaseTest.java": {
-    "mtime": 1789829387.7992775,
-    "ast_hash": "266a2952c2e73445d83f39df1a1468a2",
+    "mtime": 1797787078.2802377,
+    "ast_hash": "cb3d060f16060d356fff4d0ced3f2dfd",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/application/usecase/ConcluirManutencaoAtivoUseCaseTest.java": {
-    "mtime": 1789829605.996796,
-    "ast_hash": "3b2b72f7694d136c7ff4b43ea1b1fbee",
+    "mtime": 1797787078.2809558,
+    "ast_hash": "8949c1ab6e5712e14e7e382525709851",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/application/usecase/EditarDescricaoAtivoUseCaseTest.java": {
-    "mtime": 1789826374.6495905,
-    "ast_hash": "f64a94a97864e2eb16aa36c320872574",
+    "mtime": 1797787078.2811756,
+    "ast_hash": "49cb60d61013249506a75c3007cd99c7",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/application/usecase/ExcluirAtivoPatrimonialUseCaseTest.java": {
-    "mtime": 1789325381.668338,
-    "ast_hash": "a4d7c9d911ec2c7453689cf28c505a2a",
+    "mtime": 1797787078.2818415,
+    "ast_hash": "c1df5724650f9c9e83cca3532b13a87a",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/application/usecase/SincronizarStatusReservadoAtivoUseCaseTest.java": {
@@ -3485,8 +3485,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/governanca/domain/repository/AnoParoquialRepository.java": {
-    "mtime": 1789014244.4411788,
-    "ast_hash": "8a84e709494cda2aa8e653dbfb3eee59",
+    "mtime": 1797786384.38471,
+    "ast_hash": "b6be9d88007e9022b874eb0641d41e88",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/governanca/domain/service/SucessaoAnoParoquialService.java": {
@@ -3505,8 +3505,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/governanca/infrastructure/persistence/repository/AnoParoquialRepositoryImpl.java": {
-    "mtime": 1789014244.4411788,
-    "ast_hash": "e270c6d2eee0c24b84c7224efd206f90",
+    "mtime": 1797786384.4447103,
+    "ast_hash": "1ccaa01b86dfd4122dbe215f49c8c569",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/support/domain/AggregateRoot.java": {
@@ -3575,8 +3575,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/infrastructure/config/OrganizacaoDomainConfig.java": {
-    "mtime": 1791431082.2154782,
-    "ast_hash": "7a3ff11e92898544a4ae30db58af8c07",
+    "mtime": 1797786584.5743136,
+    "ast_hash": "82d73fd6b73815364096e3da50b78de7",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/clero/domain/model/Clerigo.java": {
@@ -3675,8 +3675,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/policy/AutorizacaoCancelamentoEventoPolicy.java": {
-    "mtime": 1791431082.204478,
-    "ast_hash": "fb22f9ddc190102479b97d552e3c8280",
+    "mtime": 1797786574.457283,
+    "ast_hash": "b55cb799790ecca7c4b46c500a98dfa5",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/policy/BloqueioAnoParoquialPolicy.java": {
@@ -3724,11 +3724,6 @@
     "ast_hash": "d32f1e081c4b2d735d01553d47a8e6d4",
     "semantic_hash": ""
   },
-  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/policy/PadraoAutorizacaoCancelamentoEventoPolicy.java": {
-    "mtime": 1791431082.204478,
-    "ast_hash": "9acdc9e37ffcaf8895c5b95c2beda7bc",
-    "semantic_hash": ""
-  },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/policy/PastoralCompatibilidadePapelPolicy.java": {
     "mtime": 1792978704.3789368,
     "ast_hash": "c5a78e02192bf18bd9b8695aaa7f76d0",
@@ -3740,8 +3735,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/config/CalendarioDomainConfig.java": {
-    "mtime": 1797694062.6140182,
-    "ast_hash": "b39428e93d5e215775f3306ddc1f9a67",
+    "mtime": 1797786584.4893134,
+    "ast_hash": "72b26a8da047aae49aa40201d03e56f2",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/infrastructure/config/DashboardDomainConfig.java": {
@@ -3795,7 +3790,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/importacao/application/service/ImportacaoService.java": {
-    "mtime": 1797699627.6696086,
+    "mtime": 1797785593.51287,
     "ast_hash": "96415c214d47d436e19184fd8f43c48e",
     "semantic_hash": ""
   },
@@ -3805,8 +3800,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/observabilidade/application/service/AuditoriaPersistenceService.java": {
-    "mtime": 1791431082.211478,
-    "ast_hash": "5b281147020d98e84ce5f75b5068e2e3",
+    "mtime": 1797787020.6705494,
+    "ast_hash": "1edb4f3bf17801d5d7bdde9f54d923f2",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/observabilidade/application/service/AuditoriaQueryService.java": {
@@ -3815,8 +3810,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/observabilidade/infrastructure/filter/CorrelationIdFilter.java": {
-    "mtime": 1797694062.6260183,
-    "ast_hash": "1a6c4a3a666650a21ca8838ddbf067fe",
+    "mtime": 1797786720.7069528,
+    "ast_hash": "9f56cf7af5042072994e23ad90ebf0f9",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/application/service/EscopoUsuarioAuthorizationService.java": {
@@ -3830,7 +3825,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/application/service/UnidadeTerritorialService.java": {
-    "mtime": 1791431082.213478,
+    "mtime": 1797786994.9959161,
     "ast_hash": "069240ba8cf018b317cec88bf4fd929d",
     "semantic_hash": ""
   },
@@ -3840,18 +3835,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/domain/policy/AutorizacaoEscopoUsuarioPolicy.java": {
-    "mtime": 1791431082.2154782,
-    "ast_hash": "f81d9d6dc8bb9dd16c0e6e63db439477",
-    "semantic_hash": ""
-  },
-  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/domain/policy/PadraoAutorizacaoEscopoUsuarioPolicy.java": {
-    "mtime": 1791431082.2154782,
-    "ast_hash": "09ee5b8f37961e1b2d28b7c1685d1c76",
+    "mtime": 1797786574.6052835,
+    "ast_hash": "69227a1ae45a4374cf7e9477061af962",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/application/service/PatrimonioAuthorizationService.java": {
-    "mtime": 1797698931.4689007,
-    "ast_hash": "a5d833ba56090dca1b8ddea0dce118f3",
+    "mtime": 1797787078.2659914,
+    "ast_hash": "573c13f2450d280177f2071790702032",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/application/service/PatrimonioNumeracaoAnualSeeder.java": {
@@ -3860,18 +3850,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/domain/policy/AutorizacaoPatrimonioPolicy.java": {
-    "mtime": 1797698931.4689875,
-    "ast_hash": "c8a2869e2ae2822a34438dff7aee9e3c",
+    "mtime": 1797786574.807284,
+    "ast_hash": "f339c9526fa9b13e2040bb1c12b0b5dd",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/domain/policy/MatrizOuComunidadePropriedadePolicy.java": {
     "mtime": 1791431082.217478,
     "ast_hash": "712dcb5983e4544770497ffaca2ffa0d",
-    "semantic_hash": ""
-  },
-  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/domain/policy/PadraoAutorizacaoPatrimonioPolicy.java": {
-    "mtime": 1797698931.469023,
-    "ast_hash": "8106c9b4c922d022b1bd4b2a80211760",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/domain/policy/PropriedadeUnidadeTerritorialPolicy.java": {
@@ -3880,13 +3865,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/patrimonio/infrastructure/config/PatrimonioDomainConfig.java": {
-    "mtime": 1789023657.7814634,
-    "ast_hash": "d7c6e599871ca77c0148e9f80e5466bb",
+    "mtime": 1797786584.6203136,
+    "ast_hash": "c2184d0e4a6d134cac313991dbbb90c0",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/application/service/ProjetoAuthorizationService.java": {
-    "mtime": 1791431082.218478,
-    "ast_hash": "83b2877e80008fc619aca86970c23e0f",
+    "mtime": 1797787078.2674322,
+    "ast_hash": "cf34c3bddeac08e62009b2b771c88f5e",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/application/service/ValidadorVinculoProjeto.java": {
@@ -3895,13 +3880,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/domain/policy/AutorizacaoProjetoPolicy.java": {
-    "mtime": 1791431082.218478,
-    "ast_hash": "93ee8a1adbab4c5925972826b39c6bd8",
-    "semantic_hash": ""
-  },
-  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/domain/policy/PadraoAutorizacaoProjetoPolicy.java": {
-    "mtime": 1791431082.218478,
-    "ast_hash": "4ee7ae5eaf0e3367fae835d18b191069",
+    "mtime": 1797786658.026535,
+    "ast_hash": "bcf8e3d31e05c6bc36b454fbae2f7406",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/domain/policy/PeriodoProjetoVincularPolicy.java": {
@@ -3915,13 +3895,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/infrastructure/config/ProjetoDomainConfig.java": {
-    "mtime": 1797694062.6310184,
-    "ast_hash": "92cb7fbcc5d7efd9c1c947b500042c57",
+    "mtime": 1797786584.6603138,
+    "ast_hash": "0c84ae4566faf8b30f62da10f095ebed",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/calendario/application/service/EventoPatchAuthorizationServiceTest.java": {
-    "mtime": 1791431082.221478,
-    "ast_hash": "2fe166ce0084c6d26811172ea2ea23cb",
+    "mtime": 1797786710.9630904,
+    "ast_hash": "bde9215abffe6b5bc95fc7994e7d3818",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/calendario/application/service/LiturgicalGovernanceTest.java": {
@@ -3960,8 +3940,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/calendario/domain/policy/PadraoAutorizacaoCancelamentoEventoPolicyTest.java": {
-    "mtime": 1790525732.6260865,
-    "ast_hash": "e2eab06b1fdcd0bf550a7ea4f86e8264",
+    "mtime": 1797786592.063077,
+    "ast_hash": "c509c822ba274eef063f19868c57fd2b",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/governanca/domain/policy/ConselhoOuParocoAutorizacaoAnoParoquialPolicyTest.java": {
@@ -3970,8 +3950,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/iam/application/service/PapelGlobalAuthorizationServiceTest.java": {
-    "mtime": 1789229641.962043,
-    "ast_hash": "3d496608ce41c4d99076c9ddc4779a6b",
+    "mtime": 1797786710.9630406,
+    "ast_hash": "7e4a237ba0a80c25c71973dc2471255d",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/iam/application/service/UsuarioAdminServiceTest.java": {
@@ -3980,8 +3960,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/organizacao/application/service/EscopoUsuarioAuthorizationServiceTest.java": {
-    "mtime": 1791431082.2324781,
-    "ast_hash": "50e7b6de6b6a7d7a753aa39f46de875e",
+    "mtime": 1797786710.9631383,
+    "ast_hash": "e86697f915014f05f56c1143ab2f7c0d",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/organizacao/application/service/ValidadorHierarquiaOrganizacionalTest.java": {
@@ -3990,13 +3970,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/organizacao/domain/policy/PadraoAutorizacaoEscopoUsuarioPolicyTest.java": {
-    "mtime": 1791431082.233478,
-    "ast_hash": "5ffa56a5c8d8e89b1364b1bc4a46600a",
+    "mtime": 1797786592.064061,
+    "ast_hash": "7850fda1746158a12688188c2faff0bc",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/application/service/PatrimonioAuthorizationServiceTest.java": {
-    "mtime": 1791431082.233478,
-    "ast_hash": "90bfec2b9a937196f4d387825ded9397",
+    "mtime": 1797787078.2800212,
+    "ast_hash": "caa6017b9a6fa3e59fd65277704208f0",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/domain/policy/MatrizOuComunidadePropriedadePolicyTest.java": {
@@ -4005,13 +3985,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/domain/policy/PadraoAutorizacaoPatrimonioPolicyTest.java": {
-    "mtime": 1790770991.1791794,
-    "ast_hash": "46e56fa4950612e46c184d575a9b6a41",
+    "mtime": 1797786592.0643475,
+    "ast_hash": "b2faa04a970afa12dbf27bd6f07eb079",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/projeto/domain/policy/PadraoAutorizacaoProjetoPolicyTest.java": {
-    "mtime": 1790770991.1791794,
-    "ast_hash": "41b9af7dc1daee363802c876bcd69c79",
+    "mtime": 1797786592.0644503,
+    "ast_hash": "e88eea3a2b9f048b8b0ee120c92ddab3",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/projeto/domain/policy/PeriodoProjetoVincularPolicyTest.java": {
@@ -4024,49 +4004,29 @@
     "ast_hash": "6c5d307dfd3d8bf520461f0c7fca7355",
     "semantic_hash": ""
   },
-  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/iam/domain/policy/PadraoPapelGlobalMappingPolicy.java": {
-    "mtime": 1790770991.1701794,
-    "ast_hash": "6694418e525d6addef16fcd9b3717253",
-    "semantic_hash": ""
-  },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/iam/domain/policy/PapelGlobalMappingPolicy.java": {
-    "mtime": 1789228285.7334447,
-    "ast_hash": "13128b6851a4407c785f03b6dac91548",
+    "mtime": 1797786574.534779,
+    "ast_hash": "f9ed5a241e8ed8bf2f2920010e27d511",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/iam/infrastructure/config/IamDomainConfig.java": {
-    "mtime": 1789228591.802125,
-    "ast_hash": "f6c209124ed2db0aeef292e085fb3edd",
+    "mtime": 1797786584.5333135,
+    "ast_hash": "ffc98c27d1710902057cc39c5dfc700e",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/policy/EventoPatchAuthorizationPolicy.java": {
-    "mtime": 1791431082.204478,
-    "ast_hash": "edda4db6401e48f42013a5de3a6cc084",
-    "semantic_hash": ""
-  },
-  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/policy/PadraoEventoPatchAuthorizationPolicy.java": {
-    "mtime": 1791431082.204478,
-    "ast_hash": "c7370b8cad49320362187b4e078f54f2",
-    "semantic_hash": ""
-  },
-  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/iam/domain/policy/PadraoUsuarioGerenciamentoAutorizacaoPolicy.java": {
-    "mtime": 1797694062.6235201,
-    "ast_hash": "2e9aa713f6201fce5642108a2231784f",
+    "mtime": 1797786574.4932833,
+    "ast_hash": "a2e71e41fa161cbadece982ac04fb8f2",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/iam/domain/policy/UsuarioGerenciamentoAutorizacaoPolicy.java": {
-    "mtime": 1797694062.6235201,
-    "ast_hash": "bffc62bb54bf9f21e91e81ad803f650c",
-    "semantic_hash": ""
-  },
-  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/reserva/domain/policy/PadraoReservaAutorizacaoPolicy.java": {
-    "mtime": 1797694062.6460185,
-    "ast_hash": "e76de4399e36713686f746c058706c86",
+    "mtime": 1797786574.5692835,
+    "ast_hash": "5520d299ea6c4da76106566fe42fe061",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/reserva/domain/policy/ReservaAutorizacaoPolicy.java": {
-    "mtime": 1797694062.6470184,
-    "ast_hash": "8dc7222a5261acae31bfce845340fdbc",
+    "mtime": 1797786574.8692844,
+    "ast_hash": "14826f0342ff13b100df147ebd5f9db4",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/reserva/api/v1/controller/ReservaControllerTest.java": {
@@ -4135,8 +4095,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/application/usecase/CriarSolicitacaoAprovacaoUseCase.java": {
-    "mtime": 1791431082.200478,
-    "ast_hash": "0c38655ac795edc888956fe43250cfbc",
+    "mtime": 1797787078.2582052,
+    "ast_hash": "79aba0c769c238fcb147b9b0184bb8eb",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/application/usecase/ValidarAprovacaoUseCase.java": {
@@ -4145,18 +4105,18 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/application/usecase/ObterDashboardLogisticaUseCase.java": {
-    "mtime": 1797694062.6170182,
-    "ast_hash": "16892adb7900d6542114a4cbb40bf380",
+    "mtime": 1797787078.261797,
+    "ast_hash": "3da030f32e1f3b12a602e600398615f4",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/application/usecase/ObterDashboardMetricasUseCase.java": {
-    "mtime": 1797694062.6170182,
-    "ast_hash": "da2f2c1b329219c2e97ff882c966c061",
+    "mtime": 1797787078.262048,
+    "ast_hash": "3d2258ae2fcb41e69b04f57043ed0ab2",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/application/usecase/ObterRetencaoPastoraisUseCase.java": {
-    "mtime": 1792978704.3885434,
-    "ast_hash": "54d921c6e64bd6fcd9a271159a72d2ee",
+    "mtime": 1797787078.2627532,
+    "ast_hash": "5ff337726014bd3e5eb1bdec73adceae",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/application/usecase/AtualizarFielUseCase.java": {
@@ -4200,13 +4160,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/application/usecase/AtualizarProjetoUseCase.java": {
-    "mtime": 1797694062.6280184,
-    "ast_hash": "f6d1f14fd50b98fb22e985f0e232a528",
+    "mtime": 1797787078.267663,
+    "ast_hash": "e02e35d195810df51da53cfaa2fcbb49",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/application/usecase/CriarProjetoUseCase.java": {
-    "mtime": 1797694062.6280184,
-    "ast_hash": "65c9c8752d42591cea66ebde17a58696",
+    "mtime": 1797787078.267867,
+    "ast_hash": "635da5d39111bc5be6b28f6eaa43d396",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/organizacao/application/usecase/ObterOrganogramaUseCaseTest.java": {
@@ -4325,18 +4285,18 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/application/usecase/aprovacao/strategy/AtualizarEventoExecutionStrategy.java": {
-    "mtime": 1789826695.5881736,
-    "ast_hash": "48af1ba8f7e211ff07861a7fbeb0d41d",
+    "mtime": 1797787117.2908025,
+    "ast_hash": "d7c8cfe1d54bab68f959b82d4aed43a3",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/application/usecase/aprovacao/strategy/CancelarEventoExecutionStrategy.java": {
-    "mtime": 1789826695.588274,
-    "ast_hash": "588e26e4081025c08f1a0eab66374475",
+    "mtime": 1797787117.3368025,
+    "ast_hash": "1392b2c0cf807acaa110102bdfb27ab3",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/application/usecase/aprovacao/strategy/CriarEventoExecutionStrategy.java": {
-    "mtime": 1789826695.5880694,
-    "ast_hash": "b82f90222d5223a7dbaa339bbc3f94b4",
+    "mtime": 1797787117.2448025,
+    "ast_hash": "68494751248c0628a64817bb6204cc0e",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/governanca/api/v1/dto/AtualizarAnoParoquialRequest.java": {
@@ -4425,8 +4385,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/architecture/HexagonalArchitectureTest.java": {
-    "mtime": 1797694062.6700184,
-    "ast_hash": "07f54e0e03f86ee2238a985b466485b8",
+    "mtime": 1797786518.6621149,
+    "ast_hash": "3de6941bd677782464ede90d1feaeff5",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/architecture/JpaEntityArchitectureTest.java": {
@@ -4440,8 +4400,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/architecture/RestControllerArchitectureTest.java": {
-    "mtime": 1797694062.6720185,
-    "ast_hash": "0e89bd802bd246cc98710640665e3c82",
+    "mtime": 1797786518.693115,
+    "ast_hash": "5d981d283260a659dc64d9ca040439fc",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/calendario/infrastructure/observability/CadastroEventoMetricsPublisherTest.java": {
@@ -4490,7 +4450,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/app/App.test.tsx": {
-    "mtime": 1797699748.7268157,
+    "mtime": 1797785593.51287,
     "ast_hash": "70cf57d074d8bc8f442fd80f7a1e6a37",
     "semantic_hash": ""
   },
@@ -4530,8 +4490,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/app/vitest-env.d.ts": {
-    "mtime": 1797694062.6030183,
-    "ast_hash": "173a75af78329ce73b238d0864a06625",
+    "mtime": 1797787472.7436981,
+    "ast_hash": "395b74b6f35714ce11b26e4865d04299",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/aprovacao/infrastructure/http/aprovacoes.test.ts": {
@@ -4540,8 +4500,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/aprovacao/infrastructure/http/aprovacoes.ts": {
-    "mtime": 1790083076.3708613,
-    "ast_hash": "dd5686e28f93cb018b2d45671b7ee24e",
+    "mtime": 1797787472.8566983,
+    "ast_hash": "4d22413ef9e936433279e2ea46a3e91a",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/aprovacao/presentation/pages/Aprovacoes.test.tsx": {
@@ -4550,8 +4510,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/aprovacao/presentation/pages/Aprovacoes.tsx": {
-    "mtime": 1791431082.1924782,
-    "ast_hash": "7cec46af035df8d08c302001563f67f8",
+    "mtime": 1797788527.5271785,
+    "ast_hash": "043dc3bf2250c31b3fd32c3e5059f347",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/calendario/infrastructure/http/eventos.ts": {
@@ -4615,8 +4575,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/calendario/presentation/components/ObservacoesEvento.tsx": {
-    "mtime": 1789610328.6427033,
-    "ast_hash": "97a25352d6f68be6d3fbbf655330f0c6",
+    "mtime": 1797787549.1838777,
+    "ast_hash": "1632bb0bf1a7407a01999ab6148d6409",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/calendario/presentation/components/calendario/SolenidadesDialog.tsx": {
@@ -4650,13 +4610,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/calendario/presentation/hooks/useCadastroEventoForm.ts": {
-    "mtime": 1797694062.6040182,
-    "ast_hash": "9979664506f1876f0ccda346aa776807",
+    "mtime": 1797787488.6137354,
+    "ast_hash": "1ffa3e3f71a7e7159900c84250e24d20",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/calendario/presentation/hooks/useCalendarData.ts": {
-    "mtime": 1791431082.193478,
-    "ast_hash": "7ffa32c0b54af580419203fd023a9fd4",
+    "mtime": 1797787488.5777352,
+    "ast_hash": "dc6a321a0a7f1d810acb0b863305e548",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/calendario/presentation/hooks/useCalendarFilterState.ts": {
@@ -4670,8 +4630,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/calendario/presentation/hooks/useEventoCrud.ts": {
-    "mtime": 1797694062.6040182,
-    "ast_hash": "b4293f81822429afe0a7d84ed135265a",
+    "mtime": 1797787549.223878,
+    "ast_hash": "36a9c204585ebd3c01fb92f631b3ec51",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/calendario/presentation/pages/Calendario.test.tsx": {
@@ -4725,8 +4685,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/clero/presentation/pages/Clerigos.tsx": {
-    "mtime": 1791373807.6309009,
-    "ast_hash": "53a56a95f9db024afb011ef22d0f5181",
+    "mtime": 1797787496.7547545,
+    "ast_hash": "55baa7c40a5b6a4a994a36aee959fbfc",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/clero/presentation/schemas/clerigoSchema.ts": {
@@ -4759,16 +4719,6 @@
     "ast_hash": "0427f0874fa8e235f1e89c62a3c326f4",
     "semantic_hash": ""
   },
-  "gestao-paroquia-ui/src/contextos/fiel/presentation/components/fieis/FielCreateModal.tsx": {
-    "mtime": 1792890439.5421476,
-    "ast_hash": "96970bbf6e515337415a2df84fd38ff7",
-    "semantic_hash": ""
-  },
-  "gestao-paroquia-ui/src/contextos/fiel/presentation/components/fieis/FielEditModal.tsx": {
-    "mtime": 1792890439.5426002,
-    "ast_hash": "c5f50d04fb32c3f78e9e4da37cb8aa91",
-    "semantic_hash": ""
-  },
   "gestao-paroquia-ui/src/contextos/fiel/presentation/components/fieis/FielInativarConfirmDialog.tsx": {
     "mtime": 1789610328.650032,
     "ast_hash": "7f616fb6dd48cfc57f514a47dbfd499a",
@@ -4790,13 +4740,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/fiel/presentation/pages/Fieis.tsx": {
-    "mtime": 1791373807.633179,
-    "ast_hash": "6f0a058972d8c115697b950bf5a36b5d",
+    "mtime": 1797787457.038661,
+    "ast_hash": "d04e1d7c5a4735d93f484a9b906bbf4e",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/fiel/presentation/schemas/fielSchema.ts": {
-    "mtime": 1792890439.5434024,
-    "ast_hash": "1b4757a5137227fd678d21d32754c87e",
+    "mtime": 1797787456.8836608,
+    "ast_hash": "5982304715426008b03c86ed8817e1ed",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/infrastructure/http/ajustesCadastrais.test.ts": {
@@ -4805,8 +4755,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/infrastructure/http/ajustesCadastrais.ts": {
-    "mtime": 1792890439.5434024,
-    "ast_hash": "b7d40b2f1216e2e6ea0ad5846018b8c0",
+    "mtime": 1797787472.8906984,
+    "ast_hash": "040e54e95c2df855d3b4de18aca1f5cb",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/infrastructure/http/anosParoquiais.ts": {
@@ -4815,8 +4765,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/presentation/pages/AjustesCadastrais.tsx": {
-    "mtime": 1791373807.6335998,
-    "ast_hash": "4cbcb8d5c6cb2ea4baff7ba18732dc14",
+    "mtime": 1797787516.7938015,
+    "ast_hash": "c426bd50cdd00adf4a34e2b1bab6f96e",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/presentation/pages/Configuracoes.test.tsx": {
@@ -4825,8 +4775,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/presentation/pages/Configuracoes.tsx": {
-    "mtime": 1797694062.6060183,
-    "ast_hash": "7bfb5cc04b4afd72410772d228ff7045",
+    "mtime": 1797788502.0357726,
+    "ast_hash": "475f4a97b94a60411470e80043845d0c",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/iam/infrastructure/http/notificacoes.ts": {
@@ -4845,8 +4795,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/iam/presentation/auth/AuthContext.tsx": {
-    "mtime": 1797694062.6060183,
-    "ast_hash": "a626ae7c2ec1d0d4a19d93ebc15cfd1a",
+    "mtime": 1797787472.7826982,
+    "ast_hash": "ee0f30752e8fb35a0259c302f0340e87",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/iam/presentation/auth/ProtectedRoute.test.tsx": {
@@ -4875,8 +4825,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/iam/presentation/pages/Acesso.tsx": {
-    "mtime": 1792890439.5453424,
-    "ast_hash": "b325997f108ef94822e5be0925b1eeea",
+    "mtime": 1797787521.1158118,
+    "ast_hash": "ea735863f1930aae9f0d187e96d282dc",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/iam/presentation/pages/Notificacoes.tsx": {
@@ -4895,8 +4845,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/importacao/presentation/components/ImportModal.tsx": {
-    "mtime": 1797694062.6070182,
-    "ast_hash": "da687016499505d263ee26dea703d711",
+    "mtime": 1797787549.277878,
+    "ast_hash": "fbad897b283c388608e4371485703241",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/local/infrastructure/http/locais.test.ts": {
@@ -4935,8 +4885,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/local/presentation/components/locais/LocalFormModal.tsx": {
-    "mtime": 1789610328.644823,
-    "ast_hash": "ec25ed17ea383ee036abbfc39e79e84b",
+    "mtime": 1797787933.0697806,
+    "ast_hash": "d6027a3f534dec74315953b1502e50d7",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/local/presentation/components/locais/LocalInformacoesGeraisCard.tsx": {
@@ -5025,18 +4975,18 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/organizacao/presentation/hooks/useOrganogramaExport.ts": {
-    "mtime": 1789610328.648059,
-    "ast_hash": "c7109c67254b9d3c958fff34fd5a8634",
+    "mtime": 1797787472.819698,
+    "ast_hash": "bad121ff834922aea7b7fce09a875dbc",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/organizacao/presentation/pages/OrganizacaoFormModal.test.tsx": {
-    "mtime": 1791431082.1954782,
-    "ast_hash": "71567296bc93bad929de026e57a09f55",
+    "mtime": 1797787509.3777843,
+    "ast_hash": "0b7cb9f47d70a39c9ed0b150a487fb35",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/organizacao/presentation/pages/OrganizacaoFormModal.tsx": {
-    "mtime": 1791431082.1954782,
-    "ast_hash": "a13ba6cedbe53d2be3cf9918601b340b",
+    "mtime": 1797787509.4177842,
+    "ast_hash": "05f81e2a7cf50c370ae0be0beed6c3ea",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/organizacao/presentation/pages/Organizacoes.test.tsx": {
@@ -5055,8 +5005,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/organizacao/presentation/pages/Organograma.tsx": {
-    "mtime": 1791431082.1964781,
-    "ast_hash": "b90e14cb04e217331517c7c13972bfbf",
+    "mtime": 1797787600.9619994,
+    "ast_hash": "2bea64ef5f406be22cf65e4ecbc4b59c",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/organizacao/presentation/schemas/organizacaoSchema.ts": {
@@ -5095,8 +5045,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/painel/presentation/components/painel/AprovacoesPendentes.tsx": {
-    "mtime": 1790398183.9350019,
-    "ast_hash": "474da510b51cc4de1e043bef344e49bd",
+    "mtime": 1797787496.7927547,
+    "ast_hash": "2a252a3c81746a60081331f0c91f56bc",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/painel/presentation/components/painel/ChoqueHorarioAlert.tsx": {
@@ -5195,8 +5145,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/painel/presentation/components/painel/WeeklyTimeline.tsx": {
-    "mtime": 1791431082.197478,
-    "ast_hash": "a9e2c57e2b7a63b166d2deeb7ae2a0af",
+    "mtime": 1797787509.4557843,
+    "ast_hash": "b7862cddea973abc30a902ae3cc027dc",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/painel/presentation/components/painel/Widgets.test.tsx": {
@@ -5275,8 +5225,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/painel/presentation/hooks/useDashboardEventoModal.ts": {
-    "mtime": 1789610328.6454744,
-    "ast_hash": "ccd5de7f684b03868aceb62582129d08",
+    "mtime": 1797787509.5037844,
+    "ast_hash": "80443f3db09bc3e625c21690ce88624c",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/painel/presentation/hooks/useDashboardLogistica.ts": {
@@ -5305,7 +5255,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/painel/presentation/pages/Relatorios.test.tsx": {
-    "mtime": 1797699748.7788157,
+    "mtime": 1797785593.51287,
     "ast_hash": "b6b8d464d68cb879a8075c886e1d1834",
     "semantic_hash": ""
   },
@@ -5325,8 +5275,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/patrimonio/presentation/components/ativos/AtivoEditModal.tsx": {
-    "mtime": 1789610328.6395414,
-    "ast_hash": "40a7be20a781d26a5a53b361401c58c8",
+    "mtime": 1797787516.9248018,
+    "ast_hash": "edb1735714862fa14a4d366660faebab",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/patrimonio/presentation/components/ativos/AtivoExcluirConfirmDialog.tsx": {
@@ -5400,8 +5350,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/reserva/presentation/components/reservas/ReservaCancelarModal.tsx": {
-    "mtime": 1790792692.7832108,
-    "ast_hash": "8abb16953a041854a3bf594a394480f6",
+    "mtime": 1797787516.967802,
+    "ast_hash": "e9e5c35926ca86f3cb82bd3893e7cbce",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/reserva/presentation/components/reservas/ReservaDetalhesDrawer.tsx": {
@@ -5410,8 +5360,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/reserva/presentation/components/reservas/ReservaDevolucaoModal.tsx": {
-    "mtime": 1789610328.651369,
-    "ast_hash": "f54761edef1162f100e7e97740e96841",
+    "mtime": 1797787517.1778026,
+    "ast_hash": "b551bbd13df29e1199ebcfa1d9b19949",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/reserva/presentation/components/reservas/ReservaFormDrawer.tsx": {
@@ -5440,8 +5390,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/shared/domain/types/react-orgchart.d.ts": {
-    "mtime": 1789610328.6527328,
-    "ast_hash": "9ea3e38473cd39d5d4efcf3d47ba7ed0",
+    "mtime": 1797787549.320878,
+    "ast_hash": "4f058865df8f7532ac0bbb163d1db35f",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/shared/domain/types/schemas.ts": {
@@ -5470,8 +5420,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/shared/infrastructure/http/interceptors.test.ts": {
-    "mtime": 1797694062.6090183,
-    "ast_hash": "95189e8b4b80676e28545a48a388b8f9",
+    "mtime": 1797787509.5417845,
+    "ast_hash": "80df2b28b44eef41e066fd9b6dba7887",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/shared/presentation/components/ActionButton.tsx": {
@@ -5550,7 +5500,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/shared/presentation/context/NotificationContext.tsx": {
-    "mtime": 1797699277.1360044,
+    "mtime": 1797785593.51287,
     "ast_hash": "45d8b4187eaa4febdbbaeebad76e706c",
     "semantic_hash": ""
   },
@@ -5635,13 +5585,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/shared/utils/exportUtils.ts": {
-    "mtime": 1791431082.200478,
-    "ast_hash": "315b61119e705a8430253b25ccfbd751",
+    "mtime": 1797787496.7117543,
+    "ast_hash": "60965042d6db7c14399309de0977216b",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/shared/utils/liturgicalCalendar.test.ts": {
-    "mtime": 1797698931.4670475,
-    "ast_hash": "759ce22badbb43659254d2a586289837",
+    "mtime": 1797787509.5807846,
+    "ast_hash": "a845062bbf369c6875c0872b43d59176",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/shared/utils/liturgicalCalendar.ts": {
@@ -5890,8 +5840,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/aprovacao/application/usecase/CriarSolicitacaoAprovacaoUseCaseTest.java": {
-    "mtime": 1789826763.9159408,
-    "ast_hash": "8948eab72189000e83cbdfd1a0146022",
+    "mtime": 1797787078.2725446,
+    "ast_hash": "4eddc14fc69721fcca1d3c0a42ca4856",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/calendario/infrastructure/observability/ParoquiaBusinessMetricsBinderTest.java": {
@@ -5915,13 +5865,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/application/usecase/DecidirSolicitacaoAprovacaoUseCase.java": {
-    "mtime": 1797694062.6110182,
-    "ast_hash": "4c27a77e0ad2aa61570f4e06541b5c17",
+    "mtime": 1797788089.5761485,
+    "ast_hash": "7d066d18088a786a413d4a5cfac75864",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/application/usecase/ListarAprovacoesUseCase.java": {
-    "mtime": 1797694062.6110182,
-    "ast_hash": "e6d6bc4c998c72386bbdf195ffdcd18c",
+    "mtime": 1797787078.2588184,
+    "ast_hash": "bb6703213c6b2a21b4148cb92c2002c9",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/api/v1/dto/evento/AtualizarEventoRequest.java": {
@@ -6015,7 +5965,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/application/usecase/ListarFieisUseCase.java": {
-    "mtime": 1797694062.6190183,
+    "mtime": 1797786994.9946554,
     "ast_hash": "32a8a442d62a5b3e499ff1f6e1f948e2",
     "semantic_hash": ""
   },
@@ -6085,8 +6035,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/application/usecase/TransicionarProjetoUseCase.java": {
-    "mtime": 1797694062.6280184,
-    "ast_hash": "6003c491dbcc39dcbd90ef994137b3d0",
+    "mtime": 1797787078.268149,
+    "ast_hash": "63526ffc2611cf99ec2af3765f4ab85f",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/domain/exception/ProjetoNaoEncontradoException.java": {
@@ -6115,8 +6065,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/api/v1/controller/DashboardMetricasController.java": {
-    "mtime": 1791431082.206478,
-    "ast_hash": "1f23438b8cef02f4b44c11fd30e7a8f0",
+    "mtime": 1797787078.2613418,
+    "ast_hash": "8419d3e72c96324c26d3e979844b03a5",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/dashboard/api/v1/dto/DashboardMetricasDTO.java": {
@@ -6175,7 +6125,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/observabilidade/api/v1/controller/LogClienteControllerTest.java": {
-    "mtime": 1797699258.1269717,
+    "mtime": 1797785593.51287,
     "ast_hash": "ff61256d1709e5e485c97394de1802d5",
     "semantic_hash": ""
   },
@@ -6375,8 +6325,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/export/ExportadorCalendarioPdf.java": {
-    "mtime": 1791431082.204478,
-    "ast_hash": "062fb436244ebd4be3c862b34a9b1e05",
+    "mtime": 1797788078.1011217,
+    "ast_hash": "334cd1859c1bac5a5f22d8c95dee677a",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/external/ProvedorEventoProjetoCalendario.java": {
@@ -6455,8 +6405,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/aprovacao/presentation/components/PainelConflitosAprovacao.tsx": {
-    "mtime": 1790792692.780211,
-    "ast_hash": "e988e1ddb79992f9411ae7cbd3a44753",
+    "mtime": 1797787472.9776986,
+    "ast_hash": "74b278bb4aa066f0aee1bb4bafabc9ac",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/application/dto/ConflitoEventoItemDto.java": {
@@ -6555,8 +6505,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/aprovacao/application/usecase/DecidirSolicitacaoAprovacaoConflitoInvarianteTest.java": {
-    "mtime": 1792890439.5676556,
-    "ast_hash": "dabf7928911f5fae0f0b8a694a7b7876",
+    "mtime": 1797787078.2747602,
+    "ast_hash": "5bbef6904212114b390cd1c77018046a",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/calendario/application/usecase/evento/FormatoEventoLocaisValidationTest.java": {
@@ -6625,8 +6575,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/application/usecase/ReexecutarAprovacaoUseCase.java": {
-    "mtime": 1790083076.4257727,
-    "ast_hash": "13305ac0e2a8f7cca8b9fd397c3ff75c",
+    "mtime": 1797787078.2596612,
+    "ast_hash": "b5f8093f5b990963b496079288e1c08b",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/domain/model/TipoFalhaAprovacao.java": {
@@ -6640,13 +6590,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/aprovacao/application/usecase/ReexecutarAprovacaoUseCaseTest.java": {
-    "mtime": 1797694062.6680186,
-    "ast_hash": "c18b7e1ebbf5223e98114c4a24e75acc",
+    "mtime": 1797787078.276454,
+    "ast_hash": "496fcb68b568614128a9e04b6c16db22",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/aprovacao/application/usecase/DecidirSolicitacaoAprovacaoUseCaseTest.java": {
-    "mtime": 1797694062.6670187,
-    "ast_hash": "c00a69e6e45ed298ca815eed08460e6e",
+    "mtime": 1797787078.2750893,
+    "ast_hash": "b3e54e708019aeeb30c9d7f926c436aa",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/calendario/application/usecase/evento/AtualizarEventoUseCaseTest.java": {
@@ -6655,8 +6605,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/dashboard/application/usecase/ObterDashboardMetricasUseCaseTest.java": {
-    "mtime": 1797694062.7140188,
-    "ast_hash": "18d26a146ba7766a9844c60b164f95c6",
+    "mtime": 1797787078.2795463,
+    "ast_hash": "ca2e7981a3f76b01410ce44a690ad8a1",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/fiel/application/usecase/AtualizarFielUseCaseTest.java": {
@@ -6720,8 +6670,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/organizacao/presentation/components/unidadesTerritoriais/UnidadeTerritorialFormModal.tsx": {
-    "mtime": 1790893792.3888838,
-    "ast_hash": "4e419731a3595151f843dd65bd731023",
+    "mtime": 1797787509.341784,
+    "ast_hash": "b4b8d4e4c4e50b58c299930244264932",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/organizacao/presentation/pages/UnidadesTerritoriais.test.tsx": {
@@ -6870,8 +6820,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/clero/presentation/components/governoEclesiastico/GovernoEclesiasticoModal.test.tsx": {
-    "mtime": 1797694062.6040182,
-    "ast_hash": "d5c702c74018630e6da7a4c00cddc6d2",
+    "mtime": 1797787509.1787837,
+    "ast_hash": "79df99e06752dff5e311c05d68913610",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/painel/presentation/components/painel/AprovacoesPendentes.test.tsx": {
@@ -6900,8 +6850,8 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1797698931.4603915,
-    "ast_hash": "5e1782d9a6212aecc54fd989fb0c1a5d",
+    "mtime": 1797785593.5110903,
+    "ast_hash": "3e96dbd20ad970b3ff4ac1ccee15ad63",
     "semantic_hash": ""
   },
   "docs/business-rules/README.md": {
@@ -7240,8 +7190,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/service/AssentoAcessoService.java": {
-    "mtime": 1797698931.4691632,
-    "ast_hash": "134a11bda1035f5abf1301c413b8f2a6",
+    "mtime": 1797787078.268344,
+    "ast_hash": "5fdb79ed723ac42907fb26c7aa48c6a2",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/service/NotificacaoVinculoService.java": {
@@ -7255,8 +7205,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/service/SacramentoAuditoriaService.java": {
-    "mtime": 1790888028.6086931,
-    "ast_hash": "f32968e81822ca0fce2ba650565b373c",
+    "mtime": 1797787078.268881,
+    "ast_hash": "290ff505c2ab719059620a904486ee13",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/service/TeorAssentoFactory.java": {
@@ -7270,58 +7220,58 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/AtualizarRascunhoUseCase.java": {
-    "mtime": 1797698931.4692094,
-    "ast_hash": "30972c50dcb7a2af71fb2e32596ed355",
+    "mtime": 1797787078.269134,
+    "ast_hash": "bf8d8f8ea8e62245751c06effd82324c",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/AverbarBatismoUseCase.java": {
-    "mtime": 1790888028.6097722,
-    "ast_hash": "eff836e548508c7cd6e40a4826f4a36f",
+    "mtime": 1797787078.269341,
+    "ast_hash": "4f57189a1508b7776b68adfcca6e3d57",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/CancelarAssentoUseCase.java": {
-    "mtime": 1790888028.6099734,
-    "ast_hash": "9bd3a75c561076f445ef65c2d8959822",
+    "mtime": 1797787078.2695358,
+    "ast_hash": "7766453f3bc9f9fcfce0b9e4095b45c1",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/ConsultarAssentosUseCase.java": {
-    "mtime": 1797698931.4692466,
-    "ast_hash": "ab2d6ca7a65258e3622144e605fbc44f",
+    "mtime": 1797787078.2697308,
+    "ast_hash": "eb0cf3b1f2361589d31ba4ff109e6c06",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/EmitirCertidaoUseCase.java": {
-    "mtime": 1797694062.6540184,
-    "ast_hash": "852b820dd873cc4807178a6e996de744",
+    "mtime": 1797787078.2699318,
+    "ast_hash": "a47d8ee3e04c2ccf533a5b1c85d80470",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/HomologarAssentoUseCase.java": {
-    "mtime": 1790888028.610726,
-    "ast_hash": "5431506bc03c237b9fbc8cf1d6cb05d9",
+    "mtime": 1797787078.2701235,
+    "ast_hash": "9907db6b1625d19b4d4d8128d50c371a",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/LavrarAssentoUseCase.java": {
-    "mtime": 1797698931.4692826,
-    "ast_hash": "6f045e649514fac86ae6bcbf8bf8e221",
+    "mtime": 1797787078.2703125,
+    "ast_hash": "0b45c2d1a95575f4366fa26882ba9129",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/ListarVinculosPendentesUseCase.java": {
-    "mtime": 1797698931.4693246,
-    "ast_hash": "ad00c2d4ca30b709398ec63e5f3bb29f",
+    "mtime": 1797787078.2704957,
+    "ast_hash": "732d514fafee91fd500cca9ca7caa3df",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/RegistrarNotificacaoCanonicaUseCase.java": {
-    "mtime": 1797698931.46936,
-    "ast_hash": "6d8a51f7a1fb9243a9c926f5f17acefe",
+    "mtime": 1797787078.2706916,
+    "ast_hash": "9e2effa03938c235f4310264747d2c02",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/RetificarAssentoUseCase.java": {
-    "mtime": 1790888028.6114843,
-    "ast_hash": "8fef72e7b63eeb567680552332bfef90",
+    "mtime": 1797787078.2708678,
+    "ast_hash": "3665181b856c3e4299cfc6760f6b0f82",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/application/usecase/VincularParticipanteUseCase.java": {
-    "mtime": 1797698931.4694061,
-    "ast_hash": "11e901d1cc8b27ed3799be3c9da8a400",
+    "mtime": 1797787078.2710614,
+    "ast_hash": "bc998d749c3f797d97b46bc18ac80e60",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/sacramento/domain/exception/AssentoImutavelException.java": {
@@ -7555,8 +7505,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/sacramento/application/VincularParticipanteUseCaseTest.java": {
-    "mtime": 1790888028.6211824,
-    "ast_hash": "22a21483058b07ff7a9216a763baaca7",
+    "mtime": 1797787078.28258,
+    "ast_hash": "09ee5b37c9ce2ce5cb1dce9840d4afde",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/sacramento/domain/AlcadaSacramentalPolicyTest.java": {
@@ -7670,8 +7620,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/infrastructure/http/configuracaoParoquia.test.ts": {
-    "mtime": 1791089583.7330291,
-    "ast_hash": "4316e475fa16c6a80b4f73045af173e8",
+    "mtime": 1797787509.2147837,
+    "ast_hash": "3669aa313e846a4cdb5d232442e7860f",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/infrastructure/http/configuracaoParoquia.ts": {
@@ -7765,7 +7715,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/calendario/api/v1/controller/ParoquiaConfiguracaoControllerTest.java": {
-    "mtime": 1797699258.1719718,
+    "mtime": 1797785593.51287,
     "ast_hash": "82b660d6dcdb055eac3c23e8b5884c73",
     "semantic_hash": ""
   },
@@ -7795,7 +7745,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/organizacao/presentation/components/organizacoes/IdoneidadeModal.test.tsx": {
-    "mtime": 1797699628.1476095,
+    "mtime": 1797785593.51287,
     "ast_hash": "c10a3a8dd54e14cf518e26edc34bf48b",
     "semantic_hash": ""
   },
@@ -7850,8 +7800,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/api/v1/controller/MandatoCoordenacaoController.java": {
-    "mtime": 1797694062.6270182,
-    "ast_hash": "b92ea33dd5d58198296a8ffbca7f5afc",
+    "mtime": 1797787042.0536053,
+    "ast_hash": "78d440c3c477b49f0815cb0e9495df49",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/api/v1/controller/OrganizacaoController.java": {
@@ -7895,7 +7845,7 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/application/service/MandatoCoordenacaoService.java": {
-    "mtime": 1792978704.3909369,
+    "mtime": 1797786994.995482,
     "ast_hash": "7a8cd628d3f4bd06923a70b34f34da74",
     "semantic_hash": ""
   },
@@ -8350,8 +8300,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/presentation/components/configuracoes/PrivacidadeDpoTab.tsx": {
-    "mtime": 1797698931.4653485,
-    "ast_hash": "980f5dc1ba406fa46a306137188ab7bc",
+    "mtime": 1797788502.0357726,
+    "ast_hash": "d80779a0f903976ebc928f46e8d88e04",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/presentation/pages/PoliticaPrivacidadePage.test.tsx": {
@@ -8370,8 +8320,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/governanca/presentation/pages/PortalConsentimentoPage.tsx": {
-    "mtime": 1797694062.6060183,
-    "ast_hash": "af2f5bd7316623941b73ce02d51c9f47",
+    "mtime": 1797787516.8348017,
+    "ast_hash": "d480e8fd0369c07f98c78309d0d30d85",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/iam/presentation/components/MeuPerfilPrivacidadeModal.tsx": {
@@ -8875,8 +8825,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/conselho/infrastructure/security/AtorAutenticadoAdapter.java": {
-    "mtime": 1797699627.4556084,
-    "ast_hash": "23f75dba69ccff1ac8ac0eca761b4c1a",
+    "mtime": 1797787060.8226545,
+    "ast_hash": "663d430e82f2b72ba69ec15cafb2514f",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/conselho/integration/AtaReuniaoControllerIntegrationTest.java": {
@@ -9400,8 +9350,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/aprovacao/application/usecase/ListarAprovacoesUseCaseTest.java": {
-    "mtime": 1797694062.6670187,
-    "ast_hash": "c20e65a067999dc9f6a307ff6808abab",
+    "mtime": 1797787078.2761033,
+    "ast_hash": "66eda52fa62917037a571ef5f07d807b",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/calendario/infrastructure/security/EventoActorContextResolverFailClosedTest.java": {
@@ -9430,8 +9380,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/fiel/api/v1/controller/FielControllerVisaoTest.java": {
-    "mtime": 1797698931.470417,
-    "ast_hash": "bc16bdb109bf7b47f21cf4a1d9c52194",
+    "mtime": 1797787078.2797978,
+    "ast_hash": "81ba2f478387fd9dee557703de4531cb",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/fiel/domain/policy/PoliticaVisaoFielTest.java": {
@@ -9465,13 +9415,13 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/iam/application/service/UsuarioAuthorizationServiceTest.java": {
-    "mtime": 1797694062.732019,
-    "ast_hash": "51a729ee9772be456034864b2fdc829d",
+    "mtime": 1797786710.9629683,
+    "ast_hash": "0f3542d33ee0df72f0a89f89c0fd5d97",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/iam/domain/policy/PadraoUsuarioGerenciamentoAutorizacaoPolicyTest.java": {
-    "mtime": 1797694062.7330189,
-    "ast_hash": "e740633689a7d22bf4547f5788f1c7ea",
+    "mtime": 1797786592.0634747,
+    "ast_hash": "a73bcd0b4f4f7a6ba17389d575b8a9b0",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/iam/infrastructure/security/LimitadorTentativasTest.java": {
@@ -9500,8 +9450,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/reserva/application/usecase/CustodiaAtivoUseCaseTest.java": {
-    "mtime": 1797694062.742019,
-    "ast_hash": "2605fb95feec73dde5ce656c48c1798b",
+    "mtime": 1797786710.963235,
+    "ast_hash": "3e84fa2f59ee74feafd5cb7e89c40b4f",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/reserva/application/usecase/ExpirarReservaPendenteUseCaseTest.java": {
@@ -9515,8 +9465,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/reserva/application/usecase/FinalizarUsoLocalUseCaseTest.java": {
-    "mtime": 1797694062.7430189,
-    "ast_hash": "03b7694fc823d658bef6e779f45e76dd",
+    "mtime": 1797786710.9631913,
+    "ast_hash": "b6229e966731ba7e5188796655c60f35",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/reserva/domain/model/ReservaCicloDeVidaTest.java": {
@@ -9670,8 +9620,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/dashboard/application/usecase/ObterDashboardLogisticaUseCaseTest.java": {
-    "mtime": 1797694062.7130187,
-    "ast_hash": "94f91ea7811a4eb66957ebdcc47b05e8",
+    "mtime": 1797787078.279146,
+    "ast_hash": "489e5af7f69b386719901ac5b28e84b7",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/dashboard/domain/service/CalculadoraOcupacaoAmbienteTest.java": {
@@ -9685,8 +9635,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/projeto/application/usecase/AtualizarProjetoUseCaseTest.java": {
-    "mtime": 1797694062.74105,
-    "ast_hash": "e934848f981e8b672845da160a8ab959",
+    "mtime": 1797787078.2820323,
+    "ast_hash": "0e6055464bc610f6c7b18cbe39c14d45",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/sacramento/application/usecase/EmitirCertidaoUseCaseTest.java": {
@@ -9775,8 +9725,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/eslint.config.js": {
-    "mtime": 1797694062.6010182,
-    "ast_hash": "c87c5286eb99d8b0805449ad72f205f9",
+    "mtime": 1797787517.2238026,
+    "ast_hash": "47173d6435a02c7205aa72217e4189a4",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/src/contextos/importacao/infrastructure/http/importacao.test.ts": {
@@ -9840,8 +9790,223 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/test/java/br/com/nsfatima/gestao/patrimonio/domain/policy/DesincorporacaoPatrimonioPolicyTest.java": {
-    "mtime": 1797698931.4705498,
-    "ast_hash": "62536bfdb9f4c0e5d8101f8b8bf1db5f",
+    "mtime": 1797786592.064242,
+    "ast_hash": "ffa65b227ac2f4590d084671cd4005a1",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/aprovacao/presentation/components/AprovacaoEventoDrawer.tsx": {
+    "mtime": 1797788253.8155348,
+    "ast_hash": "dc9b534440109def257c3124b59574e5",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/aprovacao/presentation/components/AprovacaoProjetoDrawer.tsx": {
+    "mtime": 1797788253.863535,
+    "ast_hash": "b36b4eeb536f1e53546fac5b9c2192ce",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/aprovacao/presentation/components/AprovacoesEventosTabela.tsx": {
+    "mtime": 1797788253.6685345,
+    "ast_hash": "627bef80817b15f7174a60a06475d1d7",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/aprovacao/presentation/components/AprovacoesProjetosTabela.tsx": {
+    "mtime": 1797788253.7135346,
+    "ast_hash": "def8f85ef602e13dbe850bc605efd1e6",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/aprovacao/presentation/components/AprovacoesUsuariosTabela.tsx": {
+    "mtime": 1797788353.82377,
+    "ast_hash": "27be6b08334e94406400554d1d66d65e",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/aprovacao/presentation/components/aprovacaoUtils.ts": {
+    "mtime": 1797788253.3945339,
+    "ast_hash": "22f05a6682f1b55b2eb867c22911f9d8",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/fiel/presentation/components/fieis/FielFamiliaSection.tsx": {
+    "mtime": 1797787456.964661,
+    "ast_hash": "13d79c661920c2a2a4d2b68725b039c5",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/fiel/presentation/components/fieis/FielFormModal.tsx": {
+    "mtime": 1797787457.001661,
+    "ast_hash": "40aa627a4ff6136e884c5b8611d81644",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/fiel/presentation/components/fieis/useFielForm.ts": {
+    "mtime": 1797787456.9226608,
+    "ast_hash": "15ff8779b33dfef9bdbc003f366e5027",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/governanca/presentation/components/configuracoes/AnoParoquialTab.tsx": {
+    "mtime": 1797788321.0396929,
+    "ast_hash": "2009f88804623ae15b691e16eebe3e4a",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/governanca/presentation/components/configuracoes/CatalogoOficialTab.tsx": {
+    "mtime": 1797788321.1926932,
+    "ast_hash": "eb99a164aea739f2748d11fada9b7893",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/governanca/presentation/components/configuracoes/MinhaSenhaTab.tsx": {
+    "mtime": 1797788321.119693,
+    "ast_hash": "4fab875569d265cc6fd9743ccc21fd92",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/governanca/presentation/components/configuracoes/UsuarioVinculosModal.tsx": {
+    "mtime": 1797788321.2616935,
+    "ast_hash": "9d11078417348b84176169f064772d38",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/governanca/presentation/components/configuracoes/UsuariosConfigTab.tsx": {
+    "mtime": 1797788321.3296936,
+    "ast_hash": "a48564619c9279f0962b60149fc70bee",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/governanca/presentation/components/configuracoes/dpo/DpoContatoSection.tsx": {
+    "mtime": 1797788198.3134043,
+    "ast_hash": "5cf6d7b8afdd4ef1202dd046da49c4bb",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/governanca/presentation/components/configuracoes/dpo/DpoIncidentesSection.tsx": {
+    "mtime": 1797788198.5024047,
+    "ast_hash": "2f15a5b167f5d2304cfed01acdddf022",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/governanca/presentation/components/configuracoes/dpo/DpoRopaSection.tsx": {
+    "mtime": 1797788198.3744044,
+    "ast_hash": "73e40ee5f55447f4f513c4fb7c20b057",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia-ui/src/contextos/governanca/presentation/components/configuracoes/dpo/DpoSolicitacoesSection.tsx": {
+    "mtime": 1797788198.4394045,
+    "ast_hash": "d90c74c7418e7bc92045c3ccceddbd26",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/aprovacao/domain/policy/DecisaoAprovacaoPolicy.java": {
+    "mtime": 1797788089.4421482,
+    "ast_hash": "f87d8bc5b1228fb0ed36524adae51f49",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/domain/type/ObservadorInconsistenciaEnum.java": {
+    "mtime": 1797786327.2575378,
+    "ast_hash": "238e4098446874807180ba167c596ab5",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/export/ExportadorCalendarioPdfCartao.java": {
+    "mtime": 1797788077.9561212,
+    "ast_hash": "124ed8035ee4ca839e5c8ce98a4decda",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/export/ExportadorCalendarioPdfEstilo.java": {
+    "mtime": 1797788077.8391209,
+    "ast_hash": "64129bcce353e158cd6a9e1196dfe09a",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/export/ExportadorCalendarioPdfGrade.java": {
+    "mtime": 1797788077.896121,
+    "ast_hash": "a59b611b016536cef5bfce772857eae5",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/calendario/infrastructure/export/ExportadorCalendarioPdfPaginaListener.java": {
+    "mtime": 1797788078.0161214,
+    "ast_hash": "84634d0b6266321e6c471dfee77e69d9",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/domain/repository/ConsultaNomeFielPort.java": {
+    "mtime": 1797787007.4335146,
+    "ast_hash": "04767636e571e19c72f45ed070c09e6c",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/domain/repository/PreferenciasPrivacidadeFielPort.java": {
+    "mtime": 1797787007.4715147,
+    "ast_hash": "4846b70c8f68930856b665e661a45ff7",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/infrastructure/persistence/adapter/ConsultaNomeFielAdapter.java": {
+    "mtime": 1797787020.4245486,
+    "ast_hash": "2abc162d7399af00743c25e16b4cf9d6",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/fiel/infrastructure/persistence/adapter/PreferenciasPrivacidadeFielAdapter.java": {
+    "mtime": 1797787020.4635487,
+    "ast_hash": "99dd1908ab3c0f82a5071f81bd54c11c",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/iam/domain/repository/ConsultaFielDoUsuarioPort.java": {
+    "mtime": 1797787007.5455148,
+    "ast_hash": "7d3c1a6beb0c3a96281640771fddb21b",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/iam/infrastructure/persistence/adapter/ConsultaCredencialUsuarioAdapter.java": {
+    "mtime": 1797786489.9250283,
+    "ast_hash": "4ee9822d0dc6881c98f69093482cc5b8",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/iam/infrastructure/persistence/adapter/ConsultaFielDoUsuarioAdapter.java": {
+    "mtime": 1797787020.547549,
+    "ast_hash": "f3be45f0de874ed288b97438dc5b6391",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/membro/domain/repository/ConsultaVinculoMembroPort.java": {
+    "mtime": 1797787007.5095148,
+    "ast_hash": "5dd9d18b03f9d5a761478a6eb37060d9",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/membro/infrastructure/persistence/adapter/ConsultaVinculoMembroAdapter.java": {
+    "mtime": 1797787020.502549,
+    "ast_hash": "667b8f595c9133661758a1386f3e8243",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/observabilidade/domain/port/AuditoriaPort.java": {
+    "mtime": 1797787008.0135162,
+    "ast_hash": "004c7d9ecb48186af9802754e4f272c6",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/domain/model/UnidadeTerritorialComando.java": {
+    "mtime": 1797787007.6875153,
+    "ast_hash": "5958ee2854a00afaeec64a9677641650",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/domain/model/UnidadeTerritorialDados.java": {
+    "mtime": 1797787007.6525152,
+    "ast_hash": "f1bc241a7fc9a165df40812d2fca2607",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/domain/repository/UnidadeTerritorialOperacoesPort.java": {
+    "mtime": 1797787007.7215154,
+    "ast_hash": "3949886e52d8658f52048ba95e3ea4ae",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/organizacao/infrastructure/persistence/adapter/UnidadeTerritorialOperacoesAdapter.java": {
+    "mtime": 1797787020.6305492,
+    "ast_hash": "cd0dfadda2b0570dea9581a7c5f93d4e",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/domain/repository/ConsultaSolicitacaoProjetoPort.java": {
+    "mtime": 1797787007.6135151,
+    "ast_hash": "6d490b4989ce350efb29b38f0ca6f519",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/domain/repository/SolicitacaoProjetoResumo.java": {
+    "mtime": 1797787107.966778,
+    "ast_hash": "6b4eb4fdb78d69c0b219349ffe520164",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/projeto/infrastructure/persistence/adapter/ConsultaSolicitacaoProjetoAdapter.java": {
+    "mtime": 1797787020.592549,
+    "ast_hash": "431daff189749849a4ba457256d4dc73",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/support/domain/security/AtorContexto.java": {
+    "mtime": 1797787060.5106537,
+    "ast_hash": "eb878a2195d4822d96062ae636c1aaf0",
+    "semantic_hash": ""
+  },
+  "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/support/domain/security/AutoridadeNormalizer.java": {
+    "mtime": 1797787072.2786846,
+    "ast_hash": "4e8acafa87f3c25563d273ccc809257a",
     "semantic_hash": ""
   }
 }
