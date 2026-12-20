@@ -16,4 +16,14 @@ public class AprovacaoExecucaoFalhouException extends RuntimeException {
     public AprovacaoExecucaoFalhouException(String message) {
         super(message);
     }
+
+    /**
+     * Cria a exceção preservando a causa original para rastreabilidade da falha.
+     *
+     * @param message mensagem descritiva do erro
+     * @param cause exceção raiz que motivou a falha de execução
+     */
+    public AprovacaoExecucaoFalhouException(String message, Throwable cause) {
+        super(message, cause);
+    }
 }

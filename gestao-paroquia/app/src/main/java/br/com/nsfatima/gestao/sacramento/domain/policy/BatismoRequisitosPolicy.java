@@ -47,33 +47,37 @@ public final class BatismoRequisitosPolicy implements RequisitosAssentoPolicy {
     private static void filiacao(List<String> pendencias, TeorAssento teor) {
         String estado = teor.dadosEspecificos().getOrDefault("estadoFiliacao", "");
         switch (estado) {
-            case "MATRIMONIAL" -> {
-                String justificativa = teor.dadosEspecificos().getOrDefault("filiacaoJustificativa", "");
-                if (justificativa.isBlank()) {
-                    if (RequisitosComuns.contar(teor, PapelParticipante.PAI) < 1
-                            || RequisitosComuns.contar(teor, PapelParticipante.MAE) < 1) {
-                        pendencias.add("Filiação matrimonial exige nome do pai e da mãe,"
-                                + " salvo justificativa informada (Cân. 877 §1)");
-                    }
-                } else {
-                    RequisitosComuns.exigirMinimo(pendencias, teor, 1,
-                            "Filiação matrimonial exige ao menos pai ou mãe",
-                            PapelParticipante.PAI, PapelParticipante.MAE);
-                }
-            }
-            case "NAO_CASADOS" -> {
-                RequisitosComuns.exigirMinimo(pendencias, teor, 1,
-                        "Filiação de pais não casados exige o nome da mãe (Cân. 877 §2)", PapelParticipante.MAE);
-                teor.participantes().stream()
-                        .filter(p -> p.papel() == PapelParticipante.PAI)
-                        .filter(p -> p.documento() == null || p.documento().isBlank())
-                        .forEach(p -> pendencias.add(
-                                "Nome do pai só mediante documento autêntico ou declaração perante o pároco "
-                                        + "(Cân. 877 §2)"));
-            }
+            case "MATRIMONIAL" -> validarFiliacaoMatrimonial(pendencias, teor);
+            case "NAO_CASADOS" -> validarFiliacaoNaoCasados(pendencias, teor);
             case "ADOTIVA" -> RequisitosComuns.exigirMinimo(pendencias, teor, 1,
                     "Filiação adotiva exige o nome dos adotantes", PapelParticipante.ADOTANTE);
             default -> pendencias.add("Estado de filiação deve ser MATRIMONIAL, NAO_CASADOS ou ADOTIVA");
         }
+    }
+
+    private static void validarFiliacaoMatrimonial(List<String> pendencias, TeorAssento teor) {
+        String justificativa = teor.dadosEspecificos().getOrDefault("filiacaoJustificativa", "");
+        if (!justificativa.isBlank()) {
+            RequisitosComuns.exigirMinimo(pendencias, teor, 1,
+                    "Filiação matrimonial exige ao menos pai ou mãe",
+                    PapelParticipante.PAI, PapelParticipante.MAE);
+            return;
+        }
+        if (RequisitosComuns.contar(teor, PapelParticipante.PAI) < 1
+                || RequisitosComuns.contar(teor, PapelParticipante.MAE) < 1) {
+            pendencias.add("Filiação matrimonial exige nome do pai e da mãe,"
+                    + " salvo justificativa informada (Cân. 877 §1)");
+        }
+    }
+
+    private static void validarFiliacaoNaoCasados(List<String> pendencias, TeorAssento teor) {
+        RequisitosComuns.exigirMinimo(pendencias, teor, 1,
+                "Filiação de pais não casados exige o nome da mãe (Cân. 877 §2)", PapelParticipante.MAE);
+        teor.participantes().stream()
+                .filter(p -> p.papel() == PapelParticipante.PAI)
+                .filter(p -> p.documento() == null || p.documento().isBlank())
+                .forEach(p -> pendencias.add(
+                        "Nome do pai só mediante documento autêntico ou declaração perante o pároco "
+                                + "(Cân. 877 §2)"));
     }
 }

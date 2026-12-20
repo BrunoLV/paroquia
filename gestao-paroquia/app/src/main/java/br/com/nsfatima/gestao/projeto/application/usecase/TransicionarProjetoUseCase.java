@@ -249,51 +249,53 @@ public class TransicionarProjetoUseCase {
         req.setAprovadorId(actorContext.actor());
         req.setDecisionObservacao(observacao);
 
-        if ("CRIACAO".equals(req.getTipoSolicitacao())) {
-            if (aprovado) {
-                try {
-                    CriarProjetoRequest payloadCriacao = objectMapper.readValue(
-                            req.getActionPayloadJson(), CriarProjetoRequest.class);
-
-                    Projeto novoProjeto = Projeto.abrir(
-                            UUID.randomUUID(),
-                            payloadCriacao.nome(),
-                            payloadCriacao.descricao(),
-                            payloadCriacao.organizacaoResponsavelId(),
-                            payloadCriacao.inicio(),
-                            payloadCriacao.fim());
-
-                    ProjetoEventoEntity saved = repository.save(mapper.toEntity(novoProjeto));
-                    req.setProjetoId(saved.getId());
-                } catch (Exception e) {
-                    throw new RuntimeException("Falha ao processar a criação de projeto aprovada", e);
-                }
-            }
-        } else if ("CANCELAMENTO".equals(req.getTipoSolicitacao())) {
-            if (aprovado) {
-                ProjetoEventoEntity projeto = repository.findById(req.getProjetoId())
-                        .orElseThrow(() -> new ProjetoNaoEncontradoException(req.getProjetoId()));
-
-                Projeto agregado = mapper.toDomain(projeto);
-                agregado.cancelar();
-                mapper.aplicar(agregado, projeto);
-                repository.save(projeto);
-
-                List<EventoEntity> eventosVinculados = eventoRepository.findByProjetoId(projeto.getId());
-                if (Boolean.TRUE.equals(req.getCancelarEventosVinculados())) {
-                    for (EventoEntity evento : eventosVinculados) {
-                        evento.setStatus(EventoStatusInput.CANCELADO.name());
-                    }
-                } else {
-                    for (EventoEntity evento : eventosVinculados) {
-                        evento.setProjetoId(null);
-                    }
-                }
-                eventoRepository.saveAll(eventosVinculados);
-            }
+        if (aprovado) {
+            aplicarEfeitoAprovacao(req);
         }
-
         ProjetoSolicitacaoAprovacaoEntity solicitacaoSalva = aprovacaoRepository.save(req);
         return mapper.toAprovacaoResponse(solicitacaoSalva);
+    }
+
+    private void aplicarEfeitoAprovacao(ProjetoSolicitacaoAprovacaoEntity req) {
+        if ("CRIACAO".equals(req.getTipoSolicitacao())) {
+            executarCriacaoAprovada(req);
+        } else if ("CANCELAMENTO".equals(req.getTipoSolicitacao())) {
+            executarCancelamentoAprovado(req);
+        }
+    }
+
+    private void executarCriacaoAprovada(ProjetoSolicitacaoAprovacaoEntity req) {
+        try {
+            CriarProjetoRequest payloadCriacao = objectMapper.readValue(
+                    req.getActionPayloadJson(), CriarProjetoRequest.class);
+            Projeto novoProjeto = Projeto.abrir(
+                    UUID.randomUUID(),
+                    payloadCriacao.nome(),
+                    payloadCriacao.descricao(),
+                    payloadCriacao.organizacaoResponsavelId(),
+                    payloadCriacao.inicio(),
+                    payloadCriacao.fim());
+            ProjetoEventoEntity saved = repository.save(mapper.toEntity(novoProjeto));
+            req.setProjetoId(saved.getId());
+        } catch (Exception e) {
+            throw new IllegalStateException("Falha ao processar a criação de projeto aprovada", e);
+        }
+    }
+
+    private void executarCancelamentoAprovado(ProjetoSolicitacaoAprovacaoEntity req) {
+        ProjetoEventoEntity projeto = repository.findById(req.getProjetoId())
+                .orElseThrow(() -> new ProjetoNaoEncontradoException(req.getProjetoId()));
+        Projeto agregado = mapper.toDomain(projeto);
+        agregado.cancelar();
+        mapper.aplicar(agregado, projeto);
+        repository.save(projeto);
+
+        List<EventoEntity> eventosVinculados = eventoRepository.findByProjetoId(projeto.getId());
+        if (Boolean.TRUE.equals(req.getCancelarEventosVinculados())) {
+            eventosVinculados.forEach(evento -> evento.setStatus(EventoStatusInput.CANCELADO.name()));
+        } else {
+            eventosVinculados.forEach(evento -> evento.setProjetoId(null));
+        }
+        eventoRepository.saveAll(eventosVinculados);
     }
 }

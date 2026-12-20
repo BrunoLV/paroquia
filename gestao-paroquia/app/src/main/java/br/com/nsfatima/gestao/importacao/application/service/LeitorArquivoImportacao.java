@@ -55,34 +55,31 @@ public class LeitorArquivoImportacao {
         List<String> sampleRows = getSampleRowsParaTipo(tipoEntidade);
 
         if ("XLSX".equalsIgnoreCase(formato) || "XLS".equalsIgnoreCase(formato)) {
-            try (Workbook workbook = new XSSFWorkbook(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-                Sheet sheet = workbook.createSheet("Template_" + tipo);
-                Row headerRow = sheet.createRow(0);
-                String[] cols = headers.split(",");
-                for (int i = 0; i < cols.length; i++) {
-                    Cell cell = headerRow.createCell(i);
-                    cell.setCellValue(cols[i]);
-                }
-
-                for (int r = 0; r < sampleRows.size(); r++) {
-                    Row row = sheet.createRow(r + 1);
-                    String[] rowVals = sampleRows.get(r).split(",");
-                    for (int c = 0; c < rowVals.length; c++) {
-                        Cell cell = row.createCell(c);
-                        cell.setCellValue(rowVals[c]);
-                    }
-                }
-
-                workbook.write(out);
-                return out.toByteArray();
-            }
+            return gerarTemplateExcel(tipo, headers, sampleRows);
         }
-
         StringBuilder csv = new StringBuilder(headers).append("\n");
         for (String sample : sampleRows) {
             csv.append(sample).append("\n");
         }
         return csv.toString().getBytes(StandardCharsets.UTF_8);
+    }
+
+    private byte[] gerarTemplateExcel(String tipo, String headers, List<String> sampleRows) throws IOException {
+        try (Workbook workbook = new XSSFWorkbook(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            Sheet sheet = workbook.createSheet("Template_" + tipo);
+            preencherLinhaExcel(sheet.createRow(0), headers.split(","));
+            for (int r = 0; r < sampleRows.size(); r++) {
+                preencherLinhaExcel(sheet.createRow(r + 1), sampleRows.get(r).split(","));
+            }
+            workbook.write(out);
+            return out.toByteArray();
+        }
+    }
+
+    private void preencherLinhaExcel(Row row, String... valores) {
+        for (int i = 0; i < valores.length; i++) {
+            row.createCell(i).setCellValue(valores[i]);
+        }
     }
 
     /**
@@ -183,35 +180,41 @@ public class LeitorArquivoImportacao {
             if (headerRow == null) {
                 return rows;
             }
-            List<String> headers = new ArrayList<>();
-            for (Cell cell : headerRow) {
-                String h = getCellValueAsString(cell).trim();
-                if (h.startsWith("\uFEFF")) {
-                    h = h.substring(1);
-                }
-                headers.add(h);
-            }
+            List<String> headers = lerCabecalhoExcel(headerRow);
             for (int r = 1; r <= sheet.getLastRowNum(); r++) {
-                Row row = sheet.getRow(r);
-                if (row == null) {
-                    continue;
-                }
-                Map<String, String> map = new LinkedHashMap<>();
-                boolean empty = true;
-                for (int c = 0; c < headers.size(); c++) {
-                    String val = getCellValueAsString(row.getCell(c)).trim();
-                    if (!val.isEmpty()) {
-                        empty = false;
-                    }
-                    map.put(headers.get(c), val);
-                }
-                if (!empty) {
+                Map<String, String> parsed = lerLinhaExcel(sheet.getRow(r), headers);
+                if (!parsed.isEmpty()) {
                     exigirDentroDoLimite(rows);
-                    rows.add(map);
+                    rows.add(parsed);
                 }
             }
         }
         return rows;
+    }
+
+    private List<String> lerCabecalhoExcel(Row headerRow) {
+        List<String> headers = new ArrayList<>();
+        for (Cell cell : headerRow) {
+            String h = getCellValueAsString(cell).trim();
+            headers.add(h.startsWith("\uFEFF") ? h.substring(1) : h);
+        }
+        return headers;
+    }
+
+    private Map<String, String> lerLinhaExcel(Row row, List<String> headers) {
+        if (row == null) {
+            return Map.of();
+        }
+        Map<String, String> map = new LinkedHashMap<>();
+        boolean empty = true;
+        for (int c = 0; c < headers.size(); c++) {
+            String val = getCellValueAsString(row.getCell(c)).trim();
+            if (!val.isEmpty()) {
+                empty = false;
+            }
+            map.put(headers.get(c), val);
+        }
+        return empty ? Map.of() : map;
     }
 
     private void exigirDentroDoLimite(List<Map<String, String>> rows) {

@@ -20,6 +20,10 @@ import java.util.Map;
 @Service
 public class MotorLiturgico {
 
+    private static final double PESO_ALTO = 3.00;
+    private static final double PESO_MEDIO = 2.50;
+    private static final double PESO_MODERADO = 2.00;
+
     private final RelogioNegocio relogio;
 
     public MotorLiturgico(RelogioNegocio relogio) {
@@ -234,107 +238,75 @@ public class MotorLiturgico {
         String cicloLetra = resolveCicloLetra(anoNominal);
 
         Map<String, MarcoLiturgico> marcos = new LinkedHashMap<>();
-
-        // Marcos móveis
-        marcos.put("QUARTA_CINZAS", new MarcoLiturgico(
-                "QUARTA_CINZAS", "Quarta-feira de Cinzas",
-                calcularQuartaDeCinzas(anoNominal),
-                CorLiturgica.ROXO, 2.50));
-        marcos.put("QUARTA_SANTA", new MarcoLiturgico(
-                "QUARTA_SANTA", "Quarta-feira Santa",
-                calcularQuartaSanta(anoNominal),
-                CorLiturgica.ROXO, 2.00));
-        marcos.put("QUINTA_SANTA", new MarcoLiturgico(
-                "QUINTA_SANTA", "Quinta-feira Santa",
-                calcularQuintaSanta(anoNominal),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("SEXTA_SANTA", new MarcoLiturgico(
-                "SEXTA_SANTA", "Sexta-feira da Paixão do Senhor",
-                calcularSextaSanta(anoNominal),
-                CorLiturgica.VERMELHO, 3.00));
-        marcos.put("SABADO_SANTO", new MarcoLiturgico(
-                "SABADO_SANTO", "Sábado Santo",
-                calcularVesperaPascoa(anoNominal),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("PASCOA", new MarcoLiturgico(
-                "PASCOA", "Domingo de Páscoa",
-                calcularPascoa(anoNominal),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("ASCENSAO", new MarcoLiturgico(
-                "ASCENSAO", "Ascensão do Senhor",
-                calcularAscensao(anoNominal),
-                CorLiturgica.BRANCO, 2.50));
-        marcos.put("PENTECOSTES", new MarcoLiturgico(
-                "PENTECOSTES", "Domingo de Pentecostes",
-                calcularPentecostes(anoNominal),
-                CorLiturgica.VERMELHO, 3.00));
-        marcos.put("SANTISSIMA_TRINDADE", new MarcoLiturgico(
-                "SANTISSIMA_TRINDADE", "Santíssima Trindade",
-                calcularSantissimaTrindade(anoNominal),
-                CorLiturgica.BRANCO, 2.50));
-        marcos.put("CORPUS_CHRISTI", new MarcoLiturgico(
-                "CORPUS_CHRISTI", "Corpus Christi",
-                calcularCorpusChristi(anoNominal),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("SAGRADO_CORACAO", new MarcoLiturgico(
-                "SAGRADO_CORACAO", "Sagrado Coração de Jesus",
-                calcularSagradoCoracao(anoNominal),
-                CorLiturgica.BRANCO, 2.50));
-        marcos.put("CRISTO_REI", new MarcoLiturgico(
-                "CRISTO_REI", "Nosso Senhor Jesus Cristo, Rei do Universo",
-                calcularCristoRei(anoNominal),
-                CorLiturgica.BRANCO, 2.50));
-        marcos.put("EPIFANIA", new MarcoLiturgico(
-                "EPIFANIA", "Epifania do Senhor",
-                calcularEpifania(anoNominal),
-                CorLiturgica.BRANCO, 2.50));
-        marcos.put("BATISMO_DO_SENHOR", new MarcoLiturgico(
-                "BATISMO_DO_SENHOR", "Batismo do Senhor",
-                calcularBatismoDoSenhor(anoNominal),
-                CorLiturgica.BRANCO, 2.50));
-
-        // Solenidades fixas (Santoral)
-        marcos.put("MAE_DE_DEUS", new MarcoLiturgico(
-                "MAE_DE_DEUS", "Santa Maria, Mãe de Deus",
-                LocalDate.of(anoNominal, 1, 1),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("SAO_JOSE", new MarcoLiturgico(
-                "SAO_JOSE", "São José, Esposo da Virgem Maria",
-                LocalDate.of(anoNominal, 3, 19),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("ANUNCIACAO_SENHOR", new MarcoLiturgico(
-                "ANUNCIACAO_SENHOR", "Anunciação do Senhor",
-                LocalDate.of(anoNominal, 3, 25),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("NATIVIDADE_JOAO_BATISTA", new MarcoLiturgico(
-                "NATIVIDADE_JOAO_BATISTA", "Natividade de São João Batista",
-                LocalDate.of(anoNominal, 6, 24),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("SAO_PEDRO_SAO_PAULO", new MarcoLiturgico(
-                "SAO_PEDRO_SAO_PAULO", "São Pedro e São Paulo, Apóstolos",
-                CalendarioLiturgicoCnbbPolicy.transferirParaDomingoSeguinteCnbb(LocalDate.of(anoNominal, 6, 29)),
-                CorLiturgica.VERMELHO, 3.00));
-        marcos.put("ASSUNCAO_NOSSA_SENHORA", new MarcoLiturgico(
-                "ASSUNCAO_NOSSA_SENHORA", "Assunção de Nossa Senhora",
-                CalendarioLiturgicoCnbbPolicy.transferirParaDomingoSeguinteCnbb(LocalDate.of(anoNominal, 8, 15)),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("NOSSA_SENHORA_APARECIDA", new MarcoLiturgico(
-                "NOSSA_SENHORA_APARECIDA", "Nossa Senhora da Conceição Aparecida",
-                LocalDate.of(anoNominal, 10, 12),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("TODOS_OS_SANTOS", new MarcoLiturgico(
-                "TODOS_OS_SANTOS", "Todos os Santos",
-                CalendarioLiturgicoCnbbPolicy.transferirParaDomingoSeguinteCnbb(LocalDate.of(anoNominal, 11, 1)),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("IMACULADA_CONCEICAO", new MarcoLiturgico(
-                "IMACULADA_CONCEICAO", "Imaculada Conceição de Nossa Senhora",
-                LocalDate.of(anoNominal, 12, 8),
-                CorLiturgica.BRANCO, 3.00));
-        marcos.put("NATAL_SENHOR", new MarcoLiturgico(
-                "NATAL_SENHOR", "Natal do Senhor",
-                LocalDate.of(anoNominal, 12, 25),
-                CorLiturgica.BRANCO, 3.00));
-
+        registrarMarcosMoveis(marcos, anoNominal);
+        registrarMarcosFixos(marcos, anoNominal);
         return new SaidaLiturgica(anoNominal, dataInicio, dataFim, cicloLetra, Collections.unmodifiableMap(marcos));
+    }
+
+    private void registrarMarcosMoveis(Map<String, MarcoLiturgico> marcos, int ano) {
+        registrarMarco(marcos, "QUARTA_CINZAS", "Quarta-feira de Cinzas",
+                calcularQuartaDeCinzas(ano), CorLiturgica.ROXO, PESO_MEDIO);
+        registrarMarco(marcos, "QUARTA_SANTA", "Quarta-feira Santa",
+                calcularQuartaSanta(ano), CorLiturgica.ROXO, PESO_MODERADO);
+        registrarMarco(marcos, "QUINTA_SANTA", "Quinta-feira Santa",
+                calcularQuintaSanta(ano), CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "SEXTA_SANTA", "Sexta-feira da Paixão do Senhor",
+                calcularSextaSanta(ano), CorLiturgica.VERMELHO, PESO_ALTO);
+        registrarMarco(marcos, "SABADO_SANTO", "Sábado Santo",
+                calcularVesperaPascoa(ano), CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "PASCOA", "Domingo de Páscoa",
+                calcularPascoa(ano), CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "ASCENSAO", "Ascensão do Senhor",
+                calcularAscensao(ano), CorLiturgica.BRANCO, PESO_MEDIO);
+        registrarMarco(marcos, "PENTECOSTES", "Domingo de Pentecostes",
+                calcularPentecostes(ano), CorLiturgica.VERMELHO, PESO_ALTO);
+        registrarMarco(marcos, "SANTISSIMA_TRINDADE", "Santíssima Trindade",
+                calcularSantissimaTrindade(ano), CorLiturgica.BRANCO, PESO_MEDIO);
+        registrarMarco(marcos, "CORPUS_CHRISTI", "Corpus Christi",
+                calcularCorpusChristi(ano), CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "SAGRADO_CORACAO", "Sagrado Coração de Jesus",
+                calcularSagradoCoracao(ano), CorLiturgica.BRANCO, PESO_MEDIO);
+        registrarMarco(marcos, "CRISTO_REI", "Nosso Senhor Jesus Cristo, Rei do Universo",
+                calcularCristoRei(ano), CorLiturgica.BRANCO, PESO_MEDIO);
+        registrarMarco(marcos, "EPIFANIA", "Epifania do Senhor",
+                calcularEpifania(ano), CorLiturgica.BRANCO, PESO_MEDIO);
+        registrarMarco(marcos, "BATISMO_DO_SENHOR", "Batismo do Senhor",
+                calcularBatismoDoSenhor(ano), CorLiturgica.BRANCO, PESO_MEDIO);
+    }
+
+    private void registrarMarcosFixos(Map<String, MarcoLiturgico> marcos, int ano) {
+        registrarMarco(marcos, "MAE_DE_DEUS", "Santa Maria, Mãe de Deus",
+                LocalDate.of(ano, 1, 1), CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "SAO_JOSE", "São José, Esposo da Virgem Maria",
+                LocalDate.of(ano, 3, 19), CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "ANUNCIACAO_SENHOR", "Anunciação do Senhor",
+                LocalDate.of(ano, 3, 25), CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "NATIVIDADE_JOAO_BATISTA", "Natividade de São João Batista",
+                LocalDate.of(ano, 6, 24), CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "SAO_PEDRO_SAO_PAULO", "São Pedro e São Paulo, Apóstolos",
+                CalendarioLiturgicoCnbbPolicy.transferirParaDomingoSeguinteCnbb(LocalDate.of(ano, 6, 29)),
+                CorLiturgica.VERMELHO, PESO_ALTO);
+        registrarMarco(marcos, "ASSUNCAO_NOSSA_SENHORA", "Assunção de Nossa Senhora",
+                CalendarioLiturgicoCnbbPolicy.transferirParaDomingoSeguinteCnbb(LocalDate.of(ano, 8, 15)),
+                CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "NOSSA_SENHORA_APARECIDA", "Nossa Senhora da Conceição Aparecida",
+                LocalDate.of(ano, 10, 12), CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "TODOS_OS_SANTOS", "Todos os Santos",
+                CalendarioLiturgicoCnbbPolicy.transferirParaDomingoSeguinteCnbb(LocalDate.of(ano, 11, 1)),
+                CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "IMACULADA_CONCEICAO", "Imaculada Conceição de Nossa Senhora",
+                LocalDate.of(ano, 12, 8), CorLiturgica.BRANCO, PESO_ALTO);
+        registrarMarco(marcos, "NATAL_SENHOR", "Natal do Senhor",
+                LocalDate.of(ano, 12, 25), CorLiturgica.BRANCO, PESO_ALTO);
+    }
+
+    private void registrarMarco(
+            Map<String, MarcoLiturgico> marcos,
+            String chave,
+            String nome,
+            LocalDate data,
+            CorLiturgica cor,
+            double peso) {
+        marcos.put(chave, new MarcoLiturgico(chave, nome, data, cor, peso));
     }
 }

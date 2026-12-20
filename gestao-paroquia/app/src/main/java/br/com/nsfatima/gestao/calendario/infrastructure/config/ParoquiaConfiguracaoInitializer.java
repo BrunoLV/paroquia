@@ -10,8 +10,10 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Component;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.UUID;
+import java.util.function.Supplier;
 
 /**
  * Garante, na inicialização da aplicação, que exista sempre a linha de identidade visual da paróquia
@@ -76,43 +78,48 @@ public class ParoquiaConfiguracaoInitializer implements ApplicationRunner {
 
     private byte[] carregarBytesDoClasspath(String path) {
         String cleanPath = path.startsWith("/") ? path.substring(1) : path;
-        try {
-            Resource resource = resourceLoader.getResource("classpath:" + cleanPath);
-            if (resource.exists()) {
-                try (InputStream is = resource.getInputStream()) {
-                    byte[] bytes = is.readAllBytes();
-                    if (bytes.length > 0) {
-                        return bytes;
-                    }
-                }
-            }
-        } catch (Exception e) {
-            log.debug("Falha na tentativa ResourceLoader para '{}': {}", cleanPath, e.getMessage());
+        byte[] bytes = lerPorResourceLoader(cleanPath);
+        if (bytes.length > 0) {
+            return bytes;
         }
-
-        try (InputStream is = Thread.currentThread().getContextClassLoader().getResourceAsStream(cleanPath)) {
-            if (is != null) {
-                byte[] bytes = is.readAllBytes();
-                if (bytes.length > 0) {
-                    return bytes;
-                }
-            }
-        } catch (Exception e) {
-            log.debug("Falha na tentativa ContextClassLoader para '{}': {}", cleanPath, e.getMessage());
+        bytes = lerDeStream(
+                () -> Thread.currentThread().getContextClassLoader().getResourceAsStream(cleanPath),
+                "ContextClassLoader", cleanPath);
+        if (bytes.length > 0) {
+            return bytes;
         }
-
-        try (InputStream is = getClass().getResourceAsStream("/" + cleanPath)) {
-            if (is != null) {
-                byte[] bytes = is.readAllBytes();
-                if (bytes.length > 0) {
-                    return bytes;
-                }
-            }
-        } catch (Exception e) {
-            log.debug("Falha na tentativa Class.getResourceAsStream para '/{}': {}", cleanPath, e.getMessage());
+        bytes = lerDeStream(
+                () -> getClass().getResourceAsStream("/" + cleanPath),
+                "Class.getResourceAsStream", "/" + cleanPath);
+        if (bytes.length > 0) {
+            return bytes;
         }
-
         log.warn("Falha ao carregar semente de imagem do classpath: '{}'", path);
         return new byte[0];
+    }
+
+    private byte[] lerPorResourceLoader(String cleanPath) {
+        try {
+            Resource resource = resourceLoader.getResource("classpath:" + cleanPath);
+            return resource.exists() ? lerTodosBytes(resource.getInputStream()) : new byte[0];
+        } catch (Exception e) {
+            log.debug("Falha na tentativa ResourceLoader para '{}': {}", cleanPath, e.getMessage());
+            return new byte[0];
+        }
+    }
+
+    private byte[] lerDeStream(Supplier<InputStream> supplier, String origem, String path) {
+        try (InputStream is = supplier.get()) {
+            return is != null ? is.readAllBytes() : new byte[0];
+        } catch (Exception e) {
+            log.debug("Falha na tentativa {} para '{}': {}", origem, path, e.getMessage());
+            return new byte[0];
+        }
+    }
+
+    private byte[] lerTodosBytes(InputStream input) throws IOException {
+        try (InputStream is = input) {
+            return is.readAllBytes();
+        }
     }
 }
