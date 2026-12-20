@@ -72,7 +72,8 @@ public class ImportacaoService {
     public ImportacaoValidacaoResultadoDTO validarArquivo(String tipo, MultipartFile file) throws IOException {
         TipoEntidadeImportacao tipoEntidade = exigirTipo(tipo);
         exigirArquivoAceitavel(file);
-        String nomeArquivo = file.getOriginalFilename() == null ? "" : file.getOriginalFilename();
+        String originalFilename = file.getOriginalFilename();
+        String nomeArquivo = originalFilename == null ? "" : originalFilename;
         List<Map<String, String>> linhas = leitorArquivoImportacao.lerArquivo(nomeArquivo, file.getInputStream());
 
         List<ImportacaoItemResultadoDTO> itens = new ArrayList<>();

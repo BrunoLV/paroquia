@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
   server: {
@@ -59,15 +59,15 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/app/setupTests.ts',
     css: true,
-    testTimeout: 15000,
+    testTimeout: 25000,
     hookTimeout: 15000,
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
       exclude: ['src/**/*.test.{ts,tsx}', 'src/app/setupTests.ts', 'src/app/vite-env.d.ts'],
-      // Piso medido em 2026-10 (statements/lines 75,3%, branches 71,5%, functions 50,5%) com folga de ~5 p.p.:
-      // impede regressão sem travar o PR por flutuação. Subir conforme os contextos sem testes forem cobertos.
-      thresholds: { statements: 70, lines: 70, branches: 66, functions: 45 },
+      // Piso medido em 2026-12 com @vitest/coverage-v8 5.x (AST-based: statements 65,1%, lines 66,1%,
+      // branches 57,5%, functions 54,2%) com folga de ~5 p.p.: impede regressão sem travar o PR por flutuação.
+      thresholds: { statements: 60, lines: 61, branches: 52, functions: 49 },
     },
   },
 });

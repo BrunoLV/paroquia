@@ -19,7 +19,8 @@ import br.com.nsfatima.gestao.clero.application.usecase.GerenciarClerigoUseCase;
 import br.com.nsfatima.gestao.clero.domain.model.FuncaoEclesiastica;
 import br.com.nsfatima.gestao.clero.domain.model.GrauOrdem;
 import br.com.nsfatima.gestao.fiel.application.usecase.GerenciarRelacionamentoFamiliarUseCase;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
@@ -47,7 +48,7 @@ class ClerigoControllerTest {
 
     @BeforeEach
     void setUp() {
-        objectMapper = new ObjectMapper().findAndRegisterModules();
+        objectMapper = JsonMapper.builder().findAndAddModules().build();
         ClerigoController controller = new ClerigoController(useCase, ajusteUseCase, familiaUseCase, actor);
         mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
     }

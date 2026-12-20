@@ -1,16 +1,16 @@
-# Graph Report - paroquia  (2026-12-19)
+# Graph Report - paroquia  (2026-12-20)
 
 ## Corpus Check
-- 1950 files · ~680,535 words
+- 1950 files · ~680,981 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 15516 nodes · 47383 edges · 596 communities (510 shown, 86 thin omitted)
+- 15524 nodes · 47392 edges · 579 communities (495 shown, 84 thin omitted)
 - Extraction: 84% EXTRACTED · 16% INFERRED · 0% AMBIGUOUS · INFERRED: 7700 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b35ca9cb`
+- Built from commit: `5c266562`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -18,12 +18,12 @@
 - ClerigoEntity
 - Sacramentos.tsx
 - EventoActorContextResolver
-- EventoEntity
+- .setId
 - SolicitacaoDpoEntity
 - manage.sh
-- .performUpdate
-- StatusIcon.tsx
-- TipoTitularConsentimento
+- EventoEntity
+- ClerigoController.java
+- LgpdConsentimentoIntegrationTest.java
 - RelacionamentoFamiliarEntity
 - Fieis.tsx
 - TipoItemReserva
@@ -32,15 +32,15 @@
 - TipoOrganizacao
 - EncryptedStringConverter
 - SolicitacaoAjusteCadastralEntity
-- DashboardMetricasController.java
-- AssentoSacramental
-- permissions.ts
+- AtaReuniao
+- AssentoSacramentalEntity
+- Configuracoes.tsx
 - EventoAuditPublisher
-- ExportarAtaUseCase.java
+- ComposicaoDocumentoAta.java
 - PatrimonioNumeracaoAnualEntity
 - ReservaRepository
-- ConsentimentoPublicoController.java
-- ActionButton.tsx
+- ExportarAtaUseCase.java
+- Ativos.tsx
 - UnidadeTerritorial
 - FuncaoEclesiastica
 - AverbacaoBatismoEntity
@@ -50,49 +50,49 @@
 - SeedDataSqlIntegrityTest.java
 - .decidir
 - CadastroEventoMetricsPublisher
-- FielJpaRepository
+- ProjetoController.java
 - MandatoCoordenacao
 - AprovacaoController.java
 - TipoReuniao
 - ProjetoEventoJpaRepository
-- FielResponse
+- FielController.java
 - MandatoCoordenacaoTest
-- AnoParoquialRepository
+- Reserva
 - HistoricoConsentimentoEntity
 - ImportModal.tsx
-- PatrimonioAuditPublisher
+- AtivoManutencaoRepository
 - AtaApiMapper.java
-- PeriodoDashboard
-- AprovacaoEntity
-- GerenciarIncidenteSegurancaUseCase
+- ObservacaoEventoJpaRepository
+- .setId
+- IncidenteSegurancaResponse
 - ErrorCodes
-- GerenciarCicloVidaFielUseCase
-- ContextoTipologia
-- useAtas.ts
-- FakeEventoAuditPublisher
-- PastoralMovimentoOficialController.java
+- OrganizacaoJpaRepository
+- AnoParoquialRepository
+- ActionButton.tsx
+- AnoParoquialController.java
+- .reexecutar
 - ReservaConsistenciaIntegrationTest.java
 - Aprovacoes.tsx
 - .execute
-- Reserva
+- .criar
 - client.ts
-- ObterDashboardMetricasUseCase
+- LocalJpaRepository
 - .obterResumo
 - ObservacaoAtivoPatrimonialEntity
 - ReservaEntity
 - 📋 Regras de Negócio & Funcionalidades Implementadas
-- AtaReuniao
-- TeorAssento
+- .paraResposta
+- TipoSacramento
 - AtaReuniaoEntity
-- MetricaEstrategicaControllerTest.java
+- MetricaEstrategicaController.java
 - ValidationExceptionHandler.java
-- OrganizacaoEntity
+- ParoquiaConfiguracaoRepository
 - AtaHistoricoEntity
 - LocalEntity
 - AssentoSacramentalTest
 - EventoProjetoLinkIntegrationTest.java
-- RecifragemCbcParaGcm
-- NumeradorAta
+- EventoActorContext
+- .paragrafos
 - LogClienteController.java
 - PrivacidadeDpoTab.tsx
 - AuditoriaQueryService
@@ -105,24 +105,24 @@
 - FakeEventoRepository
 - dependencies
 - devDependencies
-- CriarEventoUseCase.java
+- CategoriaEvento
 - IncidenteSegurancaEntity
-- PapelGlobalJpaRepository
+- .execute
 - UsuarioActor
-- TipoObservacaoInput
+- ObservacaoAuditPublisher
 - exportUtils.ts
-- ReservaController.java
+- .getId
 - .manifestar
 - MembroGrupoEntity
 - JsonAuthenticationOutcomeProcessor.java
 - PastoralMovimentoOficial
 - LocalController.java
-- AtaRepositoryIntegrationTest.java
+- AtaReuniaoTest
 - ExceptionHandlerIntegrationTest.java
 - ObservacoesMutationContractTest.java
 - AtivoPatrimonialId
-- ImportacaoLinhaExecutorTest.java
-- ExportadorCalendarioPdf.java
+- PastoralMovimentoOficialEntity
+- .rascunhoCompleto
 - AcaoRastreamentoFilter
 - TipoSolenidade
 - FielEntity
@@ -131,147 +131,147 @@
 - types.ts
 - CicloLiturgicoEntity
 - ValidationErrorResponse
-- .paragrafos
-- ClerigoController.java
-- .getId
-- AtivoManutencaoRepository
+- Local
+- UsuarioDetails
+- EventoCancelamentoAuthorizationService
+- ConcluirManutencaoAtivoUseCaseTest.java
 - IncidenteSeguranca
 - UnidadesTerritoriais.tsx
 - AuditoriaEventoController.java
 - DisplayName
-- Configuracoes.tsx
-- UsuarioGerenciamentoAutorizacaoPolicy
+- CalendarioDomainConfig.java
+- ValidacaoDocumentoCivil
 - SecurityConfig.java
-- PapelGlobalController.java
-- FakeAprovacaoRepository
-- RelogioNegocio
+- SolenidadeLiturgicaController.java
+- AprovacaoEntity
+- ExportadorCalendarioPptx
 - ProjetoEventoEntity
-- EventoPatchAuthorizationService
+- OrganizacaoMandatosModal.tsx
 - UsuarioEntity
 - ReservaCriacaoServiceTest.java
 - MembroController.java
 - ParoquiaConfiguracaoControllerTest.java
-- AnoParoquialController.java
-- Locais.tsx
-- .acoesPermitidas
-- ConselhoAuthorizationService.java
-- Local
+- Papeis
+- MotorLiturgico
+- FakeLocalRepository
+- MandatoCoordenacaoEntity
+- LocalRepository
 - ProjetoSolicitacaoAprovacaoEntity
-- ImportacaoServiceTest
+- TipoCicloLiturgico
 - PapelGlobal
-- ObterDisponibilidadeItemUseCaseTest.java
-- CalendarioEnumJsonMixins.java
-- ataSchema.ts
+- LimitadorTentativas
+- CalendarioEnumJsonMixins
+- ExpirarReservasPendentesUseCase
 - .getId
-- AjusteCadastralController.java
-- LgpdConsentimentoIntegrationTest.java
-- Vinculo
+- GerenciarNotificacaoUseCase
+- GlobalExceptionHandler.java
+- MetricaEstrategicaControllerTest.java
 - Vocacao
 - GerenciarDioceseUseCase
 - EventoStatusInput
 - ReservaCriacaoService
-- OrganizacaoController.java
+- .setTipo
 - AtaReuniaoControllerIntegrationTest
 - EventoItemInvalidoIntegrationTest.java
-- .execute
+- StatusMandato
 - MockHttpServletRequest
 - EventoEstatisticaJpaRepository
 - FakeCadastroEventoMetricsPublisher
-- ConcluirManutencaoAtivoUseCaseTest.java
+- CalcularTaxaProjetosUseCase
 - 4. Regras de Negócio Invariantes
-- .loginSession
+- MvcResult
 - AtivoPatrimonialController.java
 - 3. Regras de Negócio Invariantes
 - DioceseEntity
 - ImportacaoLinhaExecutor
-- Organizacao
-- ReservaExceptionHandlerTest.java
+- SearchableSelect.tsx
+- CalcularOciosidadePatrimonialUseCase
 - EventoReservaIntegrationServiceTest
 - CorrelationIdFilter.java
 - .execute
-- ValidadorPrioridadeAgenda
+- CalendarioLiturgicoCnbbPolicy
 - ProjetoStatus
 - UsuarioControllerSecurityIntegrationTest
 - ImportacaoService
 - AuditoriaPersistenceService
-- BaseAuditableEntity
-- Participante
-- Sexo
-- ClerigosParaAtaController.java
+- AssentoHistoricoEntity
+- PapelGlobalEntity
+- FielResponse
+- ActionButton
 - ObservacoesContractTest
-- UsuarioAdminController.java
+- BaseAuditableEntity
 - AuditoriaOperacaoEntity
-- ata.ts
+- AutorizacaoAnoParoquialPolicy
 - Arquitetura e Guia Docker - Paróquia
 - AssentoResponse
 - PresencaRedatorController.java
 - LocalControllerIntegrationTest.java
-- PessoasAdapter
+- AnoParoquialSeeder.java
 - FuncaoPresenca
 - V023__sacramento.sql
 - ObservacaoController.java
-- BaseExceptionHandler
+- AprovacaoExceptionHandler.java
 - HardeningSegurancaIntegrationTest
 - IncidenteSegurancaController.java
-- Visao
+- MandatoCoordenacaoController.java
 - VinculoProjetoEventoIntegrationTest.java
 - GovernoEclesiasticoEntity
-- PapelGlobalEntity
+- AprovacaoDtoValidationTest.java
 - Design System — `gestao-paroquia-ui`
-- AgendadorAtivacaoAutomaticaProjetoJob.java
-- AssentoParticipanteEntity
+- JobLockJpaRepository
+- PapelParticipante
 - AGENTS.md - Backend Engineering Standards & Guidelines (`gestao-paroquia/`)
-- MembroControllerIntegrationTest.java
-- AuditRollbackConsistencyIntegrationTest.java
+- Projeto
+- AtaReuniaoControllerIntegrationTest.java
 - 3. Regras de Negócio Invariantes
-- ConsultaReservaDeAtivoService
-- UsuarioDelegatedAdminIntegrationTest.java
-- AtaFormModal.tsx
-- CancelarEventoUseCase
+- ClerigosParaAtaController.java
+- OrganizacaoApiIntegrationTest
+- DashboardLogisticaController.java
+- DashboardMetricasController.java
 - 3. Regras de Negócio Invariantes
 - CategoriaEventoTest.java
 - ParoquiaConfiguracaoEntity
 - sacramentos.ts
-- EnumRequestNormalizer
-- AuthController.java
-- .resolveRequired
-- ObservacaoEventoJpaRepository
+- AtualizarDpoUseCaseTest.java
+- JsonUsernamePasswordAuthenticationFilter.java
+- AssentoSacramental
+- CancelEventoImmediateIntegrationTest.java
 - VarianteFundoLogo
-- MotorLiturgico
+- MotorLiturgicoTest.java
 - CreateEventoConflitoPendenteIntegrationTest.java
-- .execute
-- Projeto
+- CustodiaAtivoUseCaseTest
+- Visao
 - AtivoPatrimonial
 - AssentoSacramentalIntegrationTest.java
 - ServicoEmailNotificacaoConsentimento
 - ObservacaoMutationAuthorizationIntegrationTest.java
-- CalendarioBloqueadoException
-- AlcadaSacramentalPolicy
+- EventoLocalEntity
+- EventosCreatePendenteContractTest
 - DisplayName
 - ⚙️ Paróquia — Backend (`gestao-paroquia`)
 - LimiteTentativasIntegrationTest
 - ⛪ Projeto Paróquia
-- EventoRecorrenciaEntity
+- FakeEventoAuditPublisher
 - PatrimonioAuthorizationService
 - V009__calendario.sql
 - .calcular
 - GerenciarGovernoEclesiasticoUseCase
-- AtaPresencaCard.tsx
+- .criar
 - 3. Regras de Negócio Invariantes
 - Clerigo
-- ObservacoesEvento.tsx
+- FuncaoCoordenacao
 - AGENTS.md - Frontend Engineering Standards & Guidelines (`gestao-paroquia-ui/`)
 - Regras de Negócio e Fluxos: Módulo Clero e Governança Eclesiástica (`clero`)
-- EventoConsultaJpaRepository
-- FieisParaAtaController.java
-- RedefinirSenhaRequest
+- .getAuthorities
+- ConselhoAuthorizationService.java
+- UsuarioAdminController.java
 - EventoOrganizacaoParticipantesIntegrityIntegrationTest.java
 - 3. Regras de Negócio Invariantes
 - AggregateRoot
-- UsuarioNaoEncontradoException
+- FielJpaRepository
 - EnviadorEmailConsentimento
 - DisplayName
-- PapelOrganizacional.java
+- CreateEventoAprovacaoAuditTrailIntegrationTest.java
 - AprovacaoDecisionAuthorizationIntegrationTest.java
 - ProjetoIntegrationTest.java
 - 3. Regras de Negócio Invariantes
@@ -279,52 +279,52 @@
 - 🎨 Paróquia — Frontend (`gestao-paroquia-ui`)
 - business-rules/README.md
 - ProjetoGovernancaIntegrationTest.java
-- TipoUnidadeTerritorial
+- UnidadeTerritorialController.java
 - vite-env.d.ts
 - GerenciarGovernoEclesiasticoUseCaseTest.java
 - 3. Regras de Negócio Invariantes
 - RegraRecorrencia
-- Diocese
+- RejectUpdateEventoAuditTrailIntegrationTest.java
 - IncidenteSegurancaTest
 - CacheInfrastructureTest
-- GlobalExceptionHandler.java
+- HierarquiaPrioridadeAgendaPolicy
 - 3. Regras de Negócio Invariantes
-- MigracaoCifraPiiLegadaLgpd
-- DashboardComunidadeController.java
+- NotificacaoEntity
+- PeriodoDashboard
 - CreateEventoPersistenciaIntegrationTest.java
 - GovernoEclesiastico
-- .deveConsolidarDadosComSucesso
-- GerenciarConsentimentoPublicoUseCase.java
+- ObterConfiguracaoParoquiaUseCaseTest.java
+- RecifragemCbcParaGcm
 - UnknownFieldRejectionIntegrationTest.java
-- ListarAniversariantesUseCase
+- RejectUpdateEventoIntegrationTest.java
 - 3. Regras de Negócio Invariantes
 - AnoParoquialTransitionTest
-- PapelVinculoBancoIntegrationTest.java
+- UpdateEventoAprovacaoAuditTrailIntegrationTest.java
 - Regras de Negócio e Fluxos: Módulo Importação (`importacao`)
 - Regras de Negócio e Fluxos: Módulo Locais e Espaços Físicos (`local`)
-- MvcResult
+- UpdateEventoAprovacaoPendenteIntegrationTest.java
 - scripts
 - manifest.json
 - AGENTS.md - Root Architectural, Technical Overview & Skills Governance
 - ProjetoSecurityIntegrationTest
 - GestaoParoquiaApplication
-- CancelEventoAuthorizationIntegrationTest.java
-- PapelGlobalAuthorizationService
-- FormattedCell.tsx
+- PatrimonioQuartzConfig.java
+- EventoControllerListTest.java
+- AuditoriaIntegradaIntegrationTest.java
 - EventoEnvolvidosLimpezaContractTest.java
-- EventoEnvolvidosContractTest.java
+- FailClosedAuthzIntegrationTest.java
 - react-orgchart.d.ts
 - PublicStatusVisibilityIntegrationTest.java
-- ImportacaoConfirmacaoIntegrationTest.java
+- ImportacaoServiceTest
 - calendario.eventos
 - PeriodoOperacionalValidationIntegrationTest.java
 - IndicadorRetrabalhoValidationIntegrationTest.java
-- ConselhosAtas.test.tsx
+- AprovacaoEnumJsonMixins.java
 - AuthControllerIntegrationTest
 - DomainExceptionHandler.java
 - SolenidadeLiturgicaEntity
 - EventoErrorHandlingIntegrationTest.java
-- FielAuditPublisher
+- .publicarInativacaoRelacionamento
 - Regras de Negócio e Fluxos: Módulo Membros de Pastorais (`membro`)
 - CalendarioOpenApiConfig.java
 - JacksonConfig.java
@@ -348,7 +348,7 @@
 - calendario.grupo_paroquial
 - .doFilterInternal
 - calendario.pastorais_movimentos_oficiais
-- AtaViewModal.tsx
+- AprovacaoNotificationListener.java
 - calendario.aprovacoes
 - EventosContractTest.java
 - gradlew
@@ -360,7 +360,7 @@
 - calendario.membro_grupo
 - BaseVersionedEntity
 - JpaAuditingConfig.java
-- AnoParoquial
+- AuditTrailQueryIntegrationTest.java
 - vitest-env.d.ts
 - calendario.aprovacoes
 - AnoLiturgico.java
@@ -376,7 +376,7 @@
 - V007__governanca.sql
 - V010__aprovacao.sql
 - V011__conselho.sql
-- VincularParticipanteUseCaseTest.java
+- VincularParticipanteUseCaseTest
 - calendario.eventos_locais
 - calendario.organizacao
 - AtivoPatrimonialRepository
@@ -392,125 +392,115 @@
 - calendario.clerigos
 - ClientLogger
 - PublicVisibilityContractTest.java
-- ObservacaoRegistrada
+- TipoObservacaoInput
 - calendario.fieis
 - calendario.eventos
 - V033__ata_reuniao.sql
-- UsuarioDetails
+- ReservaSecurityAdapterTest.java
 - EventoIdempotencyIntegrationTest.java
 - DioceseTest
-- EnriquecedorReservaServiceTest
+- Granularidade
 - [0.13.0] - 2026-10-26
-- EventoRecorrenciaContractTest.java
+- SucessaoAnoParoquialServiceTest
 - GovernoEclesiasticoTest
-- SystemObservacaoFallbackAuthorIntegrationTest.java
+- UpdateEventoAprovacaoSnapshotImmutabilityIntegrationTest.java
 - calendario.eventos
 - CreateEventoValidationIntegrationTest.java
 - EventoActorContextResolverFailClosedTest
-- FrequenciaRecorrenciaResponse
+- UnidadeTerritorialApiIntegrationTest.java
 - .resposta
 - calendario.governo_eclesiastico
 - IndicadorRetrabalhoZeroIntegrationTest.java
 - AprovacaoJpaRepository
 - CriarProjetoRequest
 - ProjetoTest
-- AuditoriaOperacaoJpaRepository
-- .dados
-- OrganizacaoApiIntegrationTest.java
+- AuditTrailAuthorizationIntegrationTest.java
+- UsuarioGerenciamentoAutorizacaoPolicy
+- AtomicUpdateValidationIntegrationTest.java
 - EventoControllerSecurityTest
-- ObterDashboardLogisticaUseCase
-- AprovacaoDtoValidationTest.java
+- JanelaTemporal
+- CorrelationIdFilterTest
 - TipoEntidadeImportacao
-- PdfCabecalhoRodapeEvento
-- AprovacaoNotificationListener.java
+- ExportadorCalendarioPdf.java
+- AnoParoquial
 - UnidadeTerritorialEntity
-- Granularidade
+- .deveRecalcularConflitosDasSolicitacoesPendentes
 - FormLoginIntegrationTest
 - StatusIncidente
 - GravidadeIncidente
 - SecurityAccessMatrixContractTest.java
 - AuditoriaEventosContractTest.java
-- .isGlobalByUsuarioId
+- AgendadorAnonimizacaoCadastroClerigoJob
 - MandatoCoordenacaoAlcadaTest
 - CryptoInitializerTest.java
 - autocomplete-aligned.md
-- GerenciarNotificacaoUseCase
+- DetalheProjetoDTO
 - TaxaEventosExtraIntegrationTest.java
-- LeitorVinculoExterno
+- UsuarioDetailsService
 - DashboardMetricasIntegrationTest.java
 - V042__historico_consentimento_append_only.sql
-- ValidaDatasEvento
+- LimitadoresTentativasConfig.java
 - pagination-footer.md
 - sidebar.md
 - table-actions.md
 - ParticipantesLimpezaTotalIntegrationTest.java
-- ParoquiaConfiguracaoRepository
-- ValidacaoDocumentoCivil
+- ExportacaoCalendarioController.java
+- MotorLiturgicoTest
 - StatusAndHistoryIntegrationTest.java
-- CreateEventoImmediateCompatibilityIntegrationTest
+- AuditoriaOperacaoJpaRepository
 - calendario.desafios_consentimento
 - calendario.historico_consentimentos
 - calendario.solicitacoes_dpo
 - V036__papel_vinculo_por_tipo.sql
 - calendario.clerigos
 - calendario.fieis
-- ExportacaoCalendarioController.java
-- .assentoSelado
+- SecurityExceptionHandlerTest.java
+- Ressalva
 - DashboardComunidadeIntegrationTest.java
 - DashboardLogisticaIntegrationTest.java
 - TipoObservacaoResponse
-- PapelGlobalControllerIntegrationTest.java
+- ParoquiaConfiguracaoJpaRepositoryTest.java
 - .deveResolverTodosArmazenadoValoresCanonicos
 - ProvedorEventoProjetoCalendario
 - GerenciarIncidenteSegurancaUseCaseTest
-- PatrimonioExceptionHandler.java
+- IdoneidadeAgenteTest
 - V031__lgpd_dpo_e_incidentes_seguranca.sql
 - calendario.paroquia_configuracao
 - calendario.paroquia_configuracao
-- AccessDeniedException
+- LocalJpaRepository.java
 - GrauOrdemTest
-- CacheConfig.java
-- AssentoNotificacaoEntity
-- .resolver
+- CalcularSazonalidadeLiturgicaUseCase
+- ReservaExceptionHandler.java
+- @vitejs/plugin-react
 - EventoRecorrenciaIntegracaoTest.java
 - ConselhoAuthorizationService
-- PastoralMovimentoOficialApiIntegrationTest.java
+- vitest
 - V034__ata_compatibilidade_orgao.sql
 - VidaSacramentalDto
 - OrganizacaoEnumJsonMixins.java
-- ConsultarFieisAtivosUseCase
-- .novo
 - calendario.organizacao
 - calendario.membro_grupo
-- ApproveCreateEventoIntegrationTest.java
-- ApproveUpdateEventoIntegrationTest.java
-- ProjetosContractTest.java
-- RejectUpdateEventoIntegrationTest.java
-- PatrimonioQuartzConfig.java
-- AnoParoquialRolloverTest.java
-- .hibridoSemLocaisDeveLancarExcecao
-- DetalheProjetoDTO
+- SolenidadeLiturgicaJpaRepository
+- CreateEventoImmediateCompatibilityIntegrationTest
+- FrequenciaRecorrenciaResponse
 - EventoLocalIntegrationTest.java
-- CancelEventoImmediateIntegrationTest.java
 - calendario.patrimonio_numeracao_anual
-- SecurityTestSupport.java
-- OperacaoProibidaException
+- ResolvedorIpClienteTest
+- .local
 - calendario.usuarios
-- SecurityExceptionHandler.java
-- EventoActorContext
+- BaseExceptionHandler
+- AprovacaoMapper
 - SacramentoExceptionHandler.java
-- UpdateEventoAuditIntegrationTest.java
+- VetarMandatoRequest
 - GovernancaEnumJsonMixins.java
-- SucessaoAnoParoquialServiceTest
 - EventoControllerGetTest.java
 - ProjetoAuthorizationService
-- CategoriaEvento.java
-- CategoriaEvento
+- ExportadorCalendario
 - ParoquiaConfiguracaoInitializer.java
 - DominioException
 - AprovacaoIntegrationTest.java
 - EventosPatchPendenteContractTest.java
-- UnidadeTerritorialJpaRepository
+- MotorAgendaPrioridadesIntegrationTest.java
 - ImportacaoController.java
 - 2. Princípios Fundamentais de Arquitetura
 - .gemini.md
@@ -531,12 +521,11 @@
 - calendario.mandato_coordenacao
 - IndicadorRetrabalhoContractTest.java
 - IndicadorRetrabalhoIntegrationTest.java
-- ProvisionamentoLiturgicoService.java
+- JpaRepository
 - tsconfig.test.json
 - UpdateEventoNotFoundIntegrationTest.java
 - AprovacoesDecisionExecutionContractTest.java
 - CreateEventoAprovacaoPendenteIntegrationTest.java
-- EventosCreatePendenteContractTest
 - AprovacaoFlowRegressionTest.java
 - UpdateEventoImmediateCompatibilityIntegrationTest.java
 - DeleteObservacaoIntegrationTest.java
@@ -545,16 +534,10 @@
 - AuditTrailOrderingIntegrationTest.java
 - CreateListObservacaoIntegrationTest.java
 - ListMyObservacoesIntegrationTest.java
-- AnoParoquialStatus
-- AprovacaoEnumJsonMixins.java
-- IdoneidadeAgente
+- AnoParoquialEntity
 - .prettierrc.json
 - eslint.config.js
-- eslint-plugin-jsx-a11y
-- jspdf-autotable
 - globals
-- @testing-library/jest-dom
-- vite
 - EventoValidacaoJpaRepository
 
 ## God Nodes (most connected - your core abstractions)
@@ -570,8 +553,6 @@
 10. `AprovacaoJpaRepository` - 133 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Organograma()` --indirect_call--> `org()`  [INFERRED]
-  gestao-paroquia-ui/src/contextos/organizacao/presentation/pages/Organograma.tsx → gestao-paroquia-ui/src/contextos/organizacao/presentation/components/organizacoes/OrganizacaoMembrosModal.test.tsx
 - `cmd_logs()` --calls--> `docker-env.sh script`  [EXTRACTED]
   manage.sh → docker-env.sh
 - `cmd_seed()` --calls--> `docker-env.sh script`  [EXTRACTED]
@@ -580,131 +561,133 @@
   manage.sh → docker-env.sh
 - `cmd_stop()` --calls--> `docker-env.sh script`  [EXTRACTED]
   manage.sh → docker-env.sh
+- `manage.sh script` --calls--> `docker-env.sh script`  [EXTRACTED]
+  manage.sh → docker-env.sh
 
 ## Import Cycles
 - None detected.
 
-## Communities (596 total, 86 thin omitted)
+## Communities (579 total, 84 thin omitted)
 
 ### Community 0 - "ClerigoEntity"
-Cohesion: 0.06
-Nodes (9): Clerigo, ClerigoEntity, SuppressWarnings, ClerigoMapper, Component, GerenciarCicloVidaClerigoUseCaseTest, DisplayName, ExtendWith (+1 more)
+Cohesion: 0.05
+Nodes (9): Clerigo, Transactional, ClerigoEntity, Entity, SuppressWarnings, Table, ClerigoMapper, Component (+1 more)
 
 ### Community 1 - "Sacramentos.tsx"
 Cohesion: 0.04
-Nodes (122): canAcessarLivroReservado(), canConsultarHistoricoSacramento(), canHomologarSacramento(), canManageCuriaSacramentos(), canManageSacramentos(), canViewSacramentos(), Assento, AssentoResumo (+114 more)
+Nodes (125): CancelarEventoDialog(), CancelarEventoDialogProps, mockShowError, canAcessarLivroReservado(), canConsultarHistoricoSacramento(), canHomologarSacramento(), canManageCuriaSacramentos(), canManageSacramentos() (+117 more)
 
 ### Community 2 - "EventoActorContextResolver"
-Cohesion: 0.06
-Nodes (53): EventoActorContextResolver, HistoricoResponse, AssentoAcessoService, NotificadorVinculoPort, Service, NotificacaoVinculoService, ObjectMapper, Service (+45 more)
+Cohesion: 0.08
+Nodes (50): EventoActorContextResolver, Component, AssentoAcessoService, NotificadorVinculoPort, Service, NotificacaoVinculoService, SacramentoAuditoriaService, ConsultaPessoaPort (+42 more)
 
-### Community 3 - "EventoEntity"
-Cohesion: 0.06
-Nodes (49): EventoEntity, SuppressWarnings, SuppressWarnings, SuppressWarnings, SuppressWarnings, SuppressWarnings, Test, ExportadorCalendarioPdfTest (+41 more)
+### Community 3 - ".setId"
+Cohesion: 0.05
+Nodes (56): Arguments, SuppressWarnings, SuppressWarnings, SuppressWarnings, SuppressWarnings, Test, ExportadorCalendarioPdfTest, Test (+48 more)
 
 ### Community 4 - "SolicitacaoDpoEntity"
-Cohesion: 0.08
+Cohesion: 0.07
 Nodes (23): ResponderSolicitacaoDpoRequest, GerenciarSolicitacoesDpoUseCase, SecureRandom, Service, SolicitacaoDpoResponse, Transactional, isFinal(), podeTransitarPara() (+15 more)
 
 ### Community 5 - "manage.sh"
 Cohesion: 0.16
 Nodes (38): check_docker(), check_port_conflicts(), cmd_clean(), cmd_down(), cmd_logs(), cmd_restart(), cmd_seed(), cmd_status() (+30 more)
 
-### Community 6 - ".performUpdate"
-Cohesion: 0.08
-Nodes (6): ExportadorCalendarioPptx, Color, Component, Override, XMLSlideShow, XSLFSlide
+### Community 6 - "EventoEntity"
+Cohesion: 0.03
+Nodes (28): Transactional, ValidadorPrioridadeAgenda, EventoSobreposto, ExportadorCalendarioCsv, Component, Override, ExportadorCalendarioExcel, Component (+20 more)
 
-### Community 7 - "StatusIcon.tsx"
-Cohesion: 0.05
-Nodes (56): AtasTable(), AtasTableProps, Conteudo(), listarNotificacoes(), marcarNotificacaoLida(), Notificacao, Notificacoes(), OrganizacoesTable() (+48 more)
+### Community 7 - "ClerigoController.java"
+Cohesion: 0.21
+Nodes (15): ClerigoController, ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping (+7 more)
 
-### Community 8 - "TipoTitularConsentimento"
+### Community 8 - "LgpdConsentimentoIntegrationTest.java"
 Cohesion: 0.07
-Nodes (22): GerenciarCicloVidaClerigoUseCase, Autowired, Service, Transactional, AgendadorAnonimizacaoCadastroClerigoJob, Component, Scheduled, Service (+14 more)
+Nodes (35): ConsentimentoPublicoController, ApiResponses, GetMapping, HttpServletRequest, Operation, PostMapping, PreAuthorize, RequestMapping (+27 more)
 
 ### Community 9 - "RelacionamentoFamiliarEntity"
 Cohesion: 0.06
-Nodes (34): TipoPessoaFamiliar, CLERIGO, FIEL, ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping (+26 more)
+Nodes (29): TipoPessoaFamiliar, CLERIGO, FIEL, ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping (+21 more)
 
 ### Community 10 - "Fieis.tsx"
-Cohesion: 0.05
-Nodes (94): clerigoParaPayload(), enderecoVazio(), estadoInicialForm(), FUNCOES_ECLESIASTICAS, GRAUS_ORDEM, InfoField(), PAISES_ORIGEM, ClerigoFormModal() (+86 more)
+Cohesion: 0.04
+Nodes (94): clerigoParaPayload(), enderecoVazio(), estadoInicialForm(), FUNCOES_ECLESIASTICAS, GRAUS_ORDEM, PAISES_ORIGEM, ClerigoFormModal(), defaultValues (+86 more)
 
 ### Community 11 - "TipoItemReserva"
-Cohesion: 0.06
-Nodes (34): Autowired, Service, ConflitoDetalheResponse, Service, ConflitoDetalhe, ReservaConflitoException, IntervaloReserva, fromString() (+26 more)
+Cohesion: 0.05
+Nodes (49): CancelarReservaRequest, ConflitoDetalheResponse, CriarReservaRecorrenteRequest, CriarReservaRequest, DisponibilidadeFaixaResponse, MetricasReservasResponse, RegistrarDevolucaoRequest, RejeitarReservaRequest (+41 more)
 
 ### Community 12 - "Calendario.tsx"
 Cohesion: 0.04
-Nodes (103): fetchSolenidadesLiturgicasAtivas(), AgendaListaCalendario(), AgendaListaCalendarioProps, CalendarAgendaList, CalendarAgendaListProps, BarraFerramentasCalendario(), BarraFerramentasCalendarioProps, CalendarToolbar (+95 more)
+Nodes (99): fetchSolenidadesLiturgicasAtivas(), AgendaListaCalendario(), AgendaListaCalendarioProps, CalendarAgendaList, CalendarAgendaListProps, BarraFerramentasCalendario(), BarraFerramentasCalendarioProps, CalendarToolbar (+91 more)
 
 ### Community 13 - "Aprovacao"
-Cohesion: 0.07
-Nodes (8): AprovacaoExecucaoFalhouException, AprovacaoJaDecididaException, Aprovacao, TipoFalhaAprovacao, NEGOCIO_CADASTRAL, SISTEMICA_APLICACAO, AprovacaoTest, Test
+Cohesion: 0.09
+Nodes (5): AprovacaoExecucaoFalhouException, AprovacaoJaDecididaException, Aprovacao, AprovacaoTest, Test
 
 ### Community 14 - "TipoOrganizacao"
 Cohesion: 0.04
-Nodes (46): AutorTecnicoObservacaoPolicy, Override, CleroCompatibilidadePapelPolicy, Override, CompatibilidadePapelOrganizacionalPolicy, FunctionalInterface, ConselhoCompatibilidadePapelPolicy, Override (+38 more)
+Nodes (61): Override, Override, Override, Override, TipoReuniaoResponse, ModoPresenca, NOMINAL_LIVRE, NOMINAL_MEMBROS (+53 more)
 
 ### Community 15 - "EncryptedStringConverter"
-Cohesion: 0.08
-Nodes (21): AfterAll, AttributeConverter, Converter, Override, TipoOrganizacaoAttributeConverter, CryptoUtils, SecureRandom, EncryptedLocalDateConverter (+13 more)
+Cohesion: 0.06
+Nodes (27): AfterAll, AttributeConverter, Connection, Context, Converter, Override, TipoOrganizacaoAttributeConverter, CryptoUtils (+19 more)
 
 ### Community 16 - "SolicitacaoAjusteCadastralEntity"
 Cohesion: 0.08
-Nodes (8): Entity, Table, SolicitacaoAjusteCadastralEntity, SolicitacaoAjusteCadastralJpaRepository, GerenciarAjusteCadastralUseCaseTest, ArgumentCaptor, ExtendWith, Test
+Nodes (7): Entity, Table, SolicitacaoAjusteCadastralEntity, GerenciarAjusteCadastralUseCaseTest, ArgumentCaptor, ExtendWith, Test
 
-### Community 17 - "DashboardMetricasController.java"
-Cohesion: 0.31
-Nodes (8): DashboardMetricasController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag
+### Community 17 - "AtaReuniao"
+Cohesion: 0.06
+Nodes (27): AtaVisao, ObjectMapper, PublicadorAuditoriaAtaPort, Service, Transactional, Transactional, Transactional, Transactional (+19 more)
 
-### Community 18 - "AssentoSacramental"
-Cohesion: 0.04
-Nodes (31): AssentoResumoResponse, LavrarAssentoRequest, Service, AssentoSacramental, AssentoSacramentalId, Override, NotificacaoCanonica, Ressalva (+23 more)
-
-### Community 19 - "permissions.ts"
+### Community 18 - "AssentoSacramentalEntity"
 Cohesion: 0.05
-Nodes (91): Acesso, AjustesCadastrais, Aprovacoes, AprovacoesRoute(), Ativos, CadastroRoute(), CadastroTipo, Calendario (+83 more)
+Nodes (15): StatusAssento, CANCELADO, DRAFT, SEALED, AssentoSacramentalEntity, Entity, Override, Table (+7 more)
+
+### Community 19 - "Configuracoes.tsx"
+Cohesion: 0.04
+Nodes (115): CadastroRoute(), ConfiguracoesRoute(), getAnosParoquiais(), updateAnoParoquialStatus(), a11yProps(), Configuracoes(), TabPanelProps, mockAnos (+107 more)
 
 ### Community 20 - "EventoAuditPublisher"
-Cohesion: 0.06
-Nodes (26): AprovacaoAuditPublisher, CriarSolicitacaoAprovacaoUseCase, AprovacaoMetricsPublisher, Autowired, Service, Transactional, CriarEventoSolicitacaoAprovacaoUseCase, ObjectMapper (+18 more)
+Cohesion: 0.07
+Nodes (27): AprovacaoAuditPublisher, EventoEnvolvidoController, ApiResponses, DeleteMapping, Operation, PreAuthorize, PutMapping, RequestMapping (+19 more)
 
-### Community 21 - "ExportarAtaUseCase.java"
-Cohesion: 0.04
-Nodes (60): Element, ExportadorAta, ExportacaoAtaController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping (+52 more)
+### Community 21 - "ComposicaoDocumentoAta.java"
+Cohesion: 0.07
+Nodes (38): Element, ExportadorAta, AtaParaImpressao, Assinaturas, BlocoDocumento, Destaque, Paragrafo, QuebraDePagina (+30 more)
 
 ### Community 22 - "PatrimonioNumeracaoAnualEntity"
-Cohesion: 0.14
-Nodes (15): Service, Transactional, Service, Transactional, PatrimonioNumeracaoAnualSeeder, Entity, Table, PatrimonioNumeracaoAnualEntity (+7 more)
+Cohesion: 0.15
+Nodes (16): GeradorNumeroTombamento, Service, Transactional, Service, Transactional, PatrimonioNumeracaoAnualSeeder, Entity, Table (+8 more)
 
 ### Community 23 - "ReservaRepository"
 Cohesion: 0.05
-Nodes (51): RegistrarObservacaoSistemaUseCase, ApplicationEventPublisher, Component, PublicadorReservaDeAtivo, AprovarReservaUseCase, Service, Transactional, Service (+43 more)
+Nodes (42): RegistrarObservacaoSistemaUseCase, ApplicationEventPublisher, Component, PublicadorReservaDeAtivo, AprovarReservaUseCase, Service, Transactional, BuscarReservaPorIdUseCase (+34 more)
 
-### Community 24 - "ConsentimentoPublicoController.java"
-Cohesion: 0.18
-Nodes (16): ConsentimentoPublicoController, ApiResponses, GetMapping, HttpServletRequest, Operation, PostMapping, PreAuthorize, RequestMapping (+8 more)
+### Community 24 - "ExportarAtaUseCase.java"
+Cohesion: 0.10
+Nodes (25): ExportacaoAtaController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, ResponseEntity, RestController (+17 more)
 
-### Community 25 - "ActionButton.tsx"
-Cohesion: 0.04
-Nodes (93): CancelarEventoDialog(), CancelarEventoDialogProps, mockShowError, EventoConflitoRecursoDialogProps, defaultValues, DioceseFormModal(), DioceseFormModalProps, defaultValues (+85 more)
+### Community 25 - "Ativos.tsx"
+Cohesion: 0.05
+Nodes (69): AtasTableProps, canExcluirAtivo(), cadastrarAtivo(), concluirManutencao(), editarDescricaoAtivo(), enviarParaManutencao(), excluirAtivo(), getAtivosPorOrganizacao() (+61 more)
 
 ### Community 26 - "UnidadeTerritorial"
 Cohesion: 0.06
 Nodes (5): EnderecoUnidade, UnidadeTerritorial, DisplayName, Test, UnidadeTerritorialTest
 
 ### Community 27 - "FuncaoEclesiastica"
-Cohesion: 0.05
-Nodes (32): ClerigoInstitucionalResponse, ClerigoRequest, EncargoClericalResponse, EnderecoClerigoDto, Service, FuncaoEclesiastica, ADMINISTRADOR_PAROQUIAL, BISPO_DIOCESANO (+24 more)
+Cohesion: 0.06
+Nodes (25): ClerigoInstitucionalResponse, ClerigoRequest, EncargoClericalResponse, EnderecoClerigoDto, FuncaoEclesiastica, ADMINISTRADOR_PAROQUIAL, BISPO_DIOCESANO, DIACONO_AUXILIAR (+17 more)
 
 ### Community 28 - "AverbacaoBatismoEntity"
-Cohesion: 0.06
-Nodes (20): AverbacaoResponse, AverbacaoRequest, Averbacao, StatusAverbacao, HOMOLOGADA, PENDENTE_HOMOLOGACAO, TipoEventoAverbacao, ADOCAO (+12 more)
+Cohesion: 0.07
+Nodes (18): AverbacaoRequest, StatusAverbacao, HOMOLOGADA, PENDENTE_HOMOLOGACAO, TipoEventoAverbacao, ADOCAO, ANOTACAO_DISCIPLINAR, CONFIRMACAO (+10 more)
 
 ### Community 29 - "EncargoClericalEntity"
-Cohesion: 0.10
-Nodes (7): GerenciarClerigoUseCase, Transactional, EncargoClericalEntity, EncargoClericalJpaRepository, GerenciarClerigoUseCaseTest, BeforeEach, Test
+Cohesion: 0.09
+Nodes (10): GerenciarClerigoUseCase, Service, Transactional, EncargoClericalEntity, Entity, Table, GerenciarClerigoUseCaseTest, BeforeEach (+2 more)
 
 ### Community 30 - "AtivoManutencao"
 Cohesion: 0.05
@@ -712,47 +695,47 @@ Nodes (19): AtivoManutencao, AtivoManutencaoId, Override, PeriodoManutencao, Ati
 
 ### Community 31 - "SolicitacaoAjusteClericalEntity"
 Cohesion: 0.10
-Nodes (13): SolicitarAjusteClericalRequest, GerenciarAjusteClericalUseCase, Service, Transactional, ClerigoAuditPublisher, Component, Entity, Table (+5 more)
+Nodes (11): SolicitarAjusteClericalRequest, GerenciarAjusteClericalUseCase, Service, Transactional, ClerigoAuditPublisher, Component, SolicitacaoAjusteClericalEntity, SolicitacaoAjusteClericalJpaRepository (+3 more)
 
 ### Community 32 - "SeedDataSqlIntegrityTest.java"
-Cohesion: 0.14
-Nodes (12): DirtiesContext, Flyway, Service, RequisitosAssentoRegistry, RequisitosAssentoPolicy, AfterEach, BeforeEach, JdbcTemplate (+4 more)
+Cohesion: 0.19
+Nodes (9): DirtiesContext, Flyway, AfterEach, BeforeEach, JdbcTemplate, PlatformTransactionManager, SpringBootTest, Test (+1 more)
 
 ### Community 33 - ".decidir"
 Cohesion: 0.09
-Nodes (14): DecidirAprovacaoRequest, ActionExecution, JsonProperty, AprovacaoResponse, ConflitoEventoItemDto, Transactional, Override, DisplayName (+6 more)
+Nodes (23): DecidirAprovacaoRequest, Schema, ActionExecution, JsonProperty, DecidirSolicitacaoAprovacaoUseCase, Logger, Service, Transactional (+15 more)
 
 ### Community 34 - "CadastroEventoMetricsPublisher"
-Cohesion: 0.04
-Nodes (50): AprovacaoMetricsPublisher, EventoController, ApiResponses, GetMapping, Operation, Page, Pageable, PatchMapping (+42 more)
+Cohesion: 0.05
+Nodes (41): AprovacaoMetricsPublisher, EventoController, ApiResponses, GetMapping, Operation, Page, Pageable, PatchMapping (+33 more)
 
-### Community 35 - "FielJpaRepository"
-Cohesion: 0.03
-Nodes (82): ConsultaPessoaPort, ClerigoJpaRepository, FielJpaRepository, Repository, AprovarUsuarioUseCase, Service, Transactional, CriarUsuarioUseCase (+74 more)
+### Community 35 - "ProjetoController.java"
+Cohesion: 0.08
+Nodes (28): CancelarProjetoRequest, ApiResponses, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize, RequestMapping (+20 more)
 
 ### Community 36 - "MandatoCoordenacao"
-Cohesion: 0.03
-Nodes (43): ApiResponses, GetMapping, Operation, PostMapping, PreAuthorize, RequestMapping, ResponseStatus, RestController (+35 more)
+Cohesion: 0.07
+Nodes (12): EncerramentoMandatosVencidosJob, Component, Scheduled, Service, Transactional, MandatoCoordenacaoService, OrganizacaoNegocioException, MandatoCoordenacao (+4 more)
 
 ### Community 37 - "AprovacaoController.java"
-Cohesion: 0.07
-Nodes (37): AprovacaoController, ApiResponses, GetMapping, Operation, Page, Pageable, PatchMapping, PostMapping (+29 more)
+Cohesion: 0.08
+Nodes (35): AprovacaoController, ApiResponses, GetMapping, Operation, Page, Pageable, PatchMapping, PostMapping (+27 more)
 
 ### Community 38 - "TipoReuniao"
-Cohesion: 0.05
-Nodes (42): RascunharAtaComando, TipoReuniaoInfo, ReferenciaOrganizacao, TipoReuniao, ASSEMBLEIA_COMUNITARIA, ASSEMBLEIA_PAROQUIAL, COMISSAO_ESPECIAL, PLANEJAMENTO_PASTORAL (+34 more)
+Cohesion: 0.04
+Nodes (53): FieisParaAtaController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag (+45 more)
 
 ### Community 39 - "ProjetoEventoJpaRepository"
 Cohesion: 0.08
-Nodes (35): CancelarProjetoRequest, ApiResponses, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize, RequestMapping (+27 more)
+Nodes (33): Service, Service, Transactional, ListarProjetosUseCase, ObjectMapper, Service, TransicionarProjetoUseCase, Entity (+25 more)
 
-### Community 40 - "FielResponse"
-Cohesion: 0.07
-Nodes (32): FielController, ApiResponses, DeleteMapping, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize (+24 more)
+### Community 40 - "FielController.java"
+Cohesion: 0.04
+Nodes (55): Component, Override, PessoaOpcao, PessoasAdapter, FielController, ApiResponses, DeleteMapping, GetMapping (+47 more)
 
-### Community 42 - "AnoParoquialRepository"
-Cohesion: 0.16
-Nodes (13): AnoParoquialRolloverService, Logger, Scheduled, Service, Transactional, AlterarStatusAnoParoquialUseCase, Service, Transactional (+5 more)
+### Community 42 - "Reserva"
+Cohesion: 0.09
+Nodes (13): Reserva, Component, ReservaMapper, Override, Repository, ReservaRepositoryImpl, DisplayName, Test (+5 more)
 
 ### Community 43 - "HistoricoConsentimentoEntity"
 Cohesion: 0.09
@@ -762,77 +745,77 @@ Nodes (7): TipoEventoConsentimento, ATUALIZACAO, CONCESSAO, REVOGACAO, Historico
 Cohesion: 0.14
 Nodes (21): confirmarImportacao(), downloadTemplate(), ImportacaoConfirmacaoResultado, ImportacaoErroLinha, ImportacaoItemResultado, ImportacaoLinha, ImportacaoValidacaoResultado, client (+13 more)
 
-### Community 45 - "PatrimonioAuditPublisher"
-Cohesion: 0.13
-Nodes (15): ExcluirAtivoPatrimonialUseCase, ApplicationEventPublisher, ConsultaReservaDeAtivoPort, Service, Transactional, AtivoExcluidoEvent, AtivoExclusaoBloqueadaException, Component (+7 more)
+### Community 45 - "AtivoManutencaoRepository"
+Cohesion: 0.08
+Nodes (26): ConsultaManutencaoAtivoPort, ConsultaManutencaoAtivoService, Service, Transactional, JanelaManutencaoAtivo, ExcluirAtivoPatrimonialUseCase, ApplicationEventPublisher, ConsultaReservaDeAtivoPort (+18 more)
 
 ### Community 46 - "AtaApiMapper.java"
-Cohesion: 0.06
-Nodes (40): AtaReuniaoController, ApiResponses, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping, RequestMapping (+32 more)
+Cohesion: 0.04
+Nodes (44): AtaAnteriorRequest, AtaResponse, ConflitoInteresseRequest, ConflitoInteresseResponse, ConteudoAtaRequest, ConteudoAtaResponse, DeliberacaoRequest, DeliberacaoResponse (+36 more)
 
-### Community 47 - "PeriodoDashboard"
-Cohesion: 0.08
-Nodes (19): DashboardEnumJsonMixins, JacksonMixin, JsonCreator, PeriodoDashboardMixin, JanelaTemporal, PeriodoDashboard, HOJE, MES (+11 more)
+### Community 47 - "ObservacaoEventoJpaRepository"
+Cohesion: 0.11
+Nodes (11): Service, ListarMinhasObservacoesUseCase, Service, ListarObservacoesRemovidasParaAuditoriaUseCase, Service, ListarObservacoesUseCase, Component, LegacyEnumInconsistencyPublisher (+3 more)
 
-### Community 48 - "AprovacaoEntity"
-Cohesion: 0.13
-Nodes (18): AprovacaoEntity, SuppressWarnings, CancelamentoPendenteResponse, EventoAprovacaoPendenteResponse, CalcularSlaDespachoPastoralUseCaseTest, DisplayName, ExtendWith, Test (+10 more)
+### Community 48 - ".setId"
+Cohesion: 0.11
+Nodes (21): CancelamentoPendenteResponse, Transactional, Transactional, BeforeEach, BeforeEach, SuppressWarnings, Test, SuppressWarnings (+13 more)
 
-### Community 49 - "GerenciarIncidenteSegurancaUseCase"
-Cohesion: 0.21
-Nodes (8): GerenciarIncidenteSegurancaUseCase, Service, Transactional, IncidenteSegurancaMapper, Component, IncidenteSegurancaJpaRepository, Repository, BeforeEach
+### Community 49 - "IncidenteSegurancaResponse"
+Cohesion: 0.19
+Nodes (9): IncidenteSegurancaResponse, GerenciarIncidenteSegurancaUseCase, Service, Transactional, IncidenteSegurancaMapper, Component, IncidenteSegurancaJpaRepository, Repository (+1 more)
 
 ### Community 50 - "ErrorCodes"
-Cohesion: 0.05
-Nodes (39): ErrorCodes, ACCESS_DENIED, APROVACAO_EXECUCAO_FALHOU, APROVACAO_JA_DECIDIDA, APROVACAO_NAO_ENCONTRADA, APROVACAO_OBRIGATORIA, AUDIT_PERSISTENCE_REQUIRED, AUTH_INVALID (+31 more)
+Cohesion: 0.06
+Nodes (33): ErrorCodes, ACCESS_DENIED, APROVACAO_EXECUCAO_FALHOU, APROVACAO_JA_DECIDIDA, APROVACAO_NAO_ENCONTRADA, APROVACAO_OBRIGATORIA, AUDIT_PERSISTENCE_REQUIRED, AUTH_INVALID (+25 more)
 
-### Community 51 - "GerenciarCicloVidaFielUseCase"
-Cohesion: 0.14
-Nodes (11): GerenciarCicloVidaFielUseCase, Autowired, Service, Transactional, FielDependenteJpaRepository, Modifying, Query, Repository (+3 more)
+### Community 51 - "OrganizacaoJpaRepository"
+Cohesion: 0.03
+Nodes (62): EncargoClericalJpaRepository, Service, ObterRetencaoPastoraisUseCase, Validator, Service, Transactional, PoliticaIdoneidadeFuncao, OrganizacaoMembroResponse (+54 more)
 
-### Community 52 - "ContextoTipologia"
-Cohesion: 0.20
-Nodes (8): ContextoTipologia, Conselho, Override, MovimentoApostolico, PastoralOrganica, RegrasTipologiaOrganizacao, ServicoParoquial, RegraTipologiaOrganizacao
+### Community 52 - "AnoParoquialRepository"
+Cohesion: 0.21
+Nodes (10): AnoParoquialRolloverService, Logger, Scheduled, Service, Transactional, AlterarStatusAnoParoquialUseCase, Service, Transactional (+2 more)
 
-### Community 53 - "useAtas.ts"
-Cohesion: 0.12
-Nodes (40): ConteudoAtaPayload, FiltroAtas, RascunharAtaPayload, TipoReuniao, atualizarAta(), baixar(), baixarAta(), baixarCompilacao() (+32 more)
+### Community 53 - "ActionButton.tsx"
+Cohesion: 0.03
+Nodes (165): AcaoAta, APROVACAO_ATA_ANTERIOR_LABEL, AprovacaoAtaAnterior, Ata, AtaResumo, ataSelada(), CARATER_LABEL, CaraterReuniao (+157 more)
 
-### Community 54 - "FakeEventoAuditPublisher"
-Cohesion: 0.33
-Nodes (3): AuditEvent, FakeEventoAuditPublisher, Override
+### Community 54 - "AnoParoquialController.java"
+Cohesion: 0.18
+Nodes (17): CacheEvict, AnoParoquialController, ApiResponses, Cacheable, GetMapping, Operation, PatchMapping, PreAuthorize (+9 more)
 
-### Community 55 - "PastoralMovimentoOficialController.java"
-Cohesion: 0.10
-Nodes (21): ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping, RequestMapping (+13 more)
+### Community 55 - ".reexecutar"
+Cohesion: 0.07
+Nodes (22): ApplicationEventPublisher, AprovacaoAuditPublisher, AprovacaoMetricsPublisher, Autowired, Logger, Service, Transactional, ReexecutarAprovacaoUseCase (+14 more)
 
 ### Community 56 - "ReservaConsistenciaIntegrationTest.java"
-Cohesion: 0.12
-Nodes (17): ComandoCriarReserva, CriarReservaUseCase, Service, Transactional, CriarReservaUseCaseTest, DisplayName, ExtendWith, Test (+9 more)
+Cohesion: 0.17
+Nodes (13): ComandoCriarReserva, CriarReservaUseCase, Service, Transactional, ActiveProfiles, AfterEach, BeforeEach, DataSource (+5 more)
 
 ### Community 57 - "Aprovacoes.tsx"
-Cohesion: 0.08
-Nodes (39): decideAprovacao(), getAprovacaoOcorrencias(), getAprovacoes(), PaginatedResponse, reexecutarAprovacao(), OcorrenciasRecorrenciaAprovacao(), OcorrenciasRecorrenciaAprovacaoProps, PainelConflitosAprovacao() (+31 more)
+Cohesion: 0.05
+Nodes (61): decideAprovacao(), getAprovacaoOcorrencias(), getAprovacoes(), PaginatedResponse, reexecutarAprovacao(), OcorrenciasRecorrenciaAprovacao(), OcorrenciasRecorrenciaAprovacaoProps, PainelConflitosAprovacao() (+53 more)
 
 ### Community 58 - ".execute"
-Cohesion: 0.09
-Nodes (15): AtualizarObservacaoUseCase, Service, Transactional, ObservacaoNaoEncontradaException, Entity, Table, ObservacaoNotaRevisaoEntity, ObservacaoNotaRevisaoJpaRepository (+7 more)
+Cohesion: 0.10
+Nodes (11): Transactional, Entity, Table, ObservacaoNotaRevisaoEntity, AutoConfigureMockMvc, BeforeEach, MockMvc, ObjectMapper (+3 more)
 
-### Community 59 - "Reserva"
-Cohesion: 0.08
-Nodes (11): ReservaTransicaoInvalidaException, Reserva, DisplayName, Test, ReservaResponseTest, DisplayName, Test, ReservaCicloDeVidaTest (+3 more)
+### Community 59 - ".criar"
+Cohesion: 0.09
+Nodes (15): ReservaTransicaoInvalidaException, EnriquecedorReservaServiceTest, DisplayName, ExtendWith, Test, ExpirarReservaPendenteUseCaseTest, DisplayName, ExtendWith (+7 more)
 
 ### Community 60 - "client.ts"
-Cohesion: 0.03
-Nodes (104): App(), mockedApiClient, AppRoutes(), mockedApiClient, mockedApiClient, mockEvents, mockOrgs, mockShowError (+96 more)
+Cohesion: 0.02
+Nodes (133): App(), mockedApiClient, Acesso, AjustesCadastrais, AppRoutes(), Aprovacoes, AprovacoesRoute(), Ativos (+125 more)
 
-### Community 61 - "ObterDashboardMetricasUseCase"
-Cohesion: 0.06
-Nodes (30): DashboardMetricasDTO, Schema, DistribuicaoEventosDTO, Schema, EventoOrfaoDTO, Schema, EventoSemanalDTO, Schema (+22 more)
+### Community 61 - "LocalJpaRepository"
+Cohesion: 0.04
+Nodes (56): ChoqueHorarioDTO, Schema, DashboardLogisticaDTO, Schema, DashboardMetricasDTO, Schema, DistribuicaoEventosDTO, Schema (+48 more)
 
 ### Community 62 - ".obterResumo"
-Cohesion: 0.08
-Nodes (28): Schema, MapaColaboracaoDTO, Schema, ProjetoResumoDTO, Schema, SaudeTemporalDTO, Schema, StatusExecucaoDTO (+20 more)
+Cohesion: 0.07
+Nodes (30): Estatistica, IndicadoresProjetos, Schema, MapaColaboracaoDTO, Schema, ProjetoResumoDTO, Schema, SaudeTemporalDTO (+22 more)
 
 ### Community 63 - "ObservacaoAtivoPatrimonialEntity"
 Cohesion: 0.09
@@ -840,70 +823,70 @@ Nodes (11): CriarNotaAtivoPatrimonialUseCase, Service, Transactional, TipoNotaAt
 
 ### Community 64 - "ReservaEntity"
 Cohesion: 0.04
-Nodes (24): ReservaFiltro, Entity, Override, Table, ReservaEntity, Component, ReservaMapper, Lock (+16 more)
+Nodes (26): ConsultaReservaDeAtivoPort, ConsultaReservaDeAtivoAdapter, Component, Override, ReservaImpeditiva, ConsultaReservaDeAtivoService, Service, Transactional (+18 more)
 
 ### Community 65 - "📋 Regras de Negócio & Funcionalidades Implementadas"
 Cohesion: 0.05
 Nodes (37): 10. Painel Executivo e Dashboard (`dashboard`), 11. Clero e Governo Eclesiástico (`clero`), 12. Livros e Assentos Sacramentais (`sacramento`), 13. Reservas de Locais e Ativos (`reserva`), 14. Projetos Paroquiais (`projeto`), 15. Governança, Ano Paroquial e Conformidade LGPD (`governanca` e `observabilidade`), 1. Gestão de Eventos e Calendário (`calendario`), 2. Workflows de Aprovação (`aprovacao`) (+29 more)
 
-### Community 66 - "AtaReuniao"
-Cohesion: 0.08
-Nodes (15): AtaVisao, Transactional, Transactional, Transactional, Transactional, Transactional, Transactional, Transactional (+7 more)
+### Community 66 - ".paraResposta"
+Cohesion: 0.11
+Nodes (13): ApiResponses, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping, ResponseStatus, PaginaAtasResponse (+5 more)
 
-### Community 67 - "TeorAssento"
-Cohesion: 0.06
-Nodes (31): PapelParticipante, ADOTANTE, BATIZANDO, BISPO_ORDENANTE, CONJUGE, CRISMANDO, MADRINHA, MAE (+23 more)
+### Community 67 - "TipoSacramento"
+Cohesion: 0.04
+Nodes (38): Service, Service, RequisitosAssentoRegistry, AssentoSacramentalId, Override, Averbacao, NotificacaoCanonica, ReferenciaLivro (+30 more)
 
 ### Community 68 - "AtaReuniaoEntity"
-Cohesion: 0.03
-Nodes (34): AtaResumoResponse, ConteudoAtaResponse, RotulosAta, Transactional, CaraterReuniao, EXTRAORDINARIA, ORDINARIA, ModalidadeReuniao (+26 more)
+Cohesion: 0.04
+Nodes (32): AtaResumoResponse, Transactional, CaraterReuniao, EXTRAORDINARIA, ORDINARIA, ModalidadeReuniao, HIBRIDA, PRESENCIAL (+24 more)
 
-### Community 69 - "MetricaEstrategicaControllerTest.java"
-Cohesion: 0.06
-Nodes (48): ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag, MetricaEstrategicaController (+40 more)
+### Community 69 - "MetricaEstrategicaController.java"
+Cohesion: 0.17
+Nodes (15): ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag, MetricaEstrategicaController (+7 more)
 
 ### Community 70 - "ValidationExceptionHandler.java"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (12): FieldError, ExceptionHandler, Order, ResponseEntity, RestControllerAdvice, ValidationExceptionHandler, PeriodoOperacionalInvalidoException, HttpMessageNotReadableException (+4 more)
 
-### Community 71 - "OrganizacaoEntity"
-Cohesion: 0.10
-Nodes (7): Entity, Table, OrganizacaoEntity, NoRepositoryBean, OrganizacaoConsultaJpaRepository, Organizacao, BeforeEach
+### Community 71 - "ParoquiaConfiguracaoRepository"
+Cohesion: 0.11
+Nodes (24): Autowired, AtualizarDpoUseCase, Service, AtualizarIdentidadeVisualUseCase, Service, Transactional, AtualizarLogoParoquiaUseCase, Service (+16 more)
 
 ### Community 72 - "AtaHistoricoEntity"
 Cohesion: 0.09
 Nodes (7): AtaHistoricoEntity, Entity, Table, AtaHistoricoJpaRepository, AtaHistoricoRepositoryImpl, Override, Repository
 
 ### Community 73 - "LocalEntity"
-Cohesion: 0.06
-Nodes (12): Entity, PrePersist, PreUpdate, Table, LocalEntity, Lock, Query, LocalJpaRepository (+4 more)
+Cohesion: 0.08
+Nodes (6): Entity, PrePersist, PreUpdate, Table, LocalEntity, Local
 
 ### Community 74 - "AssentoSacramentalTest"
-Cohesion: 0.13
-Nodes (5): AssentoImutavelException, AssentoInvalidoException, AssentoSacramentalTest, Participante, Test
+Cohesion: 0.27
+Nodes (4): AssentoInvalidoException, AssentoSacramentalTest, Participante, Test
 
 ### Community 75 - "EventoProjetoLinkIntegrationTest.java"
 Cohesion: 0.29
 Nodes (7): EventoProjetoLinkIntegrationTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Sql, Test
 
-### Community 76 - "RecifragemCbcParaGcm"
-Cohesion: 0.17
-Nodes (10): ApplicationRunner, CryptoInitializer, Component, ApplicationArguments, Component, JdbcTemplate, Logger, Override (+2 more)
+### Community 76 - "EventoActorContext"
+Cohesion: 0.06
+Nodes (16): EventoActorContext, ResultSet, Vinculo, EventoPatchAuthorizationServiceTest, AfterEach, BeforeEach, SecurityContext, Test (+8 more)
 
-### Community 77 - "NumeradorAta"
-Cohesion: 0.31
-Nodes (5): FunctionalInterface, NumeradorAta, ComposicaoDocumentoAtaTest, DisplayName, Test
+### Community 77 - ".paragrafos"
+Cohesion: 0.10
+Nodes (4): NarrativaAtaFormatter, RotulosAta, ResultadoQuorum, QuorumPolicy
 
 ### Community 78 - "LogClienteController.java"
 Cohesion: 0.12
 Nodes (21): ApiResponses, Logger, Operation, PostMapping, PreAuthorize, RequestMapping, ResponseEntity, RestController (+13 more)
 
 ### Community 79 - "PrivacidadeDpoTab.tsx"
-Cohesion: 0.10
-Nodes (29): ComprovanteConsentimentoResponse, CriarSolicitacaoDpoRequest, HistoricoConsentimentoItem, listarSolicitacoesDpo(), manifestarConsentimento(), ManifestarConsentimentoRequest, responderSolicitacaoDpo(), ResponderSolicitacaoDpoRequest (+21 more)
+Cohesion: 0.08
+Nodes (34): DialogEscopoEdicao(), DialogEscopoEdicaoProps, EscopoEdicao, ComprovanteConsentimentoResponse, CriarSolicitacaoDpoRequest, HistoricoConsentimentoItem, listarSolicitacoesDpo(), manifestarConsentimento() (+26 more)
 
 ### Community 80 - "AuditoriaQueryService"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (12): AuditoriaOperacaoResponse, Schema, RegistroAuditavelItem, Schema, PeriodoOperacionalResponse, Service, ListarTrilhaAuditoriaUseCase, AuditoriaQueryService (+4 more)
 
 ### Community 81 - "Fiel"
@@ -911,8 +894,8 @@ Cohesion: 0.06
 Nodes (23): ConsentimentoLgpd, Dependente, Endereco, EstadoCivil, CASADO_CIVIL, CASADO_IGREJA, CASADO_RELIGIOSO_E_CIVIL, DIVORCIADO (+15 more)
 
 ### Community 82 - "ObservacaoEventoEntity"
-Cohesion: 0.17
-Nodes (5): Service, Transactional, Entity, Table, ObservacaoEventoEntity
+Cohesion: 0.21
+Nodes (3): ObservacaoResponse, Transactional, ObservacaoEventoEntity
 
 ### Community 83 - "CalculadoraTaxaRetrabalho"
 Cohesion: 0.12
@@ -932,47 +915,47 @@ Nodes (13): ApiResponses, GetMapping, MultipartFile, Operation, PreAuthorize, Pu
 
 ### Community 87 - "FakeEventoRepository"
 Cohesion: 0.07
-Nodes (9): BeforeEach, FakeEventoRepository, Deprecated, Example, FetchableFluentQuery, Override, Page, Pageable (+1 more)
+Nodes (12): GeradorRecorrenciaAnualJobTest, BeforeEach, DisplayName, Test, FakeEventoRepository, Deprecated, Example, FetchableFluentQuery (+4 more)
 
 ### Community 88 - "dependencies"
 Cohesion: 0.05
-Nodes (37): axios, @dabeng/react-orgchart, docx, @emotion/react, @emotion/styled, @fontsource-variable/ibm-plex-sans, dependencies, axios (+29 more)
+Nodes (39): axios, @dabeng/react-orgchart, docx, @emotion/react, @emotion/styled, @fontsource-variable/ibm-plex-sans, dependencies, axios (+31 more)
 
 ### Community 89 - "devDependencies"
-Cohesion: 0.06
-Nodes (35): eslint, eslint-config-prettier, @eslint/js, eslint-plugin-react-hooks, devDependencies, eslint, eslint-config-prettier, @eslint/js (+27 more)
+Cohesion: 0.05
+Nodes (37): eslint, eslint-config-prettier, @eslint/js, eslint-plugin-jsx-a11y, eslint-plugin-react-hooks, devDependencies, eslint, eslint-config-prettier (+29 more)
 
-### Community 90 - "CriarEventoUseCase.java"
-Cohesion: 0.04
-Nodes (52): EventoEnvolvidoController, ApiResponses, DeleteMapping, Operation, PreAuthorize, PutMapping, RequestMapping, RestController (+44 more)
+### Community 90 - "CategoriaEvento"
+Cohesion: 0.03
+Nodes (90): Schema, EscopoEdicaoEvento, ESTE_E_PROXIMOS, SOMENTE_ESTE, TODOS, Schema, EventoEnvolvidoInput, EventoFiltroRequest (+82 more)
 
-### Community 92 - "PapelGlobalJpaRepository"
-Cohesion: 0.19
-Nodes (9): Service, Transactional, RevogarPapelGlobalUseCase, Repository, PapelGlobalJpaRepository, AfterEach, BeforeEach, Test (+1 more)
+### Community 92 - ".execute"
+Cohesion: 0.15
+Nodes (9): PromoverACoordenadorRequest, PromoverACoordenadorResponse, AfterEach, BeforeEach, Test, PromoverACoordenadorUseCaseTest, IdoneidadeAgente, Test (+1 more)
 
 ### Community 93 - "UsuarioActor"
-Cohesion: 0.11
-Nodes (11): ReservaNaoAutorizadaException, Override, PadraoReservaAutorizacaoPolicy, ReservaAutorizacaoPolicy, UsuarioActor, Bean, Configuration, ReservaDomainConfig (+3 more)
+Cohesion: 0.18
+Nodes (10): Override, PadraoReservaAutorizacaoPolicy, UsuarioActor, FinalizarUsoLocalUseCaseTest, DisplayName, ExtendWith, Test, DisplayName (+2 more)
 
-### Community 94 - "TipoObservacaoInput"
-Cohesion: 0.08
-Nodes (19): CriarObservacaoRequest, CriarNotaObservacaoUseCase, Service, Transactional, ExcluirObservacaoUseCase, Service, Transactional, AutorObservacaoSistemaPolicy (+11 more)
+### Community 94 - "ObservacaoAuditPublisher"
+Cohesion: 0.10
+Nodes (14): AtualizarObservacaoUseCase, Service, CriarNotaObservacaoUseCase, Service, Transactional, ExcluirObservacaoUseCase, Service, ObservacaoNaoEncontradaException (+6 more)
 
 ### Community 95 - "exportUtils.ts"
 Cohesion: 0.10
 Nodes (37): ConcorrenciaAlertaBanner(), ConcorrenciaAlertaBannerProps, fetchConcorrenciaInterpastoral(), fetchPainelMetricasConsolidado(), CoeficienteImpactoSocialResponse, ConcorrenciaInterpastoralResponse, ConflitoItemDto, MetricasEstrategicasPainelResponse (+29 more)
 
-### Community 96 - "ReservaController.java"
-Cohesion: 0.07
-Nodes (48): ApiResponses, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize, RequestMapping, ResponseStatus (+40 more)
+### Community 96 - ".getId"
+Cohesion: 0.13
+Nodes (24): ApiResponses, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize, RequestMapping, ResponseStatus (+16 more)
 
 ### Community 97 - ".manifestar"
-Cohesion: 0.06
-Nodes (20): ManifestarConsentimentoRequest, SolicitarCodigoConsentimentoRequest, ValidarCodigoConsentimentoRequest, GerenciarConsentimentoPublicoUseCase, ComprovanteConsentimentoResponse, ValidarCodigoConsentimentoResponse, Responsavel, DesafioConsentimentoEntity (+12 more)
+Cohesion: 0.07
+Nodes (23): ManifestarConsentimentoRequest, SolicitarCodigoConsentimentoRequest, ValidarCodigoConsentimentoRequest, GerenciarConsentimentoPublicoUseCase, ComprovanteConsentimentoResponse, Transactional, ValidarCodigoConsentimentoResponse, Responsavel (+15 more)
 
 ### Community 98 - "MembroGrupoEntity"
-Cohesion: 0.06
-Nodes (18): Transactional, Transactional, MembroGrupo, MembroGrupoEntity, DisplayName, ExtendWith, MembroRequest, Test (+10 more)
+Cohesion: 0.05
+Nodes (37): IdoneidadeResponse, Schema, MembroRequest, AdicionarMembroUseCase, Service, Transactional, AtualizarMembroUseCase, Service (+29 more)
 
 ### Community 99 - "JsonAuthenticationOutcomeProcessor.java"
 Cohesion: 0.20
@@ -980,15 +963,15 @@ Nodes (15): AccessDeniedHandler, AuthenticationEntryPoint, AuthenticationFailure
 
 ### Community 100 - "PastoralMovimentoOficial"
 Cohesion: 0.06
-Nodes (21): AmbitoOrganismo, DIOCESANO, INTERNACIONAL, NACIONAL, PAROQUIAL, PastoralMovimentoOficial, ReconhecimentoEstatuto, Entity (+13 more)
+Nodes (31): ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping, RequestMapping (+23 more)
 
 ### Community 101 - "LocalController.java"
 Cohesion: 0.15
 Nodes (18): ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping, RequestMapping (+10 more)
 
-### Community 102 - "AtaRepositoryIntegrationTest.java"
-Cohesion: 0.09
-Nodes (21): ConflitoInteresse, Deliberacao, ResultadoDeliberacao, ADIADA, INFORMATIVA, PARECER_CONTRARIO, PARECER_FAVORAVEL, Votacao (+13 more)
+### Community 102 - "AtaReuniaoTest"
+Cohesion: 0.17
+Nodes (7): AtaFixtures, ConteudoAta, Deliberacao, ItemPauta, AtaReuniaoTest, DisplayName, Test
 
 ### Community 103 - "ExceptionHandlerIntegrationTest.java"
 Cohesion: 0.19
@@ -999,220 +982,216 @@ Cohesion: 0.33
 Nodes (7): AutoConfigureMockMvc, BeforeEach, MockMvc, ObjectMapper, SpringBootTest, Test, ObservacoesMutationContractTest
 
 ### Community 105 - "AtivoPatrimonialId"
-Cohesion: 0.09
-Nodes (18): ConsultaReservaDeAtivoPort, Service, Transactional, VerificarConflitoManutencaoUseCase, AtivoPatrimonialNaoEncontradoException, AtivoPatrimonialId, Override, ItemReservavel (+10 more)
+Cohesion: 0.10
+Nodes (17): EditarDescricaoAtivoRequest, Service, Transactional, AtivoPatrimonialNaoEncontradoException, AtivoPatrimonialId, Override, ItemReservavel, Override (+9 more)
 
-### Community 106 - "ImportacaoLinhaExecutorTest.java"
-Cohesion: 0.17
-Nodes (9): Evento, ImportacaoLinhaExecutorTest, BeforeEach, DisplayName, ExtendWith, Nested, Test, Membro (+1 more)
+### Community 106 - "PastoralMovimentoOficialEntity"
+Cohesion: 0.11
+Nodes (8): Entity, Table, PastoralMovimentoOficialEntity, PastoralMovimentoOficialJpaRepository, Override, PastoralMovimentoOficial, Repository, PastoralMovimentoOficialRepositoryImpl
 
-### Community 107 - "ExportadorCalendarioPdf.java"
-Cohesion: 0.17
-Nodes (13): ExportadorCalendarioPdf, Color, Component, Document, Font, Image, Override, PdfPCell (+5 more)
+### Community 107 - ".rascunhoCompleto"
+Cohesion: 0.18
+Nodes (9): FunctionalInterface, NumeradorAta, ComposicaoDocumentoAtaTest, DisplayName, Test, ImpressaoFixtures, DisplayName, Test (+1 more)
 
 ### Community 108 - "AcaoRastreamentoFilter"
 Cohesion: 0.21
 Nodes (8): AcaoRastreamentoFilter, Component, FilterChain, HttpServletRequest, HttpServletResponse, Logger, Order, Override
 
 ### Community 109 - "TipoSolenidade"
-Cohesion: 0.11
-Nodes (12): RegraTransferenciaLiturgica, BATISMO_DO_SENHOR, DOMINGO_ENTRE_2_E_8_JAN, DOMINGO_SEGUINTE_CNBB, NENHUMA, ULTIMO_DOMINGO_ANO_LITURGICO, TipoSolenidade, FIXA (+4 more)
+Cohesion: 0.15
+Nodes (12): SolenidadeLiturgicaRequestDTO, RegraTransferenciaLiturgica, BATISMO_DO_SENHOR, DOMINGO_ENTRE_2_E_8_JAN, DOMINGO_SEGUINTE_CNBB, NENHUMA, ULTIMO_DOMINGO_ANO_LITURGICO, TipoSolenidade (+4 more)
 
 ### Community 110 - "FielEntity"
 Cohesion: 0.05
-Nodes (9): FielEntity, Entity, SuppressWarnings, Table, FielMapper, GerenciarCicloVidaFielUseCaseTest, ExtendWith, Test (+1 more)
+Nodes (8): ContatoDto, FielEntity, Entity, SuppressWarnings, Table, Test, FielMapperContatoResponseTest, Test
 
 ### Community 111 - "Organizacao"
 Cohesion: 0.04
-Nodes (25): Component, Override, OrganizacoesAdapter, Organizacao, Service, Transactional, OrganizacaoService, ValidadorHierarquiaOrganizacional (+17 more)
+Nodes (36): Component, Override, OrganizacoesAdapter, ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping (+28 more)
 
 ### Community 112 - "EnviarAtivoParaManutencaoUseCase.java"
-Cohesion: 0.11
-Nodes (17): EnviarParaManutencaoRequest, ReservaImpeditivaResponse, EnviarAtivoParaManutencaoUseCase, ApplicationEventPublisher, ConsultaReservaDeAtivoPort, Service, Transactional, AtivoEnviadoParaManutencaoEvent (+9 more)
+Cohesion: 0.12
+Nodes (16): EnviarParaManutencaoRequest, ReservaImpeditivaResponse, EnviarAtivoParaManutencaoUseCase, ApplicationEventPublisher, ConsultaReservaDeAtivoPort, Service, Transactional, AtivoEnviadoParaManutencaoEvent (+8 more)
 
 ### Community 113 - "types.ts"
 Cohesion: 0.02
-Nodes (137): CadastroEventoModal(), mockedUseAuth, mockShowError, DashboardMetricsParams, getAniversariantes(), getDashboardComunidade(), getDashboardLogistica(), AniversariantesCard() (+129 more)
+Nodes (164): EventoConflitoRecursoDialog(), EventoConflitoRecursoDialogProps, InfoField(), getOrganizacoes(), DashboardMetricsParams, getAniversariantes(), getDashboardComunidade(), getDashboardLogistica() (+156 more)
 
 ### Community 114 - "CicloLiturgicoEntity"
-Cohesion: 0.06
-Nodes (27): CalcularSazonalidadeLiturgicaUseCase, SazonalidadeLiturgicaResponse, Service, CicloLiturgico, TipoCicloLiturgico, ADVENTO, FESTA_PADROEIRA, NATAL (+19 more)
+Cohesion: 0.11
+Nodes (5): SazonalidadeLiturgicaResponse, CicloLiturgicoEntity, Entity, Table, DisplayName
 
 ### Community 115 - "ValidationErrorResponse"
+Cohesion: 0.15
+Nodes (16): ExceptionHandler, ResponseEntity, DomainExceptionHandler, ExceptionHandler, ResponseEntity, ExceptionHandler, Order, ResponseEntity (+8 more)
+
+### Community 116 - "Local"
+Cohesion: 0.07
+Nodes (5): EnderecoLocal, Local, Override, Repository, LocalRepositoryImpl
+
+### Community 117 - "UsuarioDetails"
+Cohesion: 0.09
+Nodes (26): AuthController, ApiResponses, GetMapping, HttpServletRequest, Operation, PasswordEncoder, PostMapping, PreAuthorize (+18 more)
+
+### Community 118 - "EventoCancelamentoAuthorizationService"
 Cohesion: 0.14
-Nodes (17): ExceptionHandler, ResponseEntity, DomainExceptionHandler, ExceptionHandler, ResponseEntity, ExceptionHandler, HttpServletRequest, Order (+9 more)
+Nodes (11): EventoCancelamentoAuthorizationService, Service, AutorizacaoCancelamentoEventoPolicy, ModoRequisicaoCancelamento, IMEDIATO, REQUER_APROVACAO, Override, PadraoAutorizacaoCancelamentoEventoPolicy (+3 more)
 
-### Community 116 - ".paragrafos"
-Cohesion: 0.08
-Nodes (13): AtaAnteriorRequest, NarrativaAtaFormatter, AprovacaoAtaAnterior, APROVADA, APROVADA_COM_RESSALVAS, NAO_APLICAVEL, AtaAnterior, ResultadoQuorum (+5 more)
-
-### Community 117 - "ClerigoController.java"
-Cohesion: 0.21
-Nodes (15): ClerigoController, ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping (+7 more)
-
-### Community 118 - ".getId"
-Cohesion: 0.12
-Nodes (13): Estatistica, IndicadoresProjetos, AtualizarProjetoRequest, Schema, AtualizarProjetoUseCase, Service, Transactional, Transactional (+5 more)
-
-### Community 119 - "AtivoManutencaoRepository"
-Cohesion: 0.12
-Nodes (13): ConsultaManutencaoAtivoPort, ConsultaManutencaoAtivoService, Service, Transactional, JanelaManutencaoAtivo, Service, Transactional, ListarHistoricoManutencaoAtivoUseCase (+5 more)
+### Community 119 - "ConcluirManutencaoAtivoUseCaseTest.java"
+Cohesion: 0.16
+Nodes (10): ConcluirManutencaoAtivoUseCase, ApplicationEventPublisher, Service, Transactional, AtivoManutencaoInvalidaException, ConcluirManutencaoAtivoUseCaseTest, ApplicationEventPublisher, BeforeEach (+2 more)
 
 ### Community 121 - "UnidadesTerritoriais.tsx"
-Cohesion: 0.07
-Nodes (43): react, atualizarClerigo(), criarClerigo(), inativarClerigo(), listarClerigos(), listarDiretorioClero(), obterClerigo(), createDiocese() (+35 more)
+Cohesion: 0.03
+Nodes (91): react, atualizarClerigo(), criarClerigo(), inativarClerigo(), listarClerigos(), listarDiretorioClero(), obterClerigo(), createDiocese() (+83 more)
 
 ### Community 122 - "AuditoriaEventoController.java"
 Cohesion: 0.11
 Nodes (20): AuditoriaEventoController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag (+12 more)
 
 ### Community 123 - "DisplayName"
-Cohesion: 0.11
-Nodes (13): EscopoUsuarioAuthorizationService, Service, AutorizacaoEscopoUsuarioPolicy, AdminAndCleroGeneralPermissions, ConselhoPastoralScopePermissions, EscopoUsuarioAuthorizationServiceTest, BeforeEach, DisplayName (+5 more)
+Cohesion: 0.07
+Nodes (20): EscopoUsuarioAuthorizationService, Service, AutorizacaoEscopoUsuarioPolicy, Override, PadraoAutorizacaoPatrimonioPolicy, AdminAndCleroGeneralPermissions, ConselhoPastoralScopePermissions, EscopoUsuarioAuthorizationServiceTest (+12 more)
 
-### Community 124 - "Configuracoes.tsx"
-Cohesion: 0.03
-Nodes (100): getAnosParoquiais(), updateAnoParoquialStatus(), ColorPickerField(), ColorPickerFieldProps, IdentidadeVisualTab(), mockConfiguracao, LogoUploadCard(), LogoUploadCardProps (+92 more)
+### Community 124 - "CalendarioDomainConfig.java"
+Cohesion: 0.08
+Nodes (19): AutorObservacaoSistemaPolicy, FunctionalInterface, AutorTecnicoObservacaoPolicy, Override, CleroCompatibilidadePapelPolicy, Override, CompatibilidadePapelOrganizacionalPolicy, FunctionalInterface (+11 more)
 
-### Community 125 - "UsuarioGerenciamentoAutorizacaoPolicy"
-Cohesion: 0.12
-Nodes (9): GerenciamentoUsuarioNegadoException, Override, PadraoUsuarioGerenciamentoAutorizacaoPolicy, UsuarioGerenciamentoAutorizacaoPolicy, IamDomainConfig, Bean, Configuration, Test (+1 more)
+### Community 125 - "ValidacaoDocumentoCivil"
+Cohesion: 0.13
+Nodes (8): Transactional, Transactional, ValidacaoDocumentoCivil, FielDomainConfig, Bean, Configuration, Test, ValidacaoDocumentoCivilTest
 
 ### Community 126 - "SecurityConfig.java"
 Cohesion: 0.24
 Nodes (12): AuthenticationConfiguration, CorsConfigurationSource, DaoAuthenticationProvider, EnableMethodSecurity, AuthenticationManager, Bean, Configuration, ObjectMapper (+4 more)
 
-### Community 127 - "PapelGlobalController.java"
-Cohesion: 0.28
-Nodes (10): ApiResponses, Operation, PostMapping, PreAuthorize, RequestMapping, ResponseStatus, RestController, Tag (+2 more)
+### Community 127 - "SolenidadeLiturgicaController.java"
+Cohesion: 0.20
+Nodes (16): ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping, RequestMapping (+8 more)
 
-### Community 128 - "FakeAprovacaoRepository"
-Cohesion: 0.10
-Nodes (8): FakeAprovacaoRepository, Deprecated, Example, FetchableFluentQuery, Override, Page, Pageable, Sort
+### Community 128 - "AprovacaoEntity"
+Cohesion: 0.06
+Nodes (26): AprovacaoDecisaoEvent, AprovacaoStatus, APROVADA, FALHA_EXECUCAO, PENDENTE, REPROVADA, AprovacaoEntity, Entity (+18 more)
 
-### Community 129 - "RelogioNegocio"
-Cohesion: 0.08
-Nodes (20): Transactional, BloqueioAnoParoquialPolicy, FunctionalInterface, Bean, Configuration, TimezoneConfig, AnoParoquialJpaRepository, Service (+12 more)
+### Community 129 - "ExportadorCalendarioPptx"
+Cohesion: 0.24
+Nodes (6): ExportadorCalendarioPptx, Color, Component, Override, XMLSlideShow, XSLFSlide
 
 ### Community 130 - "ProjetoEventoEntity"
-Cohesion: 0.15
-Nodes (17): Service, Entity, Table, ProjetoEventoEntity, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest (+9 more)
-
-### Community 131 - "EventoPatchAuthorizationService"
 Cohesion: 0.17
-Nodes (4): EventoPatchAuthorizationService, Service, EventoPatchAuthorizationPolicy, BeforeEach
+Nodes (12): ProjetoEventoEntity, Scheduled, Transactional, BeforeEach, ActiveProfiles, DataJpaTest, DisplayName, Import (+4 more)
+
+### Community 131 - "OrganizacaoMandatosModal.tsx"
+Cohesion: 0.16
+Nodes (18): encerrarMandato(), getMandatos(), homologarMandato(), proporMandato(), PropostaMandato, vetarMandato(), getOrganizacaoMembros(), hoje() (+10 more)
 
 ### Community 132 - "UsuarioEntity"
 Cohesion: 0.04
-Nodes (54): ApiResponses, Authentication, DeleteMapping, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize (+46 more)
+Nodes (52): PasswordEncoder, Service, Transactional, UsuarioAdminService, Transactional, Transactional, UsuarioNaoEncontradoException, UsuarioEntity (+44 more)
 
 ### Community 133 - "ReservaCriacaoServiceTest.java"
-Cohesion: 0.32
+Cohesion: 0.31
 Nodes (6): ConsultaManutencaoAtivoPort, DisplayName, ExtendWith, ItemReservavelPort, Test, ReservaCriacaoServiceTest
 
 ### Community 134 - "MembroController.java"
-Cohesion: 0.11
-Nodes (26): ApiResponses, GetMapping, Operation, Page, Pageable, PatchMapping, PostMapping, PreAuthorize (+18 more)
+Cohesion: 0.09
+Nodes (29): ApiResponses, GetMapping, Operation, Page, Pageable, PatchMapping, PostMapping, PreAuthorize (+21 more)
 
 ### Community 135 - "ParoquiaConfiguracaoControllerTest.java"
-Cohesion: 0.15
-Nodes (17): AtualizarIdentidadeVisualRequest, Schema, AtualizarIdentidadeVisualUseCase, Service, Transactional, AutoConfigureMockMvc, DisplayName, MockMvc (+9 more)
+Cohesion: 0.26
+Nodes (10): AtualizarIdentidadeVisualRequest, Schema, AutoConfigureMockMvc, DisplayName, MockMvc, ObjectMapper, SpringBootTest, Test (+2 more)
 
-### Community 136 - "AnoParoquialController.java"
-Cohesion: 0.15
-Nodes (19): CacheEvict, AnoParoquialController, ApiResponses, Cacheable, GetMapping, Operation, PatchMapping, PreAuthorize (+11 more)
+### Community 136 - "Papeis"
+Cohesion: 0.19
+Nodes (3): Papeis, Test, PapeisTest
 
-### Community 137 - "Locais.tsx"
-Cohesion: 0.10
-Nodes (26): createLocal(), deleteLocal(), getLocais(), updateLocal(), LocaisTable(), LocaisTableProps, LocalDeleteConfirmDialog(), LocalDeleteConfirmDialogProps (+18 more)
+### Community 138 - "FakeLocalRepository"
+Cohesion: 0.23
+Nodes (5): FakeLocalRepository, Local, Override, Test, LocalServiceTest
 
-### Community 138 - ".acoesPermitidas"
-Cohesion: 0.25
-Nodes (4): AutorizacaoAtaPolicy, AutorizacaoAtaPolicyTest, DisplayName, Test
+### Community 139 - "MandatoCoordenacaoEntity"
+Cohesion: 0.14
+Nodes (4): Entity, Table, MandatoCoordenacaoEntity, MandatoCoordenacao
 
-### Community 139 - "ConselhoAuthorizationService.java"
-Cohesion: 0.06
-Nodes (27): HttpStatus, Order, RestControllerAdvice, Service, Service, Service, OrganizacoesPort, PessoasPort (+19 more)
-
-### Community 140 - "Local"
-Cohesion: 0.05
-Nodes (17): Local, Service, Transactional, LocalService, LocalNegocioException, EnderecoLocal, Local, LocalRepository (+9 more)
+### Community 140 - "LocalRepository"
+Cohesion: 0.14
+Nodes (7): Local, Service, Transactional, LocalService, LocalNegocioException, LocalRepository, BeforeEach
 
 ### Community 141 - "ProjetoSolicitacaoAprovacaoEntity"
-Cohesion: 0.13
-Nodes (4): Entity, Table, ProjetoSolicitacaoAprovacaoEntity, ProjetoAprovacaoResponse
+Cohesion: 0.10
+Nodes (7): ProjetoAprovacaoResponse, ResultadoCriacaoProjeto, Transactional, Entity, Table, ProjetoSolicitacaoAprovacaoEntity, ProjetoAprovacaoResponse
 
-### Community 142 - "ImportacaoServiceTest"
-Cohesion: 0.29
-Nodes (4): ImportacaoServiceTest, ExtendWith, Test, MockMultipartFile
+### Community 142 - "TipoCicloLiturgico"
+Cohesion: 0.10
+Nodes (16): CicloLiturgico, TipoCicloLiturgico, ADVENTO, FESTA_PADROEIRA, NATAL, PASCOA, QUARESMA, SOLENIDADE (+8 more)
 
 ### Community 143 - "PapelGlobal"
-Cohesion: 0.06
-Nodes (30): Override, PadraoEventoPatchAuthorizationPolicy, AtorOrganizacao, AnoParoquialNaoAutorizadoException, ConselhoOuParocoAutorizacaoAnoParoquialPolicy, Override, fromStoredValue(), PapelGlobal (+22 more)
+Cohesion: 0.03
+Nodes (48): AccessDeniedException, AtorAutenticadoPort, OperacaoProibidaException, Override, PadraoEventoPatchAuthorizationPolicy, AtorOrganizacao, AtorAutenticadoAdapter, Authentication (+40 more)
 
-### Community 144 - "ObterDisponibilidadeItemUseCaseTest.java"
-Cohesion: 0.19
-Nodes (9): ConsultaManutencaoAtivoPort, DisplayName, ExtendWith, Test, ObterDisponibilidadeItemUseCaseTest, DisplayName, ExtendWith, Test (+1 more)
+### Community 144 - "LimitadorTentativas"
+Cohesion: 0.23
+Nodes (7): Cache, LimitadorTentativas, BeforeEach, DisplayName, Test, LimitadorTentativasTest, Ticker
 
-### Community 145 - "CalendarioEnumJsonMixins.java"
+### Community 145 - "CalendarioEnumJsonMixins"
 Cohesion: 0.14
 Nodes (9): CalendarioEnumJsonMixins, CategoriaEventoMixin, EventoStatusInputMixin, FormatoEventoMixin, FrequenciaRecorrenciaInputMixin, JacksonMixin, JsonCreator, TipoObservacaoInputMixin (+1 more)
 
-### Community 146 - "ataSchema.ts"
-Cohesion: 0.10
-Nodes (28): RESULTADO_LABEL, Candidato, AtaItensCard(), AtaItensCardProps, ItemFields(), ItemFieldsProps, DeliberacaoFields(), DeliberacaoFieldsProps (+20 more)
+### Community 146 - "ExpirarReservasPendentesUseCase"
+Cohesion: 0.18
+Nodes (11): ExpirarReservasPendentesUseCase, Logger, Service, AgendadorExpiracaoReservaJob, Component, Logger, Scheduled, ExpirarReservasPendentesUseCaseTest (+3 more)
 
 ### Community 147 - ".getId"
-Cohesion: 0.14
-Nodes (14): AtualizarEventoRequest, AtualizarEventoSolicitacaoAprovacaoUseCase, Service, AtualizarEventoUseCase, Service, Transactional, ModoRequisicaoCriacao, IMEDIATO (+6 more)
+Cohesion: 0.17
+Nodes (10): AtualizarEventoRequest, AtualizarEventoExecutionStrategy, Component, AtualizarEventoUseCase, CacheManager, Service, Transactional, AtualizarEventoUseCaseTest (+2 more)
 
-### Community 148 - "AjusteCadastralController.java"
-Cohesion: 0.12
-Nodes (20): AjusteCadastralController, ApiResponses, Autowired, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize (+12 more)
+### Community 148 - "GerenciarNotificacaoUseCase"
+Cohesion: 0.06
+Nodes (34): AjusteCadastralController, ApiResponses, Autowired, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize (+26 more)
 
-### Community 149 - "LgpdConsentimentoIntegrationTest.java"
-Cohesion: 0.15
-Nodes (12): BeforeAllCallback, ExtensionContext, CriarSolicitacaoDpoRequest, ValidarCodigoConsentimentoResponse, DisplayName, JdbcTemplate, PlatformTransactionManager, SpringBootTest (+4 more)
+### Community 149 - "GlobalExceptionHandler.java"
+Cohesion: 0.17
+Nodes (9): GlobalExceptionHandler, ExceptionHandler, Order, ResponseEntity, RestControllerAdvice, ConflitoAgendaEclesialException, ConflitoAgendaEclesialExceptionTest, DisplayName (+1 more)
 
-### Community 150 - "Vinculo"
+### Community 150 - "MetricaEstrategicaControllerTest.java"
 Cohesion: 0.19
-Nodes (6): ResultSet, Vinculo, EventoPatchAuthorizationServiceTest, AfterEach, SecurityContext, Test
+Nodes (11): CoeficienteImpactoSocialResponse, CalcularImpactoSocialUseCase, CoeficienteImpactoSocialResponse, Service, Transactional, AutoConfigureMockMvc, DisplayName, MockMvc (+3 more)
 
 ### Community 151 - "Vocacao"
 Cohesion: 0.14
 Nodes (12): FielEnumJsonMixins, JacksonMixin, JsonCreator, VocacaoMixin, fromJson(), fromStoredValue(), Vocacao, CATECUMENO (+4 more)
 
 ### Community 152 - "GerenciarDioceseUseCase"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (17): DioceseController, ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping (+9 more)
 
 ### Community 153 - "EventoStatusInput"
-Cohesion: 0.06
-Nodes (31): EstadoConflitoAgenda, PENDENTE, IntegridadeCalendarioPolicy, EventoDomainService, EventoStatusInput, ADICIONADO_EXTRA, CANCELADO, CONFIRMADO (+23 more)
+Cohesion: 0.03
+Nodes (60): AnnotationConfigApplicationContext, fromJson(), EstadoConflitoAgenda, PENDENTE, AnoParoquialFechadoPolicy, Override, IntegridadeCalendarioPolicy, EventoDomainService (+52 more)
 
 ### Community 154 - "ReservaCriacaoService"
-Cohesion: 0.10
-Nodes (20): ItemRef, ConsultaManutencaoAtivoPort, ItemReservavel, ItemReservavelPort, JanelaIndisponivel, Service, PedidoReserva, ReservaCriacaoService (+12 more)
+Cohesion: 0.07
+Nodes (32): ItemRef, ConsultaManutencaoAtivoPort, ItemReservavel, ItemReservavelPort, JanelaIndisponivel, Service, PedidoReserva, ReservaCriacaoService (+24 more)
 
-### Community 155 - "OrganizacaoController.java"
-Cohesion: 0.16
-Nodes (17): ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping, RequestMapping (+9 more)
+### Community 155 - ".setTipo"
+Cohesion: 0.17
+Nodes (6): Transactional, BeforeEach, BeforeEach, Test, BeforeEach, BeforeEach
 
 ### Community 156 - "AtaReuniaoControllerIntegrationTest"
-Cohesion: 0.15
-Nodes (12): AtaReuniaoControllerIntegrationTest, AutoConfigureMockMvc, BeforeEach, DisplayName, EntityManager, JdbcTemplate, JsonNode, MockMvc (+4 more)
+Cohesion: 0.23
+Nodes (3): AtaReuniaoControllerIntegrationTest, DisplayName, Test
 
 ### Community 157 - "EventoItemInvalidoIntegrationTest.java"
 Cohesion: 0.22
 Nodes (11): EventoItemInvalidoIntegrationTest, AfterEach, AutoConfigureMockMvc, BeforeEach, DataSource, DisplayName, JdbcTemplate, MockMvc (+3 more)
 
-### Community 158 - ".execute"
-Cohesion: 0.21
-Nodes (7): AtribuirPapelGlobalUseCase, Service, Transactional, AtribuirPapelGlobalUseCaseTest, AfterEach, BeforeEach, Test
+### Community 158 - "StatusMandato"
+Cohesion: 0.14
+Nodes (9): StatusMandato, ENCERRADO, HOMOLOGADO, PROPOSTO, VETADO, MandatoCoordenacaoJpaRepository, Override, Repository (+1 more)
 
 ### Community 159 - "MockHttpServletRequest"
-Cohesion: 0.15
-Nodes (12): DisplayName, Test, ResolvedorIpClienteTest, AcaoRastreamentoFilterTest, AfterEach, BeforeEach, DisplayName, Test (+4 more)
+Cohesion: 0.33
+Nodes (6): AcaoRastreamentoFilterTest, AfterEach, BeforeEach, DisplayName, Test, MockHttpServletRequest
 
 ### Community 160 - "EventoEstatisticaJpaRepository"
 Cohesion: 0.19
@@ -1222,41 +1201,41 @@ Nodes (3): EventoEstatisticaJpaRepository, NoRepositoryBean, Query
 Cohesion: 0.29
 Nodes (3): FakeCadastroEventoMetricsPublisher, Override, MetricCall
 
-### Community 162 - "ConcluirManutencaoAtivoUseCaseTest.java"
-Cohesion: 0.13
-Nodes (11): ConcluirManutencaoAtivoUseCase, ApplicationEventPublisher, Service, Transactional, ManutencaoAtivoConcluidaEvent, AtivoManutencaoInvalidaException, ConcluirManutencaoAtivoUseCaseTest, ApplicationEventPublisher (+3 more)
+### Community 162 - "CalcularTaxaProjetosUseCase"
+Cohesion: 0.18
+Nodes (9): TaxaConclusaoProjetosResponse, CalcularTaxaProjetosUseCase, Service, TaxaConclusaoProjetosResponse, Transactional, CalcularTaxaProjetosUseCaseTest, DisplayName, ExtendWith (+1 more)
 
 ### Community 163 - "4. Regras de Negócio Invariantes"
 Cohesion: 0.11
 Nodes (18): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects Principais, 3. Tipos de Reunião, 4. Regras de Negócio Invariantes, 5. Fluxos Operacionais e Casos de Uso, 6. Integrações com outros Bounded Contexts, 7. Privacidade & Segurança (LGPD e RBAC), Regras de Negócio e Fluxos: Módulo Conselhos e Atas (`conselho`) (+10 more)
 
-### Community 164 - ".loginSession"
-Cohesion: 0.33
-Nodes (6): AutoConfigureMockMvc, MockMvc, SpringBootTest, Sql, Test, RbacOrganizationIntegrationTest
+### Community 164 - "MvcResult"
+Cohesion: 0.21
+Nodes (10): AutoConfigureMockMvc, MockMvc, SpringBootTest, Sql, Test, RbacOrganizationIntegrationTest, MockMvc, SecurityTestSupport (+2 more)
 
 ### Community 165 - "AtivoPatrimonialController.java"
 Cohesion: 0.12
-Nodes (22): AtivoPatrimonialController, ApiResponses, DeleteMapping, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize (+14 more)
+Nodes (23): AtivoPatrimonialController, ApiResponses, DeleteMapping, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize (+15 more)
 
 ### Community 166 - "3. Regras de Negócio Invariantes"
 Cohesion: 0.11
 Nodes (17): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects Principais, 3. Regras de Negócio Invariantes, 4. Fluxos Operacionais e Casos de Uso, 5. Integração e Bounded Contexts Relacionados, 6. Privacidade & Segurança (LGPD e RBAC), Regras de Negócio e Fluxos: Módulo Sacramentos (`sacramento`), RN-SAC-01: Ciclo de Vida e Imutabilidade do Teor (+9 more)
 
 ### Community 167 - "DioceseEntity"
-Cohesion: 0.11
-Nodes (10): Diocese, DioceseRequest, DioceseEntity, Entity, Table, GerenciarDioceseUseCaseTest, BeforeEach, DisplayName (+2 more)
+Cohesion: 0.09
+Nodes (4): Diocese, DioceseEntity, Entity, Table
 
 ### Community 168 - "ImportacaoLinhaExecutor"
-Cohesion: 0.23
-Nodes (8): Comando, ComandoEvento, ComandoMembro, ComandoOrganizacao, ImportacaoLinhaExecutor, Component, Pattern, Validator
+Cohesion: 0.22
+Nodes (8): Comando, ComandoEvento, ComandoMembro, ComandoOrganizacao, ImportacaoLinhaExecutor, Component, Pattern, Transactional
 
-### Community 169 - "Organizacao"
+### Community 169 - "SearchableSelect.tsx"
 Cohesion: 0.03
-Nodes (87): getRecorrencia(), ListEventosParams, PagedOrArray, CadastroEventoModalProps, DialogExportarCalendario(), DialogExportarCalendarioProps, ExportCalendarDialog, ExportCalendarDialogProps (+79 more)
+Nodes (93): getRecorrencia(), ListEventosParams, PagedOrArray, CadastroEventoModal(), CadastroEventoModalProps, mockedUseAuth, mockShowError, DialogExportarCalendario() (+85 more)
 
-### Community 170 - "ReservaExceptionHandlerTest.java"
-Cohesion: 0.34
-Nodes (6): AfterEach, DisplayName, ExtendWith, HttpServletRequest, Test, ReservaExceptionHandlerTest
+### Community 170 - "CalcularOciosidadePatrimonialUseCase"
+Cohesion: 0.21
+Nodes (9): OciosidadePatrimonialResponse, CalcularOciosidadePatrimonialUseCase, OciosidadePatrimonialResponse, Service, Transactional, CalcularOciosidadePatrimonialUseCaseTest, DisplayName, ExtendWith (+1 more)
 
 ### Community 171 - "EventoReservaIntegrationServiceTest"
 Cohesion: 0.28
@@ -1267,15 +1246,15 @@ Cohesion: 0.17
 Nodes (14): ActuatorScrapeTokenFilter, FilterChain, HttpServletRequest, HttpServletResponse, Override, CorrelationIdFilter, Component, FilterChain (+6 more)
 
 ### Community 173 - ".execute"
-Cohesion: 0.40
+Cohesion: 0.47
 Nodes (4): AtualizarLogoParoquiaUseCaseTest, DisplayName, ExtendWith, Test
 
-### Community 174 - "ValidadorPrioridadeAgenda"
-Cohesion: 0.20
-Nodes (9): Transactional, ValidadorPrioridadeAgenda, EventoSobreposto, FunctionalInterface, PrioridadeAgendaPolicy, BeforeEach, DisplayName, Test (+1 more)
+### Community 174 - "CalendarioLiturgicoCnbbPolicy"
+Cohesion: 0.27
+Nodes (3): CalendarioLiturgicoCnbbPolicy, CalendarioLiturgicoCnbbPolicyTest, Test
 
 ### Community 175 - "ProjetoStatus"
-Cohesion: 0.11
+Cohesion: 0.12
 Nodes (16): JacksonMixin, JsonCreator, ProjetoEnumJsonMixins, ProjetoStatusMixin, ProjetoStatus, ABERTO, CANCELADO, CONCLUIDO (+8 more)
 
 ### Community 176 - "UsuarioControllerSecurityIntegrationTest"
@@ -1283,52 +1262,48 @@ Cohesion: 0.23
 Nodes (6): AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, WithMockUser, UsuarioControllerSecurityIntegrationTest
 
 ### Community 177 - "ImportacaoService"
-Cohesion: 0.15
-Nodes (11): ImportacaoConfirmacaoResultadoDTO, ImportacaoErroLinhaDTO, ImportacaoItemResultadoDTO, ImportacaoValidacaoResultadoDTO, ImportacaoService, Logger, MultipartFile, Service (+3 more)
+Cohesion: 0.11
+Nodes (17): ImportacaoConfirmacaoResultadoDTO, ImportacaoErroLinhaDTO, ImportacaoItemResultadoDTO, ImportacaoLinhaDTO, ImportacaoValidacaoResultadoDTO, ImportacaoService, Logger, Service (+9 more)
 
 ### Community 178 - "AuditoriaPersistenceService"
 Cohesion: 0.10
-Nodes (8): Component, PublicadorAuditoriaAtaAdapter, AuditoriaPersistenceService, Logger, ObjectMapper, Service, PersistenciaAuditoriaObrigatoriaException, PublicadorAuditoriaAtaPort
+Nodes (10): Component, PublicadorAuditoriaAtaAdapter, AuditoriaPersistenceService, Logger, ObjectMapper, Service, GlobalDomainExceptionHandler, Order (+2 more)
 
-### Community 179 - "BaseAuditableEntity"
-Cohesion: 0.04
-Nodes (21): EntityListeners, Entity, Table, JobLockEntity, AssentoHistoricoEntity, Entity, Table, AssentoRessalvaEntity (+13 more)
+### Community 179 - "AssentoHistoricoEntity"
+Cohesion: 0.07
+Nodes (15): HistoricoResponse, ObjectMapper, Service, HistoricoEntrada, HistoricoAssentoRepository, Component, SacramentoAuditPublisher, AssentoHistoricoEntity (+7 more)
 
-### Community 180 - "Participante"
-Cohesion: 0.14
-Nodes (8): ParticipanteResponse, ParticipanteRequest, TeorAssentoRequest, ConsultaPessoaPort, Participante, Service, TeorAssentoFactory, Participante
+### Community 180 - "PapelGlobalEntity"
+Cohesion: 0.06
+Nodes (38): ApiResponses, Operation, PostMapping, PreAuthorize, RequestMapping, ResponseStatus, RestController, Tag (+30 more)
 
-### Community 181 - "Sexo"
+### Community 181 - "FielResponse"
 Cohesion: 0.10
-Nodes (17): AtualizarFielRequest, ConsentimentoLgpdDto, ContatoDto, CriarFielRequest, EnderecoDto, IdentificacaoDto, IgrejaFrequentaDto, Sexo (+9 more)
+Nodes (17): AtualizarFielRequest, ConsentimentoLgpdDto, CriarFielRequest, EnderecoDto, FielResponse, IdentificacaoDto, IgrejaFrequentaDto, Sexo (+9 more)
 
-### Community 182 - "ClerigosParaAtaController.java"
-Cohesion: 0.17
-Nodes (13): ClerigosParaAtaController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag (+5 more)
+### Community 182 - "ActionButton"
+Cohesion: 0.06
+Nodes (35): getIdoneidade(), getMembros(), Membro, MembroRequest, promoverACoordenador(), PromoverACoordenadorPayload, PromoverACoordenadorResponse, registrarIdoneidade() (+27 more)
 
 ### Community 183 - "ObservacoesContractTest"
 Cohesion: 0.29
 Nodes (6): AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test, ObservacoesContractTest
 
-### Community 184 - "UsuarioAdminController.java"
-Cohesion: 0.20
-Nodes (14): ApiResponses, Operation, PatchMapping, PostMapping, PreAuthorize, RequestMapping, ResponseStatus, RestController (+6 more)
+### Community 184 - "BaseAuditableEntity"
+Cohesion: 0.07
+Nodes (16): EntityListeners, Entity, Table, AssentoNotificacaoEntity, Entity, Table, AssentoRessalvaEntity, Entity (+8 more)
 
-### Community 185 - "AuditoriaOperacaoEntity"
-Cohesion: 0.20
-Nodes (3): AuditoriaOperacaoEntity, Entity, Table
-
-### Community 186 - "ata.ts"
-Cohesion: 0.08
-Nodes (25): AcaoAta, AprovacaoAtaAnterior, CaraterReuniao, ClerigoOpcao, ConflitoInteresse, ConteudoAta, ConteudoExportacao, Deliberacao (+17 more)
+### Community 186 - "AutorizacaoAnoParoquialPolicy"
+Cohesion: 0.19
+Nodes (10): AutorizacaoAnoParoquialPolicy, FunctionalInterface, ConselhoOuParocoAutorizacaoAnoParoquialPolicy, Override, GovernancaDomainConfig, Bean, Configuration, ConselhoOuParocoAutorizacaoAnoParoquialPolicyTest (+2 more)
 
 ### Community 187 - "Arquitetura e Guia Docker - Paróquia"
 Cohesion: 0.13
 Nodes (14): 1. Visão Geral da Arquitetura, 2. Tabela de Serviços e Portas, 3. Padrão Docker Wormhole (Builder + Testcontainers), 4. Volumes Persistentes, 5. Rotação de Logs e Segurança, 6. Comandos e Operação, 7. Resolução de Problemas (Troubleshooting), Arquitetura e Guia Docker - Paróquia (+6 more)
 
 ### Community 188 - "AssentoResponse"
-Cohesion: 0.13
-Nodes (21): AssentoSacramentalController, ApiResponses, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize, PutMapping (+13 more)
+Cohesion: 0.12
+Nodes (23): AssentoSacramentalController, ApiResponses, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize, PutMapping (+15 more)
 
 ### Community 189 - "PresencaRedatorController.java"
 Cohesion: 0.24
@@ -1338,93 +1313,89 @@ Nodes (10): ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, R
 Cohesion: 0.26
 Nodes (11): ActiveProfiles, Authentication, AutoConfigureMockMvc, BeforeEach, DisplayName, MockMvc, ObjectMapper, SpringBootTest (+3 more)
 
-### Community 191 - "PessoasAdapter"
-Cohesion: 0.16
-Nodes (11): PessoaOpcao, Component, Override, PessoaOpcao, PessoasAdapter, DisplayName, PlatformTransactionManager, SpringBootTest (+3 more)
+### Community 191 - "AnoParoquialSeeder.java"
+Cohesion: 0.26
+Nodes (9): AnoParoquialSeeder, EventListener, Logger, Service, Transactional, AnoParoquialSeedingTest, SpringBootTest, Test (+1 more)
 
 ### Community 192 - "FuncaoPresenca"
-Cohesion: 0.11
-Nodes (19): doRedator(), doRotulo(), FuncaoPresenca, CONVIDADO, COORDENADOR, COORDENADOR_CONSELHO, DIACONO, MEMBRO (+11 more)
+Cohesion: 0.09
+Nodes (23): doRedator(), doRotulo(), FuncaoPresenca, CONVIDADO, COORDENADOR, COORDENADOR_CONSELHO, DIACONO, MEMBRO (+15 more)
 
 ### Community 193 - "V023__sacramento.sql"
 Cohesion: 0.20
 Nodes (14): calendario.bloquear_alteracao_sacramental, calendario.assento_historico, calendario.assento_notificacoes, calendario.assento_participantes, calendario.assento_ressalvas, calendario.assentos_sacramentais, calendario.averbacoes_batismo, calendario.clerigos (+6 more)
 
 ### Community 194 - "ObservacaoController.java"
-Cohesion: 0.21
-Nodes (15): ApiResponses, DeleteMapping, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize, RequestMapping (+7 more)
+Cohesion: 0.19
+Nodes (14): ApiResponses, DeleteMapping, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize, RequestMapping (+6 more)
 
-### Community 195 - "BaseExceptionHandler"
-Cohesion: 0.11
-Nodes (12): AprovacaoExceptionHandler, Order, RestControllerAdvice, AprovacaoObrigatoriaException, GlobalDomainExceptionHandler, Order, RestControllerAdvice, BaseExceptionHandler (+4 more)
+### Community 195 - "AprovacaoExceptionHandler.java"
+Cohesion: 0.32
+Nodes (4): AprovacaoExceptionHandler, Order, RestControllerAdvice, AprovacaoObrigatoriaException
 
 ### Community 196 - "HardeningSegurancaIntegrationTest"
 Cohesion: 0.26
 Nodes (8): HardeningSegurancaIntegrationTest, AutoConfigureMockMvc, DisplayName, MockMvc, SpringBootTest, Sql, Test, WithMockUser
 
 ### Community 197 - "IncidenteSegurancaController.java"
-Cohesion: 0.26
-Nodes (13): IncidenteSegurancaController, ApiResponses, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize, RequestMapping (+5 more)
+Cohesion: 0.27
+Nodes (12): IncidenteSegurancaController, ApiResponses, GetMapping, Operation, PatchMapping, PostMapping, PreAuthorize, RequestMapping (+4 more)
 
-### Community 198 - "Visao"
-Cohesion: 0.25
-Nodes (8): CsvSource, Visao, COMPLETA, CONTATO, NOME, ParameterizedTest, Test, PoliticaVisaoFielTest
+### Community 198 - "MandatoCoordenacaoController.java"
+Cohesion: 0.28
+Nodes (12): ApiResponses, GetMapping, Operation, PostMapping, PreAuthorize, RequestMapping, ResponseStatus, RestController (+4 more)
 
 ### Community 199 - "VinculoProjetoEventoIntegrationTest.java"
 Cohesion: 0.27
 Nodes (7): AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Sql, Test, VinculoProjetoEventoIntegrationTest
 
 ### Community 200 - "GovernoEclesiasticoEntity"
-Cohesion: 0.14
-Nodes (5): GovernoEclesiasticoEntity, Entity, Table, GovernoEclesiasticoJpaRepository, Repository
+Cohesion: 0.16
+Nodes (3): GovernoEclesiasticoEntity, Entity, Table
 
-### Community 201 - "PapelGlobalEntity"
-Cohesion: 0.19
-Nodes (9): Entity, Table, PapelGlobalEntity, ActiveProfiles, DataJpaTest, DisplayName, Import, Test (+1 more)
+### Community 201 - "AprovacaoDtoValidationTest.java"
+Cohesion: 0.28
+Nodes (7): CriarAprovacaoRequest, Schema, AprovacaoDtoValidationTest, BeforeAll, DisplayName, Test, Validator
 
 ### Community 202 - "Design System — `gestao-paroquia-ui`"
 Cohesion: 0.11
 Nodes (19): 10. Navegação Lateral, 1. Layout de Página, 2.1. Listas de Valores — Pesquisa Obrigatória, 2. Busca — `SearchField`, 3.1. Semântica Obrigatória de Cores e Ícones, 3. Botões — `ActionButton` / `IconActionButton`, 4.1. Espaçamento de Campos, 4. Diálogos (Modais) (+11 more)
 
-### Community 203 - "AgendadorAtivacaoAutomaticaProjetoJob.java"
-Cohesion: 0.17
-Nodes (11): Modifying, Query, Transactional, AgendadorAtivacaoAutomaticaProjetoJob, Component, Logger, Scheduled, Transactional (+3 more)
+### Community 203 - "JobLockJpaRepository"
+Cohesion: 0.15
+Nodes (11): Entity, Table, JobLockEntity, Modifying, Query, Transactional, JobLockJpaRepository, DataJpaTest (+3 more)
 
-### Community 204 - "AssentoParticipanteEntity"
-Cohesion: 0.12
-Nodes (4): AssentoParticipanteEntity, Entity, Table, Participante
+### Community 204 - "PapelParticipante"
+Cohesion: 0.05
+Nodes (23): ParticipanteResponse, ParticipanteRequest, Participante, Service, PapelParticipante, ADOTANTE, BATIZANDO, BISPO_ORDENANTE (+15 more)
 
 ### Community 205 - "AGENTS.md - Backend Engineering Standards & Guidelines (`gestao-paroquia/`)"
 Cohesion: 0.12
 Nodes (17): 1. Diretrizes Fundamentais de Execução, 2. Governança Global de Bounded Contexts & Arquitetura Hexagonal, 3. Matriz de Ativação de Skills do Agente (`.agents/skills/`), 4. Diretrizes de Segurança, Autorização e Acesso, 5.1. REGRAS TÁTICAS DE MODELAGEM: MODELO DE DOMÍNIO RICO (DDD), 5.2. Padrão Mandatório de Auditoria de Entidades (Spring Data JPA Auditing), 5. Padrões de Código e Tipagem Estrita (Java 25), 6.1. Policies versus Services (+9 more)
 
-### Community 206 - "MembroControllerIntegrationTest.java"
-Cohesion: 0.19
-Nodes (13): IdoneidadeRequest, Schema, ActiveProfiles, Authentication, AutoConfigureMockMvc, DisplayName, MockMvc, ObjectMapper (+5 more)
-
-### Community 207 - "AuditRollbackConsistencyIntegrationTest.java"
-Cohesion: 0.43
-Nodes (6): AuditRollbackConsistencyIntegrationTest, AfterEach, AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest
+### Community 207 - "AtaReuniaoControllerIntegrationTest.java"
+Cohesion: 0.17
+Nodes (9): AutoConfigureMockMvc, BeforeEach, EntityManager, JdbcTemplate, JsonNode, MockMvc, ObjectMapper, SpringBootTest (+1 more)
 
 ### Community 208 - "3. Regras de Negócio Invariantes"
 Cohesion: 0.14
 Nodes (13): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects Principais, 3. Regras de Negócio Invariantes, 4. Fluxos Operacionais e Casos de Uso, 5. Integrações com outros Bounded Contexts, Regras de Negócio e Fluxos: Módulo Calendário (`calendario`), RN-CAL-01: Precedência da Agenda Eclesial (`HierarquiaPrioridadeAgendaPolicy`), RN-CAL-02: Evento Adicionado Fora do Planejamento (`ADICIONADO_EXTRA`) (+5 more)
 
-### Community 209 - "ConsultaReservaDeAtivoService"
-Cohesion: 0.16
-Nodes (9): ConsultaReservaDeAtivoPort, ConsultaReservaDeAtivoAdapter, Component, Override, ReservaImpeditiva, ConsultaReservaDeAtivoService, Service, Transactional (+1 more)
+### Community 209 - "ClerigosParaAtaController.java"
+Cohesion: 0.19
+Nodes (12): ClerigosParaAtaController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag (+4 more)
 
-### Community 211 - "UsuarioDelegatedAdminIntegrationTest.java"
-Cohesion: 0.13
-Nodes (14): FielTestFixtures, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, WithMockUser, UsuarioAprovacaoIntegrationTest, AutoConfigureMockMvc (+6 more)
+### Community 211 - "OrganizacaoApiIntegrationTest"
+Cohesion: 0.32
+Nodes (6): AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, WithMockUser, OrganizacaoApiIntegrationTest
 
-### Community 212 - "AtaFormModal.tsx"
-Cohesion: 0.23
-Nodes (17): Ata, TipoReuniaoInfo, AtaDadosCard(), AtaDadosCardProps, AtaFormModal(), AtaFormModalProps, associadosDoTipo(), citadosNaAta() (+9 more)
+### Community 212 - "DashboardLogisticaController.java"
+Cohesion: 0.31
+Nodes (8): DashboardLogisticaController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag
 
-### Community 213 - "CancelarEventoUseCase"
-Cohesion: 0.13
-Nodes (11): CancelarEventoRequest, EventoCancelamentoAuthorizationService, Service, CancelarEventoUseCase, CacheManager, Service, Transactional, AutorizacaoCancelamentoEventoPolicy (+3 more)
+### Community 213 - "DashboardMetricasController.java"
+Cohesion: 0.31
+Nodes (8): DashboardMetricasController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag
 
 ### Community 214 - "3. Regras de Negócio Invariantes"
 Cohesion: 0.12
@@ -1435,44 +1406,48 @@ Cohesion: 0.40
 Nodes (5): CategoriaEventoTest, DisplayName, ParameterizedTest, Test, ValueSource
 
 ### Community 216 - "ParoquiaConfiguracaoEntity"
-Cohesion: 0.10
-Nodes (10): Transactional, Transactional, Override, Entity, Table, ParoquiaConfiguracaoEntity, DataJpaTest, Import (+2 more)
+Cohesion: 0.12
+Nodes (4): Transactional, Transactional, Override, ParoquiaConfiguracaoEntity
 
 ### Community 217 - "sacramentos.ts"
 Cohesion: 0.24
 Nodes (9): VidaSacramental, HostiaIcon(), getSacramentosFiel(), hasSacramentoPendencia(), isTruthy(), SACRAMENTO_META, SacramentoItem, SacramentoKey (+1 more)
 
-### Community 218 - "EnumRequestNormalizer"
-Cohesion: 0.17
-Nodes (11): fromJson(), FrequenciaRecorrenciaInput, DIARIA, MENSAL, SEMANAL, fromJson(), fromJson(), fromJson() (+3 more)
+### Community 218 - "AtualizarDpoUseCaseTest.java"
+Cohesion: 0.33
+Nodes (7): AtualizarDpoRequest, Schema, AtualizarDpoUseCaseTest, BeforeEach, DisplayName, ExtendWith, Test
 
-### Community 219 - "AuthController.java"
-Cohesion: 0.06
-Nodes (39): AuthenticationException, Cache, Authentication, AuthenticationManager, HttpServletRequest, HttpServletResponse, ObjectMapper, Override (+31 more)
+### Community 219 - "JsonUsernamePasswordAuthenticationFilter.java"
+Cohesion: 0.14
+Nodes (14): AuthenticationException, Authentication, AuthenticationManager, HttpServletRequest, HttpServletResponse, ObjectMapper, Override, JsonUsernamePasswordAuthenticationFilter (+6 more)
 
-### Community 220 - ".resolveRequired"
-Cohesion: 0.12
-Nodes (10): Estado, Transactional, Transactional, Transactional, Transactional, Transactional, Transactional, Transactional (+2 more)
+### Community 220 - "AssentoSacramental"
+Cohesion: 0.07
+Nodes (14): AssentoResumoResponse, Estado, Transactional, Transactional, Transactional, Transactional, Transactional, Transactional (+6 more)
 
-### Community 221 - "ObservacaoEventoJpaRepository"
-Cohesion: 0.11
-Nodes (11): Service, ListarMinhasObservacoesUseCase, Service, ListarObservacoesRemovidasParaAuditoriaUseCase, Service, ListarObservacoesUseCase, Component, LegacyEnumInconsistencyPublisher (+3 more)
+### Community 221 - "CancelEventoImmediateIntegrationTest.java"
+Cohesion: 0.53
+Nodes (5): CancelEventoImmediateIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test
 
 ### Community 222 - "VarianteFundoLogo"
-Cohesion: 0.10
-Nodes (22): CabecalhoParoquiaPort, ResourceLoader, Service, Transactional, LogoBinario, ObterLogoParoquiaUseCase, fromString(), VarianteFundoLogo (+14 more)
+Cohesion: 0.12
+Nodes (20): CabecalhoParoquiaPort, DadosInstitucionais, ResourceLoader, Service, Transactional, LogoBinario, ObterLogoParoquiaUseCase, fromString() (+12 more)
 
-### Community 223 - "MotorLiturgico"
-Cohesion: 0.11
-Nodes (12): Service, MotorLiturgico, CorLiturgica, BRANCO, ROXO, VERDE, VERMELHO, MarcoLiturgico (+4 more)
+### Community 223 - "MotorLiturgicoTest.java"
+Cohesion: 0.23
+Nodes (8): Service, CorLiturgica, BRANCO, ROXO, VERDE, VERMELHO, MarcoLiturgico, SaidaLiturgica
 
 ### Community 224 - "CreateEventoConflitoPendenteIntegrationTest.java"
 Cohesion: 0.43
 Nodes (6): CreateEventoConflitoPendenteIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, WithMockUser
 
-### Community 225 - ".execute"
-Cohesion: 0.26
-Nodes (6): PromoverACoordenadorRequest, PromoverACoordenadorResponse, Transactional, AfterEach, Test, PromoverACoordenadorUseCaseTest
+### Community 225 - "CustodiaAtivoUseCaseTest"
+Cohesion: 0.44
+Nodes (4): CustodiaAtivoUseCaseTest, DisplayName, ExtendWith, Test
+
+### Community 226 - "Visao"
+Cohesion: 0.18
+Nodes (9): CsvSource, PoliticaVisaoFiel, Visao, COMPLETA, CONTATO, NOME, ParameterizedTest, Test (+1 more)
 
 ### Community 227 - "AtivoPatrimonial"
 Cohesion: 0.03
@@ -1483,20 +1458,20 @@ Cohesion: 0.22
 Nodes (12): AssentoSacramentalIntegrationTest, AutoConfigureMockMvc, DisplayName, JdbcTemplate, JsonNode, MockMvc, ObjectMapper, ResultActions (+4 more)
 
 ### Community 229 - "ServicoEmailNotificacaoConsentimento"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (7): SecureRandom, Service, ServicoEmailNotificacaoConsentimento, MascaraDadosPessoais, DisplayName, Test, MascaraDadosPessoaisTest
 
 ### Community 230 - "ObservacaoMutationAuthorizationIntegrationTest.java"
 Cohesion: 0.33
 Nodes (7): AutoConfigureMockMvc, BeforeEach, MockMvc, ObjectMapper, SpringBootTest, Test, ObservacaoMutationAuthorizationIntegrationTest
 
-### Community 231 - "CalendarioBloqueadoException"
-Cohesion: 0.23
-Nodes (6): CalendarioBloqueadoException, AnoParoquialFechadoPolicy, Override, AnoParoquialFechadoPolicyTest, DisplayName, Test
+### Community 231 - "EventoLocalEntity"
+Cohesion: 0.11
+Nodes (10): EventoLocalEntity, Entity, IdClass, Override, Table, Key, DataJpaTest, Import (+2 more)
 
-### Community 232 - "AlcadaSacramentalPolicy"
-Cohesion: 0.31
-Nodes (3): AlcadaSacramentalPolicy, AlcadaSacramentalPolicyTest, Test
+### Community 232 - "EventosCreatePendenteContractTest"
+Cohesion: 0.33
+Nodes (6): ResultActions, EventosCreatePendenteContractTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test
 
 ### Community 233 - "DisplayName"
 Cohesion: 0.47
@@ -1514,13 +1489,13 @@ Nodes (8): AutoConfigureMockMvc, DisplayName, MockMvc, ResultActions, SpringBoot
 Cohesion: 0.20
 Nodes (10): 🚀 Como Iniciar, Configuração inicial, 🧭 Domínios de Negócio, 🏗️ Estrutura do Monorepo, 🛡️ Governança, Qualidade e Conformidade (LGPD), 📖 Portal de Documentação Técnica Central (`docs/guide/`), ⛪ Projeto Paróquia, Pré-requisitos (+2 more)
 
-### Community 237 - "EventoRecorrenciaEntity"
-Cohesion: 0.05
-Nodes (47): EventoRecorrenciaController, ApiResponses, GetMapping, Operation, PreAuthorize, PutMapping, RequestMapping, ResponseEntity (+39 more)
+### Community 237 - "FakeEventoAuditPublisher"
+Cohesion: 0.33
+Nodes (3): AuditEvent, FakeEventoAuditPublisher, Override
 
 ### Community 238 - "PatrimonioAuthorizationService"
-Cohesion: 0.07
-Nodes (26): CadastrarAtivoPatrimonialRequest, GeradorNumeroTombamento, Service, PatrimonioAuthorizationService, CadastrarAtivoPatrimonialUseCase, Service, Transactional, EditarDescricaoAtivoUseCase (+18 more)
+Cohesion: 0.06
+Nodes (26): CadastrarAtivoPatrimonialRequest, Service, PatrimonioAuthorizationService, CadastrarAtivoPatrimonialUseCase, Service, Transactional, EditarDescricaoAtivoUseCase, Service (+18 more)
 
 ### Community 239 - "V009__calendario.sql"
 Cohesion: 0.21
@@ -1534,21 +1509,21 @@ Nodes (4): DiaGrade, GradeMensalCalculator, GradeMensalCalculatorTest, Test
 Cohesion: 0.20
 Nodes (14): GovernoEclesiasticoController, ApiResponses, GetMapping, Operation, PostMapping, PreAuthorize, RequestMapping, ResponseEntity (+6 more)
 
-### Community 242 - "AtaPresencaCard.tsx"
-Cohesion: 0.18
-Nodes (16): funcaoEhUnica(), FUNCOES_PRESENCA, PessoaOpcao, SITUACAO_PRESENCA_LABEL, AtaBuscaFiel(), AtaBuscaFielProps, AtaPresencaCard(), AtaPresencaCardProps (+8 more)
+### Community 242 - ".criar"
+Cohesion: 0.29
+Nodes (7): Diocese, DioceseRequest, GerenciarDioceseUseCaseTest, BeforeEach, DisplayName, ExtendWith, Test
 
 ### Community 243 - "3. Regras de Negócio Invariantes"
 Cohesion: 0.15
 Nodes (12): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects Principais, 3. Regras de Negócio Invariantes, 4. Fluxos Operacionais e Casos de Uso, 5. Integrações com outros Bounded Contexts, Regras de Negócio e Fluxos: Módulo Aprovações (`aprovacao`), RN-APR-01: Alçada Canônica do Pároco e do Bispo Diocesano, RN-APR-02: Justificativa Mandatória na Rejeição (+4 more)
 
 ### Community 244 - "Clerigo"
-Cohesion: 0.07
-Nodes (3): Clerigo, DadosCadastraisClerigo, EnderecoClerigo
+Cohesion: 0.06
+Nodes (5): Clerigo, DadosCadastraisClerigo, EnderecoClerigo, ClerigoTest, Test
 
-### Community 245 - "ObservacoesEvento.tsx"
-Cohesion: 0.22
-Nodes (13): createObservacao(), deleteObservacao(), getObservacoes(), updateObservacao(), ObservacoesEvento(), ObservacoesEventoProps, mockObservacoes, mockUser (+5 more)
+### Community 245 - "FuncaoCoordenacao"
+Cohesion: 0.17
+Nodes (6): Schema, MandatoCoordenacaoRequest, FuncaoCoordenacao, COORDENADOR, VICE_COORDENADOR, PoliticaDuracaoMandato
 
 ### Community 246 - "AGENTS.md - Frontend Engineering Standards & Guidelines (`gestao-paroquia-ui/`)"
 Cohesion: 0.18
@@ -1558,17 +1533,17 @@ Nodes (11): 1. Diretrizes Fundamentais de Execução, 2. Matriz de Ativação de
 Cohesion: 0.18
 Nodes (10): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects Principais, 3. Regras de Negócio Invariantes, 4. Fluxos Operacionais e Casos de Uso, 5. Integrações com outros Bounded Contexts, Regras de Negócio e Fluxos: Módulo Clero e Governança Eclesiástica (`clero`), RN-CLE-01: Coerência da Ordem e das Ordenações, RN-CLE-02: Encargo Atual (+2 more)
 
-### Community 248 - "EventoConsultaJpaRepository"
-Cohesion: 0.21
-Nodes (5): EventoConsultaJpaRepository, NoRepositoryBean, Page, Pageable, Query
+### Community 248 - ".getAuthorities"
+Cohesion: 0.33
+Nodes (3): Test, UsuarioDetailsTest, RequestPostProcessor
 
-### Community 249 - "FieisParaAtaController.java"
-Cohesion: 0.19
-Nodes (12): FieisParaAtaController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag (+4 more)
+### Community 249 - "ConselhoAuthorizationService.java"
+Cohesion: 0.11
+Nodes (10): Service, Service, AtaImutavelException, AtaNaoEncontradaException, TipoReuniaoIncompativelException, TransicaoAtaInvalidaException, AutorizacaoAtaPolicy, AutorizacaoAtaPolicyTest (+2 more)
 
-### Community 250 - "RedefinirSenhaRequest"
-Cohesion: 0.16
-Nodes (14): AlterarMinhaSenhaRequest, Schema, CriarUsuarioRequest, AssertTrue, Schema, RedefinirSenhaRequest, Constraint, Retention (+6 more)
+### Community 250 - "UsuarioAdminController.java"
+Cohesion: 0.06
+Nodes (41): ConstraintValidator, Constraint, Retention, Target, ValidaDatasEvento, ConstraintValidatorContext, Override, ValidadorDatasEvento (+33 more)
 
 ### Community 251 - "EventoOrganizacaoParticipantesIntegrityIntegrationTest.java"
 Cohesion: 0.43
@@ -1582,9 +1557,9 @@ Nodes (11): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Object
 Cohesion: 0.23
 Nodes (5): AggregateRoot, DomainEvent, ApplicationEventPublisher, Component, PublicadorEventosDominio
 
-### Community 254 - "UsuarioNaoEncontradoException"
-Cohesion: 0.06
-Nodes (19): PasswordEncoder, Service, Transactional, UsuarioAdminService, AlterarSenhaUseCase, PasswordEncoder, Service, Transactional (+11 more)
+### Community 254 - "FielJpaRepository"
+Cohesion: 0.03
+Nodes (107): ConsultaPessoaPort, GerenciarCicloVidaClerigoUseCase, Autowired, Service, ClerigoJpaRepository, FielJpaRepository, Repository, RelacionamentoFamiliarJpaRepository (+99 more)
 
 ### Community 255 - "EnviadorEmailConsentimento"
 Cohesion: 0.14
@@ -1594,9 +1569,9 @@ Nodes (13): EnviadorEmailConsentimento, EnviadorEmailConsentimentoDesabilitado, 
 Cohesion: 0.50
 Nodes (3): DisplayName, Test, VocacaoTest
 
-### Community 257 - "PapelOrganizacional.java"
-Cohesion: 0.16
-Nodes (10): ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag, PapeisOrganizacaoController (+2 more)
+### Community 257 - "CreateEventoAprovacaoAuditTrailIntegrationTest.java"
+Cohesion: 0.36
+Nodes (7): CreateEventoAprovacaoAuditTrailIntegrationTest, AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, SuppressWarnings, Test
 
 ### Community 258 - "AprovacaoDecisionAuthorizationIntegrationTest.java"
 Cohesion: 0.33
@@ -1623,12 +1598,12 @@ Cohesion: 0.18
 Nodes (9): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects Principais, 4. Fluxos Operacionais e Casos de Uso, 5. Integrações com outros Bounded Contexts, 6. Privacidade & Segurança (LGPD e RBAC), Regras de Negócio e Governança: Privacidade e Proteção de Dados (LGPD), 🧭 Catálogo de Bounded Contexts e Documentos de Regras, 🏛️ Governança e Regra Mandatória de Atualização (+1 more)
 
 ### Community 264 - "ProjetoGovernancaIntegrationTest.java"
-Cohesion: 0.24
+Cohesion: 0.23
 Nodes (9): AutoConfigureMockMvc, BeforeEach, DisplayName, MockMvc, SpringBootTest, Sql, Test, Transactional (+1 more)
 
-### Community 265 - "TipoUnidadeTerritorial"
-Cohesion: 0.13
-Nodes (21): ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping, RequestMapping (+13 more)
+### Community 265 - "UnidadeTerritorialController.java"
+Cohesion: 0.14
+Nodes (18): ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping, RequestMapping (+10 more)
 
 ### Community 267 - "GerenciarGovernoEclesiasticoUseCaseTest.java"
 Cohesion: 0.36
@@ -1639,8 +1614,12 @@ Cohesion: 0.15
 Nodes (12): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects Principais, 3. Regras de Negócio Invariantes, 4. Fluxos Operacionais e Casos de Uso, 5. Integrações com outros Bounded Contexts, Regras de Negócio e Fluxos: Módulo Patrimônio (`patrimonio`), RN-PAT-01: Tombamento Único, Gerado pelo Sistema e Imutável, RN-PAT-02: Imutabilidade Estrutural e Custódia Fixa (+4 more)
 
 ### Community 269 - "RegraRecorrencia"
-Cohesion: 0.09
-Nodes (16): AnnotationConfigApplicationContext, RegraRecorrencia, Converter, ObjectMapper, Override, RegraRecorrenciaConverter, DisplayName, Test (+8 more)
+Cohesion: 0.05
+Nodes (37): EventoRecorrenciaController, ApiResponses, GetMapping, Operation, PreAuthorize, PutMapping, RequestMapping, ResponseEntity (+29 more)
+
+### Community 270 - "RejectUpdateEventoAuditTrailIntegrationTest.java"
+Cohesion: 0.36
+Nodes (7): AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, SuppressWarnings, Test, RejectUpdateEventoAuditTrailIntegrationTest
 
 ### Community 271 - "IncidenteSegurancaTest"
 Cohesion: 0.53
@@ -1650,41 +1629,41 @@ Nodes (3): IncidenteSegurancaTest, DisplayName, Test
 Cohesion: 0.43
 Nodes (4): CacheInfrastructureTest, CacheManager, SpringBootTest, Test
 
-### Community 273 - "GlobalExceptionHandler.java"
-Cohesion: 0.15
-Nodes (11): GlobalExceptionHandler, ExceptionHandler, Order, ResponseEntity, RestControllerAdvice, ConflitoAgendaEclesialException, HierarquiaPrioridadeAgendaPolicy, Override (+3 more)
+### Community 273 - "HierarquiaPrioridadeAgendaPolicy"
+Cohesion: 0.36
+Nodes (5): HierarquiaPrioridadeAgendaPolicy, Override, HierarquiaPrioridadeAgendaPolicyTest, DisplayName, Test
 
 ### Community 274 - "3. Regras de Negócio Invariantes"
 Cohesion: 0.17
 Nodes (12): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects Principais, 3. Regras de Negócio Invariantes, 4. Fluxos Operacionais e Casos de Uso, 5. Integrações com outros Bounded Contexts, Regras de Negócio e Fluxos: Módulo Governança e Auditoria (`governanca`), RN-GOV-01: Auditoria 100% Automática, RN-GOV-02: Imutabilidade de Histórico (+4 more)
 
-### Community 275 - "MigracaoCifraPiiLegadaLgpd"
-Cohesion: 0.24
-Nodes (7): Connection, Context, Component, Override, MigracaoCifraPiiLegadaLgpd, JavaMigration, MigrationVersion
+### Community 275 - "NotificacaoEntity"
+Cohesion: 0.09
+Nodes (15): ApiResponses, GetMapping, Operation, PostMapping, PreAuthorize, RequestMapping, ResponseStatus, RestController (+7 more)
 
-### Community 276 - "DashboardComunidadeController.java"
-Cohesion: 0.17
-Nodes (15): DashboardComunidadeController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag (+7 more)
+### Community 276 - "PeriodoDashboard"
+Cohesion: 0.06
+Nodes (41): DashboardComunidadeController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag (+33 more)
 
 ### Community 277 - "CreateEventoPersistenciaIntegrationTest.java"
 Cohesion: 0.43
 Nodes (6): CreateEventoPersistenciaIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, WithMockUser
 
-### Community 279 - ".deveConsolidarDadosComSucesso"
-Cohesion: 0.42
+### Community 279 - "ObterConfiguracaoParoquiaUseCaseTest.java"
+Cohesion: 0.44
 Nodes (6): ConsultaInstitucionalPort, DisplayName, ExtendWith, ResourceLoader, Test, ObterConfiguracaoParoquiaUseCaseTest
 
-### Community 280 - "GerenciarConsentimentoPublicoUseCase.java"
-Cohesion: 0.19
-Nodes (8): Entity, Table, Service, CpfBlindIndex, CpfBlindIndexTest, AfterEach, DisplayName, Test
+### Community 280 - "RecifragemCbcParaGcm"
+Cohesion: 0.09
+Nodes (18): ApplicationRunner, BeforeAllCallback, ExtensionContext, CryptoInitializer, Component, ApplicationArguments, Component, JdbcTemplate (+10 more)
 
 ### Community 281 - "UnknownFieldRejectionIntegrationTest.java"
 Cohesion: 0.43
 Nodes (6): AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, WithMockUser, UnknownFieldRejectionIntegrationTest
 
-### Community 282 - "ListarAniversariantesUseCase"
-Cohesion: 0.11
-Nodes (19): AniversarianteDTO, Schema, Cacheable, Service, Transactional, ListarAniversariantesUseCase, Config, Bean (+11 more)
+### Community 282 - "RejectUpdateEventoIntegrationTest.java"
+Cohesion: 0.36
+Nodes (7): AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, SuppressWarnings, Test, RejectUpdateEventoIntegrationTest
 
 ### Community 283 - "3. Regras de Negócio Invariantes"
 Cohesion: 0.11
@@ -1694,9 +1673,9 @@ Nodes (18): 1. Visão Geral e Propósito, 2. Taxonomia dos 14 Papéis Canônicos
 Cohesion: 0.26
 Nodes (7): AnoParoquialTransitionTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test, Transactional
 
-### Community 285 - "PapelVinculoBancoIntegrationTest.java"
-Cohesion: 0.25
-Nodes (8): DisplayName, JdbcTemplate, MethodSource, ParameterizedTest, PlatformTransactionManager, SpringBootTest, Test, PapelVinculoBancoIntegrationTest
+### Community 285 - "UpdateEventoAprovacaoAuditTrailIntegrationTest.java"
+Cohesion: 0.36
+Nodes (7): AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, SuppressWarnings, Test, UpdateEventoAprovacaoAuditTrailIntegrationTest
 
 ### Community 286 - "Regras de Negócio e Fluxos: Módulo Importação (`importacao`)"
 Cohesion: 0.20
@@ -1706,9 +1685,9 @@ Nodes (9): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects
 Cohesion: 0.18
 Nodes (10): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects Principais, 3. Regras de Negócio Invariantes, 4. Fluxos Operacionais e Casos de Uso, 5. Integrações com outros Bounded Contexts, Regras de Negócio e Fluxos: Módulo Locais e Espaços Físicos (`local`), RN-LOC-01: Capacidade Positiva, RN-LOC-02: Inativação e Exclusão com Eventos Futuros (+2 more)
 
-### Community 288 - "MvcResult"
-Cohesion: 0.06
-Nodes (42): AprovacaoAutoExecutionFailureConsistencyIntegrationTest, AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, Sql, CreateEventoAprovacaoAuditTrailIntegrationTest, AutoConfigureMockMvc (+34 more)
+### Community 288 - "UpdateEventoAprovacaoPendenteIntegrationTest.java"
+Cohesion: 0.36
+Nodes (7): AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, SuppressWarnings, Test, UpdateEventoAprovacaoPendenteIntegrationTest
 
 ### Community 289 - "scripts"
 Cohesion: 0.17
@@ -1730,33 +1709,33 @@ Nodes (6): AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test, Proj
 Cohesion: 0.47
 Nodes (3): EnableScheduling, GestaoParoquiaApplication, SpringBootApplication
 
-### Community 295 - "CancelEventoAuthorizationIntegrationTest.java"
+### Community 295 - "PatrimonioQuartzConfig.java"
+Cohesion: 0.46
+Nodes (5): Bean, Configuration, PatrimonioQuartzConfig, JobDetail, Trigger
+
+### Community 296 - "EventoControllerListTest.java"
 Cohesion: 0.33
-Nodes (7): Arguments, CancelEventoAuthorizationIntegrationTest, AutoConfigureMockMvc, MethodSource, MockMvc, ParameterizedTest, SpringBootTest
+Nodes (6): EventoControllerListTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test
 
-### Community 296 - "PapelGlobalAuthorizationService"
-Cohesion: 0.16
-Nodes (6): Service, PapelGlobalAuthorizationService, PapelGlobalMappingPolicy, BeforeEach, Test, PapelGlobalAuthorizationServiceTest
-
-### Community 297 - "FormattedCell.tsx"
-Cohesion: 0.23
-Nodes (9): EnderecoExibivel, FormattedCellProps, FormattedCpf(), FormattedPhone(), cleanCpf(), CpfMaskVariant, formatCpf(), formatProgressiveCpf() (+1 more)
+### Community 297 - "AuditoriaIntegradaIntegrationTest.java"
+Cohesion: 0.33
+Nodes (7): AuditoriaIntegradaIntegrationTest, AutoConfigureMockMvc, BeforeEach, DisplayName, MockMvc, SpringBootTest, Test
 
 ### Community 298 - "EventoEnvolvidosLimpezaContractTest.java"
 Cohesion: 0.48
 Nodes (5): EventoEnvolvidosLimpezaContractTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test
 
-### Community 300 - "EventoEnvolvidosContractTest.java"
-Cohesion: 0.36
-Nodes (7): EventoEnvolvidosContractTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Sql, Test
+### Community 300 - "FailClosedAuthzIntegrationTest.java"
+Cohesion: 0.43
+Nodes (6): FailClosedAuthzIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Sql, Test
 
 ### Community 302 - "PublicStatusVisibilityIntegrationTest.java"
 Cohesion: 0.48
 Nodes (5): AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, PublicStatusVisibilityIntegrationTest
 
-### Community 303 - "ImportacaoConfirmacaoIntegrationTest.java"
+### Community 303 - "ImportacaoServiceTest"
 Cohesion: 0.27
-Nodes (6): ImportacaoLinhaDTO, Transactional, ImportacaoConfirmacaoIntegrationTest, SpringBootTest, Test, WithMockUser
+Nodes (4): MultipartFile, ImportacaoServiceTest, Test, MockMultipartFile
 
 ### Community 305 - "PeriodoOperacionalValidationIntegrationTest.java"
 Cohesion: 0.48
@@ -1766,29 +1745,21 @@ Nodes (5): AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, PeriodoOperacion
 Cohesion: 0.48
 Nodes (5): IndicadorRetrabalhoValidationIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test
 
-### Community 307 - "ConselhosAtas.test.tsx"
-Cohesion: 0.15
-Nodes (11): APROVACAO_ATA_ANTERIOR_LABEL, AtaResumo, ataSelada(), AtaAnteriorCard(), AtaAnteriorCardProps, detalhe, homologada, pendente (+3 more)
+### Community 307 - "AprovacaoEnumJsonMixins.java"
+Cohesion: 0.38
+Nodes (4): AprovacaoEnumJsonMixins, AprovacaoStatusMixin, JacksonMixin, JsonCreator
 
 ### Community 308 - "AuthControllerIntegrationTest"
 Cohesion: 0.33
 Nodes (7): AuthControllerIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Sql, Test, WithUserDetails
 
 ### Community 309 - "DomainExceptionHandler.java"
-Cohesion: 0.14
-Nodes (6): DataAccessException, Order, RestControllerAdvice, ConflitoIdempotenciaException, TransicaoStatusInvalidaException, ObjectOptimisticLockingFailureException
-
-### Community 310 - "SolenidadeLiturgicaEntity"
-Cohesion: 0.07
-Nodes (27): ApiResponses, DeleteMapping, GetMapping, Operation, PostMapping, PreAuthorize, PutMapping, RequestMapping (+19 more)
+Cohesion: 0.10
+Nodes (8): DataAccessException, Order, RestControllerAdvice, CalendarioBloqueadoException, ConflitoIdempotenciaException, RegraEclesialImutavelException, TransicaoStatusInvalidaException, ObjectOptimisticLockingFailureException
 
 ### Community 311 - "EventoErrorHandlingIntegrationTest.java"
 Cohesion: 0.40
 Nodes (7): EventoErrorHandlingIntegrationTest, AutoConfigureMockMvc, DisplayName, MockMvc, SpringBootTest, Test, WithMockUser
-
-### Community 312 - "FielAuditPublisher"
-Cohesion: 0.23
-Nodes (4): FielAuditPublisher, Component, FielAuditPublisherTest, Test
 
 ### Community 313 - "Regras de Negócio e Fluxos: Módulo Membros de Pastorais (`membro`)"
 Cohesion: 0.18
@@ -1807,12 +1778,12 @@ Cohesion: 0.25
 Nodes (8): 🔒 Boas Práticas Implementadas, `docker-env.sh` (Gerenciador do Ciclo Docker), 🐳 Infraestrutura Docker e Orquestração, `manage.sh` (CLI Unificada do Projeto), 📋 Mapeamento de Portas e Serviços, 🚀 Scripts Canônicos de Execução, Segredos, credenciais e perfil dev, 🏛️ Topologia dos Serviços
 
 ### Community 317 - "ImportacaoControllerSecurityIntegrationTest"
-Cohesion: 0.30
+Cohesion: 0.28
 Nodes (6): ImportacaoControllerSecurityIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, WithMockUser
 
 ### Community 318 - "CalendarPayloadCompatibilityContractTest.java"
-Cohesion: 0.29
-Nodes (8): CalendarPayloadCompatibilityContractTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Sql, Test, MockHttpSession
+Cohesion: 0.33
+Nodes (7): CalendarPayloadCompatibilityContractTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Sql, Test
 
 ### Community 319 - "EventoMutacaoContractTest"
 Cohesion: 0.39
@@ -1828,7 +1799,7 @@ Nodes (17): 1.1. Configuração do LMAX Disruptor, 1. Arquitetura de Logging Ass
 
 ### Community 323 - "EventoJpaRepository"
 Cohesion: 0.02
-Nodes (142): Entity, PrePersist, PreUpdate, Table, EventoEnvolvidoJpaRepository, EventoJpaRepository, Repository, EventoLocalJpaRepository (+134 more)
+Nodes (186): ConcorrenciaInterpastoralResponse, ItemConflitoDTO, Service, Transactional, ProvisionamentoLiturgicoService, ConcorrenciaInterpastoralResponse, Service, Transactional (+178 more)
 
 ### Community 325 - "3. Regras de Negócio Invariantes"
 Cohesion: 0.13
@@ -1843,8 +1814,12 @@ Cohesion: 0.14
 Nodes (13): 1. Visão Geral e Propósito, 2. Agregados, Entidades e Value Objects Principais, 3. Regras de Negócio Invariantes, 4. Fluxos Operacionais e Casos de Uso, 5. Integrações com outros Bounded Contexts, Regras de Negócio e Fluxos: Módulo Reservas (`reserva`), RN-RES-01: Reserva em Nome de Pastoral ou Movimento, RN-RES-02: Choque de Agenda (+5 more)
 
 ### Community 330 - "package.json"
-Cohesion: 0.29
-Nodes (6): engines, node, name, private, type, version
+Cohesion: 0.20
+Nodes (9): engines, node, name, overrides, dompurify, jspdf, private, type (+1 more)
+
+### Community 331 - "DioceseJpaRepository"
+Cohesion: 0.24
+Nodes (7): ConsultaInstitucionalPort, ConsultaInstitucionalAdapter, Component, DioceseJpaRepository, Repository, GovernoEclesiasticoJpaRepository, Repository
 
 ### Community 333 - "RejectSystemObservationManualCreationIntegrationTest.java"
 Cohesion: 0.48
@@ -1854,9 +1829,9 @@ Nodes (5): AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, RejectSystemObse
 Cohesion: 0.22
 Nodes (8): Authentication, Component, FilterChain, HttpServletRequest, HttpServletResponse, Order, Override, TestSecurityBypassFilter
 
-### Community 337 - "AtaViewModal.tsx"
-Cohesion: 0.21
-Nodes (13): CARATER_LABEL, MODALIDADE_LABEL, OpcoesExportacao, AtaExportMenu(), AtaExportMenuProps, OPCOES, AtaViewAcoes, AtaViewModal() (+5 more)
+### Community 337 - "AprovacaoNotificationListener.java"
+Cohesion: 0.48
+Nodes (5): AprovacaoNotificationListener, Async, Component, EventListener, Logger
 
 ### Community 339 - "EventosContractTest.java"
 Cohesion: 0.39
@@ -1875,12 +1850,12 @@ Cohesion: 0.33
 Nodes (5): BaseVersionedEntity, MappedSuperclass, SuppressWarnings, ConcorrenciaEventoIntegrationTest, Test
 
 ### Community 350 - "JpaAuditingConfig.java"
-Cohesion: 0.17
-Nodes (12): AuditorAware, EnableJpaAuditing, AuditorAware, Bean, Configuration, JpaAuditingConfig, Override, SpringSecurityAuditorAware (+4 more)
+Cohesion: 0.16
+Nodes (13): AuditorAware, EnableJpaAuditing, AuditorAware, Bean, Configuration, JpaAuditingConfig, Override, SpringSecurityAuditorAware (+5 more)
 
-### Community 351 - "AnoParoquial"
-Cohesion: 0.12
-Nodes (6): AnoParoquial, AnoParoquialMapper, Component, AnoParoquialRepositoryImpl, Override, Repository
+### Community 351 - "AuditTrailQueryIntegrationTest.java"
+Cohesion: 0.31
+Nodes (7): AuditTrailQueryIntegrationTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, SuppressWarnings, Test
 
 ### Community 352 - "vitest-env.d.ts"
 Cohesion: 0.50
@@ -1902,13 +1877,13 @@ Nodes (3): calendario.grupo_paroquial, calendario.pastorais_movimentos_oficiais,
 Cohesion: 0.67
 Nodes (3): calendario.ativo_manutencoes, calendario.ativos_patrimoniais, calendario.observacoes_ativo_patrimonial
 
-### Community 369 - "VincularParticipanteUseCaseTest.java"
-Cohesion: 0.20
-Nodes (10): VincularParticipanteRequest, Service, Transactional, VincularParticipanteUseCase, BeforeEach, ConsultaPessoaPort, NotificadorVinculoPort, Participante (+2 more)
+### Community 369 - "VincularParticipanteUseCaseTest"
+Cohesion: 0.29
+Nodes (6): VincularParticipanteRequest, Transactional, ConsultaPessoaPort, NotificadorVinculoPort, Test, VincularParticipanteUseCaseTest
 
 ### Community 372 - "AtivoPatrimonialRepository"
 Cohesion: 0.08
-Nodes (24): JobLockJpaRepository, Service, Transactional, ListarAtivosPorOrganizacaoUseCase, ConsultaReservaDeAtivoPort, Service, Transactional, SincronizarStatusReservadoAtivoUseCase (+16 more)
+Nodes (24): Service, Transactional, ListarAtivosPorOrganizacaoUseCase, ConsultaReservaDeAtivoPort, Service, Transactional, SincronizarStatusReservadoAtivoUseCase, ManutencaoAtivoConcluidaEvent (+16 more)
 
 ### Community 380 - "2. Catálogo de Padrões DDD Tático"
 Cohesion: 0.20
@@ -1926,17 +1901,17 @@ Nodes (9): root, reportWebVitals(), ClientLogEntry, ClientLogger, logger, LogLev
 Cohesion: 0.48
 Nodes (5): AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, PublicVisibilityContractTest
 
-### Community 406 - "ObservacaoRegistrada"
-Cohesion: 0.17
-Nodes (9): ObservacaoAutorInvalidoException, ObservacaoTipoImutavelException, ObservacaoTipoManualInvalidoException, Override, NotaManualMutacaoPolicy, ObservacaoRegistrada, DisplayName, Test (+1 more)
+### Community 406 - "TipoObservacaoInput"
+Cohesion: 0.08
+Nodes (24): CriarObservacaoRequest, Service, Transactional, ObservacaoAutorInvalidoException, ObservacaoTipoImutavelException, ObservacaoTipoManualInvalidoException, Override, NotaManualMutacaoPolicy (+16 more)
 
 ### Community 409 - "V033__ata_reuniao.sql"
 Cohesion: 0.24
 Nodes (8): calendario.bloquear_alteracao_ata, calendario.bloquear_edicao_ata_selada, calendario.ata_historico, calendario.ata_reuniao, calendario.organizacao, trg_ata_historico_append_only, trg_ata_reuniao_selada_imutavel, trg_ata_reuniao_sem_delete
 
-### Community 410 - "UsuarioDetails"
-Cohesion: 0.13
-Nodes (11): Override, UsuarioDetails, Test, UsuarioDetailsTest, AfterEach, DisplayName, Test, ReservaSecurityAdapterTest (+3 more)
+### Community 410 - "ReservaSecurityAdapterTest.java"
+Cohesion: 0.40
+Nodes (4): AfterEach, DisplayName, Test, ReservaSecurityAdapterTest
 
 ### Community 411 - "EventoIdempotencyIntegrationTest.java"
 Cohesion: 0.38
@@ -1946,41 +1921,41 @@ Nodes (7): EventoIdempotencyIntegrationTest, AutoConfigureMockMvc, MockMvc, Obje
 Cohesion: 0.62
 Nodes (3): DioceseTest, DisplayName, Test
 
-### Community 413 - "EnriquecedorReservaServiceTest"
-Cohesion: 0.34
-Nodes (4): EnriquecedorReservaServiceTest, DisplayName, ExtendWith, Test
+### Community 413 - "Granularidade"
+Cohesion: 0.33
+Nodes (6): fromCode(), Granularidade, ANUAL, DIARIO, MENSAL, SEMANAL
 
 ### Community 414 - "[0.13.0] - 2026-10-26"
-Cohesion: 0.22
-Nodes (8): [0.12.1] - 2026-10-25, [0.13.0] - 2026-10-26, Adicionado, Changelog - Projeto Paróquia, Corrigido, Modificado, Segurança / LGPD, [Unreleased]
+Cohesion: 0.14
+Nodes (13): [0.12.1] - 2026-10-25, [0.13.0] - 2026-10-26, [0.13.1] - 2026-12-19, Adicionado, Adicionado, Changelog - Projeto Paróquia, Corrigido, Corrigido (+5 more)
 
-### Community 415 - "EventoRecorrenciaContractTest.java"
-Cohesion: 0.36
-Nodes (7): EventoRecorrenciaContractTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Sql, Test
+### Community 415 - "SucessaoAnoParoquialServiceTest"
+Cohesion: 0.48
+Nodes (3): ExtendWith, Test, SucessaoAnoParoquialServiceTest
 
 ### Community 416 - "GovernoEclesiasticoTest"
 Cohesion: 0.67
 Nodes (3): GovernoEclesiasticoTest, DisplayName, Test
 
-### Community 417 - "SystemObservacaoFallbackAuthorIntegrationTest.java"
-Cohesion: 0.43
-Nodes (4): BeforeEach, SpringBootTest, Test, SystemObservacaoFallbackAuthorIntegrationTest
+### Community 417 - "UpdateEventoAprovacaoSnapshotImmutabilityIntegrationTest.java"
+Cohesion: 0.36
+Nodes (7): AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, SuppressWarnings, Test, UpdateEventoAprovacaoSnapshotImmutabilityIntegrationTest
 
 ### Community 420 - "CreateEventoValidationIntegrationTest.java"
 Cohesion: 0.42
 Nodes (6): CreateEventoValidationIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, WithMockUser
 
 ### Community 421 - "EventoActorContextResolverFailClosedTest"
-Cohesion: 0.42
+Cohesion: 0.43
 Nodes (3): EventoActorContextResolverFailClosedTest, AfterEach, Test
 
-### Community 422 - "FrequenciaRecorrenciaResponse"
-Cohesion: 0.32
-Nodes (7): FrequenciaRecorrenciaResponse, DIARIA, MENSAL, SEMANAL, UNKNOWN_LEGACY, fromInput(), fromStoredValue()
+### Community 422 - "UnidadeTerritorialApiIntegrationTest.java"
+Cohesion: 0.36
+Nodes (7): AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test, WithMockUser, UnidadeTerritorialApiIntegrationTest
 
 ### Community 423 - ".resposta"
-Cohesion: 0.54
-Nodes (3): ConselhoExceptionHandler, ExceptionHandler, ResponseEntity
+Cohesion: 0.33
+Nodes (6): ConselhoExceptionHandler, ExceptionHandler, HttpStatus, Order, ResponseEntity, RestControllerAdvice
 
 ### Community 424 - "calendario.governo_eclesiastico"
 Cohesion: 0.50
@@ -1992,58 +1967,62 @@ Nodes (6): IndicadorRetrabalhoZeroIntegrationTest, AutoConfigureMockMvc, BeforeE
 
 ### Community 426 - "AprovacaoJpaRepository"
 Cohesion: 0.03
-Nodes (94): Service, ValidarAprovacaoUseCase, AprovacaoDecisaoEvent, AprovacaoStatus, APROVADA, FALHA_EXECUCAO, PENDENTE, REPROVADA (+86 more)
+Nodes (100): DecisaoAprovacaoResponse, Schema, AprovacaoAcaoPayload, AprovacaoAcaoPayloadMapper, Component, ObjectMapper, AprovacaoRecalculoConflitoService, Logger (+92 more)
 
 ### Community 427 - "CriarProjetoRequest"
 Cohesion: 0.30
 Nodes (7): CriarProjetoRequest, Schema, BeforeAll, DisplayName, Test, Validator, ProjetoDtoValidationTest
 
-### Community 429 - "AuditoriaOperacaoJpaRepository"
-Cohesion: 0.17
-Nodes (10): AuditoriaOperacaoJpaRepository, Query, AuditTrailAuthorizationIntegrationTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test (+2 more)
+### Community 429 - "AuditTrailAuthorizationIntegrationTest.java"
+Cohesion: 0.39
+Nodes (6): AuditTrailAuthorizationIntegrationTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test
 
-### Community 431 - "OrganizacaoApiIntegrationTest.java"
-Cohesion: 0.31
-Nodes (7): AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test, WithMockUser, OrganizacaoApiIntegrationTest
+### Community 430 - "UsuarioGerenciamentoAutorizacaoPolicy"
+Cohesion: 0.11
+Nodes (11): GerenciamentoUsuarioNegadoException, Override, PadraoPapelGlobalMappingPolicy, Override, PadraoUsuarioGerenciamentoAutorizacaoPolicy, UsuarioGerenciamentoAutorizacaoPolicy, IamDomainConfig, Bean (+3 more)
+
+### Community 431 - "AtomicUpdateValidationIntegrationTest.java"
+Cohesion: 0.48
+Nodes (5): AtomicUpdateValidationIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test
 
 ### Community 432 - "EventoControllerSecurityTest"
 Cohesion: 0.36
 Nodes (6): EventoControllerSecurityTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Sql, Test
 
-### Community 433 - "ObterDashboardLogisticaUseCase"
-Cohesion: 0.07
-Nodes (29): DashboardLogisticaController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, RestController, Tag (+21 more)
+### Community 433 - "JanelaTemporal"
+Cohesion: 0.14
+Nodes (7): JanelaTemporal, CalculadoraOcupacaoAmbiente, CalculadoraOcupacaoAmbienteTest, DisplayName, Test, JanelaTemporalResolverTest, Test
 
-### Community 434 - "AprovacaoDtoValidationTest.java"
-Cohesion: 0.28
-Nodes (7): CriarAprovacaoRequest, Schema, AprovacaoDtoValidationTest, BeforeAll, DisplayName, Test, Validator
+### Community 434 - "CorrelationIdFilterTest"
+Cohesion: 0.57
+Nodes (3): CorrelationIdFilterTest, DisplayName, Test
 
 ### Community 435 - "TipoEntidadeImportacao"
-Cohesion: 0.16
-Nodes (9): Cell, Component, LeitorArquivoImportacao, fromCode(), TipoEntidadeImportacao, EVENTO, MEMBRO, ORGANIZACAO (+1 more)
+Cohesion: 0.17
+Nodes (8): Cell, Component, LeitorArquivoImportacao, fromCode(), TipoEntidadeImportacao, EVENTO, MEMBRO, ORGANIZACAO
 
-### Community 436 - "PdfCabecalhoRodapeEvento"
-Cohesion: 0.28
-Nodes (8): Color, Document, Font, Image, Override, PdfWriter, PdfCabecalhoRodapeEvento, PdfContentByte
+### Community 436 - "ExportadorCalendarioPdf.java"
+Cohesion: 0.15
+Nodes (17): Component, Font, Image, PdfPCell, PdfPTable, PdfWriter, PdfHeaderFooterWatermarkPageListener, Color (+9 more)
 
-### Community 437 - "AprovacaoNotificationListener.java"
-Cohesion: 0.48
-Nodes (5): AprovacaoNotificationListener, Async, Component, EventListener, Logger
+### Community 437 - "AnoParoquial"
+Cohesion: 0.13
+Nodes (6): AnoParoquial, AnoParoquialMapper, Component, AnoParoquialRepositoryImpl, Override, Repository
 
 ### Community 438 - "UnidadeTerritorialEntity"
 Cohesion: 0.05
-Nodes (7): DadosInstitucionais, Override, SuppressWarnings, UnidadeTerritorialEntity, Test, ObterOrganogramaUseCaseTest, Test
+Nodes (5): Override, Entity, SuppressWarnings, Table, UnidadeTerritorialEntity
 
-### Community 439 - "Granularidade"
-Cohesion: 0.33
-Nodes (6): fromCode(), Granularidade, ANUAL, DIARIO, MENSAL, SEMANAL
+### Community 439 - ".deveRecalcularConflitosDasSolicitacoesPendentes"
+Cohesion: 0.40
+Nodes (3): Transactional, DisplayName, Test
 
 ### Community 440 - "FormLoginIntegrationTest"
 Cohesion: 0.29
 Nodes (7): Cookie, FormLoginIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Sql, Test
 
 ### Community 441 - "StatusIncidente"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (10): AtualizarStatusIncidenteRequest, Schema, podeTransitarPara(), StatusIncidente, CONTIDO, EM_ANALISE, ENCERRADO, NOTIFICADO (+2 more)
 
 ### Community 442 - "GravidadeIncidente"
@@ -2058,57 +2037,57 @@ Nodes (7): AutoConfigureMockMvc, MockMvc, SpringBootTest, Sql, Test, SecurityAcc
 Cohesion: 0.36
 Nodes (6): AuditoriaEventosContractTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test
 
-### Community 445 - ".isGlobalByUsuarioId"
-Cohesion: 0.40
-Nodes (3): AfterEach, Test, UsuarioAuthorizationServiceTest
+### Community 445 - "AgendadorAnonimizacaoCadastroClerigoJob"
+Cohesion: 0.47
+Nodes (3): AgendadorAnonimizacaoCadastroClerigoJob, Component, Scheduled
 
 ### Community 447 - "CryptoInitializerTest.java"
 Cohesion: 0.60
 Nodes (3): CryptoInitializerTest, DisplayName, Test
 
-### Community 449 - "GerenciarNotificacaoUseCase"
-Cohesion: 0.06
-Nodes (26): ApiResponses, GetMapping, Operation, PostMapping, PreAuthorize, RequestMapping, ResponseStatus, RestController (+18 more)
+### Community 449 - "DetalheProjetoDTO"
+Cohesion: 0.47
+Nodes (4): DetalheProjetoDTO, Schema, Schema, ProximoMarcoDTO
 
 ### Community 450 - "TaxaEventosExtraIntegrationTest.java"
 Cohesion: 0.33
 Nodes (7): AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Sql, Test, TaxaEventosExtraIntegrationTest
 
-### Community 451 - "LeitorVinculoExterno"
-Cohesion: 0.11
-Nodes (20): Component, JdbcTemplate, Transactional, LeitorVinculoExterno, JdbcTemplate, Override, ResultSet, Service (+12 more)
+### Community 451 - "UsuarioDetailsService"
+Cohesion: 0.19
+Nodes (10): Transactional, JdbcTemplate, Override, ResultSet, Service, Transactional, UserDetails, UsuarioDetailsService (+2 more)
 
 ### Community 452 - "DashboardMetricasIntegrationTest.java"
 Cohesion: 0.29
 Nodes (7): DashboardMetricasIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Sql, Test, WithMockUser
 
-### Community 455 - "ValidaDatasEvento"
-Cohesion: 0.14
-Nodes (13): ConstraintValidator, Constraint, Retention, Target, ValidaDatasEvento, ConstraintValidatorContext, Override, ValidadorDatasEvento (+5 more)
+### Community 455 - "LimitadoresTentativasConfig.java"
+Cohesion: 0.53
+Nodes (3): Bean, Configuration, LimitadoresTentativasConfig
 
-### Community 464 - "ParoquiaConfiguracaoRepository"
-Cohesion: 0.14
-Nodes (19): Autowired, AtualizarDpoRequest, Schema, AtualizarDpoUseCase, Service, AtualizarLogoParoquiaUseCase, Service, Transactional (+11 more)
+### Community 464 - "ExportacaoCalendarioController.java"
+Cohesion: 0.29
+Nodes (9): ExportacaoCalendarioController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, ResponseEntity, RestController (+1 more)
 
-### Community 465 - "ValidacaoDocumentoCivil"
-Cohesion: 0.12
-Nodes (9): CriarFielUseCase, Service, Transactional, ValidacaoDocumentoCivil, FielDomainConfig, Bean, Configuration, Test (+1 more)
+### Community 465 - "MotorLiturgicoTest"
+Cohesion: 0.35
+Nodes (3): DisplayName, Test, MotorLiturgicoTest
 
-### Community 467 - "CreateEventoImmediateCompatibilityIntegrationTest"
-Cohesion: 0.39
-Nodes (5): CreateEventoImmediateCompatibilityIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test
+### Community 467 - "AuditoriaOperacaoJpaRepository"
+Cohesion: 0.11
+Nodes (15): PersistenciaAuditoriaObrigatoriaException, Entity, Table, AuditoriaOperacaoJpaRepository, Query, AuditPersistenceFailureIntegrationTest, AfterEach, AutoConfigureMockMvc (+7 more)
 
 ### Community 471 - "V036__papel_vinculo_por_tipo.sql"
 Cohesion: 0.25
 Nodes (5): calendario.validar_papel_vinculo, calendario.membro_grupo_papel_normalizado, calendario.validar_papel_vinculo(), calendario.organizacao, trg_membro_grupo_papel_valido
 
-### Community 475 - "ExportacaoCalendarioController.java"
-Cohesion: 0.29
-Nodes (9): ExportacaoCalendarioController, ApiResponses, GetMapping, Operation, PreAuthorize, RequestMapping, ResponseEntity, RestController (+1 more)
+### Community 475 - "SecurityExceptionHandlerTest.java"
+Cohesion: 0.47
+Nodes (3): HttpServletRequest, Test, SecurityExceptionHandlerTest
 
-### Community 476 - ".assentoSelado"
-Cohesion: 0.33
-Nodes (5): Ressalva, EmitirCertidaoUseCaseTest, DisplayName, Participante, Test
+### Community 476 - "Ressalva"
+Cohesion: 0.20
+Nodes (7): RessalvaResponse, Ressalva, Ressalva, EmitirCertidaoUseCaseTest, DisplayName, Participante, Test
 
 ### Community 477 - "DashboardComunidadeIntegrationTest.java"
 Cohesion: 0.32
@@ -2122,9 +2101,9 @@ Nodes (7): DashboardLogisticaIntegrationTest, AutoConfigureMockMvc, MockMvc, Spr
 Cohesion: 0.16
 Nodes (12): CriarObservacaoUseCase, Service, fromInput(), fromStoredValue(), TipoObservacaoResponse, AJUSTE_HORARIO, APROVACAO, CANCELAMENTO (+4 more)
 
-### Community 487 - "PapelGlobalControllerIntegrationTest.java"
-Cohesion: 0.28
-Nodes (8): AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, Test, Transactional, WithMockUser, PapelGlobalControllerIntegrationTest
+### Community 487 - "ParoquiaConfiguracaoJpaRepositoryTest.java"
+Cohesion: 0.60
+Nodes (4): DataJpaTest, Import, Test, ParoquiaConfiguracaoJpaRepositoryTest
 
 ### Community 488 - ".deveResolverTodosArmazenadoValoresCanonicos"
 Cohesion: 0.60
@@ -2138,33 +2117,21 @@ Nodes (3): Component, Override, ProvedorEventoProjetoCalendario
 Cohesion: 0.44
 Nodes (3): GerenciarIncidenteSegurancaUseCaseTest, DisplayName, Test
 
-### Community 491 - "PatrimonioExceptionHandler.java"
-Cohesion: 0.31
-Nodes (5): ExceptionHandler, Order, ResponseEntity, RestControllerAdvice, PatrimonioExceptionHandler
+### Community 497 - "CalcularSazonalidadeLiturgicaUseCase"
+Cohesion: 0.24
+Nodes (7): SazonalidadeLiturgicaResponse, CalcularSazonalidadeLiturgicaUseCase, Service, Transactional, CalcularSazonalidadeLiturgicaUseCaseTest, ExtendWith, Test
 
-### Community 495 - "AccessDeniedException"
-Cohesion: 0.09
-Nodes (18): AccessDeniedException, Authentication, Service, UsuarioAuthorizationService, AvaliarAcessoPastoralUseCase, Service, Transactional, Page (+10 more)
-
-### Community 497 - "CacheConfig.java"
-Cohesion: 0.27
-Nodes (9): CacheConfig, Bean, CacheManager, Configuration, EnableCaching, CacheManager, SpringBootTest, Test (+1 more)
-
-### Community 498 - "AssentoNotificacaoEntity"
-Cohesion: 0.27
-Nodes (4): AssentoNotificacaoEntity, Entity, Table, NotificacaoCanonica
+### Community 498 - "ReservaExceptionHandler.java"
+Cohesion: 0.29
+Nodes (6): ExceptionHandler, HttpServletRequest, Order, ResponseEntity, RestControllerAdvice, ReservaExceptionHandler
 
 ### Community 501 - "EventoRecorrenciaIntegracaoTest.java"
 Cohesion: 0.30
 Nodes (8): EventoRecorrenciaIntegracaoTest, AutoConfigureMockMvc, BeforeEach, DisplayName, MockMvc, SpringBootTest, Sql, Test
 
 ### Community 502 - "ConselhoAuthorizationService"
-Cohesion: 0.06
-Nodes (57): AtorAutenticado, AtaAuditoriaService, ObjectMapper, PublicadorAuditoriaAtaPort, Service, AtaVisaoMontador, OrganizacoesPort, PessoasPort (+49 more)
-
-### Community 503 - "PastoralMovimentoOficialApiIntegrationTest.java"
-Cohesion: 0.33
-Nodes (7): AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test, WithMockUser, PastoralMovimentoOficialApiIntegrationTest
+Cohesion: 0.07
+Nodes (55): AtaReuniaoController, RequestMapping, RestController, Tag, AtorAutenticado, AtaAuditoriaService, AtaVisaoMontador, OrganizacoesPort (+47 more)
 
 ### Community 504 - "V034__ata_compatibilidade_orgao.sql"
 Cohesion: 0.40
@@ -2174,93 +2141,61 @@ Nodes (4): calendario.validar_compatibilidade_ata_orgao, calendario.validar_comp
 Cohesion: 0.29
 Nodes (5): JacksonMixin, JsonCreator, OrganizacaoEnumJsonMixins, SetorPastoralMixin, TipoOrganizacaoMixin
 
-### Community 507 - "ConsultarFieisAtivosUseCase"
-Cohesion: 0.29
-Nodes (3): ConsultarFieisAtivosUseCase, Service, Transactional
+### Community 512 - "SolenidadeLiturgicaJpaRepository"
+Cohesion: 0.21
+Nodes (7): Repository, SolenidadeLiturgicaJpaRepository, BeforeEach, DisplayName, ExtendWith, Test, SolenidadeLiturgicaServiceTest
 
-### Community 512 - "ApproveCreateEventoIntegrationTest.java"
-Cohesion: 0.33
-Nodes (8): ApproveCreateEventoIntegrationTest, AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, Sql, SuppressWarnings, Test
-
-### Community 513 - "ApproveUpdateEventoIntegrationTest.java"
-Cohesion: 0.33
-Nodes (8): ApproveUpdateEventoIntegrationTest, AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, Sql, SuppressWarnings, Test
-
-### Community 514 - "ProjetosContractTest.java"
-Cohesion: 0.36
-Nodes (6): AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test, ProjetosContractTest
-
-### Community 515 - "RejectUpdateEventoIntegrationTest.java"
-Cohesion: 0.36
-Nodes (7): AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, SuppressWarnings, Test, RejectUpdateEventoIntegrationTest
-
-### Community 516 - "PatrimonioQuartzConfig.java"
-Cohesion: 0.46
-Nodes (5): Bean, Configuration, PatrimonioQuartzConfig, JobDetail, Trigger
-
-### Community 517 - "AnoParoquialRolloverTest.java"
+### Community 515 - "CreateEventoImmediateCompatibilityIntegrationTest"
 Cohesion: 0.39
-Nodes (5): AnoParoquialRolloverTest, BeforeEach, SpringBootTest, Test, Transactional
+Nodes (5): CreateEventoImmediateCompatibilityIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test
 
-### Community 519 - "DetalheProjetoDTO"
-Cohesion: 0.47
-Nodes (4): DetalheProjetoDTO, Schema, Schema, ProximoMarcoDTO
+### Community 516 - "FrequenciaRecorrenciaResponse"
+Cohesion: 0.32
+Nodes (7): FrequenciaRecorrenciaResponse, DIARIA, MENSAL, SEMANAL, UNKNOWN_LEGACY, fromInput(), fromStoredValue()
 
 ### Community 520 - "EventoLocalIntegrationTest.java"
 Cohesion: 0.39
 Nodes (7): EventoLocalIntegrationTest, AutoConfigureMockMvc, DisplayName, MockMvc, SpringBootTest, Sql, Test
 
-### Community 521 - "CancelEventoImmediateIntegrationTest.java"
-Cohesion: 0.53
-Nodes (5): CancelEventoImmediateIntegrationTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test
+### Community 526 - "ResolvedorIpClienteTest"
+Cohesion: 0.57
+Nodes (3): DisplayName, Test, ResolvedorIpClienteTest
 
-### Community 527 - "OperacaoProibidaException"
-Cohesion: 0.10
-Nodes (16): AtorAutenticadoPort, OperacaoProibidaException, Override, PadraoAutorizacaoCancelamentoEventoPolicy, AtorAutenticadoAdapter, Authentication, Component, Override (+8 more)
+### Community 527 - ".local"
+Cohesion: 0.46
+Nodes (3): Local, Test, LocalTest
 
 ### Community 529 - "calendario.usuarios"
 Cohesion: 0.32
 Nodes (7): calendario.solicitacoes_ajuste_cadastral, calendario.solicitacoes_ajuste_clerical, calendario.notificacoes, calendario.papel_global, calendario.usuarios, calendario.clerigos, calendario.fieis
 
-### Community 530 - "SecurityExceptionHandler.java"
-Cohesion: 0.26
-Nodes (8): AuthenticationException, ExceptionHandler, HttpServletRequest, Order, ResponseEntity, RestControllerAdvice, SecurityExceptionHandler, PapelEscopoInvalidoException
+### Community 530 - "BaseExceptionHandler"
+Cohesion: 0.14
+Nodes (13): AuthenticationException, ExceptionHandler, HttpServletRequest, Order, ResponseEntity, RestControllerAdvice, SecurityExceptionHandler, PapelEscopoInvalidoException (+5 more)
 
-### Community 532 - "EventoActorContext"
-Cohesion: 0.04
-Nodes (82): Schema, DecisaoAprovacaoResponse, Schema, AprovacaoAcaoPayload, AprovacaoAcaoPayloadMapper, Component, ObjectMapper, AprovacaoRecalculoConflitoService (+74 more)
+### Community 532 - "AprovacaoMapper"
+Cohesion: 0.07
+Nodes (27): CriarSolicitacaoAprovacaoUseCase, AprovacaoMetricsPublisher, Autowired, Service, Transactional, Service, ValidarAprovacaoUseCase, AprovacaoMapper (+19 more)
 
 ### Community 533 - "SacramentoExceptionHandler.java"
 Cohesion: 0.32
 Nodes (4): Order, RestControllerAdvice, SacramentoExceptionHandler, AssentoNaoEncontradoException
 
-### Community 536 - "UpdateEventoAuditIntegrationTest.java"
-Cohesion: 0.43
-Nodes (6): AutoConfigureMockMvc, MockMvc, SpringBootTest, Test, WithMockUser, UpdateEventoAuditIntegrationTest
-
 ### Community 539 - "GovernancaEnumJsonMixins.java"
 Cohesion: 0.38
 Nodes (4): AnoParoquialStatusMixin, GovernancaEnumJsonMixins, JacksonMixin, JsonCreator
-
-### Community 540 - "SucessaoAnoParoquialServiceTest"
-Cohesion: 0.48
-Nodes (3): ExtendWith, Test, SucessaoAnoParoquialServiceTest
 
 ### Community 541 - "EventoControllerGetTest.java"
 Cohesion: 0.43
 Nodes (6): EventoControllerGetTest, AutoConfigureMockMvc, JdbcTemplate, MockMvc, SpringBootTest, Test
 
 ### Community 542 - "ProjetoAuthorizationService"
-Cohesion: 0.14
-Nodes (6): Service, ProjetoAuthorizationService, AutorizacaoProjetoPolicy, Bean, Configuration, ProjetoDomainConfig
+Cohesion: 0.11
+Nodes (11): Service, ProjetoAuthorizationService, AutorizacaoProjetoPolicy, Override, PadraoAutorizacaoProjetoPolicy, Bean, Configuration, ProjetoDomainConfig (+3 more)
 
-### Community 543 - "CategoriaEvento.java"
-Cohesion: 0.06
-Nodes (21): ExportadorCalendario, ExportacaoCalendarioUseCase, fromValue(), calcularIntervalo(), IntervaloCalculado, ExportadorCalendarioCsv, Component, Override (+13 more)
-
-### Community 547 - "CategoriaEvento"
-Cohesion: 0.04
-Nodes (52): Schema, Schema, EscopoEdicaoEvento, ESTE_E_PROXIMOS, SOMENTE_ESTE, TODOS, Schema, EventoFiltroRequest (+44 more)
+### Community 543 - "ExportadorCalendario"
+Cohesion: 0.16
+Nodes (12): ExportadorCalendario, ExportacaoCalendarioUseCase, Service, Transactional, ExportacaoCalendarioUseCaseFusoTest, BeforeEach, DisplayName, Test (+4 more)
 
 ### Community 548 - "ParoquiaConfiguracaoInitializer.java"
 Cohesion: 0.39
@@ -2274,12 +2209,12 @@ Nodes (8): AprovacaoIntegrationTest, AutoConfigureMockMvc, BeforeEach, DisplayNa
 Cohesion: 0.33
 Nodes (8): EventosPatchPendenteContractTest, AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, Sql, SuppressWarnings, Test
 
-### Community 564 - "UnidadeTerritorialJpaRepository"
-Cohesion: 0.06
-Nodes (27): ConsultaInstitucionalPort, ConsultaInstitucionalAdapter, Component, OrganizacaoMembroResponse, OrganogramaNodeResponse, Service, Transactional, ObterOrganogramaUseCase (+19 more)
+### Community 564 - "MotorAgendaPrioridadesIntegrationTest.java"
+Cohesion: 0.26
+Nodes (7): AfterEach, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test, MotorAgendaPrioridadesIntegrationTest
 
 ### Community 567 - "ImportacaoController.java"
-Cohesion: 0.24
+Cohesion: 0.26
 Nodes (12): ImportacaoController, ApiResponses, GetMapping, MultipartFile, Operation, PostMapping, PreAuthorize, RequestMapping (+4 more)
 
 ### Community 571 - "2. Princípios Fundamentais de Arquitetura"
@@ -2334,9 +2269,9 @@ Nodes (6): IndicadorRetrabalhoContractTest, AutoConfigureMockMvc, BeforeEach, Mo
 Cohesion: 0.36
 Nodes (6): IndicadorRetrabalhoIntegrationTest, AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test
 
-### Community 652 - "ProvisionamentoLiturgicoService.java"
-Cohesion: 0.07
-Nodes (23): Service, Transactional, ProvisionamentoLiturgicoService, RegraEclesialImutavelException, PrecedenciaLiturgicaPolicy, AnoLiturgicoEntity, Entity, Table (+15 more)
+### Community 652 - "JpaRepository"
+Cohesion: 0.03
+Nodes (64): CriarEventoRequest, Schema, EventoIdempotencyService, Service, EventoPatchAuthorizationService, Service, CriarEventoRecorrenciaUseCase, Service (+56 more)
 
 ### Community 653 - "tsconfig.test.json"
 Cohesion: 0.17
@@ -2353,10 +2288,6 @@ Nodes (8): AprovacoesDecisionExecutionContractTest, AutoConfigureMockMvc, MockMv
 ### Community 657 - "CreateEventoAprovacaoPendenteIntegrationTest.java"
 Cohesion: 0.31
 Nodes (7): CreateEventoAprovacaoPendenteIntegrationTest, AutoConfigureMockMvc, MockMvc, ObjectMapper, SpringBootTest, SuppressWarnings, Test
-
-### Community 660 - "EventosCreatePendenteContractTest"
-Cohesion: 0.23
-Nodes (7): AprovacaoPendenteContractSupport, ResultActions, EventosCreatePendenteContractTest, AutoConfigureMockMvc, MockMvc, SpringBootTest, Test
 
 ### Community 662 - "AprovacaoFlowRegressionTest.java"
 Cohesion: 0.33
@@ -2386,17 +2317,9 @@ Nodes (6): CreateListObservacaoIntegrationTest, AutoConfigureMockMvc, BeforeEach
 Cohesion: 0.36
 Nodes (6): AutoConfigureMockMvc, BeforeEach, MockMvc, SpringBootTest, Test, ListMyObservacoesIntegrationTest
 
-### Community 684 - "AnoParoquialStatus"
-Cohesion: 0.11
-Nodes (17): AnoParoquialSeeder, EventListener, Logger, Service, Transactional, AnoParoquialStatus, CONCLUIDO, EM_PLANEJAMENTO (+9 more)
-
-### Community 689 - "AprovacaoEnumJsonMixins.java"
-Cohesion: 0.38
-Nodes (4): AprovacaoEnumJsonMixins, AprovacaoStatusMixin, JacksonMixin, JsonCreator
-
-### Community 690 - "IdoneidadeAgente"
+### Community 684 - "AnoParoquialEntity"
 Cohesion: 0.17
-Nodes (6): IdoneidadeAgente, IdoneidadeAgenteTest, Test, IdoneidadeAgente, Test, PoliticaIdoneidadeFuncaoTest
+Nodes (9): AnoParoquialEntity, Entity, Table, AnoParoquial, AnoParoquialRolloverTest, BeforeEach, SpringBootTest, Test (+1 more)
 
 ### Community 691 - ".prettierrc.json"
 Cohesion: 0.40
@@ -2407,24 +2330,24 @@ Cohesion: 0.36
 Nodes (3): EventoValidacaoJpaRepository, NoRepositoryBean, Query
 
 ## Knowledge Gaps
-- **1275 isolated node(s):** `singleQuote`, `semi`, `printWidth`, `trailingComma`, `bibliotecasDeUi` (+1270 more)
+- **1281 isolated node(s):** `singleQuote`, `semi`, `printWidth`, `trailingComma`, `bibliotecasDeUi` (+1276 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **86 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **84 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `BaseAuditableEntity` connect `BaseAuditableEntity` to `ClerigoEntity`, `ProjetoEventoEntity`, `EventoEntity`, `SolicitacaoDpoEntity`, `UsuarioEntity`, `RelacionamentoFamiliarEntity`, `ProvisionamentoLiturgicoService.java`, `ProjetoSolicitacaoAprovacaoEntity`, `SolicitacaoAjusteCadastralEntity`, `AssentoSacramental`, `PatrimonioNumeracaoAnualEntity`, `GerenciarConsentimentoPublicoUseCase.java`, `FuncaoEclesiastica`, `AverbacaoBatismoEntity`, `EncargoClericalEntity`, `AtivoManutencao`, `CategoriaEvento.java`, `SolicitacaoAjusteClericalEntity`, `CadastroEventoMetricsPublisher`, `FielJpaRepository`, `MandatoCoordenacao`, `DioceseEntity`, `AprovacaoJpaRepository`, `HistoricoConsentimentoEntity`, `AnoParoquialStatus`, `AprovacaoEntity`, `UnidadeTerritorialJpaRepository`, `SolenidadeLiturgicaEntity`, `UnidadeTerritorialEntity`, `StatusIncidente`, `.execute`, `AuditoriaOperacaoEntity`, `ObservacaoAtivoPatrimonialEntity`, `ReservaEntity`, `GerenciarNotificacaoUseCase`, `EventoJpaRepository`, `AtaReuniaoEntity`, `OrganizacaoEntity`, `GovernoEclesiasticoEntity`, `AtaHistoricoEntity`, `PapelGlobalEntity`, `LocalEntity`, `AssentoParticipanteEntity`, `ObservacaoEventoEntity`, `FielDependenteEntity`, `ParoquiaConfiguracaoEntity`, `CriarEventoUseCase.java`, `IncidenteSegurancaEntity`, `BaseVersionedEntity`, `.manifestar`, `MembroGrupoEntity`, `AtivoPatrimonial`, `PastoralMovimentoOficial`, `EventoRecorrenciaEntity`, `FielEntity`, `CicloLiturgicoEntity`, `AssentoNotificacaoEntity`, `UsuarioNaoEncontradoException`?**
-  _High betweenness centrality (0.109) - this node is a cross-community bridge._
-- **Why does `EventoEntity` connect `EventoEntity` to `RelogioNegocio`, `ProjetoEventoEntity`, `UsuarioEntity`, `.performUpdate`, `EventoLocalIntegrationTest.java`, `CancelEventoImmediateIntegrationTest.java`, `ProjetoGovernancaIntegrationTest.java`, `TipoItemReserva`, `ProvisionamentoLiturgicoService.java`, `TipoOrganizacao`, `.getId`, `EventoActorContext`, `UpdateEventoAuditIntegrationTest.java`, `EventoStatusInput`, `EventoControllerGetTest.java`, `CategoriaEvento.java`, `EventoEstatisticaJpaRepository`, `EventoRecorrenciaContractTest.java`, `CadastroEventoMetricsPublisher`, `CategoriaEvento`, `ProjetoEventoJpaRepository`, `CancelEventoAuthorizationIntegrationTest.java`, `AprovacaoJpaRepository`, `EventoEnvolvidosContractTest.java`, `ValidadorPrioridadeAgenda`, `AprovacaoEntity`, `EventoControllerSecurityTest`, `BaseAuditableEntity`, `UnidadeTerritorialJpaRepository`, `ObterDashboardMetricasUseCase`, `CalendarPayloadCompatibilityContractTest.java`, `EventoMutacaoContractTest`, `TaxaEventosExtraIntegrationTest.java`, `EventoJpaRepository`, `MetricaEstrategicaControllerTest.java`, `AuditRollbackConsistencyIntegrationTest.java`, `CancelarEventoUseCase`, `FakeEventoRepository`, `ParoquiaConfiguracaoEntity`, `CriarEventoUseCase.java`, `ReservaController.java`, `ExportadorCalendarioPdf.java`, `EventoRecorrenciaEntity`, `Organizacao`, `EventoRecorrenciaIntegracaoTest.java`, `.getId`, `EventoConsultaJpaRepository`?**
-  _High betweenness centrality (0.075) - this node is a cross-community bridge._
-- **Why does `EventoJpaRepository` connect `EventoJpaRepository` to `ApproveCreateEventoIntegrationTest.java`, `RelogioNegocio`, `ProjetoEventoEntity`, `EventoEntity`, `ApproveUpdateEventoIntegrationTest.java`, `RejectUpdateEventoIntegrationTest.java`, `EventoLocalIntegrationTest.java`, `CancelEventoImmediateIntegrationTest.java`, `ProjetoGovernancaIntegrationTest.java`, `TipoItemReserva`, `ProvisionamentoLiturgicoService.java`, `TipoOrganizacao`, `CreateEventoAprovacaoPendenteIntegrationTest.java`, `.getId`, `EventoActorContext`, `AprovacaoFlowRegressionTest.java`, `UpdateEventoAuditIntegrationTest.java`, `EventoStatusInput`, `UpdateEventoImmediateCompatibilityIntegrationTest.java`, `EventoControllerGetTest.java`, `EnriquecedorReservaServiceTest`, `CategoriaEvento.java`, `EventoEstatisticaJpaRepository`, `EventoRecorrenciaContractTest.java`, `CadastroEventoMetricsPublisher`, `CategoriaEvento`, `FielJpaRepository`, `MvcResult`, `ProjetoEventoJpaRepository`, `CancelEventoAuthorizationIntegrationTest.java`, `AprovacaoJpaRepository`, `AprovacaoIntegrationTest.java`, `EventoEnvolvidosContractTest.java`, `ValidadorPrioridadeAgenda`, `EventosPatchPendenteContractTest.java`, `EventoControllerSecurityTest`, `ObterDashboardLogisticaUseCase`, `UnidadeTerritorialJpaRepository`, `ObterDashboardMetricasUseCase`, `CalendarPayloadCompatibilityContractTest.java`, `EventoMutacaoContractTest`, `ReservaEntity`, `TaxaEventosExtraIntegrationTest.java`, `MetricaEstrategicaControllerTest.java`, `VinculoProjetoEventoIntegrationTest.java`, `LocalEntity`, `EventoProjetoLinkIntegrationTest.java`, `AuditRollbackConsistencyIntegrationTest.java`, `EventoValidacaoJpaRepository`, `CreateEventoImmediateCompatibilityIntegrationTest`, `CancelarEventoUseCase`, `FakeEventoRepository`, `CriarEventoUseCase.java`, `ReservaController.java`, `ProvedorEventoProjetoCalendario`, `EventoRecorrenciaEntity`, `CacheConfig.java`, `EventoRecorrenciaIntegracaoTest.java`, `EventoConsultaJpaRepository`, `AuditoriaEventoController.java`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Why does `BaseAuditableEntity` connect `BaseAuditableEntity` to `AprovacaoEntity`, `ClerigoEntity`, `ProjetoEventoEntity`, `SolicitacaoDpoEntity`, `UsuarioEntity`, `EventoEntity`, `RelacionamentoFamiliarEntity`, `MandatoCoordenacaoEntity`, `JpaRepository`, `RegraRecorrencia`, `ProjetoSolicitacaoAprovacaoEntity`, `SolicitacaoAjusteCadastralEntity`, `AssentoSacramentalEntity`, `NotificacaoEntity`, `PatrimonioNumeracaoAnualEntity`, `AverbacaoBatismoEntity`, `EncargoClericalEntity`, `AtivoManutencao`, `SolicitacaoAjusteClericalEntity`, `DioceseEntity`, `ProjetoEventoJpaRepository`, `AprovacaoJpaRepository`, `HistoricoConsentimentoEntity`, `AnoParoquialEntity`, `OrganizacaoJpaRepository`, `PapelGlobalEntity`, `AssentoHistoricoEntity`, `SolenidadeLiturgicaEntity`, `UnidadeTerritorialEntity`, `StatusIncidente`, `.execute`, `AuditoriaOperacaoEntity`, `ObservacaoAtivoPatrimonialEntity`, `ReservaEntity`, `EventoJpaRepository`, `AtaReuniaoEntity`, `ParoquiaConfiguracaoRepository`, `GovernoEclesiasticoEntity`, `AtaHistoricoEntity`, `LocalEntity`, `JobLockJpaRepository`, `PapelParticipante`, `ObservacaoEventoEntity`, `AuditoriaOperacaoJpaRepository`, `FielDependenteEntity`, `ParoquiaConfiguracaoEntity`, `CategoriaEvento`, `IncidenteSegurancaEntity`, `BaseVersionedEntity`, `ObservacaoAuditPublisher`, `.manifestar`, `MembroGrupoEntity`, `AtivoPatrimonial`, `EventoLocalEntity`, `PastoralMovimentoOficialEntity`, `TipoSolenidade`, `FielEntity`, `CicloLiturgicoEntity`, `FielJpaRepository`?**
+  _High betweenness centrality (0.117) - this node is a cross-community bridge._
+- **Why does `EventoEntity` connect `EventoEntity` to `AprovacaoEntity`, `ExportadorCalendarioPptx`, `ProjetoEventoEntity`, `.setId`, `EventoLocalIntegrationTest.java`, `ProjetoGovernancaIntegrationTest.java`, `TipoItemReserva`, `JpaRepository`, `RegraRecorrencia`, `.getId`, `EventoAuditPublisher`, `MetricaEstrategicaControllerTest.java`, `EventoStatusInput`, `EventoControllerGetTest.java`, `ExportadorCalendario`, `EventoEstatisticaJpaRepository`, `CadastroEventoMetricsPublisher`, `ProjetoEventoJpaRepository`, `EventoControllerListTest.java`, `AuditoriaIntegradaIntegrationTest.java`, `AprovacaoJpaRepository`, `CalcularOciosidadePatrimonialUseCase`, `.setId`, `EventoControllerSecurityTest`, `OrganizacaoJpaRepository`, `ExportadorCalendarioPdf.java`, `MotorAgendaPrioridadesIntegrationTest.java`, `BaseAuditableEntity`, `.criar`, `LocalJpaRepository`, `.obterResumo`, `CalendarPayloadCompatibilityContractTest.java`, `EventoMutacaoContractTest`, `TaxaEventosExtraIntegrationTest.java`, `EventoJpaRepository`, `AuditoriaOperacaoJpaRepository`, `FakeEventoRepository`, `CategoriaEvento`, `CancelEventoImmediateIntegrationTest.java`, `AuditTrailQueryIntegrationTest.java`, `.getId`, `EventoLocalEntity`, `EventoRecorrenciaIntegracaoTest.java`?**
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
+- **Why does `TipoOrganizacao` connect `TipoOrganizacao` to `AprovacaoEntity`, `UsuarioEntity`, `Papeis`, `ProjetoGovernancaIntegrationTest.java`, `JpaRepository`, `ProjetoSolicitacaoAprovacaoEntity`, `PapelGlobal`, `EncryptedStringConverter`, `CreateEventoAprovacaoPendenteIntegrationTest.java`, `AprovacaoMapper`, `EventoStatusInput`, `UpdateEventoAprovacaoPendenteIntegrationTest.java`, `SeedDataSqlIntegrityTest.java`, `CadastroEventoMetricsPublisher`, `MandatoCoordenacao`, `TipoReuniao`, `ProjetoEventoJpaRepository`, `ImportacaoLinhaExecutor`, `EventoControllerListTest.java`, `AprovacaoJpaRepository`, `AtaApiMapper.java`, `.setId`, `OrganizacaoJpaRepository`, `LocalJpaRepository`, `EventoJpaRepository`, `EventoActorContext`, `.execute`, `MembroGrupoEntity`, `PastoralMovimentoOficial`, `PastoralMovimentoOficialEntity`, `Organizacao`, `UsuarioDetails`, `OrganizacaoEnumJsonMixins.java`, `DisplayName`, `FielJpaRepository`?**
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 - **Are the 75 inferred relationships involving `EventoEntity` (e.g. with `.provisionSolemnityEvents()` and `.createEvento()`) actually correct?**
   _`EventoEntity` has 75 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 25 inferred relationships involving `AprovacaoEntity` (e.g. with `.execute()` and `.criarAprovacaoPendente()`) actually correct?**
   _`AprovacaoEntity` has 25 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `singleQuote`, `semi`, `printWidth` to the rest of the system?**
-  _1275 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _1281 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ClerigoEntity` be split into smaller, more focused modules?**
-  _Cohesion score 0.05797979797979798 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05025568682771998 - nodes in this community are weakly interconnected._

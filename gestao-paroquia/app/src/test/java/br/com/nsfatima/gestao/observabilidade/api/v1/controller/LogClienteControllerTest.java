@@ -2,7 +2,8 @@ package br.com.nsfatima.gestao.observabilidade.api.v1.controller;
 
 import br.com.nsfatima.gestao.observabilidade.api.v1.dto.LoteLogClienteRequest;
 import br.com.nsfatima.gestao.observabilidade.api.v1.dto.LogClienteDTO;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -24,7 +25,7 @@ class LogClienteControllerTest {
 
     @BeforeEach
     void setUp() {
-        objectMapper = new ObjectMapper().findAndRegisterModules();
+        objectMapper = JsonMapper.builder().findAndAddModules().build();
         LogClienteController controller = new LogClienteController();
         mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
     }
