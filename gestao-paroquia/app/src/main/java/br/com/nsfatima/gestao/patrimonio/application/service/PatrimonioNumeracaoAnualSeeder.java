@@ -2,6 +2,8 @@ package br.com.nsfatima.gestao.patrimonio.application.service;
 
 import br.com.nsfatima.gestao.patrimonio.infrastructure.persistence.entity.PatrimonioNumeracaoAnualEntity;
 import br.com.nsfatima.gestao.patrimonio.infrastructure.persistence.repository.PatrimonioNumeracaoAnualJpaRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -13,6 +15,8 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class PatrimonioNumeracaoAnualSeeder {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(PatrimonioNumeracaoAnualSeeder.class);
 
     private final PatrimonioNumeracaoAnualJpaRepository repository;
 
@@ -31,7 +35,7 @@ public class PatrimonioNumeracaoAnualSeeder {
             entity.setUltimoNumero(0);
             repository.saveAndFlush(entity);
         } catch (DataIntegrityViolationException ex) {
-            // outra transação semeou o mesmo ano concorrentemente — a linha já existe.
+            LOGGER.debug("Contador patrimonial do ano {} já semeado por transação concorrente.", ano);
         }
     }
 }

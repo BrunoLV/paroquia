@@ -46,7 +46,7 @@
             <Class name="br.com.nsfatima.gestao.calendario.infrastructure.export.ExportadorCalendarioPptx"/>
             <Class name="~br\.com\.nsfatima\.gestao\.calendario\.infrastructure\.export\.ExportadorCalendarioPdf.*"/>
         </Or>
-        <Bug pattern="DE_MIGHT_IGNORE,REC_CATCH_EXCEPTION"/>
+        <Bug pattern="REC_CATCH_EXCEPTION"/>
     </Match>
     <Match>
         <Class name="br.com.nsfatima.gestao.calendario.application.usecase.configuracao.ObterLogoParoquiaUseCase"/>

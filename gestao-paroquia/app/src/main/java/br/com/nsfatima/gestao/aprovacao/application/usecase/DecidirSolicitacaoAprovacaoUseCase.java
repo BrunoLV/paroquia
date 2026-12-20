@@ -224,7 +224,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
         } catch (RuntimeException ex) {
             if (estrito) {
                 throw new ViolacaoRegraNegocioException(
-                        "Payload da ocorrência ilegível; não é possível aprovar com segurança.");
+                        "Payload da ocorrência ilegível; não é possível aprovar com segurança.", ex);
             }
             LOGGER.warn("Payload ilegível ao enriquecer ocorrência filha id={}; ignorado por ser reprovação",
                     filha.getId());
@@ -331,7 +331,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
         } catch (RuntimeException ex) {
             if (estrito) {
                 throw new ViolacaoRegraNegocioException(
-                        "Payload da solicitação ilegível; não é possível verificar o prazo da ação.");
+                        "Payload da solicitação ilegível; não é possível verificar o prazo da ação.", ex);
             }
             return null;
         }

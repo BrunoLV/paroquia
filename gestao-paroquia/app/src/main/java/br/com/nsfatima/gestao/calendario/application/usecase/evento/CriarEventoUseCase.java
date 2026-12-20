@@ -245,13 +245,13 @@ public class CriarEventoUseCase {
     private void validarRequisicao(EventoActorContext actorContext, CriarEventoRequest request) {
         PapelGlobal atorGlobal = PapelGlobal.fromStoredValue(actorContext.role());
         PapelOrganizacional atorPapel = PapelOrganizacional.fromStoredValue(actorContext.role());
-        if (atorGlobal == PapelGlobal.SECRETARIA_PAROQUIAL
+        boolean isSecretario = atorGlobal == PapelGlobal.SECRETARIA_PAROQUIAL
                 || atorPapel == PapelOrganizacional.SECRETARIO_CONSELHO
-                || atorPapel == PapelOrganizacional.SECRETARIO_GRUPO) {
-            if (request.adicionadoExtraJustificativa() == null || request.adicionadoExtraJustificativa().isBlank()) {
-                throw new ViolacaoRegraNegocioException(
-                        "Justificativa é obrigatória para operações submetidas pelo Secretário");
-            }
+                || atorPapel == PapelOrganizacional.SECRETARIO_GRUPO;
+        if (isSecretario && (request.adicionadoExtraJustificativa() == null
+                || request.adicionadoExtraJustificativa().isBlank())) {
+            throw new ViolacaoRegraNegocioException(
+                    "Justificativa é obrigatória para operações submetidas pelo Secretário");
         }
 
         validarEstruturaRequisicao(request);

@@ -69,9 +69,6 @@ public class AssentoAcessoService {
         if (assento.getVisibilidade() == Visibilidade.RESERVADO && !alcada.acessaLivroReservado(ator.role())) {
             return false;
         }
-        if (assento.getTipo() == TipoSacramento.ORDEM && !alcada.acessaLivroOrdem(ator.role())) {
-            return false;
-        }
-        return true;
+        return assento.getTipo() != TipoSacramento.ORDEM || alcada.acessaLivroOrdem(ator.role());
     }
 }

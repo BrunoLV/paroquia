@@ -95,19 +95,10 @@ public class PapelGlobalAuthorizationService {
      * @return {@code true} se o usuário tiver ao menos um papel global ativo
      */
     public boolean isGlobalByUsuarioId(UUID usuarioId) {
-        if (usuarioId == null) {
-            return false;
-        }
-        return usuarioRepository.findById(usuarioId)
-                .map(u -> {
-                    if (u.getFielId() != null && isGlobal(u.getFielId())) {
-                        return true;
-                    }
-                    if (u.getClerigoId() != null && isGlobalClerigo(u.getClerigoId())) {
-                        return true;
-                    }
-                    return papelGlobalMappingPolicy.hasGlobalRole(u.getRoles());
-                })
+        return usuarioId != null && usuarioRepository.findById(usuarioId)
+                .map(u -> (u.getFielId() != null && isGlobal(u.getFielId()))
+                        || (u.getClerigoId() != null && isGlobalClerigo(u.getClerigoId()))
+                        || papelGlobalMappingPolicy.hasGlobalRole(u.getRoles()))
                 .orElse(false);
     }
 }

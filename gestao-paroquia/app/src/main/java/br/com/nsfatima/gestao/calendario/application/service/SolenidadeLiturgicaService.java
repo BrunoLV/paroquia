@@ -74,7 +74,7 @@ public class SolenidadeLiturgicaService {
         entity.setFatorDemanda(req.fatorDemanda() != null ? req.fatorDemanda() : 1.0);
         entity.setNivelPrioridade(req.nivelPrioridade() != null ? req.nivelPrioridade() : 2);
         entity.setDescricao(req.descricao());
-        entity.setAtivo(req.ativo() != null ? req.ativo() : true);
+        entity.setAtivo(req.ativo() == null || req.ativo());
         entity.setRegraTransferencia(req.regraTransferencia());
 
         SolenidadeLiturgicaEntity saved = repository.save(entity);

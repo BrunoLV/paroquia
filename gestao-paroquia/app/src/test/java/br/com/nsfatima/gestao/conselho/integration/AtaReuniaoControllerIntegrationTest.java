@@ -239,7 +239,7 @@ class AtaReuniaoControllerIntegrationTest {
 
         mockMvc.perform(post(ATAS).with(secretarioComConta()).contentType(MediaType.APPLICATION_JSON)
                         .content(semFuncao))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("redator")));
         mockMvc.perform(post(ATAS).with(secretarioComConta()).contentType(MediaType.APPLICATION_JSON)
                         .content(comFuncao))
@@ -248,11 +248,11 @@ class AtaReuniaoControllerIntegrationTest {
         String outro = membrosA.get(1).toString() + "\",";
         mockMvc.perform(post(ATAS).with(secretarioComConta()).contentType(MediaType.APPLICATION_JSON)
                         .content(comFuncao.replace(outro, outro + "\"funcao\":\"Secretário(a)\",")))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("uma pessoa")));
         mockMvc.perform(post(ATAS).with(secretarioComConta()).contentType(MediaType.APPLICATION_JSON)
                         .content(comFuncao.replace(outro, outro + "\"funcao\":\"Chefe\",")))
-                .andExpect(status().isUnprocessableEntity());
+                .andExpect(status().isUnprocessableContent());
     }
 
     @Test
@@ -264,10 +264,10 @@ class AtaReuniaoControllerIntegrationTest {
         entityManager.clear();
 
         mockMvc.perform(post(ATAS + "/" + rascunho + "/submissao").with(secretario(cppA)))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("inativo")));
         mockMvc.perform(post(ATAS + "/" + pendente + "/homologacao").with(paroco()))
-                .andExpect(status().isUnprocessableEntity());
+                .andExpect(status().isUnprocessableContent());
         mockMvc.perform(post(ATAS + "/" + pendente + "/veto").with(paroco()).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"motivo\":\"Órgão desativado\"}"))
                 .andExpect(status().isOk());
@@ -309,7 +309,7 @@ class AtaReuniaoControllerIntegrationTest {
         }
         mockMvc.perform(post(ATAS).with(secretario(cppA)).contentType(MediaType.APPLICATION_JSON)
                         .content(com.replace(paroco.toString(), UUID.randomUUID().toString())))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("clérigo")));
     }
 

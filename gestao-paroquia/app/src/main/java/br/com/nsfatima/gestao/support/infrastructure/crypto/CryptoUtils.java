@@ -30,7 +30,7 @@ import java.util.Base64;
  * tamanho de 256 bits exigido pelo AES independentemente do tamanho da chave em texto. Falhas de decifragem
  * nunca devolvem o ciphertext como se fosse valor e jamais incluem o dado na mensagem de erro.
  */
-public class CryptoUtils {
+public final class CryptoUtils {
 
     private static final String ALGORITHM_GCM = "AES/GCM/NoPadding";
     private static final String ALGORITHM_CBC_LEGADO = "AES/CBC/PKCS5Padding";

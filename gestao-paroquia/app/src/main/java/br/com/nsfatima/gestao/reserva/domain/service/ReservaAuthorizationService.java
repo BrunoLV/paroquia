@@ -40,10 +40,7 @@ public class ReservaAuthorizationService {
             List<UUID> organizacaoIdsOndeEMembro
     ) {
         public boolean isAdminOuParoco() {
-            if (roles == null) {
-                return false;
-            }
-            return roles.stream().anyMatch(ROLES_ADMINISTRATIVAS::contains);
+            return roles != null && roles.stream().anyMatch(ROLES_ADMINISTRATIVAS::contains);
         }
 
         public boolean isCoordenadorDaOrganizacao(UUID orgId) {

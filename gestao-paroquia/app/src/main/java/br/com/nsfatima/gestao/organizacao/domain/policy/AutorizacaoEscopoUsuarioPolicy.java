@@ -34,11 +34,8 @@ public final class AutorizacaoEscopoUsuarioPolicy {
             return Objects.equals(userOrgId, targetOrgId);
         }
 
-        if (papelOrg == PapelOrganizacional.SECRETARIO_CONSELHO) {
-            return Objects.equals(userOrgId, targetOrgId);
-        }
-
-        return false;
+        return papelOrg == PapelOrganizacional.SECRETARIO_CONSELHO
+                && Objects.equals(userOrgId, targetOrgId);
     }
 
     /** Avalia se o ator possui alçada para aprovar eventos. */

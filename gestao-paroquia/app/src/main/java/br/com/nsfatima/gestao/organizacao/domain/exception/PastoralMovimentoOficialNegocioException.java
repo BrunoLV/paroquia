@@ -12,6 +12,10 @@ public class PastoralMovimentoOficialNegocioException extends RuntimeException {
         super(message);
     }
 
+    public PastoralMovimentoOficialNegocioException(String message, Throwable cause) {
+        super(message, cause);
+    }
+
     /**
      * Cria a exceção para o caso em que um item do catálogo oficial referenciado por ID não existe.
      *

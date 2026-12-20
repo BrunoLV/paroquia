@@ -13,6 +13,10 @@ public class OrganizacaoNegocioException extends RuntimeException {
         super(message);
     }
 
+    public OrganizacaoNegocioException(String message, Throwable cause) {
+        super(message, cause);
+    }
+
     /**
      * Cria a exceção para o caso em que uma organização referenciada por ID não existe.
      *

@@ -298,22 +298,20 @@ public class DetectorConflitoEventoService {
                     || (igrejaVinculoId != null && Objects.equals(igrejaVinculoId, existente.getIgrejaVinculoId()));
             boolean isSolenidadeGlobal = prioridadeExistente == 1;
 
-            if (isSolenidadeGlobal || mesmoEspaco) {
-                if (prioridadeExistente <= prioridadeSolicitada) {
-                    conflitos.add(new ConflitoEventoItemDto(
-                            "AGENDA_ECLESIAL",
-                            existente.getLocalId(),
-                            existente.getTitulo(),
-                            existente.getId(),
-                            existente.getTitulo(),
-                            existente.getInicioUtc(),
-                            existente.getFimUtc(),
-                            existente.getCriadoPor(),
-                            prioridadeExistente,
-                            prioridadeSolicitada,
-                            existente.getDescricao()
-                    ));
-                }
+            if ((isSolenidadeGlobal || mesmoEspaco) && prioridadeExistente <= prioridadeSolicitada) {
+                conflitos.add(new ConflitoEventoItemDto(
+                        "AGENDA_ECLESIAL",
+                        existente.getLocalId(),
+                        existente.getTitulo(),
+                        existente.getId(),
+                        existente.getTitulo(),
+                        existente.getInicioUtc(),
+                        existente.getFimUtc(),
+                        existente.getCriadoPor(),
+                        prioridadeExistente,
+                        prioridadeSolicitada,
+                        existente.getDescricao()
+                ));
             }
         }
 

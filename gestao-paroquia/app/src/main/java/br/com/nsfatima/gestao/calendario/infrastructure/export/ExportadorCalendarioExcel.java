@@ -16,6 +16,8 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayOutputStream;
@@ -35,6 +37,8 @@ import java.util.stream.Collectors;
  */
 @Component
 public class ExportadorCalendarioExcel implements ExportadorCalendario {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ExportadorCalendarioExcel.class);
 
     private static final ZoneId BR_ZONE = ZoneId.of("America/Sao_Paulo");
     private static final String NA = "N/A";
@@ -93,7 +97,7 @@ public class ExportadorCalendarioExcel implements ExportadorCalendario {
                     anchor.setRow2(4); // Linhas 0 a 3 (fim exclusivo)
                     drawing.createPicture(anchor, pictureIdx);
                 } catch (Exception ex) {
-                    // Ignore image loading errors to keep generation robust
+                    LOGGER.debug("Falha ao inserir logo no relatório Excel: {}", ex.getMessage());
                 }
             }
 

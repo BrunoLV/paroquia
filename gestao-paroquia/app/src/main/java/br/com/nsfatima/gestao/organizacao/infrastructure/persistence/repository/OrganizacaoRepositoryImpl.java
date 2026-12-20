@@ -75,13 +75,8 @@ public class OrganizacaoRepositoryImpl implements OrganizacaoRepository {
 
     @Override
     public boolean hasDependencies(UUID id) {
-        boolean hasMembers = membroGrupoJpaRepository.existsByOrganizacaoId(id);
-        if (hasMembers) {
-            return true;
-        }
-
-        // Note: EventoJpaRepository needs existsByOrganizacaoResponsavelId
-        return eventoJpaRepository.existsByOrganizacaoResponsavelId(id);
+        return membroGrupoJpaRepository.existsByOrganizacaoId(id)
+                || eventoJpaRepository.existsByOrganizacaoResponsavelId(id);
     }
 
     @Override

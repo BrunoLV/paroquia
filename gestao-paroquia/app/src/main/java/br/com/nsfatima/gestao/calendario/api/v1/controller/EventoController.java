@@ -106,7 +106,6 @@ public class EventoController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos ou violação de regras de negócio"),
             @ApiResponse(responseCode = "409", description = "Conflito de idempotência")
     })
-    @SuppressWarnings("null")
     public ResponseEntity<Object> criar(
             @Parameter(description = "Chave de idempotência para garantir que a operação não seja repetida " +
                     "acidentalmente")
@@ -212,7 +211,6 @@ public class EventoController {
             @ApiResponse(responseCode = "404", description = "Evento não encontrado")
     })
     @Transactional
-    @SuppressWarnings("null")
     public ResponseEntity<Object> atualizarParcial(
             @Parameter(description = "ID único do evento") @PathVariable UUID eventoId,
             @RequestBody @Valid AtualizarEventoRequest request) {
@@ -245,7 +243,6 @@ public class EventoController {
             @ApiResponse(responseCode = "400", description = "Motivo não informado"),
             @ApiResponse(responseCode = "404", description = "Evento não encontrado")
     })
-    @SuppressWarnings("null")
     public ResponseEntity<Object> cancelar(
             @Parameter(description = "ID único do evento") @PathVariable UUID eventoId,
             @RequestBody @Valid CancelarEventoRequest request) {

@@ -188,7 +188,7 @@ public class UnidadeTerritorialService {
         entity.setPadroeiro(req.padroeiro());
         entity.setDataFestaPadroeira(req.dataFestaPadroeira());
         entity.setDataDedicacaoAltar(req.dataDedicacaoAltar());
-        entity.setPossuiSacrario(req.possuiSacrario() != null ? req.possuiSacrario() : true);
+        entity.setPossuiSacrario(req.possuiSacrario() == null || req.possuiSacrario());
         entity.setPossuiPiaBatismal(req.possuiPiaBatismal() != null
                 ? req.possuiPiaBatismal()
                 : (req.tipo() == TipoUnidadeTerritorial.MATRIZ));

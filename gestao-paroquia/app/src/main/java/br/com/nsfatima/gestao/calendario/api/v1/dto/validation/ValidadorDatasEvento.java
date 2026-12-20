@@ -2,6 +2,8 @@ package br.com.nsfatima.gestao.calendario.api.v1.dto.validation;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Method;
 import java.time.Instant;
@@ -14,6 +16,8 @@ import java.time.Instant;
  * {@code AtualizarEventoRequest}) sem exigir uma hierarquia de tipos compartilhada entre eles.
  */
 public class ValidadorDatasEvento implements ConstraintValidator<ValidaDatasEvento, Object> {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ValidadorDatasEvento.class);
 
     /**
      * Verifica se {@code fim} é posterior a {@code inicio} no objeto validado. É permissiva por
@@ -57,7 +61,8 @@ public class ValidadorDatasEvento implements ConstraintValidator<ValidaDatasEven
                 return (Instant) result;
             }
         } catch (NoSuchMethodException e) {
-            // Try as a field if method not found (though records have methods)
+            LOGGER.debug("DTO {} não expõe método {}() para validação de datas.", value.getClass().getSimpleName(),
+                    methodName);
         }
         return null;
     }

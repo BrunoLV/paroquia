@@ -13,9 +13,13 @@ import org.openpdf.text.pdf.PdfPCell;
 import org.openpdf.text.pdf.PdfPTable;
 import org.openpdf.text.pdf.PdfPageEventHelper;
 import org.openpdf.text.pdf.PdfWriter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /** Listener OpenPDF que desenha marca d'água, cabeçalho e rodapé institucionais em cada página. */
 final class ExportadorCalendarioPdfPaginaListener extends PdfPageEventHelper {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ExportadorCalendarioPdfPaginaListener.class);
 
     private final Image logoWatermark;
     private final Image logoHeader;
@@ -38,7 +42,7 @@ final class ExportadorCalendarioPdfPaginaListener extends PdfPageEventHelper {
                 logoHeaderImg = Image.getInstance(logoBytes);
                 logoHeaderImg.scaleToFit(25, 25);
             } catch (Exception e) {
-                // Best effort: ausência de logo não impede geração do relatório.
+                LOGGER.debug("Ausência ou falha ao carregar logo no PDF: {}", e.getMessage());
             }
         }
         this.logoWatermark = tempWatermark;
@@ -72,14 +76,14 @@ final class ExportadorCalendarioPdfPaginaListener extends PdfPageEventHelper {
                 canvasUnder.addImage(logoWatermark);
                 canvasUnder.restoreState();
             } catch (Exception e) {
-                // Best effort na renderização da marca d'água.
+                LOGGER.debug("Falha ao renderizar marca d'água no PDF: {}", e.getMessage());
             }
         }
 
         try {
             createHeaderTable().writeSelectedRows(0, -1, 36, 565, canvasOver);
         } catch (Exception e) {
-            // Best effort no cabeçalho.
+            LOGGER.debug("Falha ao renderizar cabeçalho no PDF: {}", e.getMessage());
         }
 
         try {
@@ -95,7 +99,7 @@ final class ExportadorCalendarioPdfPaginaListener extends PdfPageEventHelper {
 
             footerTable.writeSelectedRows(0, -1, 36, 45, canvasOver);
         } catch (Exception e) {
-            // Best effort no rodapé.
+            LOGGER.debug("Falha ao renderizar rodapé no PDF: {}", e.getMessage());
         }
     }
 

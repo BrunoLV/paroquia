@@ -32,6 +32,7 @@ import java.time.format.DateTimeParseException;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -285,21 +286,20 @@ public class ImportacaoLinhaExecutor {
     }
 
     private static Instant instante(String campo, String valor) {
+        DateTimeParseException ultimaFalha;
         try {
             return Instant.parse(valor);
-        } catch (DateTimeParseException ignorado) {
-            // tenta os formatos locais abaixo
+        } catch (DateTimeParseException ex) {
+            ultimaFalha = ex;
         }
-        try {
-            return LocalDateTime.parse(valor, DATA_HORA).atZone(FUSO_PAROQUIA).toInstant();
-        } catch (DateTimeParseException ignorado) {
-            // tenta o formato que a leitura de XLSX produz para células de data
+        for (DateTimeFormatter formatter : List.of(DATA_HORA, DateTimeFormatter.ISO_LOCAL_DATE_TIME)) {
+            try {
+                return LocalDateTime.parse(valor, formatter).atZone(FUSO_PAROQUIA).toInstant();
+            } catch (DateTimeParseException ex) {
+                ultimaFalha = ex;
+            }
         }
-        try {
-            return LocalDateTime.parse(valor).atZone(FUSO_PAROQUIA).toInstant();
-        } catch (DateTimeParseException e) {
-            throw new IllegalArgumentException("O campo '" + campo
-                    + "' deve estar no formato 'yyyy-MM-dd HH:mm' (horário de Brasília) ou ISO-8601 em UTC.");
-        }
+        throw new IllegalArgumentException("O campo '" + campo
+                + "' deve estar no formato 'yyyy-MM-dd HH:mm' (horário de Brasília) ou ISO-8601 em UTC.", ultimaFalha);
     }
 }
