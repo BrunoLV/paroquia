@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
 import br.com.nsfatima.gestao.iam.domain.exception.GerenciamentoUsuarioNegadoException;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.support.api.v1.error.ErrorCodes;
 import br.com.nsfatima.gestao.support.api.v1.error.ValidationErrorResponse;
 import jakarta.servlet.http.HttpServletRequest;
@@ -16,7 +16,7 @@ import org.springframework.security.access.AccessDeniedException;
 class SecurityExceptionHandlerTest {
 
     private final SecurityExceptionHandler handler =
-            new SecurityExceptionHandler(mock(AuditoriaPersistenceService.class));
+            new SecurityExceptionHandler(mock(AuditoriaPort.class));
     private final HttpServletRequest request = mock(HttpServletRequest.class);
 
     @Test

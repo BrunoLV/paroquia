@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.calendario.api.error;
 
 import br.com.nsfatima.gestao.calendario.domain.exception.ConflitoAgendaEclesialException;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.support.api.v1.error.ErrorCodes;
 import br.com.nsfatima.gestao.support.api.v1.error.ValidationErrorResponse;
 import org.junit.jupiter.api.DisplayName;
@@ -17,7 +17,7 @@ class ConflitoAgendaEclesialExceptionTest {
     @Test
     @DisplayName("Deve tratar ConflitoAgendaEclesialException retornando HTTP 400 Bad Request")
     void deveTratarConflitoAgendaEclesialException() {
-        AuditoriaPersistenceService auditLog = Mockito.mock(AuditoriaPersistenceService.class);
+        AuditoriaPort auditLog = Mockito.mock(AuditoriaPort.class);
         GlobalExceptionHandler handler = new GlobalExceptionHandler(auditLog);
 
         ConflitoAgendaEclesialException exception = new ConflitoAgendaEclesialException("Conflito de Agenda Eclesial");

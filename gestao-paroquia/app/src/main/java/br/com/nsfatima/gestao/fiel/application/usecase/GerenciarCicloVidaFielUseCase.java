@@ -4,9 +4,8 @@ import br.com.nsfatima.gestao.fiel.infrastructure.persistence.entity.FielEntity;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielDependenteJpaRepository;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielJpaRepository;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.RelacionamentoFamiliarJpaRepository;
-import br.com.nsfatima.gestao.governanca.domain.model.TipoTitularConsentimento;
-import br.com.nsfatima.gestao.governanca.infrastructure.persistence.repository.HistoricoConsentimentoJpaRepository;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
+import br.com.nsfatima.gestao.support.application.port.out.RegistroConsentimentoPort;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,7 +30,7 @@ public class GerenciarCicloVidaFielUseCase {
     private final UsuarioJpaRepository usuarioRepository;
     private final FielDependenteJpaRepository dependenteRepository;
     private final RelacionamentoFamiliarJpaRepository relacionamentoRepository;
-    private final HistoricoConsentimentoJpaRepository historicoRepository;
+    private final RegistroConsentimentoPort registroConsentimento;
     private final Clock clock;
 
     @Autowired
@@ -40,9 +39,9 @@ public class GerenciarCicloVidaFielUseCase {
             UsuarioJpaRepository usuarioRepository,
             FielDependenteJpaRepository dependenteRepository,
             RelacionamentoFamiliarJpaRepository relacionamentoRepository,
-            HistoricoConsentimentoJpaRepository historicoRepository) {
+            RegistroConsentimentoPort registroConsentimento) {
         this(fielRepository, usuarioRepository, dependenteRepository, relacionamentoRepository,
-                historicoRepository, Clock.systemUTC());
+                registroConsentimento, Clock.systemUTC());
     }
 
     GerenciarCicloVidaFielUseCase(
@@ -50,13 +49,13 @@ public class GerenciarCicloVidaFielUseCase {
             UsuarioJpaRepository usuarioRepository,
             FielDependenteJpaRepository dependenteRepository,
             RelacionamentoFamiliarJpaRepository relacionamentoRepository,
-            HistoricoConsentimentoJpaRepository historicoRepository,
+            RegistroConsentimentoPort registroConsentimento,
             Clock clock) {
         this.fielRepository = fielRepository;
         this.usuarioRepository = usuarioRepository;
         this.dependenteRepository = dependenteRepository;
         this.relacionamentoRepository = relacionamentoRepository;
-        this.historicoRepository = historicoRepository;
+        this.registroConsentimento = registroConsentimento;
         this.clock = clock;
     }
 
@@ -97,7 +96,7 @@ public class GerenciarCicloVidaFielUseCase {
         Instant agora = Instant.now(clock);
         dependenteRepository.excluirPorFiel(fielId);
         relacionamentoRepository.findVigentesDaPessoa(fielId).forEach(r -> r.setDeletedAt(agora));
-        historicoRepository.anonimizarDadosPessoais(TipoTitularConsentimento.FIEL.name(), fielId);
+        registroConsentimento.anonimizarDadosPessoais(RegistroConsentimentoPort.TipoTitular.FIEL, fielId);
         usuarioRepository.findByFielId(fielId).ifPresent(usuario -> {
             usuario.anonimizarConta();
             usuarioRepository.save(usuario);

@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.sacramento.api.error;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.sacramento.domain.exception.AssentoImutavelException;
 import br.com.nsfatima.gestao.sacramento.domain.exception.AssentoInvalidoException;
 import br.com.nsfatima.gestao.sacramento.domain.exception.AssentoNaoEncontradoException;
@@ -25,7 +25,7 @@ import java.util.List;
 @Order(2)
 public class SacramentoExceptionHandler extends BaseExceptionHandler {
 
-    public SacramentoExceptionHandler(AuditoriaPersistenceService auditLogPersistenceService) {
+    public SacramentoExceptionHandler(AuditoriaPort auditLogPersistenceService) {
         super(auditLogPersistenceService);
     }
 

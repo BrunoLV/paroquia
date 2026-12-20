@@ -2,7 +2,7 @@ package br.com.nsfatima.gestao.calendario.infrastructure.observability;
 
 import br.com.nsfatima.gestao.aprovacao.application.port.out.AprovacaoAuditPublisher;
 import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.entity.AprovacaoEntity;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 
@@ -32,8 +32,8 @@ public class EventoAuditPublisher implements AprovacaoAuditPublisher {
     private static final String VAL_NONE = "NONE";
     private static final String VAL_UNKNOWN = "UNKNOWN";
     private static final String KEY_CORRELATION_ID = "correlationId";
-    private final AuditoriaPersistenceService auditLogPersistenceService;
-    public EventoAuditPublisher(AuditoriaPersistenceService auditLogPersistenceService) {
+    private final AuditoriaPort auditLogPersistenceService;
+    public EventoAuditPublisher(AuditoriaPort auditLogPersistenceService) {
         this.auditLogPersistenceService = auditLogPersistenceService;
     }
 

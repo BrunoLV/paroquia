@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -14,7 +14,7 @@ class FielAuditPublisherTest {
 
     @Test
     void devePublicarDecisaoSemValoresCadastrais() {
-        AuditoriaPersistenceService auditoria = org.mockito.Mockito.mock(AuditoriaPersistenceService.class);
+        AuditoriaPort auditoria = org.mockito.Mockito.mock(AuditoriaPort.class);
         FielAuditPublisher publisher = new FielAuditPublisher(auditoria);
         UUID solicitacaoId = UUID.randomUUID();
         UUID fielId = UUID.randomUUID();
@@ -34,7 +34,7 @@ class FielAuditPublisherTest {
 
     @Test
     void devePublicarInativacaoComoSoftDelete() {
-        AuditoriaPersistenceService auditoria = org.mockito.Mockito.mock(AuditoriaPersistenceService.class);
+        AuditoriaPort auditoria = org.mockito.Mockito.mock(AuditoriaPort.class);
         FielAuditPublisher publisher = new FielAuditPublisher(auditoria);
         UUID parId = UUID.randomUUID();
         UUID fielId = UUID.randomUUID();
@@ -54,7 +54,7 @@ class FielAuditPublisherTest {
 
     @Test
     void devePublicarCriacaoDeRelacionamentoSemUnidadeTerritorialDeOrigem() {
-        AuditoriaPersistenceService auditoria = org.mockito.Mockito.mock(AuditoriaPersistenceService.class);
+        AuditoriaPort auditoria = org.mockito.Mockito.mock(AuditoriaPort.class);
         FielAuditPublisher publisher = new FielAuditPublisher(auditoria);
         UUID parId = UUID.randomUUID();
         UUID atorId = UUID.randomUUID();
@@ -69,7 +69,7 @@ class FielAuditPublisherTest {
 
     @Test
     void devePublicarInativacaoDeRelacionamentoSemUnidadeTerritorialDeOrigem() {
-        AuditoriaPersistenceService auditoria = org.mockito.Mockito.mock(AuditoriaPersistenceService.class);
+        AuditoriaPort auditoria = org.mockito.Mockito.mock(AuditoriaPort.class);
         FielAuditPublisher publisher = new FielAuditPublisher(auditoria);
         UUID parId = UUID.randomUUID();
         UUID atorId = UUID.randomUUID();

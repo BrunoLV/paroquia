@@ -1,8 +1,8 @@
 package br.com.nsfatima.gestao.patrimonio.domain.policy;
 
-import br.com.nsfatima.gestao.calendario.domain.exception.OperacaoProibidaException;
 import br.com.nsfatima.gestao.iam.domain.model.PapelGlobal;
 import br.com.nsfatima.gestao.organizacao.domain.model.PapelOrganizacional;
+import br.com.nsfatima.gestao.patrimonio.domain.exception.OperacaoPatrimonioProibidaException;
 
 import java.util.Objects;
 import java.util.Set;
@@ -42,13 +42,13 @@ public final class AutorizacaoPatrimonioPolicy {
     /** Garante alçada para gerir ativos patrimoniais da unidade territorial informada. */
     public void assertPodeGerirPatrimonio(String rawRole, UUID atorOrganizacaoId, UUID organizacaoId) {
         if (!isEditorRole(rawRole)) {
-            throw new OperacaoProibidaException("Usuário não tem permissão para gerir ativos patrimoniais");
+            throw new OperacaoPatrimonioProibidaException("Usuário não tem permissão para gerir ativos patrimoniais");
         }
 
         if (!isAtorDeAltoNivel(rawRole)
                 && atorOrganizacaoId != null
                 && !Objects.equals(atorOrganizacaoId, organizacaoId)) {
-            throw new OperacaoProibidaException("Usuário não pode gerir ativos de outra unidade territorial");
+            throw new OperacaoPatrimonioProibidaException("Usuário não pode gerir ativos de outra unidade territorial");
         }
     }
 
@@ -56,7 +56,7 @@ public final class AutorizacaoPatrimonioPolicy {
     public void assertPodeDesincorporarPatrimonio(String rawRole) {
         PapelGlobal papelGlobal = PapelGlobal.fromStoredValue(rawRole);
         if (papelGlobal != PapelGlobal.PAROCO && papelGlobal != PapelGlobal.BISPO_DIOCESANO) {
-            throw new OperacaoProibidaException(
+            throw new OperacaoPatrimonioProibidaException(
                     "Desincorporação de bens patrimoniais é privativa do Pároco ou do Bispo Diocesano"
                             + " (Cânn. 532 e 1291–1295).");
         }

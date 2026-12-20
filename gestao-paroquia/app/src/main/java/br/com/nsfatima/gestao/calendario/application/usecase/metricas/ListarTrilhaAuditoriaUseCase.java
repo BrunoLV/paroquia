@@ -1,10 +1,9 @@
 package br.com.nsfatima.gestao.calendario.application.usecase.metricas;
 
-import br.com.nsfatima.gestao.calendario.api.v1.dto.metricas.AuditoriaOperacaoResponse;
-import br.com.nsfatima.gestao.calendario.api.v1.dto.metricas.PeriodoOperacionalResponse;
 import br.com.nsfatima.gestao.calendario.domain.policy.PeriodoOperacionalPolicy;
 import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
 import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaQueryService;
+import br.com.nsfatima.gestao.observabilidade.domain.model.AuditoriaOperacaoItem;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -30,17 +29,18 @@ public class ListarTrilhaAuditoriaUseCase {
         this.periodoOperacionalPolicy = periodoOperacionalPolicy;
     }
 
+    /** Resultado puro da consulta da trilha de auditoria para mapeamento na camada de API. */
+    public record ResultadoTrilha(
+            UUID organizacaoId,
+            PeriodoOperacionalPolicy.ResolvedPeriod periodo,
+            List<AuditoriaOperacaoItem> items) {
+    }
+
     /**
      * Fornece uma listagem detalhada e filtrada das operações do sistema, permitindo revisões de segurança
      * abrangentes e rastreamento de atividade em todo o domínio de calendário.
-     * <p>
-     * Exemplo de uso:
-     * {@code
-     * AuditoriaOperacaoResponse response = useCase.execute(orgId, "mensal", null, null, null, "patch", "success",
-     * null);
-     * }
      */
-    public AuditoriaOperacaoResponse execute(
+    public ResultadoTrilha execute(
             UUID organizacaoId,
             String granularidade,
             Instant inicio,
@@ -52,7 +52,7 @@ public class ListarTrilhaAuditoriaUseCase {
         assertAccessToOrganization(organizacaoId);
         PeriodoOperacionalPolicy.ResolvedPeriod periodo = periodoOperacionalPolicy.resolve(granularidade, inicio, fim);
 
-        List<AuditoriaOperacaoResponse.RegistroAuditavelItem> items = auditLogQueryService.findAuditTrail(
+        List<AuditoriaOperacaoItem> items = auditLogQueryService.findAuditTrail(
                 organizacaoId,
                 periodo.inicio(),
                 periodo.fim(),
@@ -61,8 +61,7 @@ public class ListarTrilhaAuditoriaUseCase {
                 resultado,
                 correlationId);
 
-        return new AuditoriaOperacaoResponse(organizacaoId,
-                new PeriodoOperacionalResponse(periodo.granularidade(), periodo.inicio(), periodo.fim()), items);
+        return new ResultadoTrilha(organizacaoId, periodo, items);
     }
 
     private void assertAccessToOrganization(UUID organizacaoId) {

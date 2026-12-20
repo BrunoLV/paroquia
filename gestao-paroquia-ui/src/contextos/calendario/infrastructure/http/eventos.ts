@@ -1,11 +1,20 @@
 import apiClient from '@/shared/infrastructure/http/client';
-import { Evento } from '@/shared/domain/types/types';
+import { Evento, ReservaConflitoDetalhe } from '@/shared/domain/types/types';
 import { RecurrenceRule } from '@/contextos/calendario/presentation/components/FormularioRecorrencia';
 
 export interface ListEventosParams {
-  dataInicio: string;
-  dataFim: string;
+  dataInicio?: string;
+  dataFim?: string;
   organizacaoIds?: string[];
+  categoria?: string;
+  size?: number;
+  sort?: string;
+}
+
+export interface EventoMutacaoResponse {
+  id?: string;
+  status?: string;
+  solicitacaoAprovacaoId?: string;
 }
 
 /**
@@ -30,7 +39,7 @@ type PagedOrArray<T> = { content: T[] } | T[];
 
 export const listEventos = async (params: ListEventosParams): Promise<Evento[]> => {
   const response = await apiClient.get<PagedOrArray<Evento>>('/eventos', {
-    params: { ...params, size: 200 },
+    params: { size: 200, ...params },
     paramsSerializer: { indexes: null },
   });
   if (response.data && !Array.isArray(response.data) && Array.isArray(response.data.content)) {
@@ -40,6 +49,44 @@ export const listEventos = async (params: ListEventosParams): Promise<Evento[]> 
     return response.data;
   }
   return [];
+};
+
+/** Consulta eventos em formato genérico para relatórios e consolidações. */
+export const listarEventosBrutos = async (
+  params: Record<string, string | number>
+): Promise<Record<string, unknown>[]> => {
+  const response = await apiClient.get<PagedOrArray<Record<string, unknown>>>('/eventos', { params });
+  const resData = response.data;
+  if (resData && !Array.isArray(resData) && Array.isArray(resData.content)) {
+    return resData.content;
+  }
+  return Array.isArray(resData) ? resData : [];
+};
+
+/** Cria um evento (ou abre solicitação de aprovação) preservando o status HTTP para feedback de 202. */
+export const criarEvento = (requestData: Record<string, unknown>, idempotencyKey: string) =>
+  apiClient.post<EventoMutacaoResponse>('/eventos', requestData, {
+    headers: { 'Idempotency-Key': idempotencyKey },
+  });
+
+/** Atualiza parcialmente um evento existente (ou abre solicitação de aprovação). */
+export const atualizarEvento = (id: string, updateData: Record<string, unknown>) =>
+  apiClient.patch<EventoMutacaoResponse>(`/eventos/${id}`, updateData);
+
+/** Solicita ou efetiva o cancelamento de um evento. */
+export const cancelarEvento = (id: string, motivo: string) =>
+  apiClient.post<EventoMutacaoResponse>(`/eventos/${id}/cancelar`, { motivo });
+
+/** Salva a regra de recorrência associada a um evento. */
+export const salvarRecorrencia = (eventoId: string, recurrence: unknown) =>
+  apiClient.put(`/eventos/${eventoId}/recorrencia`, recurrence);
+
+/** Executa verificação preventiva de conflitos de agenda antes da criação do evento. */
+export const verificarConflitosEvento = async (
+  requestData: Record<string, unknown>
+): Promise<ReservaConflitoDetalhe[]> => {
+  const response = await apiClient.post<ReservaConflitoDetalhe[]>('/eventos/verificar-conflitos', requestData);
+  return response.data ?? [];
 };
 
 /**

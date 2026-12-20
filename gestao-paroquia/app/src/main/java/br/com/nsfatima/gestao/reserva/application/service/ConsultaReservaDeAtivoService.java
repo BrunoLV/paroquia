@@ -1,15 +1,12 @@
 package br.com.nsfatima.gestao.reserva.application.service;
 
-import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.UsuarioEntity;
-import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
-import br.com.nsfatima.gestao.reserva.infrastructure.persistence.entity.ReservaEntity;
-import br.com.nsfatima.gestao.reserva.infrastructure.persistence.repository.ReservaJpaRepository;
+import br.com.nsfatima.gestao.iam.domain.port.ConsultaNomeUsuarioPort;
+import br.com.nsfatima.gestao.reserva.domain.model.Reserva;
+import br.com.nsfatima.gestao.reserva.domain.repository.ReservaRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -24,13 +21,13 @@ import java.util.stream.Collectors;
 @Service
 public class ConsultaReservaDeAtivoService {
 
-    private final ReservaJpaRepository reservaRepository;
-    private final UsuarioJpaRepository usuarioRepository;
+    private final ReservaRepository reservaRepository;
+    private final ConsultaNomeUsuarioPort consultaNomeUsuario;
 
-    public ConsultaReservaDeAtivoService(ReservaJpaRepository reservaRepository,
-                                         UsuarioJpaRepository usuarioRepository) {
+    public ConsultaReservaDeAtivoService(ReservaRepository reservaRepository,
+                                         ConsultaNomeUsuarioPort consultaNomeUsuario) {
         this.reservaRepository = reservaRepository;
-        this.usuarioRepository = usuarioRepository;
+        this.consultaNomeUsuario = consultaNomeUsuario;
     }
 
     @Transactional(readOnly = true)
@@ -45,30 +42,24 @@ public class ConsultaReservaDeAtivoService {
 
     @Transactional(readOnly = true)
     public List<ReservaImpeditivaView> reservasImpeditivas(UUID ativoId, Instant inicio, Instant fim) {
-        List<ReservaEntity> reservas = reservaRepository.findImpeditivasParaManutencao(ativoId, inicio, fim);
+        List<Reserva> reservas = reservaRepository.findImpeditivasParaManutencao(ativoId, inicio, fim);
         Map<UUID, String> nomes = resolverNomesSolicitantes(reservas);
         return reservas.stream()
                 .map(r -> new ReservaImpeditivaView(
-                        r.getId(),
+                        r.getId().value(),
                         r.getDescricao(),
-                        r.getDataHoraInicio(),
-                        r.getDataHoraFim(),
-                        r.getStatus(),
+                        r.getIntervalo().dataHoraInicio(),
+                        r.getIntervalo().dataHoraFim(),
+                        r.getStatus().name(),
                         nomes.getOrDefault(r.getSolicitanteId(), "Solicitante " + r.getSolicitanteId())))
                 .toList();
     }
 
-    private Map<UUID, String> resolverNomesSolicitantes(List<ReservaEntity> reservas) {
+    private Map<UUID, String> resolverNomesSolicitantes(List<Reserva> reservas) {
         Set<UUID> ids = reservas.stream()
-                .map(ReservaEntity::getSolicitanteId)
+                .map(Reserva::getSolicitanteId)
                 .filter(Objects::nonNull)
-                .collect(Collectors.toCollection(HashSet::new));
-        Map<UUID, String> nomes = new HashMap<>();
-        if (!ids.isEmpty()) {
-            for (UsuarioEntity u : usuarioRepository.findAllById(ids)) {
-                nomes.put(u.getId(), u.getUsername());
-            }
-        }
-        return nomes;
+                .collect(Collectors.toSet());
+        return ids.isEmpty() ? Map.of() : consultaNomeUsuario.buscarUsernamesPorIds(ids);
     }
 }

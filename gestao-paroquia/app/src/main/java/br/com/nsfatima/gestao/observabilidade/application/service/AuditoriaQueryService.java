@@ -1,8 +1,8 @@
 package br.com.nsfatima.gestao.observabilidade.application.service;
 
-import br.com.nsfatima.gestao.calendario.api.v1.dto.metricas.AuditoriaOperacaoResponse;
-import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.entity.AuditoriaOperacaoEntity;
-import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.repository.AuditoriaOperacaoJpaRepository;
+import br.com.nsfatima.gestao.observabilidade.domain.model.AuditoriaOperacaoItem;
+import br.com.nsfatima.gestao.observabilidade.domain.model.AuditoriaOperacaoRegistro;
+import br.com.nsfatima.gestao.observabilidade.domain.port.AuditoriaOperacaoRepositoryPort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.JacksonException;
@@ -27,13 +27,13 @@ public class AuditoriaQueryService {
     private static final TypeReference<Map<String, Object>> MAP_TYPE = new TypeReference<>() {
     };
 
-    private final AuditoriaOperacaoJpaRepository auditoriaOperacaoJpaRepository;
+    private final AuditoriaOperacaoRepositoryPort auditoriaOperacaoRepository;
     private final ObjectMapper objectMapper;
 
     public AuditoriaQueryService(
-            AuditoriaOperacaoJpaRepository auditoriaOperacaoJpaRepository,
+            AuditoriaOperacaoRepositoryPort auditoriaOperacaoRepository,
             ObjectMapper objectMapper) {
-        this.auditoriaOperacaoJpaRepository = auditoriaOperacaoJpaRepository;
+        this.auditoriaOperacaoRepository = auditoriaOperacaoRepository;
         this.objectMapper = objectMapper;
     }
 
@@ -53,7 +53,7 @@ public class AuditoriaQueryService {
      * @return itens da trilha de auditoria, com o JSON de detalhes já desserializado
      */
     @Transactional(readOnly = true)
-    public List<AuditoriaOperacaoResponse.RegistroAuditavelItem> findAuditTrail(
+    public List<AuditoriaOperacaoItem> findAuditTrail(
             UUID organizacaoId,
             Instant inicio,
             Instant fim,
@@ -61,31 +61,26 @@ public class AuditoriaQueryService {
             String acao,
             String resultado,
             String correlationId) {
-        return auditoriaOperacaoJpaRepository.findForTrail(
-                        organizacaoId,
-                        inicio,
-                        fim,
-                        ator,
-                        acao,
-                        resultado,
-                        correlationId)
+        AuditoriaOperacaoRepositoryPort.FiltroTrilha filtro = new AuditoriaOperacaoRepositoryPort.FiltroTrilha(
+                organizacaoId, inicio, fim, ator, acao, resultado, correlationId);
+        return auditoriaOperacaoRepository.buscarTrilha(filtro)
                 .stream()
                 .map(this::toItem)
                 .toList();
     }
 
-    private AuditoriaOperacaoResponse.RegistroAuditavelItem toItem(AuditoriaOperacaoEntity entity) {
-        return new AuditoriaOperacaoResponse.RegistroAuditavelItem(
-                entity.getId(),
-                entity.getOrganizacaoId(),
-                entity.getRecursoTipo(),
-                entity.getRecursoId(),
-                entity.getAcao(),
-                entity.getResultado(),
-                entity.getAtor(),
-                entity.getCorrelationId(),
-                entity.getOcorridoEmUtc(),
-                deserializeDetails(entity.getDetalhesAuditaveisJson()));
+    private AuditoriaOperacaoItem toItem(AuditoriaOperacaoRegistro registro) {
+        return new AuditoriaOperacaoItem(
+                registro.id(),
+                registro.organizacaoId(),
+                registro.recursoTipo(),
+                registro.recursoId(),
+                registro.acao(),
+                registro.resultado(),
+                registro.ator(),
+                registro.correlationId(),
+                registro.ocorridoEmUtc(),
+                deserializeDetails(registro.detalhesAuditaveisJson()));
     }
 
     private Map<String, Object> deserializeDetails(String json) {

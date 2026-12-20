@@ -1,11 +1,10 @@
 package br.com.nsfatima.gestao.observabilidade.application.service;
 
-import br.com.nsfatima.gestao.iam.infrastructure.security.LeitorVinculoExterno;
-import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
 import br.com.nsfatima.gestao.observabilidade.domain.exception.PersistenciaAuditoriaObrigatoriaException;
-import br.com.nsfatima.gestao.observabilidade.domain.port.AuditoriaPort;
-import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.entity.AuditoriaOperacaoEntity;
-import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.repository.AuditoriaOperacaoJpaRepository;
+import br.com.nsfatima.gestao.observabilidade.domain.model.AuditoriaOperacaoRegistro;
+import br.com.nsfatima.gestao.observabilidade.domain.port.AuditoriaOperacaoRepositoryPort;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
+import br.com.nsfatima.gestao.support.domain.security.PrincipalAutenticado;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -45,11 +44,11 @@ public class AuditoriaPersistenceService implements AuditoriaPort {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AuditoriaPersistenceService.class);
     private static final String KEY_CORRELATION_ID = "correlationId";
-    private final AuditoriaOperacaoJpaRepository repository;
+    private final AuditoriaOperacaoRepositoryPort repository;
     private final ObjectMapper objectMapper;
 
     public AuditoriaPersistenceService(
-            AuditoriaOperacaoJpaRepository repository,
+            AuditoriaOperacaoRepositoryPort repository,
             ObjectMapper objectMapper) {
         this.repository = repository;
         this.objectMapper = objectMapper;
@@ -65,6 +64,7 @@ public class AuditoriaPersistenceService implements AuditoriaPort {
      * @param target identificador do recurso afetado (tipicamente um UUID)
      * @param result resultado da operação (ex.: "sucesso", "falha", "denied")
      */
+    @Override
     public void log(String actor, String action, String target, String result) {
         log(actor, action, target, result, Map.of());
     }
@@ -126,22 +126,22 @@ public class AuditoriaPersistenceService implements AuditoriaPort {
 
     private void executeSave(String actor, String action, String result, Map<String, Object> enriched,
                              String resType, String resId, UUID contextId, UUID orgId) {
-        AuditoriaOperacaoEntity entity = new AuditoriaOperacaoEntity();
-        entity.setId(UUID.randomUUID());
-        entity.setOrganizacaoId(orgId);
-        entity.setEventoId(contextId);
-        entity.setRecursoTipo(resType);
-        entity.setRecursoId(resId);
-        entity.setAcao(action);
-        entity.setResultado(result);
-        entity.setAtor(actor == null || actor.isBlank() ? "anonymous" : actor);
-        entity.setAtorUsuarioId(resolverIdUsuarioAtor(enriched));
-        entity.setCorrelationId((String) enriched.getOrDefault(KEY_CORRELATION_ID, "n/a"));
-        entity.setOcorridoEmUtc(Instant.now());
-        entity.setDetalhesAuditaveisJson(writeDetails(enriched));
+        AuditoriaOperacaoRegistro registro = new AuditoriaOperacaoRegistro(
+                UUID.randomUUID(),
+                orgId,
+                contextId,
+                resType,
+                resId,
+                action,
+                result,
+                actor == null || actor.isBlank() ? "anonymous" : actor,
+                resolverIdUsuarioAtor(enriched),
+                (String) enriched.getOrDefault(KEY_CORRELATION_ID, "n/a"),
+                writeDetails(enriched),
+                Instant.now());
 
         try {
-            repository.save(entity);
+            repository.salvar(registro);
         } catch (RuntimeException ex) {
             throw new PersistenciaAuditoriaObrigatoriaException("Persistence failed", ex);
         }
@@ -202,8 +202,8 @@ public class AuditoriaPersistenceService implements AuditoriaPort {
         }
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.getPrincipal() instanceof UsuarioDetails user) {
-            return user.vinculoPrimario().map(LeitorVinculoExterno.Vinculo::organizationId).orElse(null);
+        if (auth != null && auth.getPrincipal() instanceof PrincipalAutenticado user) {
+            return user.getOrganizacaoPrimariaId().orElse(null);
         }
         return null;
     }
@@ -214,7 +214,7 @@ public class AuditoriaPersistenceService implements AuditoriaPort {
             return explicit;
         }
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.getPrincipal() instanceof UsuarioDetails user) {
+        if (auth != null && auth.getPrincipal() instanceof PrincipalAutenticado user) {
             return user.getUsuarioId();
         }
         return null;

@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.reserva.api.v1.controller;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.reserva.domain.exception.ReservaConflitoException;
 import br.com.nsfatima.gestao.reserva.domain.exception.ReservaConflitoException.ConflitoDetalhe;
 import br.com.nsfatima.gestao.reserva.domain.exception.ReservaNaoAutorizadaException;
@@ -34,7 +34,7 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class ReservaExceptionHandlerTest {
 
-    @Mock private AuditoriaPersistenceService auditLogPersistenceService;
+    @Mock private AuditoriaPort auditLogPersistenceService;
     @Mock private HttpServletRequest request;
 
     private ReservaExceptionHandler handler() {

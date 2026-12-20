@@ -8,7 +8,7 @@ import br.com.nsfatima.gestao.clero.infrastructure.persistence.entity.GovernoEcl
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.repository.ClerigoJpaRepository;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.repository.DioceseJpaRepository;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.repository.GovernoEclesiasticoJpaRepository;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,13 +23,13 @@ public class GerenciarGovernoEclesiasticoUseCase {
     private final GovernoEclesiasticoJpaRepository repository;
     private final DioceseJpaRepository dioceseRepository;
     private final ClerigoJpaRepository clerigoRepository;
-    private final AuditoriaPersistenceService auditLogService;
+    private final AuditoriaPort auditLogService;
 
     public GerenciarGovernoEclesiasticoUseCase(
             GovernoEclesiasticoJpaRepository repository,
             DioceseJpaRepository dioceseRepository,
             ClerigoJpaRepository clerigoRepository,
-            AuditoriaPersistenceService auditLogService) {
+            AuditoriaPort auditLogService) {
         this.repository = repository;
         this.dioceseRepository = dioceseRepository;
         this.clerigoRepository = clerigoRepository;

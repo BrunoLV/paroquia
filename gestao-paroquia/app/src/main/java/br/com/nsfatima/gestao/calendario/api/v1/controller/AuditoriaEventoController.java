@@ -3,10 +3,12 @@ package br.com.nsfatima.gestao.calendario.api.v1.controller;
 import br.com.nsfatima.gestao.calendario.api.v1.dto.metricas.AuditoriaFiltroRequest;
 import br.com.nsfatima.gestao.calendario.api.v1.dto.metricas.AuditoriaOperacaoResponse;
 import br.com.nsfatima.gestao.calendario.api.v1.dto.metricas.IndicadorRetrabalhoResponse;
+import br.com.nsfatima.gestao.calendario.api.v1.dto.metricas.PeriodoOperacionalResponse;
 import br.com.nsfatima.gestao.calendario.api.v1.dto.metricas.TaxaEventosExtraResponse;
 import br.com.nsfatima.gestao.calendario.application.usecase.evento.ObterTaxaEventosExtraUseCase;
 import br.com.nsfatima.gestao.calendario.application.usecase.metricas.ObterIndicadorRetrabalhoUseCase;
 import br.com.nsfatima.gestao.calendario.application.usecase.metricas.ListarTrilhaAuditoriaUseCase;
+import br.com.nsfatima.gestao.observabilidade.domain.model.AuditoriaOperacaoItem;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -97,7 +99,7 @@ public class AuditoriaEventoController {
             @ApiResponse(responseCode = "403", description = "Acesso negado")
     })
     public AuditoriaOperacaoResponse obterTrilha(AuditoriaFiltroRequest filters) {
-        return listAuditTrailUseCase.execute(
+        ListarTrilhaAuditoriaUseCase.ResultadoTrilha resultado = listAuditTrailUseCase.execute(
                 filters.organizacaoId(),
                 filters.granularidade(),
                 filters.inicio(),
@@ -106,6 +108,29 @@ public class AuditoriaEventoController {
                 filters.acao(),
                 filters.resultado(),
                 filters.correlationId());
+        return new AuditoriaOperacaoResponse(
+                resultado.organizacaoId(),
+                new PeriodoOperacionalResponse(
+                        resultado.periodo().granularidade(),
+                        resultado.periodo().inicio(),
+                        resultado.periodo().fim()),
+                resultado.items().stream()
+                        .map(AuditoriaEventoController::toRegistroItem)
+                        .toList());
+    }
+
+    private static AuditoriaOperacaoResponse.RegistroAuditavelItem toRegistroItem(AuditoriaOperacaoItem item) {
+        return new AuditoriaOperacaoResponse.RegistroAuditavelItem(
+                item.id(),
+                item.organizacaoId(),
+                item.recursoTipo(),
+                item.recursoId(),
+                item.acao(),
+                item.resultado(),
+                item.ator(),
+                item.correlationId(),
+                item.ocorridoEmUtc(),
+                item.detalhesAuditaveis());
     }
 
     /**

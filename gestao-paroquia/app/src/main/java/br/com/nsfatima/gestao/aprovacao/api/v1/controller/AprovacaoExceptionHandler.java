@@ -4,7 +4,7 @@ import br.com.nsfatima.gestao.aprovacao.domain.exception.AprovacaoJaDecididaExce
 import br.com.nsfatima.gestao.aprovacao.domain.exception.AprovacaoExecucaoFalhouException;
 import br.com.nsfatima.gestao.aprovacao.domain.exception.AprovacaoNaoEncontradaException;
 import br.com.nsfatima.gestao.calendario.domain.exception.AprovacaoObrigatoriaException;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.support.api.v1.error.BaseExceptionHandler;
 import br.com.nsfatima.gestao.support.api.v1.error.ErrorCodes;
 import br.com.nsfatima.gestao.support.api.v1.error.ValidationErrorItem;
@@ -26,7 +26,7 @@ public class AprovacaoExceptionHandler extends BaseExceptionHandler {
 
     private static final String FIELD_APROVACAO_ID = "aprovacaoId";
 
-    public AprovacaoExceptionHandler(AuditoriaPersistenceService auditLogPersistenceService) {
+    public AprovacaoExceptionHandler(AuditoriaPort auditLogPersistenceService) {
         super(auditLogPersistenceService);
     }
 

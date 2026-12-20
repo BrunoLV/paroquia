@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.clero.infrastructure.observability;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.stereotype.Component;
@@ -8,9 +8,9 @@ import org.springframework.stereotype.Component;
 /** Audita o ciclo clerical com IDs e categorias, nunca valores cadastrais ou justificativas. */
 @Component
 public class ClerigoAuditPublisher {
-    private final AuditoriaPersistenceService auditoria;
+    private final AuditoriaPort auditoria;
 
-    public ClerigoAuditPublisher(AuditoriaPersistenceService auditoria) {
+    public ClerigoAuditPublisher(AuditoriaPort auditoria) {
         this.auditoria = auditoria;
     }
 

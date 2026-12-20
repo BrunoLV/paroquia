@@ -1,15 +1,10 @@
 package br.com.nsfatima.gestao.reserva.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.persistence.entity.EventoEntity;
-import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
-import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.UsuarioEntity;
-import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
-import br.com.nsfatima.gestao.local.infrastructure.persistence.entity.LocalEntity;
-import br.com.nsfatima.gestao.local.infrastructure.persistence.repository.LocalJpaRepository;
-import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.entity.OrganizacaoEntity;
-import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.repository.OrganizacaoJpaRepository;
-import br.com.nsfatima.gestao.patrimonio.infrastructure.persistence.entity.AtivoPatrimonialEntity;
-import br.com.nsfatima.gestao.patrimonio.infrastructure.persistence.repository.AtivoPatrimonialJpaRepository;
+import br.com.nsfatima.gestao.calendario.domain.port.ConsultaTituloEventoPort;
+import br.com.nsfatima.gestao.iam.domain.port.ConsultaNomeUsuarioPort;
+import br.com.nsfatima.gestao.local.domain.port.ConsultaNomeLocalPort;
+import br.com.nsfatima.gestao.organizacao.domain.port.ConsultaNomeOrganizacaoPort;
+import br.com.nsfatima.gestao.patrimonio.domain.port.ConsultaNomeAtivoPort;
 import br.com.nsfatima.gestao.reserva.application.dto.ReservaDetalheDto;
 import br.com.nsfatima.gestao.reserva.domain.model.IntervaloReserva;
 import br.com.nsfatima.gestao.reserva.domain.model.Reserva;
@@ -25,6 +20,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -38,15 +34,16 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 class EnriquecedorReservaServiceTest {
 
-    @Mock private LocalJpaRepository localRepository;
-    @Mock private AtivoPatrimonialJpaRepository ativoRepository;
-    @Mock private OrganizacaoJpaRepository organizacaoRepository;
-    @Mock private UsuarioJpaRepository usuarioRepository;
-    @Mock private EventoJpaRepository eventoRepository;
+    @Mock private ConsultaNomeLocalPort consultaNomeLocal;
+    @Mock private ConsultaNomeAtivoPort consultaNomeAtivo;
+    @Mock private ConsultaNomeOrganizacaoPort consultaNomeOrganizacao;
+    @Mock private ConsultaNomeUsuarioPort consultaNomeUsuario;
+    @Mock private ConsultaTituloEventoPort consultaTituloEvento;
 
     private EnriquecedorReservaService service() {
         return new EnriquecedorReservaService(
-                localRepository, ativoRepository, organizacaoRepository, usuarioRepository, eventoRepository);
+                consultaNomeLocal, consultaNomeAtivo, consultaNomeOrganizacao,
+                consultaNomeUsuario, consultaTituloEvento);
     }
 
     private Reserva reservaLocal(UUID itemId, UUID solicitanteId, UUID orgId, UUID eventoId) {
@@ -63,7 +60,8 @@ class EnriquecedorReservaServiceTest {
         assertThat(service().enriquecer((List<Reserva>) null)).isEmpty();
         assertThat(service().enriquecer(List.of())).isEmpty();
         verifyNoInteractions(
-                localRepository, ativoRepository, organizacaoRepository, usuarioRepository, eventoRepository);
+                consultaNomeLocal, consultaNomeAtivo, consultaNomeOrganizacao,
+                consultaNomeUsuario, consultaTituloEvento);
     }
 
     @Test
@@ -81,25 +79,10 @@ class EnriquecedorReservaServiceTest {
         UUID eventoId = UUID.randomUUID();
         Reserva reserva = reservaLocal(localId, solicitanteId, orgId, eventoId);
 
-        LocalEntity local = new LocalEntity();
-        local.setId(localId);
-        local.setNome("Salão Paroquial");
-        when(localRepository.findAllById(any())).thenReturn(List.of(local));
-
-        UsuarioEntity solicitante = new UsuarioEntity();
-        solicitante.setId(solicitanteId);
-        solicitante.setUsername("joao.silva");
-        when(usuarioRepository.findAllById(any())).thenReturn(List.of(solicitante));
-
-        OrganizacaoEntity org = new OrganizacaoEntity();
-        org.setId(orgId);
-        org.setNome("Pastoral da Liturgia");
-        when(organizacaoRepository.findAllById(any())).thenReturn(List.of(org));
-
-        EventoEntity evento = new EventoEntity();
-        evento.setId(eventoId);
-        evento.setTitulo("Missa Dominical");
-        when(eventoRepository.findAllById(any())).thenReturn(List.of(evento));
+        when(consultaNomeLocal.buscarNomesPorIds(any())).thenReturn(Map.of(localId, "Salão Paroquial"));
+        when(consultaNomeUsuario.buscarUsernamesPorIds(any())).thenReturn(Map.of(solicitanteId, "joao.silva"));
+        when(consultaNomeOrganizacao.buscarNomesPorIds(any())).thenReturn(Map.of(orgId, "Pastoral da Liturgia"));
+        when(consultaTituloEvento.buscarTitulosPorIds(any())).thenReturn(Map.of(eventoId, "Missa Dominical"));
 
         ReservaDetalheDto dto = service().enriquecer(reserva);
 
@@ -112,7 +95,7 @@ class EnriquecedorReservaServiceTest {
         assertThat(dto.tipoItem()).isEqualTo(TipoItemReserva.LOCAL);
         assertThat(dto.status()).isEqualTo(StatusReserva.PENDENTE);
 
-        verify(ativoRepository, never()).findAllById(any());
+        verify(consultaNomeAtivo, never()).buscarNomesPorIds(any());
     }
 
     @Test
@@ -127,20 +110,17 @@ class EnriquecedorReservaServiceTest {
                 ReservaId.gerar(), TipoItemReserva.ATIVO, ativoId, intervalo, "Som",
                 solicitanteId, orgId, null, null, StatusReserva.PENDENTE, Instant.now());
 
-        AtivoPatrimonialEntity ativo = new AtivoPatrimonialEntity();
-        ativo.setId(ativoId);
-        ativo.setNome("Caixa de Som JBL");
-        when(ativoRepository.findAllById(any())).thenReturn(List.of(ativo));
-        lenient().when(usuarioRepository.findAllById(any())).thenReturn(List.of());
-        lenient().when(organizacaoRepository.findAllById(any())).thenReturn(List.of());
+        when(consultaNomeAtivo.buscarNomesPorIds(any())).thenReturn(Map.of(ativoId, "Caixa de Som JBL"));
+        lenient().when(consultaNomeUsuario.buscarUsernamesPorIds(any())).thenReturn(Map.of());
+        lenient().when(consultaNomeOrganizacao.buscarNomesPorIds(any())).thenReturn(Map.of());
 
         ReservaDetalheDto dto = service().enriquecer(reserva);
 
         assertThat(dto.itemNome()).isEqualTo("Caixa de Som JBL");
         assertThat(dto.eventoId()).isNull();
         assertThat(dto.eventoTitulo()).isNull();
-        verify(localRepository, never()).findAllById(any());
-        verify(eventoRepository, never()).findAllById(any());
+        verify(consultaNomeLocal, never()).buscarNomesPorIds(any());
+        verify(consultaTituloEvento, never()).buscarTitulosPorIds(any());
     }
 
     @Test
@@ -151,16 +131,16 @@ class EnriquecedorReservaServiceTest {
         UUID orgId = UUID.randomUUID();
         Reserva reserva = reservaLocal(localId, solicitanteId, orgId, null);
 
-        when(localRepository.findAllById(any())).thenReturn(List.of());
-        when(usuarioRepository.findAllById(any())).thenReturn(List.of());
-        when(organizacaoRepository.findAllById(any())).thenReturn(List.of());
+        when(consultaNomeLocal.buscarNomesPorIds(any())).thenReturn(Map.of());
+        when(consultaNomeUsuario.buscarUsernamesPorIds(any())).thenReturn(Map.of());
+        when(consultaNomeOrganizacao.buscarNomesPorIds(any())).thenReturn(Map.of());
 
         ReservaDetalheDto dto = service().enriquecer(reserva);
 
         assertThat(dto.itemNome()).isEqualTo("Local " + localId);
         assertThat(dto.solicitanteNome()).isEqualTo("Usuário");
         assertThat(dto.pastoralMovimentoNome()).isEqualTo("Pastoral");
-        verify(eventoRepository, never()).findAllById(any());
+        verify(consultaTituloEvento, never()).buscarTitulosPorIds(any());
     }
 
     @Test
@@ -180,19 +160,12 @@ class EnriquecedorReservaServiceTest {
         reserva.aprovar(aprovadorId, Instant.now());
         reserva.cancelar(canceladorId, "Necessidade de reagendamento por indisponibilidade", true, Instant.now());
 
-        UsuarioEntity aprovador = new UsuarioEntity();
-        aprovador.setId(aprovadorId);
-        aprovador.setUsername("aprovador.user");
-        UsuarioEntity cancelador = new UsuarioEntity();
-        cancelador.setId(canceladorId);
-        cancelador.setUsername("cancelador.user");
-        UsuarioEntity solicitante = new UsuarioEntity();
-        solicitante.setId(solicitanteId);
-        solicitante.setUsername("solicitante.user");
-
-        when(usuarioRepository.findAllById(any())).thenReturn(List.of(aprovador, cancelador, solicitante));
-        when(localRepository.findAllById(any())).thenReturn(List.of());
-        when(organizacaoRepository.findAllById(any())).thenReturn(List.of());
+        when(consultaNomeUsuario.buscarUsernamesPorIds(any())).thenReturn(Map.of(
+                aprovadorId, "aprovador.user",
+                canceladorId, "cancelador.user",
+                solicitanteId, "solicitante.user"));
+        when(consultaNomeLocal.buscarNomesPorIds(any())).thenReturn(Map.of());
+        when(consultaNomeOrganizacao.buscarNomesPorIds(any())).thenReturn(Map.of());
 
         ReservaDetalheDto dto = service().enriquecer(reserva);
 
@@ -210,9 +183,9 @@ class EnriquecedorReservaServiceTest {
         Reserva r1 = reservaLocal(localId, solicitanteId, orgId, null);
         Reserva r2 = reservaLocal(localId, solicitanteId, orgId, null);
 
-        when(localRepository.findAllById(any())).thenReturn(List.of());
-        when(usuarioRepository.findAllById(any())).thenReturn(List.of());
-        when(organizacaoRepository.findAllById(any())).thenReturn(List.of());
+        when(consultaNomeLocal.buscarNomesPorIds(any())).thenReturn(Map.of());
+        when(consultaNomeUsuario.buscarUsernamesPorIds(any())).thenReturn(Map.of());
+        when(consultaNomeOrganizacao.buscarNomesPorIds(any())).thenReturn(Map.of());
 
         List<ReservaDetalheDto> dtos = service().enriquecer(List.of(r1, r2));
 

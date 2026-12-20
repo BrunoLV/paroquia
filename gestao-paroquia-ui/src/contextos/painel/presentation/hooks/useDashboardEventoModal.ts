@@ -1,7 +1,13 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {useQueryClient} from '@tanstack/react-query';
-import apiClient from '@/shared/infrastructure/http/client';
 import {getOrganizacoes} from '@/contextos/organizacao/infrastructure/http/organizacoes';
+import {getLocais} from '@/contextos/local/infrastructure/http/locais';
+import {listarProjetos} from '@/contextos/projeto/infrastructure/http/projetos';
+import {
+  criarEvento,
+  listEventos,
+  salvarRecorrencia,
+} from '@/contextos/calendario/infrastructure/http/eventos';
 import {useAuth} from '@/contextos/iam/presentation/auth/AuthContext';
 import {useNotification} from '@/shared/presentation/context/NotificationContext';
 import {extractErrorMessage} from '@/shared/utils/errorUtils';
@@ -38,7 +44,13 @@ export const useDashboardEventoModal = () => {
     const now = new Date();
     const nextMonth = new Date();
     nextMonth.setDate(now.getDate() + 30);
-    const params: Record<string, unknown> = {
+    const params: {
+      dataInicio: string;
+      dataFim: string;
+      size: number;
+      sort: string;
+      organizacaoIds?: string[];
+    } = {
       dataInicio: now.toISOString(),
       dataFim: nextMonth.toISOString(),
       size: 5,
@@ -52,27 +64,22 @@ export const useDashboardEventoModal = () => {
       }
       params.organizacaoIds = userOrgIds;
     }
-    const res = await apiClient.get<{content?: Evento[]} | Evento[]>('/eventos', {
-      params,
-      paramsSerializer: {indexes: null},
-    });
-    const data = res.data;
-    if (data && !Array.isArray(data) && Array.isArray(data.content)) setEvents(data.content);
-    else if (Array.isArray(data)) setEvents(data);
+    const data = await listEventos(params);
+    setEvents(data);
   }, [user]);
 
   const fetchData = useCallback(async () => {
     setIsLoading(true);
     setError('');
     try {
-      const [orgsData, locaisRes, projetosRes] = await Promise.all([
+      const [orgsData, locaisData, projetosData] = await Promise.all([
         getOrganizacoes().catch(() => []),
-        apiClient.get<Local[]>('/locais').catch(() => ({data: []})),
-        apiClient.get<Projeto[]>('/projetos').catch(() => ({data: []})),
+        getLocais().catch(() => []),
+        listarProjetos().catch(() => []),
       ]);
       if (Array.isArray(orgsData)) setOrganizations(orgsData);
-      if (Array.isArray(locaisRes.data)) setLocais(locaisRes.data);
-      if (Array.isArray(projetosRes.data)) setProjetos(projetosRes.data);
+      if (Array.isArray(locaisData)) setLocais(locaisData);
+      if (Array.isArray(projetosData)) setProjetos(projetosData);
       await fetchEvents();
     } catch {
       setError('Não foi possível carregar os dados do dashboard.');
@@ -99,9 +106,9 @@ export const useDashboardEventoModal = () => {
         typeof crypto !== 'undefined' && crypto.randomUUID
           ? crypto.randomUUID()
           : Math.random().toString(36).substring(2) + Date.now().toString(36);
-      const res = await apiClient.post('/eventos', requestData, {headers: {'Idempotency-Key': idempotencyKey}});
+      const res = await criarEvento(requestData, idempotencyKey);
       if (recurrence && res.data?.id) {
-        await apiClient.put(`/eventos/${res.data.id}/recorrencia`, recurrence);
+        await salvarRecorrencia(res.data.id, recurrence);
       }
       setIsModalOpen(false);
       queryClient.invalidateQueries({queryKey: ['dashboard']});

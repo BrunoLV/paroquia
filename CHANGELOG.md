@@ -8,6 +8,17 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.13.5] - 2026-12-20
+
+### Modificado
+- **Backend — Purificação do Shared Kernel (`support/`), `AuditoriaPort` e quebra de ciclos:** criação de `PrincipalAutenticado` em `support.domain.security` (implementado por `UsuarioDetails`), removendo acoplamento de `BaseExceptionHandler`, `AuditoriaPersistenceService` e `AcaoRastreamentoFilter` com `iam`; promoção de `AuditoriaPort` para `support.application.port.out` com remoção da duplicata em `observabilidade` e migração de `BaseExceptionHandler`, suas 10 subclasses, `AuthController` e publicadores/serviços cross-context; criação de `AuditoriaOperacaoItem` em `observabilidade.domain.model` (mapeamento movido para `AuditoriaEventoController`) e `OperacaoPatrimonioProibidaException` em `patrimonio.domain.exception` (HTTP `403` em `PatrimonioExceptionHandler`).
+- **Backend — Inversão de dependência hexagonal entre Bounded Contexts:** criação de `VerificadorUsoLocalEventosPort`, `VerificadorReservasLocalPort` e `VerificadorEventosOrganizacaoPort` com adaptadores ACL em `calendario` e `reserva`; criação de `RegistroConsentimentoPort` em `support.application.port.out` com `RegistroConsentimentoAdapter` em `governanca`, eliminando acesso direto de `clero` e `fiel` ao `HistoricoConsentimentoJpaRepository`.
+- **Backend — Saneamento de `observabilidade.application` e `reserva.application`:** criação de `AuditoriaOperacaoRegistro`, `AuditoriaOperacaoRepositoryPort` e `AuditoriaOperacaoRepositoryAdapter`; extensão de `ReservaRepository` e criação de 5 portas de leitura puras no contexto proprietário (`ConsultaNomeUsuarioPort`, `ConsultaNomeLocalPort`, `ConsultaNomeAtivoPort`, `ConsultaNomeOrganizacaoPort`, `ConsultaTituloEventoPort`) com adapters JPA em `infrastructure/persistence/adapter/`; fatiamento de `GlobalDomainExceptionHandler` em `LocalExceptionHandler`, `OrganizacaoExceptionHandler` e `IamExceptionHandler` (eliminando 100% das dependências de `support/` para bounded contexts).
+- **Frontend — Isolamento estrito de `apiClient`:** migração dos 5 acessos diretos em `presentation/` (`useCalendarData`, `useEventoCrud`, `AuthContext`, `useDashboardEventoModal`, `Relatorios`) para adapters em `infrastructure/http/` e bloqueio de `@/shared/infrastructure/http/client` via `no-restricted-imports` em `eslint.config.js` (`0` erros e `0` warnings).
+- **Harness & Gates estritos (ArchUnit + documentação):** adição de duas regras ArchUnit descongeladas — `ModularMonolithArchitectureTest.support_nao_deve_depender_de_bounded_contexts` e `HexagonalArchitectureTest.application_de_contextos_saneados_nao_deve_depender_de_api_nem_de_persistencia` (`observabilidade`, `reserva`) — e nova seção **6. Clean Architecture & Hexagonal Architecture** em `.agents/rules/qualidade-arquitetura.md`, referenciada em `AGENTS.md` (raiz, backend e frontend), `.github/copilot-instructions.md` e `.github/pull-request.instructions.md`.
+- **Redução medida nos stores ArchUnit:** `e8896aec` (ciclos mútuos): `21 → 13` (`-8`); `ea6d3ee8` (acesso interno cross-context): `1.260 → 1.103` (`-157`); `75106a87` (`application` → `api`/persistência concreta): `3.936 → 3.848` (`-88`); `0` violações em `support/`, `observabilidade.application` e `reserva.application`.
+- **Grafo de conhecimento:** atualização de `graphify-out/` (`15.990` nós, `48.311` arestas, `571` comunidades).
+
 ## [0.13.4] - 2026-12-20
 
 ### Modificado

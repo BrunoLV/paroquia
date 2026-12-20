@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.reserva.api.v1.controller;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.reserva.api.v1.dto.ConflitoDetalheResponse;
 import br.com.nsfatima.gestao.reserva.domain.exception.ReservaConflitoException;
 import br.com.nsfatima.gestao.reserva.domain.exception.ReservaNaoAutorizadaException;
@@ -31,7 +31,7 @@ import java.util.Map;
 @Order(2)
 public class ReservaExceptionHandler extends BaseExceptionHandler {
 
-    public ReservaExceptionHandler(AuditoriaPersistenceService auditLogPersistenceService) {
+    public ReservaExceptionHandler(AuditoriaPort auditLogPersistenceService) {
         super(auditLogPersistenceService);
     }
 

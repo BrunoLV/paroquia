@@ -1,15 +1,15 @@
 package br.com.nsfatima.gestao.local.infrastructure.persistence.repository;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
 import br.com.nsfatima.gestao.local.domain.model.EnderecoLocal;
 import br.com.nsfatima.gestao.local.domain.model.Local;
+import br.com.nsfatima.gestao.local.domain.port.VerificadorReservasLocalPort;
+import br.com.nsfatima.gestao.local.domain.port.VerificadorUsoLocalEventosPort;
 import br.com.nsfatima.gestao.local.domain.repository.LocalRepository;
 import br.com.nsfatima.gestao.local.infrastructure.persistence.entity.LocalEntity;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.entity.OrganizacaoEntity;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.entity.UnidadeTerritorialEntity;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.repository.OrganizacaoJpaRepository;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.repository.UnidadeTerritorialJpaRepository;
-import br.com.nsfatima.gestao.reserva.infrastructure.persistence.repository.ReservaJpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
@@ -28,29 +28,29 @@ import java.util.stream.Collectors;
 public class LocalRepositoryImpl implements LocalRepository {
 
     private final LocalJpaRepository localJpaRepository;
-    private final EventoJpaRepository eventoJpaRepository;
-    private final ReservaJpaRepository reservaJpaRepository;
+    private final VerificadorUsoLocalEventosPort verificadorUsoLocalEventos;
+    private final VerificadorReservasLocalPort verificadorReservasLocal;
     private final OrganizacaoJpaRepository organizacaoJpaRepository;
     private final UnidadeTerritorialJpaRepository unidadeTerritorialJpaRepository;
 
     /**
-     * Inicializa o adaptador com os repositórios JPA necessários para persistir Locais e resolver
-     * seus vínculos com Eventos (verificação de uso) e Organizações (nome para exibição).
+     * Inicializa o adaptador com os repositórios e portas de saída necessários para persistir Locais
+     * e consultar vínculos com Eventos e Reservas via ACL.
      *
-     * @param localJpaRepository            repositório JPA de Locais
-     * @param eventoJpaRepository           repositório JPA de Eventos, usado para checar uso de um local
-     * @param reservaJpaRepository          repositório JPA de Reservas, usado para checar reservas futuras
-     * @param organizacaoJpaRepository   repositório JPA de Grupos/Pastorais
+     * @param localJpaRepository              repositório JPA de Locais
+     * @param verificadorUsoLocalEventos      porta para checar uso de um local em eventos
+     * @param verificadorReservasLocal        porta para checar reservas futuras de um local
+     * @param organizacaoJpaRepository        repositório JPA de Grupos/Pastorais
      * @param unidadeTerritorialJpaRepository repositório JPA de Matriz/Comunidades vinculadas
      */
     public LocalRepositoryImpl(LocalJpaRepository localJpaRepository,
-                                EventoJpaRepository eventoJpaRepository,
-                                ReservaJpaRepository reservaJpaRepository,
-                                OrganizacaoJpaRepository organizacaoJpaRepository,
-                                UnidadeTerritorialJpaRepository unidadeTerritorialJpaRepository) {
+                               VerificadorUsoLocalEventosPort verificadorUsoLocalEventos,
+                               VerificadorReservasLocalPort verificadorReservasLocal,
+                               OrganizacaoJpaRepository organizacaoJpaRepository,
+                               UnidadeTerritorialJpaRepository unidadeTerritorialJpaRepository) {
         this.localJpaRepository = localJpaRepository;
-        this.eventoJpaRepository = eventoJpaRepository;
-        this.reservaJpaRepository = reservaJpaRepository;
+        this.verificadorUsoLocalEventos = verificadorUsoLocalEventos;
+        this.verificadorReservasLocal = verificadorReservasLocal;
         this.organizacaoJpaRepository = organizacaoJpaRepository;
         this.unidadeTerritorialJpaRepository = unidadeTerritorialJpaRepository;
     }
@@ -82,17 +82,17 @@ public class LocalRepositoryImpl implements LocalRepository {
 
     @Override
     public boolean isLocalInUse(UUID id) {
-        return eventoJpaRepository.existsByLocalId(id);
+        return verificadorUsoLocalEventos.existeEventoComLocal(id);
     }
 
     @Override
     public boolean hasFutureEvents(UUID id) {
-        return eventoJpaRepository.existsByLocalIdAndFimUtcGreaterThanAndStatusNot(id, Instant.now(), "CANCELADO");
+        return verificadorUsoLocalEventos.existeEventoFuturoComLocal(id, Instant.now());
     }
 
     @Override
     public boolean hasFutureReservas(UUID id) {
-        return reservaJpaRepository.existeReservaAtivaDeLocalAte(id, Instant.now());
+        return verificadorReservasLocal.existeReservaAtivaDeLocalAte(id, Instant.now());
     }
 
     private LocalEntity toEntity(Local domain) {

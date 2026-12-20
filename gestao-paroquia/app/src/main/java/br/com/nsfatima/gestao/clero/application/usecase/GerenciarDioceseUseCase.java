@@ -5,7 +5,7 @@ import br.com.nsfatima.gestao.clero.api.v1.dto.DioceseResponse;
 import br.com.nsfatima.gestao.clero.domain.model.Diocese;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.entity.DioceseEntity;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.repository.DioceseJpaRepository;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,9 +24,9 @@ public class GerenciarDioceseUseCase {
     private static final String AUDIT_KEY_DIOCESE_ID = "dioceseId";
 
     private final DioceseJpaRepository repository;
-    private final AuditoriaPersistenceService auditLogService;
+    private final AuditoriaPort auditLogService;
 
-    public GerenciarDioceseUseCase(DioceseJpaRepository repository, AuditoriaPersistenceService auditLogService) {
+    public GerenciarDioceseUseCase(DioceseJpaRepository repository, AuditoriaPort auditLogService) {
         this.repository = repository;
         this.auditLogService = auditLogService;
     }

@@ -64,4 +64,14 @@ public class HexagonalArchitectureTest {
                     .should().dependOnClassesThat()
                     .resideInAPackage("..infrastructure.persistence.repository..")
                     .as("api nao deve acessar repositorios jpa diretamente");
+
+    @ArchTest
+    public static final ArchRule application_de_contextos_saneados_nao_deve_depender_de_api_nem_de_persistencia =
+            noClasses()
+                    .that().resideInAnyPackage(
+                            "br.com.nsfatima.gestao.observabilidade.application..",
+                            "br.com.nsfatima.gestao.reserva.application..")
+                    .should().dependOnClassesThat()
+                    .resideInAnyPackage("..api..", "..infrastructure.persistence..")
+                    .as("application de contextos saneados nao deve depender de api nem de persistencia concreta");
 }

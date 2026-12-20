@@ -6,9 +6,9 @@ import br.com.nsfatima.gestao.fiel.infrastructure.persistence.entity.Relacioname
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielDependenteJpaRepository;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielJpaRepository;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.RelacionamentoFamiliarJpaRepository;
-import br.com.nsfatima.gestao.governanca.infrastructure.persistence.repository.HistoricoConsentimentoJpaRepository;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.UsuarioEntity;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
+import br.com.nsfatima.gestao.support.application.port.out.RegistroConsentimentoPort;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -35,14 +35,14 @@ class GerenciarCicloVidaFielUseCaseTest {
     @Mock private UsuarioJpaRepository usuarioRepository;
     @Mock private FielDependenteJpaRepository dependenteRepository;
     @Mock private RelacionamentoFamiliarJpaRepository relacionamentoRepository;
-    @Mock private HistoricoConsentimentoJpaRepository historicoRepository;
+    @Mock private RegistroConsentimentoPort registroConsentimento;
 
     private final Clock clock = Clock.fixed(Instant.parse("2026-06-01T00:00:00Z"), ZoneOffset.UTC);
 
     private GerenciarCicloVidaFielUseCase useCase() {
         return new GerenciarCicloVidaFielUseCase(
                 fielRepository, usuarioRepository, dependenteRepository, relacionamentoRepository,
-                historicoRepository, clock);
+                registroConsentimento, clock);
     }
 
     private FielEntity fielComPii() {
@@ -93,7 +93,8 @@ class GerenciarCicloVidaFielUseCaseTest {
         useCase().anonimizarCadastrosVencidos();
 
         verify(dependenteRepository).excluirPorFiel(fiel.getId());
-        verify(historicoRepository).anonimizarDadosPessoais("FIEL", fiel.getId());
+        verify(registroConsentimento).anonimizarDadosPessoais(
+                RegistroConsentimentoPort.TipoTitular.FIEL, fiel.getId());
         assertThat(relacao.getDeletedAt()).isEqualTo(Instant.now(clock));
         assertThat(conta.isEnabled()).isFalse();
         assertThat(conta.getUsername()).doesNotContain("maria");

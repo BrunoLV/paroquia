@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.calendario.infrastructure.observability;
 
 import br.com.nsfatima.gestao.calendario.domain.type.ObservadorInconsistenciaEnum;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -24,14 +24,14 @@ import java.util.Map;
 @Component
 public class LegacyEnumInconsistencyPublisher implements ObservadorInconsistenciaEnum {
 
-    private final AuditoriaPersistenceService auditLogPersistenceService;
+    private final AuditoriaPort auditLogPersistenceService;
 
-    public LegacyEnumInconsistencyPublisher(AuditoriaPersistenceService auditLogPersistenceService) {
+    public LegacyEnumInconsistencyPublisher(AuditoriaPort auditLogPersistenceService) {
         this.auditLogPersistenceService = auditLogPersistenceService;
     }
 
     /**
-     * Registra, via {@link AuditoriaPersistenceService}, a detecção de um valor bruto persistido
+     * Registra, via {@link AuditoriaPort}, a detecção de um valor bruto persistido
      * que não corresponde a nenhum valor conhecido do enum de domínio esperado para o campo
      * informado.
      *

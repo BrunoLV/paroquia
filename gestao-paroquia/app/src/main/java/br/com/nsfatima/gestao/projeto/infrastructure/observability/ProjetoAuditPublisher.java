@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.projeto.infrastructure.observability;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 
@@ -16,9 +16,9 @@ import java.util.Map;
 @Component
 public class ProjetoAuditPublisher {
 
-    private final AuditoriaPersistenceService auditLogPersistenceService;
+    private final AuditoriaPort auditLogPersistenceService;
 
-    public ProjetoAuditPublisher(AuditoriaPersistenceService auditLogPersistenceService) {
+    public ProjetoAuditPublisher(AuditoriaPort auditLogPersistenceService) {
         this.auditLogPersistenceService = auditLogPersistenceService;
     }
 

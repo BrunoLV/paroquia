@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.patrimonio.domain.policy;
 
-import br.com.nsfatima.gestao.calendario.domain.exception.OperacaoProibidaException;
+import br.com.nsfatima.gestao.patrimonio.domain.exception.OperacaoPatrimonioProibidaException;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -16,12 +16,12 @@ class DesincorporacaoPatrimonioPolicyTest {
         assertThatCode(() -> policy.assertPodeDesincorporarPatrimonio("BISPO_DIOCESANO")).doesNotThrowAnyException();
 
         assertThatThrownBy(() -> policy.assertPodeDesincorporarPatrimonio("SECRETARIA_PAROQUIAL"))
-                .isInstanceOf(OperacaoProibidaException.class);
+                .isInstanceOf(OperacaoPatrimonioProibidaException.class);
         assertThatThrownBy(() -> policy.assertPodeDesincorporarPatrimonio("MEMBRO_CONSELHO_ECONOMICO"))
-                .isInstanceOf(OperacaoProibidaException.class);
+                .isInstanceOf(OperacaoPatrimonioProibidaException.class);
         assertThatThrownBy(() -> policy.assertPodeDesincorporarPatrimonio("COORDENADOR"))
-                .isInstanceOf(OperacaoProibidaException.class);
+                .isInstanceOf(OperacaoPatrimonioProibidaException.class);
         assertThatThrownBy(() -> policy.assertPodeDesincorporarPatrimonio("ADMIN"))
-                .isInstanceOf(OperacaoProibidaException.class);
+                .isInstanceOf(OperacaoPatrimonioProibidaException.class);
     }
 }

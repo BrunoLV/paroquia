@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.calendario.infrastructure.observability;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 
@@ -8,10 +8,10 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Publica, via {@link AuditoriaPersistenceService}, os eventos de auditoria relativos a
+ * Publica, via {@link AuditoriaPort}, os eventos de auditoria relativos a
  * "observações" registradas sobre eventos do calendário (anotações administrativas associadas a
  * um evento), usando um vocabulário fixo de ações que deve casar com o vocabulário fechado
- * aceito por {@code AuditoriaPersistenceService.isAuditableAction}: {@code criar-observacao},
+ * aceito por {@code AuditoriaPort.isAuditableAction}: {@code criar-observacao},
  * {@code atualizar-observacao}, {@code excluir-observacao}, {@code sistema-observacao} e
  * {@code listar} (emitida por {@link #publishList}, reaproveitando a mesma ação genérica de
  * listagem usada pelos demais publishers, não um sufixo próprio) são todas ações auditáveis
@@ -23,9 +23,9 @@ import java.util.Map;
 @Component
 public class ObservacaoAuditPublisher {
 
-    private final AuditoriaPersistenceService auditLogPersistenceService;
+    private final AuditoriaPort auditLogPersistenceService;
 
-    public ObservacaoAuditPublisher(AuditoriaPersistenceService auditLogPersistenceService) {
+    public ObservacaoAuditPublisher(AuditoriaPort auditLogPersistenceService) {
         this.auditLogPersistenceService = auditLogPersistenceService;
     }
 
@@ -36,7 +36,7 @@ public class ObservacaoAuditPublisher {
      *
      * @param actor identificador do ator que executou a ação
      * @param action ação executada (deve pertencer ao vocabulário fechado de
-     *     {@code AuditoriaPersistenceService} para ser efetivamente persistida)
+     *     {@code AuditoriaPort} para ser efetivamente persistida)
      * @param target identificador do evento/observação afetado
      * @param result resultado da operação (ex.: "sucesso", "falha")
      */

@@ -8,7 +8,7 @@ import br.com.nsfatima.gestao.clero.infrastructure.persistence.entity.GovernoEcl
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.repository.ClerigoJpaRepository;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.repository.DioceseJpaRepository;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.repository.GovernoEclesiasticoJpaRepository;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -40,7 +40,7 @@ class GerenciarGovernoEclesiasticoUseCaseTest {
     private ClerigoJpaRepository clerigoRepository;
 
     @Mock
-    private AuditoriaPersistenceService auditLogService;
+    private AuditoriaPort auditLogService;
 
     private GerenciarGovernoEclesiasticoUseCase useCase;
 

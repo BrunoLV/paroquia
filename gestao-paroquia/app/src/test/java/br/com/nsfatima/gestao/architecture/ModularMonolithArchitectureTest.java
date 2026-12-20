@@ -70,6 +70,27 @@ public class ModularMonolithArchitectureTest {
                             .should(naoDependerMutuamenteDeOutroContexto())
                             .as("contextos nao devem depender mutuamente uns dos outros"));
 
+    @ArchTest
+    public static final ArchRule support_nao_deve_depender_de_bounded_contexts =
+            classes()
+                    .that().resideInAPackage("br.com.nsfatima.gestao.support..")
+                    .should(naoDependerDeBoundedContexts())
+                    .as("support nao deve depender de bounded contexts");
+
+    private static ArchCondition<JavaClass> naoDependerDeBoundedContexts() {
+        return new ArchCondition<>("nao depender de nenhum bounded context") {
+            @Override
+            public void check(JavaClass origem, ConditionEvents eventos) {
+                for (Dependency dependencia : origem.getDirectDependenciesFromSelf()) {
+                    contexto(dependencia.getTargetClass())
+                            .filter(ctx -> !NUCLEO_COMPARTILHADO.equals(ctx))
+                            .ifPresent(ctx -> eventos.add(
+                                    SimpleConditionEvent.violated(dependencia, dependencia.getDescription())));
+                }
+            }
+        };
+    }
+
     /**
      * Detecta dependência mútua (ciclo de dois nós) entre contextos, com um achado por par. O detector
      * genérico de ciclos do ArchUnit trunca o relatório (o grafo atual já é uma única componente

@@ -2,7 +2,7 @@ package br.com.nsfatima.gestao.conselho.infrastructure.observability;
 
 import br.com.nsfatima.gestao.conselho.application.port.out.PublicadorAuditoriaAtaPort;
 import br.com.nsfatima.gestao.conselho.domain.model.AtaReuniao;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.springframework.stereotype.Component;
 
 import java.util.LinkedHashMap;
@@ -11,7 +11,7 @@ import java.util.UUID;
 
 /**
  * Replica as ações sobre atas no log de auditoria global, reutilizando o vocabulário fechado do
- * {@link AuditoriaPersistenceService} (só ele é persistido): criação e retificação são "criar", edição,
+ * {@link AuditoriaPort} (só ele é persistido): criação e retificação são "criar", edição,
  * submissão e reabertura são "atualizar", homologação e veto são "aprovacao-decisao" e a exportação é "ler".
  * Vão apenas identificadores opacos; o conteúdo da ata fica na trilha própria do contexto.
  */
@@ -28,9 +28,9 @@ public class PublicadorAuditoriaAtaAdapter implements PublicadorAuditoriaAtaPort
             "HOMOLOGAR", "aprovacao-decisao",
             "VETAR", "aprovacao-decisao");
 
-    private final AuditoriaPersistenceService auditoria;
+    private final AuditoriaPort auditoria;
 
-    public PublicadorAuditoriaAtaAdapter(AuditoriaPersistenceService auditoria) {
+    public PublicadorAuditoriaAtaAdapter(AuditoriaPort auditoria) {
         this.auditoria = auditoria;
     }
 

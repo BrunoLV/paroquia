@@ -1,7 +1,6 @@
 package br.com.nsfatima.gestao.observabilidade.infrastructure.filter;
 
-import br.com.nsfatima.gestao.iam.infrastructure.security.LeitorVinculoExterno;
-import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
+import br.com.nsfatima.gestao.support.domain.security.PrincipalAutenticado;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -113,7 +112,7 @@ public class AcaoRastreamentoFilter extends OncePerRequestFilter {
 
     private String resolverUsuarioId() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.getPrincipal() instanceof UsuarioDetails user) {
+        if (auth != null && auth.getPrincipal() instanceof PrincipalAutenticado user) {
             UUID id = user.getUsuarioId();
             return id != null ? id.toString() : "ANONYMOUS";
         }
@@ -122,9 +121,8 @@ public class AcaoRastreamentoFilter extends OncePerRequestFilter {
 
     private String resolverOrganizacaoId() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.getPrincipal() instanceof UsuarioDetails user) {
-            return user.vinculoPrimario()
-                    .map(LeitorVinculoExterno.Vinculo::organizationId)
+        if (auth != null && auth.getPrincipal() instanceof PrincipalAutenticado user) {
+            return user.getOrganizacaoPrimariaId()
                     .map(UUID::toString)
                     .orElse(null);
         }

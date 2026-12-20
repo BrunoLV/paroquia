@@ -1,14 +1,13 @@
 import {createContext, ReactNode, useContext, useEffect, useState} from 'react';
-import apiClient from '@/shared/infrastructure/http/client';
+import {
+  AuthOrganizationResponse,
+  obterMeuPerfil,
+  realizarLogin,
+  realizarLogout,
+} from '@/contextos/iam/infrastructure/http/auth';
 import logger from '@/shared/infrastructure/logging/logger';
 
-interface Organization {
-  id: string;
-  nome: string;
-  tipo: string;
-  contato: string | null;
-  ativo: boolean;
-}
+type Organization = AuthOrganizationResponse;
 
 interface User {
   id: string;
@@ -25,30 +24,9 @@ interface AuthContextType {
   isLoading: boolean;
 }
 
-/** Payload de `GET /auth/me` — dados do usuário autenticado na sessão atual. */
-interface AuthMeResponse {
-  id?: string;
-  usuarioId?: string;
-  username?: string;
-  name?: string;
-  roles?: string[];
-  organizations?: Organization[];
-}
-
-/** Payload de `POST /auth/login` — o backend responde tanto aninhado em `user` quanto nos campos raiz. */
-interface LoginResponse {
-  user?: AuthMeResponse & { organizations?: Organization[] };
-  id?: string;
-  usuarioId?: string;
-  username?: string;
-  name?: string;
-  roles?: string[];
-  organizations?: Organization[];
-}
-
 /**
  * Contexto de sessão/autenticação da aplicação. A fonte da verdade da sessão é o backend
- * (cookie de sessão via `apiClient`, `withCredentials: true`). O `user` vive só em memória:
+ * (cookie de sessão via adapter HTTP de `iam`, `withCredentials: true`). O `user` vive só em memória:
  * dados pessoais não são persistidos em localStorage (LGPD); `isLoading` cobre o intervalo
  * até a verificação assíncrona (`/autenticacao/meu-perfil`) confirmar ou invalidar a sessão.
  */
@@ -79,9 +57,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const verifySession = async () => {
       try {
-        const response = await apiClient.get<AuthMeResponse>('/autenticacao/meu-perfil');
-        if (response.data) {
-          const data = response.data;
+        const data = await obterMeuPerfil();
+        if (data) {
           const currentUser: User = {
             id: data.id || data.usuarioId || '',
             username: data.username || '',
@@ -104,12 +81,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const login = async (username: string, password: string) => {
-    const response = await apiClient.post<LoginResponse>('/autenticacao/login', {
-      username,
-      password,
-    });
-
-    const responseData = response.data;
+    const responseData = await realizarLogin(username, password);
     let newUser: User;
 
     if (responseData && responseData.user) {
@@ -136,7 +108,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const logout = async () => {
     try {
-      await apiClient.post('/autenticacao/logout');
+      await realizarLogout();
     } catch (err) {
       logger.debug('Logout remoto falhou; limpando sessão local.', {
         componente: 'AuthContext',

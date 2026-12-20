@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.calendario.api.error;
 
 import br.com.nsfatima.gestao.calendario.domain.exception.ConflitoAgendaEclesialException;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.support.api.v1.error.BaseExceptionHandler;
 import br.com.nsfatima.gestao.support.api.v1.error.ErrorCodes;
 import br.com.nsfatima.gestao.support.api.v1.error.ValidationErrorItem;
@@ -27,7 +27,7 @@ import java.util.List;
 @Order(Ordered.LOWEST_PRECEDENCE)
 public class GlobalExceptionHandler extends BaseExceptionHandler {
 
-    public GlobalExceptionHandler(AuditoriaPersistenceService auditLogPersistenceService) {
+    public GlobalExceptionHandler(AuditoriaPort auditLogPersistenceService) {
         super(auditLogPersistenceService);
     }
 

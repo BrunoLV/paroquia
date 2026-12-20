@@ -10,7 +10,7 @@ import PendingIcon from '@mui/icons-material/PendingActions';
 import { useQuery } from '@tanstack/react-query';
 import { getDashboardMetrics } from '@/contextos/painel/infrastructure/http/dashboard';
 import { getOrganizacoes } from '@/contextos/organizacao/infrastructure/http/organizacoes';
-import apiClient from '@/shared/infrastructure/http/client';
+import { listarEventosBrutos } from '@/contextos/calendario/infrastructure/http/eventos';
 import { DashboardMetrics, Organizacao, WeeklyEvent } from '@/shared/domain/types/types';
 import ReportFilters from '@/contextos/painel/presentation/components/relatorios/ReportFilters';
 import ReportExportButtons from '@/contextos/painel/presentation/components/relatorios/ReportExportButtons';
@@ -70,13 +70,7 @@ const Relatorios: React.FC = () => {
       if (appliedStartDate) params.dataInicio = `${appliedStartDate}T00:00:00Z`;
       if (appliedEndDate) params.dataFim = `${appliedEndDate}T23:59:59Z`;
 
-      const response = await apiClient.get<{ content?: Record<string, unknown>[] } | Record<string, unknown>[]>('/eventos', { params });
-      const resData = response.data;
-      const rawEvents = (resData && !Array.isArray(resData) && Array.isArray(resData.content))
-        ? resData.content
-        : Array.isArray(resData)
-        ? resData
-        : [];
+      const rawEvents = await listarEventosBrutos(params);
 
       return rawEvents.map((ev: Record<string, unknown>) => ({
         titulo: (ev.titulo as string) || (ev.nome as string) || 'Evento sem título',
