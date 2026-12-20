@@ -31,7 +31,9 @@ describe('IdoneidadeModal', () => {
     renderModal();
 
     expect(await screen.findByText(/Termo de proteção de menores e vulneráveis ausente/)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Formação doutrinária básica concluída em/)).toHaveValue('2025-01-01');
+    await waitFor(() =>
+      expect(screen.getByLabelText(/Formação doutrinária básica concluída em/)).toHaveValue('2025-01-01'),
+    );
   });
 
   it('registra somente as datas informadas e fecha ao salvar', async () => {
