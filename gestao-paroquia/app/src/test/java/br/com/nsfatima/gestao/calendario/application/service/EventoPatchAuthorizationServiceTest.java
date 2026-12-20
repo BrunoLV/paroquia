@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.calendario.application.service;
 
-import br.com.nsfatima.gestao.calendario.domain.policy.PadraoEventoPatchAuthorizationPolicy;
+import br.com.nsfatima.gestao.calendario.domain.policy.EventoPatchAuthorizationPolicy;
 import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
 import br.com.nsfatima.gestao.iam.application.service.PapelGlobalAuthorizationService;
 import br.com.nsfatima.gestao.iam.domain.model.PapelGlobal;
@@ -32,7 +32,7 @@ class EventoPatchAuthorizationServiceTest {
     @BeforeEach
     void setUp() {
         service = new EventoPatchAuthorizationService(
-                mock(PapelGlobalAuthorizationService.class), new PadraoEventoPatchAuthorizationPolicy());
+                mock(PapelGlobalAuthorizationService.class), new EventoPatchAuthorizationPolicy());
         originalContext = SecurityContextHolder.getContext();
     }
 

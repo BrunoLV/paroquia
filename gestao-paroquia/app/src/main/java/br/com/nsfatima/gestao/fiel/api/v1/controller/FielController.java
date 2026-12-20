@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.fiel.api.v1.controller;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.fiel.domain.policy.PoliticaVisaoFiel;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.CriarFielRequest;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.FielResponse;
@@ -12,7 +12,7 @@ import br.com.nsfatima.gestao.fiel.application.usecase.ObterFielUseCase;
 import br.com.nsfatima.gestao.fiel.application.usecase.ListarFieisUseCase;
 import br.com.nsfatima.gestao.fiel.application.usecase.AtualizarFielUseCase;
 import br.com.nsfatima.gestao.fiel.application.usecase.GerenciarCicloVidaFielUseCase;
-import br.com.nsfatima.gestao.membro.infrastructure.persistence.repository.MembroGrupoJpaRepository;
+import br.com.nsfatima.gestao.membro.domain.repository.ConsultaVinculoMembroPort;
 import org.springframework.security.access.AccessDeniedException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -52,8 +52,8 @@ public class FielController {
     private final ListarFieisUseCase listFieisUseCase;
     private final AtualizarFielUseCase updateFielUseCase;
     private final GerenciarCicloVidaFielUseCase cicloVidaFielUseCase;
-    private final EventoActorContextResolver actorContextResolver;
-    private final MembroGrupoJpaRepository membroGrupoRepository;
+    private final ResolvedorAtorPort actorContextResolver;
+    private final ConsultaVinculoMembroPort consultaVinculoMembro;
 
     public FielController(
             CriarFielUseCase createFielUseCase,
@@ -61,15 +61,15 @@ public class FielController {
             ListarFieisUseCase listFieisUseCase,
             AtualizarFielUseCase updateFielUseCase,
             GerenciarCicloVidaFielUseCase cicloVidaFielUseCase,
-            EventoActorContextResolver actorContextResolver,
-            MembroGrupoJpaRepository membroGrupoRepository) {
+            ResolvedorAtorPort actorContextResolver,
+            ConsultaVinculoMembroPort consultaVinculoMembro) {
         this.createFielUseCase = createFielUseCase;
         this.getFielUseCase = getFielUseCase;
         this.listFieisUseCase = listFieisUseCase;
         this.updateFielUseCase = updateFielUseCase;
         this.cicloVidaFielUseCase = cicloVidaFielUseCase;
         this.actorContextResolver = actorContextResolver;
-        this.membroGrupoRepository = membroGrupoRepository;
+        this.consultaVinculoMembro = consultaVinculoMembro;
     }
 
     @GetMapping
@@ -83,7 +83,7 @@ public class FielController {
             @ApiResponse(responseCode = "403", description = "Acesso negado")
     })
     public List<? extends FielConsultaResponse> listar() {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         UUID grupo = context.organizationId();
         return switch (PoliticaVisaoFiel.para(context.role())) {
             case COMPLETA -> listFieisUseCase.execute();
@@ -104,7 +104,7 @@ public class FielController {
     })
     public FielConsultaResponse obter(
             @Parameter(description = "Identificador único do fiel") @PathVariable UUID id) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         var visao = PoliticaVisaoFiel.para(context.role());
         if (visao != PoliticaVisaoFiel.Visao.COMPLETA && !podeConsultar(visao, id, context.organizationId())) {
             throw new AccessDeniedException("Só é possível consultar fiéis vinculados à sua organização");
@@ -129,7 +129,7 @@ public class FielController {
             @ApiResponse(responseCode = "409", description = "Conflito de CPF cadastrado")
     })
     public FielResponse criar(@RequestBody @Valid CriarFielRequest request) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         return createFielUseCase.execute(request, context.actor());
     }
 
@@ -147,7 +147,7 @@ public class FielController {
     public FielResponse atualizar(
             @Parameter(description = "Identificador único do fiel") @PathVariable UUID id,
             @RequestBody AtualizarFielRequest request) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         return updateFielUseCase.execute(id, request, context.actor());
     }
 
@@ -165,7 +165,7 @@ public class FielController {
     public FielResponse atualizarParcial(
             @Parameter(description = "Identificador único do fiel") @PathVariable UUID id,
             @RequestBody AtualizarFielRequest request) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         return updateFielUseCase.execute(id, request, context.actor());
     }
 
@@ -183,7 +183,7 @@ public class FielController {
     public void alterarStatus(
             @Parameter(description = "Identificador único do fiel") @PathVariable UUID id,
             @RequestBody @Valid AlterarStatusFielRequest request) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         if (Boolean.TRUE.equals(request.ativo())) {
             cicloVidaFielUseCase.reativar(id, context.actor());
             return;
@@ -203,7 +203,7 @@ public class FielController {
     })
     public void desativar(
             @Parameter(description = "Identificador único do fiel") @PathVariable UUID id) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         cicloVidaFielUseCase.desativar(id, context.actor());
     }
 
@@ -211,6 +211,6 @@ public class FielController {
         if (organizacaoId == null) {
             return visao != PoliticaVisaoFiel.Visao.CONTATO;
         }
-        return membroGrupoRepository.findByFielIdAndOrganizacaoIdAndAtivoTrue(fielId, organizacaoId).isPresent();
+        return consultaVinculoMembro.pertenceAoGrupoAtivo(fielId, organizacaoId);
     }
 }

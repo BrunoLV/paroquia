@@ -23,8 +23,8 @@ import br.com.nsfatima.gestao.aprovacao.application.service.AprovacaoRecalculoCo
 import br.com.nsfatima.gestao.calendario.application.dto.ConflitoEventoItemDto;
 import br.com.nsfatima.gestao.calendario.application.service.DetectorConflitoEventoService;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -54,7 +54,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
 
     private final AprovacaoJpaRepository aprovacaoJpaRepository;
     private final AprovacaoMapper aprovacaoMapper;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final ValidarAprovacaoUseCase validarAprovacaoUseCase;
     private final AprovacaoAcaoPayloadMapper aprovacaoAcaoPayloadMapper;
     private final AprovacaoAuditPublisher auditPublisher;
@@ -68,7 +68,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     public DecidirSolicitacaoAprovacaoUseCase(
             AprovacaoJpaRepository aprovacaoJpaRepository,
             AprovacaoMapper aprovacaoMapper,
-            EventoActorContextResolver actorContextResolver,
+            ResolvedorAtorPort actorContextResolver,
             ValidarAprovacaoUseCase validarAprovacaoUseCase,
             AprovacaoAcaoPayloadMapper aprovacaoAcaoPayloadMapper,
             AprovacaoAuditPublisher auditPublisher,
@@ -93,7 +93,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     public DecidirSolicitacaoAprovacaoUseCase(
             AprovacaoJpaRepository aprovacaoJpaRepository,
             AprovacaoMapper aprovacaoMapper,
-            EventoActorContextResolver actorContextResolver,
+            ResolvedorAtorPort actorContextResolver,
             ValidarAprovacaoUseCase validarAprovacaoUseCase,
             AprovacaoAcaoPayloadMapper aprovacaoAcaoPayloadMapper,
             AprovacaoAuditPublisher auditPublisher,
@@ -112,7 +112,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
         Aprovacao aprovacao = aprovacaoMapper.toDomain(entity);
         aprovacao.assegurarDecidivel(inicioAcao(entity, request.status() == AprovacaoStatus.APROVADA), Instant.now());
 
-        EventoActorContext actorContext = actorContextResolver.resolveRequired();
+        AtorContexto actorContext = actorContextResolver.resolverObrigatorio();
         validarAprovacaoUseCase.validarPapelDecisaoAprovacao(actorContext.role(), actorContext.organizationType());
 
         String aprovadorId = actorContext.usuarioId() != null ? actorContext.usuarioId().toString() : "system";
@@ -261,7 +261,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     }
 
     private void consolidarStatusPaiSeTodasFilhasDecididas(
-            UUID paiId, String aprovadorId, EventoActorContext actorContext) {
+            UUID paiId, String aprovadorId, AtorContexto actorContext) {
         List<AprovacaoEntity> filhas = aprovacaoJpaRepository.findByAprovacaoPaiIdOrderByDataOcorrenciaUtcAsc(paiId);
         boolean hasPendentes = filhas.stream().anyMatch(f -> f.getStatus() == AprovacaoStatus.PENDENTE);
         if (hasPendentes) {
@@ -290,7 +290,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
             UUID masterId,
             AprovacaoStatus status,
             String aprovadorId,
-            EventoActorContext actorContext,
+            AtorContexto actorContext,
             String observacao) {
         List<AprovacaoEntity> filhas = aprovacaoJpaRepository.findByAprovacaoPaiIdOrderByDataOcorrenciaUtcAsc(masterId);
         for (AprovacaoEntity filha : filhas) {
@@ -353,7 +353,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     }
 
     private DecisaoAprovacaoResponse processRejection(Aprovacao aprovacao, AprovacaoEntity entity,
-                                                      EventoActorContext actorContext) {
+                                                      AtorContexto actorContext) {
         aprovacaoJpaRepository.save(entity);
 
         Map<String, Object> metadata = new HashMap<>();
@@ -395,7 +395,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     }
 
     private DecisaoAprovacaoResponse processAprovacao(Aprovacao aprovacao, AprovacaoEntity entity,
-                                                      EventoActorContext actorContext) {
+                                                      AtorContexto actorContext) {
         TipoSolicitacaoInput tipo = TipoSolicitacaoInput.fromJson(aprovacao.getTipoSolicitacao());
         EstrategiaExecucaoAprovacao strategy = strategies.stream()
                 .filter(s -> s.supports(tipo))
@@ -415,7 +415,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
 
     private void finalizeSuccessfulExecution(Aprovacao aprovacao, AprovacaoEntity entity,
                                              DecisaoAprovacaoResponse.ActionExecution execution,
-                                             EventoActorContext actorContext, TipoSolicitacaoInput tipo) {
+                                             AtorContexto actorContext, TipoSolicitacaoInput tipo) {
         Instant executedAt = Instant.now();
         aprovacao.registrarExecucaoConcluida(executedAt);
         aprovacaoMapper.aplicar(aprovacao, entity);
@@ -506,7 +506,7 @@ public class DecidirSolicitacaoAprovacaoUseCase {
     }
 
     private void handleExecutionFailure(Aprovacao aprovacao, AprovacaoEntity entity, RuntimeException ex,
-                                        EventoActorContext actorContext, TipoSolicitacaoInput tipo) {
+                                        AtorContexto actorContext, TipoSolicitacaoInput tipo) {
         boolean isNegocio = isFalhaNegocio(ex);
         TipoFalhaAprovacao tipoFalha =
                 isNegocio ? TipoFalhaAprovacao.NEGOCIO_CADASTRAL : TipoFalhaAprovacao.SISTEMICA_APLICACAO;

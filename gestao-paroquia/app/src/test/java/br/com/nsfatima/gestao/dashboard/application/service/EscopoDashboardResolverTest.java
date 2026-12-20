@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.dashboard.application.service;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.access.AccessDeniedException;
 
@@ -15,8 +15,8 @@ class EscopoDashboardResolverTest {
     private final UUID orgAtor = UUID.randomUUID();
     private final UUID outraOrg = UUID.randomUUID();
 
-    private EventoActorContext ator(UUID organizationId) {
-        return new EventoActorContext("ator", "COORD", "PASTORAL", organizationId, UUID.randomUUID(), null);
+    private AtorContexto ator(UUID organizationId) {
+        return new AtorContexto("ator", "COORD", "PASTORAL", organizationId, UUID.randomUUID(), null);
     }
 
     @Test

@@ -1,8 +1,8 @@
 package br.com.nsfatima.gestao.iam.application.service;
 
+import br.com.nsfatima.gestao.iam.domain.policy.UsuarioGerenciamentoAutorizacaoPolicy;
 import br.com.nsfatima.gestao.iam.domain.exception.GerenciamentoUsuarioNegadoException;
 import br.com.nsfatima.gestao.iam.domain.model.PapelGlobal;
-import br.com.nsfatima.gestao.iam.domain.policy.PadraoUsuarioGerenciamentoAutorizacaoPolicy;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.UsuarioEntity;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
 import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
@@ -37,7 +37,7 @@ class UsuarioAuthorizationServiceTest {
         papelGlobal = mock(PapelGlobalAuthorizationService.class);
         usuarioRepository = mock(UsuarioJpaRepository.class);
         service = new UsuarioAuthorizationService(mock(MembroGrupoJpaRepository.class), usuarioRepository,
-                papelGlobal, new PadraoUsuarioGerenciamentoAutorizacaoPolicy());
+                papelGlobal, new UsuarioGerenciamentoAutorizacaoPolicy());
     }
 
     @AfterEach

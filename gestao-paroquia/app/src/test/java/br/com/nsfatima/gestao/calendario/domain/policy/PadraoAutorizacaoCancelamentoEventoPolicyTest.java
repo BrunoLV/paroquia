@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PadraoAutorizacaoCancelamentoEventoPolicyTest {
 
-    private final PadraoAutorizacaoCancelamentoEventoPolicy policy = new PadraoAutorizacaoCancelamentoEventoPolicy();
+    private final AutorizacaoCancelamentoEventoPolicy policy = new AutorizacaoCancelamentoEventoPolicy();
     private final UUID atorOrgId = UUID.randomUUID();
 
     @Test

@@ -1,14 +1,14 @@
 package br.com.nsfatima.gestao.fiel.api.v1.controller;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.FielNomeResponse;
 import br.com.nsfatima.gestao.fiel.application.usecase.AtualizarFielUseCase;
 import br.com.nsfatima.gestao.fiel.application.usecase.CriarFielUseCase;
 import br.com.nsfatima.gestao.fiel.application.usecase.GerenciarCicloVidaFielUseCase;
 import br.com.nsfatima.gestao.fiel.application.usecase.ListarFieisUseCase;
 import br.com.nsfatima.gestao.fiel.application.usecase.ObterFielUseCase;
-import br.com.nsfatima.gestao.membro.infrastructure.persistence.repository.MembroGrupoJpaRepository;
+import br.com.nsfatima.gestao.membro.domain.repository.ConsultaVinculoMembroPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.access.AccessDeniedException;
@@ -27,8 +27,7 @@ class FielControllerVisaoTest {
 
     private ListarFieisUseCase listar;
     private ObterFielUseCase obter;
-    private EventoActorContextResolver resolver;
-    private MembroGrupoJpaRepository membros;
+    private ResolvedorAtorPort resolver;
     private FielController controller;
     private final UUID orgId = UUID.randomUUID();
 
@@ -36,15 +35,15 @@ class FielControllerVisaoTest {
     void setUp() {
         listar = mock(ListarFieisUseCase.class);
         obter = mock(ObterFielUseCase.class);
-        resolver = mock(EventoActorContextResolver.class);
-        membros = mock(MembroGrupoJpaRepository.class);
+        resolver = mock(ResolvedorAtorPort.class);
         controller = new FielController(mock(CriarFielUseCase.class), obter, listar,
-                mock(AtualizarFielUseCase.class), mock(GerenciarCicloVidaFielUseCase.class), resolver, membros);
+                mock(AtualizarFielUseCase.class), mock(GerenciarCicloVidaFielUseCase.class), resolver,
+                mock(ConsultaVinculoMembroPort.class));
     }
 
     private void ator(String papel, UUID organizacaoId) {
-        when(resolver.resolveRequired())
-                .thenReturn(new EventoActorContext("ator", papel, "CLERO", organizacaoId, UUID.randomUUID(), null));
+        when(resolver.resolverObrigatorio())
+                .thenReturn(new AtorContexto("ator", papel, "CLERO", organizacaoId, UUID.randomUUID(), null));
     }
 
     @Test

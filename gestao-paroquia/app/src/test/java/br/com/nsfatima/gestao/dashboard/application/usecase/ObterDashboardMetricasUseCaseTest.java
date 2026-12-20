@@ -3,7 +3,7 @@ package br.com.nsfatima.gestao.dashboard.application.usecase;
 import br.com.nsfatima.gestao.aprovacao.domain.model.AprovacaoStatus;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.entity.EventoEntity;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.DashboardMetricasDTO;
 import br.com.nsfatima.gestao.dashboard.application.service.EscopoDashboardResolver;
 import br.com.nsfatima.gestao.dashboard.domain.model.PeriodoDashboard;
@@ -140,7 +140,7 @@ class ObterDashboardMetricasUseCaseTest {
                 .thenReturn(List.of(orfaoComSugestao, orfaoSemSugestao));
 
         DashboardMetricasDTO resultado = useCase.execute(
-                new EventoActorContext("atriz", "ADMIN", null, null, null, null), PeriodoDashboard.SEMANA, null);
+                new AtorContexto("atriz", "ADMIN", null, null, null, null), PeriodoDashboard.SEMANA, null);
 
         assertThat(resultado.resumoGeral().totalEventosPeriodo()).isEqualTo(3);
         assertThat(resultado.resumoGeral().projetosAtivos()).isEqualTo(3);
@@ -182,7 +182,7 @@ class ObterDashboardMetricasUseCaseTest {
                 .thenReturn(List.of(new ContagemPorProjeto(projeto.getId(), 3L)));
 
         DashboardMetricasDTO resultado = useCase.execute(
-                new EventoActorContext("atriz", "ADMIN", null, null, null, null), PeriodoDashboard.HOJE, null);
+                new AtorContexto("atriz", "ADMIN", null, null, null, null), PeriodoDashboard.HOJE, null);
 
         assertThat(resultado.projetosAtivosDetalhes()).singleElement()
                 .satisfies(d -> assertThat(d.eventosPendentesAprovacao()).isEqualTo(3));
@@ -201,7 +201,7 @@ class ObterDashboardMetricasUseCaseTest {
         when(painelRepository.findProjetos(any(), isNull())).thenReturn(projetos);
         when(eventoRepository.findAllInPeriod(any(), any())).thenReturn(List.of());
 
-        useCase.execute(new EventoActorContext("atriz", "ADMIN", null, null, null, null),
+        useCase.execute(new AtorContexto("atriz", "ADMIN", null, null, null, null),
                 PeriodoDashboard.SEMANA, null);
 
         verify(painelRepository, times(1)).estatisticasEventosPorProjeto(any(), any());
@@ -229,7 +229,7 @@ class ObterDashboardMetricasUseCaseTest {
         when(painelRepository.contarFieisEngajadosDaOrganizacao(eq(ORG_A), any())).thenReturn(5L);
         when(organizacaoRepository.findAllById(any())).thenReturn(List.of(organizacao(ORG_A, "Comunidade A")));
 
-        EventoActorContext ator = new EventoActorContext("atriz", "COORDENADOR", "PASTORAL", ORG_A, null, null);
+        AtorContexto ator = new AtorContexto("atriz", "COORDENADOR", "PASTORAL", ORG_A, null, null);
         DashboardMetricasDTO resultado = useCase.execute(ator, PeriodoDashboard.HOJE, null);
 
         assertThat(resultado.resumoGeral().totalEventosPeriodo()).isEqualTo(1);
@@ -250,7 +250,7 @@ class ObterDashboardMetricasUseCaseTest {
         when(eventoRepository.findAllInPeriod(any(), any())).thenReturn(List.of());
         when(painelRepository.findProjetos(any(), isNull())).thenReturn(List.of());
 
-        useCase.execute(new EventoActorContext("atriz", "ADMIN", null, null, null, null), PeriodoDashboard.MES, null);
+        useCase.execute(new AtorContexto("atriz", "ADMIN", null, null, null, null), PeriodoDashboard.MES, null);
 
         verify(fielRepository).countByAtivoTrueAndCriadoEmUtcGreaterThanEqual(Instant.parse("2026-06-01T03:00:00Z"));
     }

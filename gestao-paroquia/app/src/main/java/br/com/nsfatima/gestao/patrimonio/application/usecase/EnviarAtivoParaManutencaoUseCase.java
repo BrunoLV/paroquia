@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.patrimonio.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.patrimonio.api.v1.dto.AtivoManutencaoResponse;
 import br.com.nsfatima.gestao.patrimonio.api.v1.dto.EnviarParaManutencaoRequest;
 import br.com.nsfatima.gestao.patrimonio.application.port.out.ConsultaReservaDeAtivoPort;
@@ -49,7 +49,7 @@ public class EnviarAtivoParaManutencaoUseCase {
     private final AtivoPatrimonialRepository ativoRepository;
     private final AtivoManutencaoRepository manutencaoRepository;
     private final ConsultaReservaDeAtivoPort consultaReservaPort;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final PatrimonioAuthorizationService authorizationService;
     private final PatrimonioAuditPublisher auditPublisher;
     private final ApplicationEventPublisher eventPublisher;
@@ -57,7 +57,7 @@ public class EnviarAtivoParaManutencaoUseCase {
     public EnviarAtivoParaManutencaoUseCase(AtivoPatrimonialRepository ativoRepository,
                                             AtivoManutencaoRepository manutencaoRepository,
                                             ConsultaReservaDeAtivoPort consultaReservaPort,
-                                            EventoActorContextResolver actorContextResolver,
+                                            ResolvedorAtorPort actorContextResolver,
                                             PatrimonioAuthorizationService authorizationService,
                                             PatrimonioAuditPublisher auditPublisher,
                                             ApplicationEventPublisher eventPublisher) {
@@ -74,7 +74,7 @@ public class EnviarAtivoParaManutencaoUseCase {
     public AtivoManutencaoResponse execute(UUID ativoId, EnviarParaManutencaoRequest request) {
         AtivoPatrimonial ativo = carregar(ativoId);
 
-        EventoActorContext actor = actorContextResolver.resolveRequired();
+        AtorContexto actor = actorContextResolver.resolverObrigatorio();
         authorizationService.assertPodeGerirPatrimonio(actor, ativo.getOrganizacaoId());
 
         PeriodoManutencao periodo = new PeriodoManutencao(request.dataInicio(), request.dataFimPrevista());

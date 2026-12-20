@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.dashboard.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.DashboardComunidadeDTO;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.RetencaoPastoralDTO;
 import br.com.nsfatima.gestao.dashboard.application.service.EscopoDashboardResolver;
@@ -55,7 +55,7 @@ public class ObterRetencaoPastoraisUseCase {
      *     organização solicitada
      */
     @Transactional(readOnly = true)
-    public DashboardComunidadeDTO execute(EventoActorContext actorContext, UUID organizacaoIdSolicitado) {
+    public DashboardComunidadeDTO execute(AtorContexto actorContext, UUID organizacaoIdSolicitado) {
         Optional<UUID> escopo = escopoResolver.resolver(actorContext, organizacaoIdSolicitado);
         List<RetencaoPastoralDTO> alertas = grupoRepository.findByTipoInAndAtivoTrue(TIPOS_COMUNITARIOS).stream()
                 .filter(grupo -> escopo.isEmpty() || escopo.get().equals(grupo.getId()))

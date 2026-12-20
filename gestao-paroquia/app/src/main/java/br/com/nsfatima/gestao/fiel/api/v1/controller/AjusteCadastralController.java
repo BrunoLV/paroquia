@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.fiel.api.v1.controller;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.DecidirAjusteCadastralRequest;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.FielResponse;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.PortabilidadeTitularResponse;
@@ -9,8 +9,8 @@ import br.com.nsfatima.gestao.fiel.api.v1.dto.SolicitacaoAjusteCadastralResponse
 import br.com.nsfatima.gestao.fiel.api.v1.dto.SolicitarAjusteCadastralRequest;
 import br.com.nsfatima.gestao.fiel.application.usecase.GerenciarAjusteCadastralUseCase;
 import br.com.nsfatima.gestao.fiel.application.usecase.ObterFielUseCase;
-import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielJpaRepository;
-import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
+import br.com.nsfatima.gestao.fiel.domain.repository.PreferenciasPrivacidadeFielPort;
+import br.com.nsfatima.gestao.iam.domain.repository.ConsultaFielDoUsuarioPort;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -22,7 +22,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -43,31 +42,22 @@ public class AjusteCadastralController {
     private static final String MSG_USUARIO_NAO_ENCONTRADO = "Usuário não encontrado.";
 
     private final GerenciarAjusteCadastralUseCase useCase;
-    private final EventoActorContextResolver ator;
-    private final UsuarioJpaRepository usuarios;
+    private final ResolvedorAtorPort ator;
+    private final ConsultaFielDoUsuarioPort consultaFielDoUsuario;
     private final ObterFielUseCase getFiel;
-    private final FielJpaRepository fielRepository;
+    private final PreferenciasPrivacidadeFielPort preferenciasPrivacidade;
 
-    @Autowired
     public AjusteCadastralController(
             GerenciarAjusteCadastralUseCase useCase,
-            EventoActorContextResolver ator,
-            UsuarioJpaRepository usuarios,
+            ResolvedorAtorPort ator,
+            ConsultaFielDoUsuarioPort consultaFielDoUsuario,
             ObterFielUseCase getFiel,
-            FielJpaRepository fielRepository) {
+            PreferenciasPrivacidadeFielPort preferenciasPrivacidade) {
         this.useCase = useCase;
         this.ator = ator;
-        this.usuarios = usuarios;
+        this.consultaFielDoUsuario = consultaFielDoUsuario;
         this.getFiel = getFiel;
-        this.fielRepository = fielRepository;
-    }
-
-    public AjusteCadastralController(
-            GerenciarAjusteCadastralUseCase useCase,
-            EventoActorContextResolver ator,
-            UsuarioJpaRepository usuarios,
-            ObterFielUseCase getFiel) {
-        this(useCase, ator, usuarios, getFiel, null);
+        this.preferenciasPrivacidade = preferenciasPrivacidade;
     }
 
     @GetMapping("/meu-perfil")
@@ -80,10 +70,7 @@ public class AjusteCadastralController {
             @ApiResponse(responseCode = "404", description = "Usuário ou fiel vinculado não encontrado")
     })
     public FielResponse meuPerfil() {
-        UUID usuarioId = ator.resolveRequired().usuarioId();
-        UUID fielId = usuarios.findById(usuarioId)
-                .orElseThrow(() -> new IllegalArgumentException(MSG_USUARIO_NAO_ENCONTRADO))
-                .getFielId();
+        UUID fielId = obterFielIdAtual();
         return getFiel.execute(fielId);
     }
 
@@ -97,10 +84,7 @@ public class AjusteCadastralController {
             @ApiResponse(responseCode = "404", description = "Fiel vinculado não encontrado")
     })
     public PortabilidadeTitularResponse portabilidade() {
-        UUID usuarioId = ator.resolveRequired().usuarioId();
-        UUID fielId = usuarios.findById(usuarioId)
-                .orElseThrow(() -> new IllegalArgumentException(MSG_USUARIO_NAO_ENCONTRADO))
-                .getFielId();
+        UUID fielId = obterFielIdAtual();
         FielResponse dados = getFiel.execute(fielId);
         return PortabilidadeTitularResponse.de(dados);
     }
@@ -115,22 +99,15 @@ public class AjusteCadastralController {
             @ApiResponse(responseCode = "404", description = "Fiel vinculado não encontrado")
     })
     public void atualizarPreferencias(@RequestBody PreferenciasPrivacidadeRequest request) {
-        if (fielRepository == null) {
-            return;
-        }
-        UUID usuarioId = ator.resolveRequired().usuarioId();
-        UUID fielId = usuarios.findById(usuarioId)
-                .orElseThrow(() -> new IllegalArgumentException(MSG_USUARIO_NAO_ENCONTRADO))
-                .getFielId();
-        var fiel = fielRepository.findById(fielId)
-                .orElseThrow(() -> new IllegalArgumentException("Fiel não encontrado."));
-        if (request.usoImagemAutorizado() != null) {
-            fiel.setUsoImagemAutorizado(request.usoImagemAutorizado());
-        }
-        if (request.permitirDivulgacaoAniversario() != null) {
-            fiel.setPermitirDivulgacaoAniversario(request.permitirDivulgacaoAniversario());
-        }
-        fielRepository.save(fiel);
+        preferenciasPrivacidade.atualizarPreferencias(
+                obterFielIdAtual(),
+                request.usoImagemAutorizado(),
+                request.permitirDivulgacaoAniversario());
+    }
+
+    private UUID obterFielIdAtual() {
+        return consultaFielDoUsuario.buscarFielIdPorUsuarioId(ator.resolverObrigatorio().usuarioId())
+                .orElseThrow(() -> new IllegalArgumentException(MSG_USUARIO_NAO_ENCONTRADO));
     }
 
     @PostMapping("/meu-perfil/solicitar-ajuste")
@@ -144,7 +121,7 @@ public class AjusteCadastralController {
             @ApiResponse(responseCode = "401", description = "Não autenticado")
     })
     public UUID solicitar(@RequestBody @Valid SolicitarAjusteCadastralRequest request) {
-        return useCase.solicitar(ator.resolveRequired().usuarioId(), request);
+        return useCase.solicitar(ator.resolverObrigatorio().usuarioId(), request);
     }
 
     @GetMapping("/ajustes-cadastrais")
@@ -190,6 +167,6 @@ public class AjusteCadastralController {
     public void decidir(
             @Parameter(description = "Identificador único da solicitação") @PathVariable UUID id,
             @RequestBody @Valid DecidirAjusteCadastralRequest request) {
-        useCase.decidir(id, ator.resolveRequired().usuarioId(), request.aprovar(), request.justificativa());
+        useCase.decidir(id, ator.resolverObrigatorio().usuarioId(), request.aprovar(), request.justificativa());
     }
 }

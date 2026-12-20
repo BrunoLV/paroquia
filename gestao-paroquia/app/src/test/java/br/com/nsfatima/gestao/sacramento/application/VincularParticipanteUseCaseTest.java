@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AssentoResponse;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.VincularParticipanteRequest;
 import br.com.nsfatima.gestao.sacramento.application.port.out.ConsultaPessoaPort;
@@ -38,7 +38,7 @@ import static org.mockito.Mockito.when;
 
 class VincularParticipanteUseCaseTest {
 
-    private final EventoActorContextResolver resolver = mock(EventoActorContextResolver.class);
+    private final ResolvedorAtorPort resolver = mock(ResolvedorAtorPort.class);
     private final AssentoSacramentalRepository repository = mock(AssentoSacramentalRepository.class);
     private final ConsultaPessoaPort pessoas = mock(ConsultaPessoaPort.class);
     private final SacramentoAuditoriaService auditoria = mock(SacramentoAuditoriaService.class);
@@ -64,7 +64,7 @@ class VincularParticipanteUseCaseTest {
     }
 
     private void como(String papel) {
-        when(resolver.resolveRequired()).thenReturn(new EventoActorContext("u", papel, "CLERO", null, null, null));
+        when(resolver.resolverObrigatorio()).thenReturn(new AtorContexto("u", papel, "CLERO", null, null, null));
     }
 
     private VincularParticipanteRequest comoBatizando() {

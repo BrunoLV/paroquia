@@ -14,7 +14,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PadraoAutorizacaoPatrimonioPolicyTest {
 
-    private final PadraoAutorizacaoPatrimonioPolicy policy = new PadraoAutorizacaoPatrimonioPolicy();
+    private final AutorizacaoPatrimonioPolicy policy = new AutorizacaoPatrimonioPolicy();
     private final UUID unidadeProprietaria = UUID.randomUUID();
 
     @Test

@@ -2,7 +2,7 @@ package br.com.nsfatima.gestao.dashboard.application.usecase;
 
 import br.com.nsfatima.gestao.aprovacao.domain.model.AprovacaoStatus;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.DashboardLogisticaDTO;
 import br.com.nsfatima.gestao.dashboard.application.service.EscopoDashboardResolver;
 import br.com.nsfatima.gestao.dashboard.domain.model.PeriodoDashboard;
@@ -49,7 +49,7 @@ class ObterDashboardLogisticaUseCaseTest {
             new JanelaTemporalResolver(BRT), new EscopoDashboardResolver(),
             new RelogioNegocio(Clock.fixed(AGORA, ZoneOffset.UTC), BRT));
 
-    private final EventoActorContext admin = new EventoActorContext("admin", "ADMIN", null, null, null, null);
+    private final AtorContexto admin = new AtorContexto("admin", "ADMIN", null, null, null, null);
 
     private LocalEntity local(String nome) {
         LocalEntity l = new LocalEntity();
@@ -85,7 +85,7 @@ class ObterDashboardLogisticaUseCaseTest {
         when(localRepository.findByAtivoTrue()).thenReturn(List.of(salao));
         when(painelRepository.reservasDeLocalNaJanela(any(), any(), eq(ORG))).thenReturn(List.of());
 
-        useCase.execute(new EventoActorContext("coord", "COORDENADOR", "PASTORAL", ORG, null, null),
+        useCase.execute(new AtorContexto("coord", "COORDENADOR", "PASTORAL", ORG, null, null),
                 PeriodoDashboard.HOJE, null);
 
         verify(painelRepository, atLeastOnce()).reservasDeLocalNaJanela(any(), any(), eq(ORG));
@@ -101,7 +101,7 @@ class ObterDashboardLogisticaUseCaseTest {
                 .thenReturn(List.<Object[]>of(new Object[] {"CRIACAO_EVENTO", 1L}, new Object[] {"CRIACAO", 1L}));
 
         DashboardLogisticaDTO resultado = useCase.execute(
-                new EventoActorContext("coord", "COORDENADOR", "PASTORAL", ORG, null, null),
+                new AtorContexto("coord", "COORDENADOR", "PASTORAL", ORG, null, null),
                 PeriodoDashboard.SEMANA, null);
 
         assertThat(resultado.pendenciasHomologacao()).extracting("tipo", "quantidade")

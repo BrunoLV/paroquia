@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AssentoResponse;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.NotificacaoRequest;
 import br.com.nsfatima.gestao.sacramento.application.service.AssentoAcessoService;
@@ -19,12 +19,12 @@ import java.util.UUID;
 @Service
 public class RegistrarNotificacaoCanonicaUseCase {
 
-    private final EventoActorContextResolver actorResolver;
+    private final ResolvedorAtorPort actorResolver;
     private final AssentoAcessoService acesso;
     private final AssentoSacramentalRepository repository;
     private final SacramentoAuditoriaService auditoria;
 
-    public RegistrarNotificacaoCanonicaUseCase(EventoActorContextResolver actorResolver, AssentoAcessoService acesso,
+    public RegistrarNotificacaoCanonicaUseCase(ResolvedorAtorPort actorResolver, AssentoAcessoService acesso,
                                                AssentoSacramentalRepository repository,
                                                SacramentoAuditoriaService auditoria) {
         this.actorResolver = actorResolver;
@@ -35,7 +35,7 @@ public class RegistrarNotificacaoCanonicaUseCase {
 
     @Transactional
     public AssentoResponse execute(UUID id, NotificacaoRequest request) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         AssentoSacramental assento = acesso.carregar(id, ator, OperacaoSacramental.LAVRAR_RASCUNHO);
         String antes = auditoria.capturar(assento);
         assento.registrarNotificacao(new NotificacaoCanonica(UUID.randomUUID(), request.destinatarioParoquia(),

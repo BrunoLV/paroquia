@@ -1,7 +1,6 @@
 package br.com.nsfatima.gestao.organizacao.api.v1.controller;
 
-import br.com.nsfatima.gestao.fiel.infrastructure.persistence.entity.FielEntity;
-import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielJpaRepository;
+import br.com.nsfatima.gestao.fiel.domain.repository.ConsultaNomeFielPort;
 import br.com.nsfatima.gestao.organizacao.api.v1.dto.MandatoCoordenacaoRequest;
 import br.com.nsfatima.gestao.organizacao.api.v1.dto.MandatoCoordenacaoResponse;
 import br.com.nsfatima.gestao.organizacao.api.v1.dto.VetarMandatoRequest;
@@ -37,13 +36,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class MandatoCoordenacaoController {
 
     private final MandatoCoordenacaoService service;
-    private final FielJpaRepository fielRepository;
+    private final ConsultaNomeFielPort consultaNomeFiel;
     private final Clock clock;
 
-    public MandatoCoordenacaoController(MandatoCoordenacaoService service, FielJpaRepository fielRepository,
-                                        Clock clock) {
+    public MandatoCoordenacaoController(
+            MandatoCoordenacaoService service,
+            ConsultaNomeFielPort consultaNomeFiel,
+            Clock clock) {
         this.service = service;
-        this.fielRepository = fielRepository;
+        this.consultaNomeFiel = consultaNomeFiel;
         this.clock = clock;
     }
 
@@ -159,7 +160,7 @@ public class MandatoCoordenacaoController {
     }
 
     private MandatoCoordenacaoResponse toResponse(MandatoCoordenacao m) {
-        String nome = fielRepository.findById(m.getFielId()).map(FielEntity::getNome).orElse(null);
+        String nome = consultaNomeFiel.buscarNomePorId(m.getFielId()).orElse(null);
         return new MandatoCoordenacaoResponse(m.getId(), m.getOrganizacaoId(), m.getFielId(), nome, m.getFuncao(),
                 m.getInicio(), m.getFim(), m.getStatus(), m.vigenteEm(LocalDate.now(clock)), m.getMotivoVeto(),
                 m.getDecididoEmUtc());

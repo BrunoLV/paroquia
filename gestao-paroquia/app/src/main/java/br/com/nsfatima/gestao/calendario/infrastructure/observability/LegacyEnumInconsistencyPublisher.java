@@ -1,5 +1,6 @@
 package br.com.nsfatima.gestao.calendario.infrastructure.observability;
 
+import br.com.nsfatima.gestao.calendario.domain.type.ObservadorInconsistenciaEnum;
 import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
 import org.springframework.stereotype.Component;
 
@@ -21,7 +22,7 @@ import java.util.Map;
  * poluir o log/registro de auditoria com valores muito longos ou malformados.
  */
 @Component
-public class LegacyEnumInconsistencyPublisher {
+public class LegacyEnumInconsistencyPublisher implements ObservadorInconsistenciaEnum {
 
     private final AuditoriaPersistenceService auditLogPersistenceService;
 
@@ -41,6 +42,7 @@ public class LegacyEnumInconsistencyPublisher {
      *     enum
      * @param rawValue valor bruto efetivamente persistido no banco, antes de sanitização
      */
+    @Override
     public void publish(String aggregateType, String aggregateId, String field, String rawValue) {
         auditLogPersistenceService.log(
                 "system",

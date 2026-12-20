@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.patrimonio.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.patrimonio.api.v1.dto.EnviarParaManutencaoRequest;
 import br.com.nsfatima.gestao.patrimonio.application.port.out.ConsultaReservaDeAtivoPort;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoManutencaoConflitanteException;
@@ -45,7 +45,7 @@ class EnviarAtivoParaManutencaoUseCaseTest {
     @Mock private AtivoPatrimonialRepository ativoRepository;
     @Mock private AtivoManutencaoRepository manutencaoRepository;
     @Mock private ConsultaReservaDeAtivoPort consultaReservaPort;
-    @Mock private EventoActorContextResolver actorContextResolver;
+    @Mock private ResolvedorAtorPort actorContextResolver;
     @Mock private PatrimonioAuthorizationService authorizationService;
     @Mock private PatrimonioAuditPublisher auditPublisher;
     @Mock private ApplicationEventPublisher eventPublisher;
@@ -70,8 +70,8 @@ class EnviarAtivoParaManutencaoUseCaseTest {
     private void stubComum() {
         when(ativoRepository.findByIdComBloqueio(new AtivoPatrimonialId(ativoId)))
                 .thenReturn(Optional.of(ativoDisponivel()));
-        when(actorContextResolver.resolveRequired())
-                .thenReturn(new EventoActorContext("a", "admin", "CLERO", null, UUID.randomUUID(), null));
+        when(actorContextResolver.resolverObrigatorio())
+                .thenReturn(new AtorContexto("a", "admin", "CLERO", null, UUID.randomUUID(), null));
         doNothing().when(authorizationService).assertPodeGerirPatrimonio(any(), any());
         when(manutencaoRepository.existeEmAbertoPorAtivo(any())).thenReturn(false);
     }

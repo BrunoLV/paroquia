@@ -1,7 +1,5 @@
 package br.com.nsfatima.gestao.calendario.domain.type;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.observability.LegacyEnumInconsistencyPublisher;
-
 /**
  * Status de um evento de calendário conforme exposto em respostas da API. Espelha
  * {@link EventoStatusInput} e acrescenta {@code UNKNOWN_LEGACY} para representar,
@@ -43,7 +41,7 @@ public enum EventoStatusResponse {
      */
     public static EventoStatusResponse fromStoredValue(
             String rawValue,
-            LegacyEnumInconsistencyPublisher legacyEnumInconsistencyPublisher,
+            ObservadorInconsistenciaEnum legacyEnumInconsistencyPublisher,
             String aggregateId) {
         if (rawValue == null || rawValue.isBlank()) {
             legacyEnumInconsistencyPublisher.publish("evento", aggregateId, "status", rawValue);

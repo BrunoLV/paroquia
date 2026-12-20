@@ -12,7 +12,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PadraoAutorizacaoProjetoPolicyTest {
 
-    private final PadraoAutorizacaoProjetoPolicy policy = new PadraoAutorizacaoProjetoPolicy();
+    private final AutorizacaoProjetoPolicy policy = new AutorizacaoProjetoPolicy();
 
     @Test
     @DisplayName("Pároco e Bispo Diocesano são considerados atores de alto nível; Admin é isolado")

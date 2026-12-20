@@ -17,8 +17,8 @@ import br.com.nsfatima.gestao.calendario.application.service.DetectorConflitoEve
 import br.com.nsfatima.gestao.calendario.domain.exception.ViolacaoRegraNegocioException;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
 import br.com.nsfatima.gestao.calendario.infrastructure.observability.LegacyEnumInconsistencyPublisher;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -53,7 +53,7 @@ class DecidirSolicitacaoAprovacaoUseCaseTest {
     private AprovacaoMapper aprovacaoMapper;
 
     @Mock
-    private EventoActorContextResolver actorContextResolver;
+    private ResolvedorAtorPort actorContextResolver;
 
     @Mock
     private ValidarAprovacaoUseCase validarAprovacaoUseCase;
@@ -83,7 +83,7 @@ class DecidirSolicitacaoAprovacaoUseCaseTest {
 
     private UUID aprovacaoId;
     private AprovacaoEntity entity;
-    private EventoActorContext actorContext;
+    private AtorContexto actorContext;
 
     @BeforeEach
     void setUp() {
@@ -112,12 +112,12 @@ class DecidirSolicitacaoAprovacaoUseCaseTest {
         entity.setSolicitanteId("admin");
         entity.setActionPayloadJson(null);
 
-        actorContext = new EventoActorContext("admin", "admin", "admin", UUID.randomUUID(), UUID.randomUUID(), null);
+        actorContext = new AtorContexto("admin", "admin", "admin", UUID.randomUUID(), UUID.randomUUID(), null);
     }
 
     private void stubBasicApproval() {
         when(aprovacaoJpaRepository.findById(aprovacaoId)).thenReturn(Optional.of(entity));
-        when(actorContextResolver.resolveRequired()).thenReturn(actorContext);
+        when(actorContextResolver.resolverObrigatorio()).thenReturn(actorContext);
     }
 
     @Test
@@ -263,7 +263,7 @@ class DecidirSolicitacaoAprovacaoUseCaseTest {
         assertThatThrownBy(() -> useCase.decidir(aprovacaoId, request))
                 .hasMessageContaining("expired");
 
-        verify(actorContextResolver, never()).resolveRequired();
+        verify(actorContextResolver, never()).resolverObrigatorio();
     }
 
     @Test
@@ -346,7 +346,7 @@ class DecidirSolicitacaoAprovacaoUseCaseTest {
     @DisplayName("Master recorrente sem ocorrências filhas pendentes não pode ser reprovada em bloco")
     void deveBloquearReprovacaoDeMasterSemFilhasPendentes() {
         when(aprovacaoJpaRepository.findById(aprovacaoId)).thenReturn(Optional.of(entity));
-        when(actorContextResolver.resolveRequired()).thenReturn(actorContext);
+        when(actorContextResolver.resolverObrigatorio()).thenReturn(actorContext);
         when(aprovacaoJpaRepository.countByAprovacaoPaiId(aprovacaoId)).thenReturn(2L);
         when(aprovacaoJpaRepository.findByAprovacaoPaiIdAndStatus(aprovacaoId, AprovacaoStatus.PENDENTE))
                 .thenReturn(List.of());
@@ -362,7 +362,7 @@ class DecidirSolicitacaoAprovacaoUseCaseTest {
     @DisplayName("Master recorrente aprovada deve cascatear aprovação para filhas pendentes, com sucesso e falha")
     void deveCascatearAprovacaoParaFilhasComSucessoEFalha() {
         when(aprovacaoJpaRepository.findById(aprovacaoId)).thenReturn(Optional.of(entity));
-        when(actorContextResolver.resolveRequired()).thenReturn(actorContext);
+        when(actorContextResolver.resolverObrigatorio()).thenReturn(actorContext);
         when(aprovacaoJpaRepository.countByAprovacaoPaiId(aprovacaoId)).thenReturn(2L);
 
         AprovacaoEntity filhaOk = new AprovacaoEntity();
@@ -404,7 +404,7 @@ class DecidirSolicitacaoAprovacaoUseCaseTest {
     @DisplayName("Master recorrente reprovada deve cascatear reprovação para todas as filhas pendentes")
     void deveCascatearReprovacaoParaFilhasPendentes() {
         when(aprovacaoJpaRepository.findById(aprovacaoId)).thenReturn(Optional.of(entity));
-        when(actorContextResolver.resolveRequired()).thenReturn(actorContext);
+        when(actorContextResolver.resolverObrigatorio()).thenReturn(actorContext);
         when(aprovacaoJpaRepository.countByAprovacaoPaiId(aprovacaoId)).thenReturn(1L);
 
         AprovacaoEntity filha = new AprovacaoEntity();
@@ -573,7 +573,7 @@ class DecidirSolicitacaoAprovacaoUseCaseTest {
     @DisplayName("Deve bloquear aprovação em lote da série quando qualquer filha tiver conflito de recurso")
     void deveBloquearAprovacaoEmLoteQuandoFilhaTemConflito() {
         when(aprovacaoJpaRepository.findById(aprovacaoId)).thenReturn(Optional.of(entity));
-        when(actorContextResolver.resolveRequired()).thenReturn(actorContext);
+        when(actorContextResolver.resolverObrigatorio()).thenReturn(actorContext);
         when(aprovacaoJpaRepository.countByAprovacaoPaiId(aprovacaoId)).thenReturn(1L);
 
         AprovacaoEntity filha = new AprovacaoEntity();

@@ -9,8 +9,8 @@ import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.repository.Ap
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoResponse;
 import br.com.nsfatima.gestao.calendario.infrastructure.observability.EventoAuditPublisher;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -32,7 +32,7 @@ import static org.mockito.Mockito.when;
 class CriarSolicitacaoAprovacaoUseCaseTest {
 
     private AprovacaoJpaRepository repository;
-    private EventoActorContextResolver actorContextResolver;
+    private ResolvedorAtorPort actorContextResolver;
     private EventoAuditPublisher auditPublisher;
     private AprovacaoMapper mapper;
     private AprovacaoMetricsPublisher metricsPublisher;
@@ -41,7 +41,7 @@ class CriarSolicitacaoAprovacaoUseCaseTest {
     @BeforeEach
     void setUp() {
         repository = mock(AprovacaoJpaRepository.class);
-        actorContextResolver = mock(EventoActorContextResolver.class);
+        actorContextResolver = mock(ResolvedorAtorPort.class);
         auditPublisher = mock(EventoAuditPublisher.class);
         mapper = mock(AprovacaoMapper.class);
         metricsPublisher = mock(AprovacaoMetricsPublisher.class);
@@ -61,7 +61,7 @@ class CriarSolicitacaoAprovacaoUseCaseTest {
         UUID usuarioId = UUID.randomUUID();
         UUID aprovacaoId = UUID.randomUUID();
 
-        EventoActorContext actor = new EventoActorContext(
+        AtorContexto actor = new AtorContexto(
                 "secretaria.central",
                 "SECRETARIA",
                 "PASTORAL",
@@ -69,7 +69,7 @@ class CriarSolicitacaoAprovacaoUseCaseTest {
                 usuarioId,
                 null);
 
-        when(actorContextResolver.resolveRequired()).thenReturn(actor);
+        when(actorContextResolver.resolverObrigatorio()).thenReturn(actor);
 
         AprovacaoEntity entity = new AprovacaoEntity();
         entity.setId(aprovacaoId);

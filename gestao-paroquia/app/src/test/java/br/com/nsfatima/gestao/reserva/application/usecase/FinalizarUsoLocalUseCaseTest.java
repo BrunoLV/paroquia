@@ -1,5 +1,6 @@
 package br.com.nsfatima.gestao.reserva.application.usecase;
 
+import br.com.nsfatima.gestao.reserva.domain.policy.ReservaAutorizacaoPolicy;
 import br.com.nsfatima.gestao.reserva.domain.exception.ReservaNaoAutorizadaException;
 import br.com.nsfatima.gestao.reserva.domain.exception.ReservaNaoEncontradaException;
 import br.com.nsfatima.gestao.reserva.domain.model.IntervaloReserva;
@@ -7,7 +8,6 @@ import br.com.nsfatima.gestao.reserva.domain.model.Reserva;
 import br.com.nsfatima.gestao.reserva.domain.model.ReservaId;
 import br.com.nsfatima.gestao.reserva.domain.model.StatusReserva;
 import br.com.nsfatima.gestao.reserva.domain.model.TipoItemReserva;
-import br.com.nsfatima.gestao.reserva.domain.policy.PadraoReservaAutorizacaoPolicy;
 import br.com.nsfatima.gestao.reserva.domain.repository.ReservaRepository;
 import br.com.nsfatima.gestao.reserva.domain.service.ReservaAuthorizationService;
 import br.com.nsfatima.gestao.reserva.domain.service.ReservaAuthorizationService.UsuarioActor;
@@ -36,7 +36,7 @@ class FinalizarUsoLocalUseCaseTest {
     @Mock private ReservaRepository reservaRepository;
 
     private final ReservaAuthorizationService authorization =
-            new ReservaAuthorizationService(new PadraoReservaAutorizacaoPolicy());
+            new ReservaAuthorizationService(new ReservaAutorizacaoPolicy());
 
     private FinalizarUsoLocalUseCase useCase() {
         return new FinalizarUsoLocalUseCase(reservaRepository, authorization);

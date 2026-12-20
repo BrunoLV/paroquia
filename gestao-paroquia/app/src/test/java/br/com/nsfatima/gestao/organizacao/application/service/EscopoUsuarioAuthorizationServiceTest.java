@@ -1,9 +1,9 @@
 package br.com.nsfatima.gestao.organizacao.application.service;
 
+import br.com.nsfatima.gestao.organizacao.domain.policy.AutorizacaoEscopoUsuarioPolicy;
 import br.com.nsfatima.gestao.iam.domain.model.PapelGlobal;
 import br.com.nsfatima.gestao.organizacao.domain.model.PapelOrganizacional;
 import br.com.nsfatima.gestao.organizacao.domain.model.TipoOrganizacao;
-import br.com.nsfatima.gestao.organizacao.domain.policy.PadraoAutorizacaoEscopoUsuarioPolicy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -23,7 +23,7 @@ class EscopoUsuarioAuthorizationServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new EscopoUsuarioAuthorizationService(new PadraoAutorizacaoEscopoUsuarioPolicy());
+        service = new EscopoUsuarioAuthorizationService(new AutorizacaoEscopoUsuarioPolicy());
     }
 
     @Nested

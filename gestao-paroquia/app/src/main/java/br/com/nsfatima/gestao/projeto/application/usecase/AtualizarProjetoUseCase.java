@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.projeto.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.entity.OrganizacaoEntity;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.repository.OrganizacaoJpaRepository;
 import br.com.nsfatima.gestao.projeto.api.v1.dto.AtualizarProjetoRequest;
@@ -36,7 +36,7 @@ public class AtualizarProjetoUseCase {
     private final ProjetoEventoJpaRepository repository;
     private final ProjetoMapper mapper;
     private final ProjetoAuditPublisher auditPublisher;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final ProjetoAuthorizationService authorizationService;
     private final ProvedorEventoProjeto provedorEventos;
     private final OrganizacaoJpaRepository organizacaoRepository;
@@ -56,7 +56,7 @@ public class AtualizarProjetoUseCase {
             ProjetoEventoJpaRepository repository,
             ProjetoMapper mapper,
             ProjetoAuditPublisher auditPublisher,
-            EventoActorContextResolver actorContextResolver,
+            ResolvedorAtorPort actorContextResolver,
             ProjetoAuthorizationService authorizationService,
             ProvedorEventoProjeto provedorEventos,
             OrganizacaoJpaRepository organizacaoRepository) {
@@ -88,7 +88,7 @@ public class AtualizarProjetoUseCase {
         ProjetoEventoEntity entity = repository.findById(id)
                 .orElseThrow(() -> new ProjetoNaoEncontradoException(id));
 
-        var actorContext = actorContextResolver.resolveRequired();
+        var actorContext = actorContextResolver.resolverObrigatorio();
         authorizationService.assertCanEdit(actorContext, entity.getOrganizacaoResponsavelId());
 
         Projeto projeto = mapper.toDomain(entity);
@@ -120,7 +120,7 @@ public class AtualizarProjetoUseCase {
     }
 
     private void validarDestinoDaTransferencia(
-            EventoActorContext actorContext, ProjetoEventoEntity entity, UUID destino) {
+            AtorContexto actorContext, ProjetoEventoEntity entity, UUID destino) {
         if (destino.equals(entity.getOrganizacaoResponsavelId())) {
             return;
         }

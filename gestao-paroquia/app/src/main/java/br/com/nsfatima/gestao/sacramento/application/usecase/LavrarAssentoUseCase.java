@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AssentoResponse;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.LavrarAssentoRequest;
 import br.com.nsfatima.gestao.sacramento.application.service.AssentoAcessoService;
@@ -27,7 +27,7 @@ import java.util.Set;
 @Service
 public class LavrarAssentoUseCase {
 
-    private final EventoActorContextResolver actorResolver;
+    private final ResolvedorAtorPort actorResolver;
     private final AssentoAcessoService acesso;
     private final TeorAssentoFactory teorFactory;
     private final UnicidadeTermoService unicidade;
@@ -35,7 +35,7 @@ public class LavrarAssentoUseCase {
     private final SacramentoAuditoriaService auditoria;
     private final NotificacaoVinculoService notificacaoVinculo;
 
-    public LavrarAssentoUseCase(EventoActorContextResolver actorResolver, AssentoAcessoService acesso,
+    public LavrarAssentoUseCase(ResolvedorAtorPort actorResolver, AssentoAcessoService acesso,
                                 TeorAssentoFactory teorFactory, UnicidadeTermoService unicidade,
                                 AssentoSacramentalRepository repository, SacramentoAuditoriaService auditoria,
                                 NotificacaoVinculoService notificacaoVinculo) {
@@ -50,7 +50,7 @@ public class LavrarAssentoUseCase {
 
     @Transactional
     public AssentoResponse execute(LavrarAssentoRequest request) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         Visibilidade visibilidade = Objects.requireNonNullElse(request.visibilidade(), Visibilidade.COMUM);
         acesso.exigir(ator, OperacaoSacramental.LAVRAR_RASCUNHO, request.tipo(), visibilidade);
 

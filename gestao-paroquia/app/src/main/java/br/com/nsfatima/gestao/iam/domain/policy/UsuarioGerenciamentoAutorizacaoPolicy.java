@@ -6,46 +6,55 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Contrato puro de política para autorização administrativa de gerenciamento de usuários:
- * decide se um ator coordenador pode agir sobre um usuário-alvo ou sobre uma organização,
- * a partir dos vínculos já carregados pelo orquestrador.
+ * Política pura de autorização administrativa de gerenciamento de usuários.
  */
-public interface UsuarioGerenciamentoAutorizacaoPolicy {
+public final class UsuarioGerenciamentoAutorizacaoPolicy {
 
-    /**
-     * {@code true} se o papel (normalizado) conferir autoridade de coordenação.
-     *
-     * @param papel papel do vínculo, em formato livre (ex.: {@code "coordenador_pastoral"})
-     */
-    boolean isCoordinatorRole(String papel);
+    /** Verifica se o papel representa coordenação de organização. */
+    public boolean isCoordinatorRole(String papel) {
+        if (papel == null) {
+            return false;
+        }
+        String normalized = papel.trim().toLowerCase().replace("_", "-");
+        return normalized.equals("coordenador") || normalized.endsWith("-coordenador");
+    }
 
-    /**
-     * Garante que um ator coordenador (não admin) só gerencia usuários com quem compartilha
-     * ao menos uma organização onde atua como coordenador.
-     *
-     * @param organizacaoIdsOndeAtorECoordenador organizações onde o ator é coordenador ativo
-     * @param organizacaoIdsDoAlvo organizações onde o usuário-alvo possui vínculo ativo
-     * @throws GerenciamentoUsuarioNegadoException se o ator não for coordenador em nenhuma organização, ou se
-     *     não compartilhar organização com o alvo
-     */
-    void assertPodeGerenciarAlvo(List<UUID> organizacaoIdsOndeAtorECoordenador, List<UUID> organizacaoIdsDoAlvo);
+    /** Garante que o coordenador gerencie apenas membros de organizações que coordena. */
+    public void assertPodeGerenciarAlvo(
+            List<UUID> organizacaoIdsOndeAtorECoordenador, List<UUID> organizacaoIdsDoAlvo) {
+        if (organizacaoIdsOndeAtorECoordenador == null || organizacaoIdsOndeAtorECoordenador.isEmpty()) {
+            throw new GerenciamentoUsuarioNegadoException("Ator não é um coordenador");
+        }
 
-    /**
-     * Garante que um ator coordenador (não admin) atua como coordenador ativo na organização informada.
-     *
-     * @throws GerenciamentoUsuarioNegadoException se o ator não for coordenador ativo daquela organização
-     */
-    void assertECoordenadorDaOrganizacao(boolean atorECoordenadorNaOrganizacao);
+        boolean sharesOrg = organizacaoIdsDoAlvo != null
+                && organizacaoIdsDoAlvo.stream().anyMatch(organizacaoIdsOndeAtorECoordenador::contains);
 
-    /**
-     * Garante que a redefinição administrativa de senha (que equivale a assumir a conta) só é feita por quem
-     * tem alçada sobre o alvo: o admin global redefine qualquer conta; o Pároco redefine apenas contas sem
-     * papel global, de modo que ninguém com papel de coordenação ou secretaria assuma a conta de um superior.
-     *
-     * @param atorEAdmin {@code true} se o ator é admin global
-     * @param atorEParoco {@code true} se o ator é Pároco
-     * @param alvoPossuiPapelGlobal {@code true} se o usuário-alvo tem qualquer papel global ativo
-     * @throws GerenciamentoUsuarioNegadoException se o ator não tiver alçada sobre o alvo
-     */
-    void assertPodeRedefinirSenha(boolean atorEAdmin, boolean atorEParoco, boolean alvoPossuiPapelGlobal);
+        if (!sharesOrg) {
+            throw new GerenciamentoUsuarioNegadoException(
+                    "Coordenador só pode gerenciar membros da própria organização");
+        }
+    }
+
+    /** Garante que o ator seja coordenador da organização alvo. */
+    public void assertECoordenadorDaOrganizacao(boolean atorECoordenadorNaOrganizacao) {
+        if (!atorECoordenadorNaOrganizacao) {
+            throw new GerenciamentoUsuarioNegadoException(
+                    "Apenas Admin ou Coordenador de Organização pode executar esta ação");
+        }
+    }
+
+    /** Garante a alçada de redefinição de senha conforme o papel do ator e do alvo. */
+    public void assertPodeRedefinirSenha(boolean atorEAdmin, boolean atorEParoco, boolean alvoPossuiPapelGlobal) {
+        if (atorEAdmin) {
+            return;
+        }
+        if (!atorEParoco) {
+            throw new GerenciamentoUsuarioNegadoException(
+                    "Apenas Admin ou Pároco pode redefinir a senha de um usuário");
+        }
+        if (alvoPossuiPapelGlobal) {
+            throw new GerenciamentoUsuarioNegadoException(
+                    "Apenas Admin pode redefinir a senha de um usuário com papel global");
+        }
+    }
 }

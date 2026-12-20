@@ -1,5 +1,6 @@
 package br.com.nsfatima.gestao.reserva.application.usecase;
 
+import br.com.nsfatima.gestao.reserva.domain.policy.ReservaAutorizacaoPolicy;
 import br.com.nsfatima.gestao.reserva.application.event.PublicadorReservaDeAtivo;
 import br.com.nsfatima.gestao.reserva.domain.exception.ReservaNaoAutorizadaException;
 import br.com.nsfatima.gestao.reserva.domain.model.IntervaloReserva;
@@ -7,7 +8,6 @@ import br.com.nsfatima.gestao.reserva.domain.model.Reserva;
 import br.com.nsfatima.gestao.reserva.domain.model.ReservaId;
 import br.com.nsfatima.gestao.reserva.domain.model.StatusReserva;
 import br.com.nsfatima.gestao.reserva.domain.model.TipoItemReserva;
-import br.com.nsfatima.gestao.reserva.domain.policy.PadraoReservaAutorizacaoPolicy;
 import br.com.nsfatima.gestao.reserva.domain.repository.ReservaRepository;
 import br.com.nsfatima.gestao.reserva.domain.service.ReservaAuthorizationService;
 import br.com.nsfatima.gestao.reserva.domain.service.ReservaAuthorizationService.UsuarioActor;
@@ -37,7 +37,7 @@ class CustodiaAtivoUseCaseTest {
     @Mock private PublicadorReservaDeAtivo publicador;
 
     private final ReservaAuthorizationService authorization =
-            new ReservaAuthorizationService(new PadraoReservaAutorizacaoPolicy());
+            new ReservaAuthorizationService(new ReservaAutorizacaoPolicy());
 
     private Reserva reserva(UUID solicitante, UUID pastoral) {
         Instant inicio = Instant.now().plus(Duration.ofHours(1));

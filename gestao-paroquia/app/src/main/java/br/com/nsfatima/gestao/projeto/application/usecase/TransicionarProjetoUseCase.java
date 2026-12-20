@@ -6,8 +6,8 @@ import br.com.nsfatima.gestao.calendario.domain.exception.OperacaoProibidaExcept
 import br.com.nsfatima.gestao.calendario.domain.type.EventoStatusInput;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.entity.EventoEntity;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.projeto.api.v1.dto.ProjetoAprovacaoResponse;
 import br.com.nsfatima.gestao.projeto.api.v1.dto.CriarProjetoRequest;
 import br.com.nsfatima.gestao.projeto.api.v1.dto.ProjetoResponse;
@@ -59,7 +59,7 @@ public class TransicionarProjetoUseCase {
     private final EventoJpaRepository eventoRepository;
     private final ProjetoMapper mapper;
     private final ProjetoAuthorizationService authorizationService;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final ObjectMapper objectMapper;
 
     public TransicionarProjetoUseCase(
@@ -68,7 +68,7 @@ public class TransicionarProjetoUseCase {
             EventoJpaRepository eventoRepository,
             ProjetoMapper mapper,
             ProjetoAuthorizationService authorizationService,
-            EventoActorContextResolver actorContextResolver,
+            ResolvedorAtorPort actorContextResolver,
             ObjectMapper objectMapper) {
         this.repository = repository;
         this.aprovacaoRepository = aprovacaoRepository;
@@ -94,7 +94,7 @@ public class TransicionarProjetoUseCase {
         ProjetoEventoEntity projeto = repository.findById(id)
                 .orElseThrow(() -> new ProjetoNaoEncontradoException(id));
 
-        EventoActorContext actorContext = actorContextResolver.resolveRequired();
+        AtorContexto actorContext = actorContextResolver.resolverObrigatorio();
         authorizationService.assertCanStartOrConclude(actorContext, projeto.getOrganizacaoResponsavelId());
 
         Projeto agregado = mapper.toDomain(projeto);
@@ -119,7 +119,7 @@ public class TransicionarProjetoUseCase {
         ProjetoEventoEntity projeto = repository.findById(id)
                 .orElseThrow(() -> new ProjetoNaoEncontradoException(id));
 
-        EventoActorContext actorContext = actorContextResolver.resolveRequired();
+        AtorContexto actorContext = actorContextResolver.resolverObrigatorio();
         authorizationService.assertCanStartOrConclude(actorContext, projeto.getOrganizacaoResponsavelId());
 
         Projeto agregado = mapper.toDomain(projeto);
@@ -159,7 +159,7 @@ public class TransicionarProjetoUseCase {
         ProjetoEventoEntity projeto = repository.findById(id)
                 .orElseThrow(() -> new ProjetoNaoEncontradoException(id));
 
-        EventoActorContext actorContext = actorContextResolver.resolveRequired();
+        AtorContexto actorContext = actorContextResolver.resolverObrigatorio();
         authorizationService.assertCanCancel(actorContext, projeto.getOrganizacaoResponsavelId());
 
         if (projeto.getStatus() != ProjetoStatus.ABERTO && projeto.getStatus() != ProjetoStatus.EM_ANDAMENTO) {
@@ -238,7 +238,7 @@ public class TransicionarProjetoUseCase {
             throw new IllegalStateException("Esta solicitação já foi decidida");
         }
 
-        EventoActorContext actorContext = actorContextResolver.resolveRequired();
+        AtorContexto actorContext = actorContextResolver.resolverObrigatorio();
         if (!authorizationService.isAtorDeAltoNivel(actorContext)) {
             throw new OperacaoProibidaException(
                     "Apenas o Pároco possui autoridade canônica para decidir solicitações de projeto");

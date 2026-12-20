@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.projeto.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.entity.OrganizacaoEntity;
 import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.repository.OrganizacaoJpaRepository;
 import br.com.nsfatima.gestao.projeto.api.v1.dto.AtualizarProjetoRequest;
@@ -43,7 +43,7 @@ class AtualizarProjetoUseCaseTest {
     private OrganizacaoJpaRepository organizacoes;
     private AtualizarProjetoUseCase useCase;
     private ProjetoEventoEntity projeto;
-    private final EventoActorContext ator = new EventoActorContext("coord", "COORDENADOR", "PASTORAL", ORG_ATUAL,
+    private final AtorContexto ator = new AtorContexto("coord", "COORDENADOR", "PASTORAL", ORG_ATUAL,
             null, null);
 
     @BeforeEach
@@ -52,8 +52,8 @@ class AtualizarProjetoUseCaseTest {
         authorization = mock(ProjetoAuthorizationService.class);
         eventos = mock(ProvedorEventoProjeto.class);
         organizacoes = mock(OrganizacaoJpaRepository.class);
-        EventoActorContextResolver resolver = mock(EventoActorContextResolver.class);
-        when(resolver.resolveRequired()).thenReturn(ator);
+        ResolvedorAtorPort resolver = mock(ResolvedorAtorPort.class);
+        when(resolver.resolverObrigatorio()).thenReturn(ator);
         useCase = new AtualizarProjetoUseCase(repository, new ProjetoMapper(), mock(ProjetoAuditPublisher.class),
                 resolver, authorization, eventos, organizacoes);
 

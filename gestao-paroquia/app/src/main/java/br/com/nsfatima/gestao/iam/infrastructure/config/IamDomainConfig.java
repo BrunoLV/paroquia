@@ -1,7 +1,5 @@
 package br.com.nsfatima.gestao.iam.infrastructure.config;
 
-import br.com.nsfatima.gestao.iam.domain.policy.PadraoPapelGlobalMappingPolicy;
-import br.com.nsfatima.gestao.iam.domain.policy.PadraoUsuarioGerenciamentoAutorizacaoPolicy;
 import br.com.nsfatima.gestao.iam.domain.policy.PapelGlobalMappingPolicy;
 import br.com.nsfatima.gestao.iam.domain.policy.UsuarioGerenciamentoAutorizacaoPolicy;
 import org.springframework.context.annotation.Bean;
@@ -15,11 +13,11 @@ public class IamDomainConfig {
 
     @Bean
     public PapelGlobalMappingPolicy papelGlobalMappingPolicy() {
-        return new PadraoPapelGlobalMappingPolicy();
+        return new PapelGlobalMappingPolicy();
     }
 
     @Bean
     public UsuarioGerenciamentoAutorizacaoPolicy usuarioGerenciamentoAutorizacaoPolicy() {
-        return new PadraoUsuarioGerenciamentoAutorizacaoPolicy();
+        return new UsuarioGerenciamentoAutorizacaoPolicy();
     }
 }

@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.dashboard.api.v1.controller;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.DashboardLogisticaDTO;
 import br.com.nsfatima.gestao.dashboard.application.usecase.ObterDashboardLogisticaUseCase;
 import br.com.nsfatima.gestao.dashboard.domain.model.PeriodoDashboard;
@@ -31,11 +31,11 @@ import java.util.UUID;
 public class DashboardLogisticaController {
 
     private final ObterDashboardLogisticaUseCase getDashboardLogisticaUseCase;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
 
     public DashboardLogisticaController(
             ObterDashboardLogisticaUseCase getDashboardLogisticaUseCase,
-            EventoActorContextResolver actorContextResolver) {
+            ResolvedorAtorPort actorContextResolver) {
         this.getDashboardLogisticaUseCase = getDashboardLogisticaUseCase;
         this.actorContextResolver = actorContextResolver;
     }
@@ -64,7 +64,7 @@ public class DashboardLogisticaController {
             @RequestParam(defaultValue = "SEMANA") PeriodoDashboard periodo,
             @Parameter(description = "Organização a filtrar; ausente usa o escopo do ator")
             @RequestParam(required = false) UUID organizacaoId) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         return getDashboardLogisticaUseCase.execute(context, periodo, organizacaoId);
     }
 }

@@ -11,7 +11,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class PadraoUsuarioGerenciamentoAutorizacaoPolicyTest {
 
-    private final UsuarioGerenciamentoAutorizacaoPolicy policy = new PadraoUsuarioGerenciamentoAutorizacaoPolicy();
+    private final UsuarioGerenciamentoAutorizacaoPolicy policy = new UsuarioGerenciamentoAutorizacaoPolicy();
 
     @Test
     void adminRedefineSenhaDeQualquerAlvoInclusiveComPapelGlobal() {

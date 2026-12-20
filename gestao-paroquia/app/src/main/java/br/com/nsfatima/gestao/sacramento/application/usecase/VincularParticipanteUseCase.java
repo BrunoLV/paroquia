@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AssentoResponse;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.VincularParticipanteRequest;
 import br.com.nsfatima.gestao.sacramento.application.port.out.ConsultaPessoaPort;
@@ -28,14 +28,14 @@ import java.util.function.BiConsumer;
 @Service
 public class VincularParticipanteUseCase {
 
-    private final EventoActorContextResolver actorResolver;
+    private final ResolvedorAtorPort actorResolver;
     private final AssentoAcessoService acesso;
     private final ConsultaPessoaPort pessoas;
     private final AssentoSacramentalRepository repository;
     private final SacramentoAuditoriaService auditoria;
     private final NotificacaoVinculoService notificacaoVinculo;
 
-    public VincularParticipanteUseCase(EventoActorContextResolver actorResolver, AssentoAcessoService acesso,
+    public VincularParticipanteUseCase(ResolvedorAtorPort actorResolver, AssentoAcessoService acesso,
                                        ConsultaPessoaPort pessoas, AssentoSacramentalRepository repository,
                                        SacramentoAuditoriaService auditoria,
                                        NotificacaoVinculoService notificacaoVinculo) {
@@ -103,7 +103,7 @@ public class VincularParticipanteUseCase {
 
     private AssentoResponse executar(UUID assentoId, OperacaoSacramental operacao, String acao,
                                      BiConsumer<AssentoSacramental, Boolean> op) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         AssentoSacramental assento = acesso.carregar(assentoId, ator, operacao);
         String antes = auditoria.capturar(assento);
         Set<String> pendentesAntes = notificacaoVinculo.pendentes(assento);

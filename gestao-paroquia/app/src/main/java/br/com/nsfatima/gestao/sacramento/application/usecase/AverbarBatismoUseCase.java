@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AssentoResponse;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AverbacaoRequest;
 import br.com.nsfatima.gestao.sacramento.application.service.AssentoAcessoService;
@@ -23,12 +23,12 @@ import java.util.UUID;
 @Service
 public class AverbarBatismoUseCase {
 
-    private final EventoActorContextResolver actorResolver;
+    private final ResolvedorAtorPort actorResolver;
     private final AssentoAcessoService acesso;
     private final AssentoSacramentalRepository repository;
     private final SacramentoAuditoriaService auditoria;
 
-    public AverbarBatismoUseCase(EventoActorContextResolver actorResolver, AssentoAcessoService acesso,
+    public AverbarBatismoUseCase(ResolvedorAtorPort actorResolver, AssentoAcessoService acesso,
                                  AssentoSacramentalRepository repository, SacramentoAuditoriaService auditoria) {
         this.actorResolver = actorResolver;
         this.acesso = acesso;
@@ -38,7 +38,7 @@ public class AverbarBatismoUseCase {
 
     @Transactional
     public AssentoResponse inserir(UUID assentoId, AverbacaoRequest request) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         AssentoSacramental assento = acesso.carregar(assentoId, ator, OperacaoSacramental.AVERBAR_DIGITAR);
         String antes = auditoria.capturar(assento);
         assento.inserirAverbacao(Averbacao.digitar(request.tipoEvento(), request.dataAverbacao(),
@@ -50,7 +50,7 @@ public class AverbarBatismoUseCase {
 
     @Transactional
     public AssentoResponse homologar(UUID assentoId, UUID averbacaoId) {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         AssentoSacramental assento = acesso.carregar(assentoId, ator, OperacaoSacramental.HOMOLOGAR_AVERBACAO);
         String antes = auditoria.capturar(assento);
         assento.homologarAverbacao(averbacaoId, ator.actor(), Instant.now());

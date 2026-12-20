@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.patrimonio.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.patrimonio.api.v1.dto.CadastrarAtivoPatrimonialRequest;
 import br.com.nsfatima.gestao.patrimonio.domain.model.AtivoCategoria;
 import br.com.nsfatima.gestao.patrimonio.domain.model.AtivoPatrimonial;
@@ -34,7 +34,7 @@ import static org.mockito.Mockito.when;
 class CadastrarAtivoPatrimonialUseCaseTest {
 
     @Mock private AtivoPatrimonialRepository repository;
-    @Mock private EventoActorContextResolver actorContextResolver;
+    @Mock private ResolvedorAtorPort actorContextResolver;
     @Mock private PatrimonioAuthorizationService authorizationService;
     @Mock private UnidadeTerritorialJpaRepository unidadeTerritorialRepository;
     @Mock private PropriedadeUnidadeTerritorialPolicy propriedadeUnidadeTerritorialPolicy;
@@ -48,8 +48,8 @@ class CadastrarAtivoPatrimonialUseCaseTest {
                 geradorNumeroTombamento, auditPublisher);
         UUID grupo = UUID.randomUUID();
         UUID autor = UUID.randomUUID();
-        when(actorContextResolver.resolveRequired())
-                .thenReturn(new EventoActorContext("a", "admin", "CLERO", null, autor, null));
+        when(actorContextResolver.resolverObrigatorio())
+                .thenReturn(new AtorContexto("a", "admin", "CLERO", null, autor, null));
         when(geradorNumeroTombamento.gerar(anyInt())).thenReturn("PAT-2026-0009");
         when(repository.save(any())).thenAnswer(inv -> inv.getArgument(0));
         UnidadeTerritorialEntity proprietaria = new UnidadeTerritorialEntity();

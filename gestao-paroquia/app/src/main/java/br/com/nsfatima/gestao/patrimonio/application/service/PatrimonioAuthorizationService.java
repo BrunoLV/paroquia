@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.patrimonio.application.service;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import br.com.nsfatima.gestao.patrimonio.domain.policy.AutorizacaoPatrimonioPolicy;
 import org.springframework.stereotype.Service;
 
@@ -8,7 +8,7 @@ import java.util.UUID;
 
 /**
  * Serviço de aplicação que centraliza a autorização de patrimônio adaptando
- * o {@link EventoActorContext} para a {@link AutorizacaoPatrimonioPolicy}.
+ * o {@link AtorContexto} para a {@link AutorizacaoPatrimonioPolicy}.
  */
 @Service
 public class PatrimonioAuthorizationService {
@@ -25,7 +25,7 @@ public class PatrimonioAuthorizationService {
      * @param actorContext contexto do ator autenticado
      * @param organizacaoId ID da unidade territorial
      */
-    public void assertPodeGerirPatrimonio(EventoActorContext actorContext, UUID organizacaoId) {
+    public void assertPodeGerirPatrimonio(AtorContexto actorContext, UUID organizacaoId) {
         policy.assertPodeGerirPatrimonio(actorContext.role(), actorContext.organizationId(), organizacaoId);
     }
 
@@ -34,7 +34,7 @@ public class PatrimonioAuthorizationService {
      *
      * @param actorContext contexto do ator autenticado
      */
-    public void assertPodeDesincorporarPatrimonio(EventoActorContext actorContext) {
+    public void assertPodeDesincorporarPatrimonio(AtorContexto actorContext) {
         policy.assertPodeDesincorporarPatrimonio(actorContext.role());
     }
 
@@ -44,7 +44,7 @@ public class PatrimonioAuthorizationService {
      * @param actorContext contexto do ator autenticado
      * @return true se for alto nível
      */
-    public boolean isAtorDeAltoNivel(EventoActorContext actorContext) {
+    public boolean isAtorDeAltoNivel(AtorContexto actorContext) {
         return policy.isAtorDeAltoNivel(actorContext.role());
     }
 }

@@ -2,8 +2,9 @@ package br.com.nsfatima.gestao.organizacao.api.v1.controller;
 
 import br.com.nsfatima.gestao.organizacao.api.v1.dto.UnidadeTerritorialRequest;
 import br.com.nsfatima.gestao.organizacao.api.v1.dto.UnidadeTerritorialResponse;
-import br.com.nsfatima.gestao.organizacao.application.service.UnidadeTerritorialService;
-import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.entity.UnidadeTerritorialEntity;
+import br.com.nsfatima.gestao.organizacao.domain.model.UnidadeTerritorialComando;
+import br.com.nsfatima.gestao.organizacao.domain.model.UnidadeTerritorialDados;
+import br.com.nsfatima.gestao.organizacao.domain.repository.UnidadeTerritorialOperacoesPort;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -38,9 +39,9 @@ import java.util.stream.Collectors;
 @Tag(name = "Unidades Territoriais", description = "Gerenciamento de unidades territoriais (Clero, Matriz, Comunidades)")
 public class UnidadeTerritorialController {
 
-    private final UnidadeTerritorialService service;
+    private final UnidadeTerritorialOperacoesPort service;
 
-    public UnidadeTerritorialController(UnidadeTerritorialService service) {
+    public UnidadeTerritorialController(UnidadeTerritorialOperacoesPort service) {
         this.service = service;
     }
 
@@ -91,8 +92,7 @@ public class UnidadeTerritorialController {
             @ApiResponse(responseCode = "403", description = "Acesso negado")
     })
     public UnidadeTerritorialResponse criar(@RequestBody @Valid UnidadeTerritorialRequest request) {
-        UnidadeTerritorialEntity entity = service.criar(request);
-        return toResponse(entity);
+        return toResponse(service.criar(toComando(request)));
     }
 
     @PutMapping("/{id}")
@@ -110,8 +110,7 @@ public class UnidadeTerritorialController {
             @Parameter(description = "Identificador único da unidade territorial", required = true)
             @PathVariable UUID id,
             @RequestBody @Valid UnidadeTerritorialRequest request) {
-        UnidadeTerritorialEntity entity = service.atualizar(id, request);
-        return toResponse(entity);
+        return toResponse(service.atualizar(id, toComando(request)));
     }
 
     @DeleteMapping("/{id}")
@@ -130,54 +129,92 @@ public class UnidadeTerritorialController {
         service.excluir(id);
     }
 
-    private UnidadeTerritorialResponse toResponse(UnidadeTerritorialEntity entity) {
+    private UnidadeTerritorialComando toComando(UnidadeTerritorialRequest r) {
+        return new UnidadeTerritorialComando(
+                r.nome(),
+                r.tipo(),
+                r.contato(),
+                r.ativo(),
+                r.parentId(),
+                r.padroeiro(),
+                r.dataFestaPadroeira(),
+                r.dataDedicacaoAltar(),
+                r.possuiSacrario(),
+                r.possuiPiaBatismal(),
+                r.clerigoResponsavelId(),
+                r.cnpj(),
+                r.inscricaoMunicipal(),
+                r.inscricaoImobiliariaIptu(),
+                r.processoImunidadeIptu(),
+                r.cartorioRgi(),
+                r.matriculaImovel(),
+                r.tipoAquisicao(),
+                r.areaTerrenoM2(),
+                r.areaConstruidaM2(),
+                r.avcbNumero(),
+                r.avcbValidade(),
+                r.lotacaoMaximaBombeiros(),
+                r.codigoConsumidorEnergia(),
+                r.codigoConsumidorAgua(),
+                r.telefone(),
+                r.email(),
+                r.enderecoCep(),
+                r.enderecoLogradouro(),
+                r.enderecoNumero(),
+                r.enderecoComplemento(),
+                r.enderecoBairro(),
+                r.enderecoCidade(),
+                r.enderecoUf());
+    }
+
+    private UnidadeTerritorialResponse toResponse(UnidadeTerritorialDados dados) {
         return new UnidadeTerritorialResponse(
-                entity.getId(),
-                entity.getNome(),
-                entity.getTipo(),
-                entity.getContato(),
-                entity.isAtivo(),
-                entity.getParentId(),
+                dados.id(),
+                dados.nome(),
+                dados.tipo(),
+                dados.contato(),
+                dados.ativo(),
+                dados.parentId(),
 
                 // Canônicos
-                entity.getPadroeiro(),
-                entity.getDataFestaPadroeira(),
-                entity.getDataDedicacaoAltar(),
-                entity.isPossuiSacrario(),
-                entity.isPossuiPiaBatismal(),
-                entity.getClerigoResponsavelId(),
+                dados.padroeiro(),
+                dados.dataFestaPadroeira(),
+                dados.dataDedicacaoAltar(),
+                dados.possuiSacrario(),
+                dados.possuiPiaBatismal(),
+                dados.clerigoResponsavelId(),
                 null,
 
                 // Fiscais e Jurídicos
-                entity.getCnpj(),
-                entity.getInscricaoMunicipal(),
-                entity.getInscricaoImobiliariaIptu(),
-                entity.getProcessoImunidadeIptu(),
+                dados.cnpj(),
+                dados.inscricaoMunicipal(),
+                dados.inscricaoImobiliariaIptu(),
+                dados.processoImunidadeIptu(),
 
                 // Registro de Imóveis (RGI)
-                entity.getCartorioRgi(),
-                entity.getMatriculaImovel(),
-                entity.getTipoAquisicao(),
-                entity.getAreaTerrenoM2(),
-                entity.getAreaConstruidaM2(),
+                dados.cartorioRgi(),
+                dados.matriculaImovel(),
+                dados.tipoAquisicao(),
+                dados.areaTerrenoM2(),
+                dados.areaConstruidaM2(),
 
                 // Segurança e Concessionárias
-                entity.getAvcbNumero(),
-                entity.getAvcbValidade(),
-                entity.getLotacaoMaximaBombeiros(),
-                entity.getCodigoConsumidorEnergia(),
-                entity.getCodigoConsumidorAgua(),
+                dados.avcbNumero(),
+                dados.avcbValidade(),
+                dados.lotacaoMaximaBombeiros(),
+                dados.codigoConsumidorEnergia(),
+                dados.codigoConsumidorAgua(),
 
                 // Contato e Endereço Estruturado
-                entity.getTelefone(),
-                entity.getEmail(),
-                entity.getEnderecoCep(),
-                entity.getEnderecoLogradouro(),
-                entity.getEnderecoNumero(),
-                entity.getEnderecoComplemento(),
-                entity.getEnderecoBairro(),
-                entity.getEnderecoCidade(),
-                entity.getEnderecoUf()
+                dados.telefone(),
+                dados.email(),
+                dados.enderecoCep(),
+                dados.enderecoLogradouro(),
+                dados.enderecoNumero(),
+                dados.enderecoComplemento(),
+                dados.enderecoBairro(),
+                dados.enderecoCidade(),
+                dados.enderecoUf()
         );
     }
 }

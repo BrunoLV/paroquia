@@ -1,8 +1,8 @@
 package br.com.nsfatima.gestao.patrimonio.application.service;
 
+import br.com.nsfatima.gestao.patrimonio.domain.policy.AutorizacaoPatrimonioPolicy;
 import br.com.nsfatima.gestao.calendario.domain.exception.OperacaoProibidaException;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.patrimonio.domain.policy.PadraoAutorizacaoPatrimonioPolicy;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import org.junit.jupiter.api.Test;
 
 import java.util.UUID;
@@ -13,12 +13,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class PatrimonioAuthorizationServiceTest {
 
     private final PatrimonioAuthorizationService service =
-            new PatrimonioAuthorizationService(new PadraoAutorizacaoPatrimonioPolicy());
+            new PatrimonioAuthorizationService(new AutorizacaoPatrimonioPolicy());
     private final UUID organizacaoId = UUID.randomUUID();
 
     @Test
     void deveRejeitarPapelNaoAutorizado() {
-        EventoActorContext actor = new EventoActorContext("joao", "membro-ativo", "PASTORAL",
+        AtorContexto actor = new AtorContexto("joao", "membro-ativo", "PASTORAL",
                 organizacaoId, UUID.randomUUID(), null);
 
         assertThatThrownBy(() -> service.assertPodeGerirPatrimonio(actor, organizacaoId))
@@ -27,7 +27,7 @@ class PatrimonioAuthorizationServiceTest {
 
     @Test
     void deveRejeitarCoordenadorParaOrganizacaoDiferente() {
-        EventoActorContext actor = new EventoActorContext("joao", "coordenador", "PASTORAL",
+        AtorContexto actor = new AtorContexto("joao", "coordenador", "PASTORAL",
                 organizacaoId, UUID.randomUUID(), null);
         UUID outraOrganizacaoId = UUID.randomUUID();
 
@@ -37,7 +37,7 @@ class PatrimonioAuthorizationServiceTest {
 
     @Test
     void devePermitirCoordenadorParaSuaPropriaOrganizacao() {
-        EventoActorContext actor = new EventoActorContext("joao", "coordenador", "PASTORAL",
+        AtorContexto actor = new AtorContexto("joao", "coordenador", "PASTORAL",
                 organizacaoId, UUID.randomUUID(), null);
 
         assertThatCode(() -> service.assertPodeGerirPatrimonio(actor, organizacaoId)).doesNotThrowAnyException();
@@ -45,7 +45,7 @@ class PatrimonioAuthorizationServiceTest {
 
     @Test
     void deveRejeitarAdminSemPoderPatrimonialCanonicamente() {
-        EventoActorContext actor = new EventoActorContext("admin", "admin", "GLOBAL",
+        AtorContexto actor = new AtorContexto("admin", "admin", "GLOBAL",
                 null, UUID.randomUUID(), null);
 
         assertThatThrownBy(() -> service.assertPodeGerirPatrimonio(actor, UUID.randomUUID()))
@@ -54,7 +54,7 @@ class PatrimonioAuthorizationServiceTest {
 
     @Test
     void devePermitirParocoParaQualquerOrganizacao() {
-        EventoActorContext actor = new EventoActorContext("paroco", "paroco", "CLERO",
+        AtorContexto actor = new AtorContexto("paroco", "paroco", "CLERO",
                 UUID.randomUUID(), UUID.randomUUID(), null);
 
         assertThatCode(() -> service.assertPodeGerirPatrimonio(actor, UUID.randomUUID())).doesNotThrowAnyException();

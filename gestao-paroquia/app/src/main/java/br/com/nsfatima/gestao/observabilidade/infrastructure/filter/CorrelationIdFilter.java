@@ -56,10 +56,8 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain)
             throws ServletException, IOException {
-        String correlationId = request.getHeader(CORRELATION_ID_HEADER);
-        if (correlationId == null || !FORMATO_SEGURO.matcher(correlationId).matches()) {
-            correlationId = UUID.randomUUID().toString();
-        }
+        String rawCorrelationId = request.getHeader(CORRELATION_ID_HEADER);
+        String correlationId = sanitizarCorrelationId(rawCorrelationId);
 
         MDC.put(CORRELATION_ID_KEY, correlationId);
         String idempotencyKey = request.getHeader(IDEMPOTENCY_KEY_HEADER);
@@ -73,5 +71,20 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
             MDC.remove(CORRELATION_ID_KEY);
             MDC.remove(IDEMPOTENCY_KEY);
         }
+    }
+
+    private static String sanitizarCorrelationId(String raw) {
+        if (raw == null || !FORMATO_SEGURO.matcher(raw).matches()) {
+            return UUID.randomUUID().toString();
+        }
+        StringBuilder safe = new StringBuilder(raw.length());
+        for (int i = 0; i < raw.length(); i++) {
+            char c = raw.charAt(i);
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')
+                    || c == '.' || c == '_' || c == '-') {
+                safe.append(c);
+            }
+        }
+        return safe.toString();
     }
 }

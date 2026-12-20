@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.sacramento.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.AssentoResumoResponse;
 import br.com.nsfatima.gestao.sacramento.api.v1.dto.VinculoPendenteResponse;
 import br.com.nsfatima.gestao.sacramento.application.port.out.ConsultaPessoaPort;
@@ -21,12 +21,12 @@ import java.util.List;
 @Service
 public class ListarVinculosPendentesUseCase {
 
-    private final EventoActorContextResolver actorResolver;
+    private final ResolvedorAtorPort actorResolver;
     private final AssentoAcessoService acesso;
     private final AssentoSacramentalRepository repository;
     private final ConsultaPessoaPort pessoas;
 
-    public ListarVinculosPendentesUseCase(EventoActorContextResolver actorResolver, AssentoAcessoService acesso,
+    public ListarVinculosPendentesUseCase(ResolvedorAtorPort actorResolver, AssentoAcessoService acesso,
                                           AssentoSacramentalRepository repository, ConsultaPessoaPort pessoas) {
         this.actorResolver = actorResolver;
         this.acesso = acesso;
@@ -36,7 +36,7 @@ public class ListarVinculosPendentesUseCase {
 
     @Transactional(readOnly = true)
     public List<VinculoPendenteResponse> execute() {
-        EventoActorContext ator = actorResolver.resolveRequired();
+        AtorContexto ator = actorResolver.resolverObrigatorio();
         boolean curia = acesso.incluirReservados(ator);
         if (!curia) {
             acesso.exigir(ator, OperacaoSacramental.APROVAR_VINCULO, Visibilidade.COMUM);

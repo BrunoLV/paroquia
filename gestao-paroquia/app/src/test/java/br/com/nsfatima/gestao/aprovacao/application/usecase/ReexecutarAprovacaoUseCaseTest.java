@@ -13,8 +13,8 @@ import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.mapper.Aprova
 import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.repository.AprovacaoJpaRepository;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
 import br.com.nsfatima.gestao.calendario.infrastructure.observability.LegacyEnumInconsistencyPublisher;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -44,7 +44,7 @@ class ReexecutarAprovacaoUseCaseTest {
     private AprovacaoMapper aprovacaoMapper;
 
     @Mock
-    private EventoActorContextResolver actorContextResolver;
+    private ResolvedorAtorPort actorContextResolver;
 
     @Mock
     private ValidarAprovacaoUseCase validarAprovacaoUseCase;
@@ -96,8 +96,8 @@ class ReexecutarAprovacaoUseCaseTest {
         entity.setAprovadorPapel("PAROCO");
         entity.setSolicitanteId("coordenador-1");
 
-        when(actorContextResolver.resolveRequired())
-                .thenReturn(new EventoActorContext("paroco-1", "paroco-1", "PAROCO", null, null, null));
+        when(actorContextResolver.resolverObrigatorio())
+                .thenReturn(new AtorContexto("paroco-1", "paroco-1", "PAROCO", null, null, null));
     }
 
     @Test

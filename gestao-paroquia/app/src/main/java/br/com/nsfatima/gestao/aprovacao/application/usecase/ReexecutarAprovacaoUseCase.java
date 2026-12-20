@@ -16,8 +16,8 @@ import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.mapper.Aprova
 import br.com.nsfatima.gestao.aprovacao.infrastructure.persistence.repository.AprovacaoJpaRepository;
 import br.com.nsfatima.gestao.calendario.domain.exception.ViolacaoRegraNegocioException;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,7 +47,7 @@ public class ReexecutarAprovacaoUseCase {
 
     private final AprovacaoJpaRepository aprovacaoJpaRepository;
     private final AprovacaoMapper aprovacaoMapper;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
     private final ValidarAprovacaoUseCase validarAprovacaoUseCase;
     private final AprovacaoAuditPublisher auditPublisher;
     private final AprovacaoMetricsPublisher metricsPublisher;
@@ -59,7 +59,7 @@ public class ReexecutarAprovacaoUseCase {
     public ReexecutarAprovacaoUseCase(
             AprovacaoJpaRepository aprovacaoJpaRepository,
             AprovacaoMapper aprovacaoMapper,
-            EventoActorContextResolver actorContextResolver,
+            ResolvedorAtorPort actorContextResolver,
             ValidarAprovacaoUseCase validarAprovacaoUseCase,
             AprovacaoAuditPublisher auditPublisher,
             AprovacaoMetricsPublisher metricsPublisher,
@@ -82,7 +82,7 @@ public class ReexecutarAprovacaoUseCase {
         AprovacaoEntity entity = aprovacaoJpaRepository.findById(aprovacaoId)
                 .orElseThrow(() -> new AprovacaoNaoEncontradaException("Aprovação não encontrada: " + aprovacaoId));
 
-        EventoActorContext actorContext = actorContextResolver.resolveRequired();
+        AtorContexto actorContext = actorContextResolver.resolverObrigatorio();
         validarAprovacaoUseCase.validarPapelDecisaoAprovacao(actorContext.role(), actorContext.organizationType());
 
         Aprovacao aprovacao = aprovacaoMapper.toDomain(entity);

@@ -2,7 +2,7 @@ package br.com.nsfatima.gestao.dashboard.application.usecase;
 
 import br.com.nsfatima.gestao.aprovacao.domain.model.AprovacaoStatus;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.ChoqueHorarioDTO;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.DashboardLogisticaDTO;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.EventosPorResponsavelDTO;
@@ -97,7 +97,7 @@ public class ObterDashboardLogisticaUseCase {
      */
     @Transactional(readOnly = true)
     public DashboardLogisticaDTO execute(
-            EventoActorContext actorContext, PeriodoDashboard periodo, UUID organizacaoIdSolicitado) {
+            AtorContexto actorContext, PeriodoDashboard periodo, UUID organizacaoIdSolicitado) {
         Instant agora = relogio.agora();
         JanelaTemporal janela = janelaResolver.resolver(periodo, agora);
         UUID escopo = escopoResolver.resolver(actorContext, organizacaoIdSolicitado).orElse(null);

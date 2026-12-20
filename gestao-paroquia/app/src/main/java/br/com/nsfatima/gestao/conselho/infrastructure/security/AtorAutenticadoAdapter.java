@@ -7,6 +7,7 @@ import br.com.nsfatima.gestao.iam.domain.model.PapelGlobal;
 import br.com.nsfatima.gestao.iam.infrastructure.security.LeitorVinculoExterno.Vinculo;
 import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
 import br.com.nsfatima.gestao.organizacao.domain.model.PapelOrganizacional;
+import br.com.nsfatima.gestao.support.domain.security.AutoridadeNormalizer;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -28,9 +29,6 @@ import java.util.UUID;
  */
 @Component
 public class AtorAutenticadoAdapter implements AtorAutenticadoPort {
-
-    private static final String PREFIXO_GLOBAL = "ROLE_GLOBAL_";
-    private static final String PREFIXO_ROLE = "ROLE_";
 
     @Override
     public AtorAutenticado atual() {
@@ -65,18 +63,11 @@ public class AtorAutenticadoAdapter implements AtorAutenticadoPort {
             if (valor == null) {
                 continue;
             }
-            PapelGlobal papel = PapelGlobal.fromStoredValue(semPrefixo(valor));
+            PapelGlobal papel = PapelGlobal.fromStoredValue(AutoridadeNormalizer.semPrefixoRole(valor));
             if (papel != null) {
                 papeis.add(papel);
             }
         }
         return papeis;
-    }
-
-    private static String semPrefixo(String autoridade) {
-        if (autoridade.startsWith(PREFIXO_GLOBAL)) {
-            return autoridade.substring(PREFIXO_GLOBAL.length());
-        }
-        return autoridade.startsWith(PREFIXO_ROLE) ? autoridade.substring(PREFIXO_ROLE.length()) : autoridade;
     }
 }

@@ -3,15 +3,15 @@ package br.com.nsfatima.gestao.iam.api.v1.controller;
 import br.com.nsfatima.gestao.iam.api.v1.dto.AlterarMinhaSenhaRequest;
 import br.com.nsfatima.gestao.iam.api.v1.dto.SolicitarResetSenhaRequest;
 import br.com.nsfatima.gestao.iam.api.v1.dto.UsuarioResponse;
+import br.com.nsfatima.gestao.iam.application.port.out.ConsultaCredencialUsuarioPort;
+import br.com.nsfatima.gestao.iam.application.port.out.CredencialUsuario;
 import br.com.nsfatima.gestao.iam.application.usecase.AlterarSenhaUseCase;
 import br.com.nsfatima.gestao.iam.domain.exception.UsuarioNaoEncontradoException;
-import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.UsuarioEntity;
-import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
 import br.com.nsfatima.gestao.iam.infrastructure.security.LeitorVinculoExterno;
 import br.com.nsfatima.gestao.iam.infrastructure.security.LimitadorTentativas;
 import br.com.nsfatima.gestao.iam.infrastructure.security.ResolvedorIpCliente;
 import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.observabilidade.domain.port.AuditoriaPort;
 import br.com.nsfatima.gestao.organizacao.api.v1.dto.OrganizacaoResponse;
 import br.com.nsfatima.gestao.organizacao.domain.model.TipoOrganizacao;
 import io.swagger.v3.oas.annotations.Operation;
@@ -54,21 +54,21 @@ public class AuthController {
     private static final String TARGET_USUARIO = "usuario";
     private static final String SUCESSO = "sucesso";
 
-    private final UsuarioJpaRepository usuarioRepository;
+    private final ConsultaCredencialUsuarioPort credencialUsuarioPort;
     private final PasswordEncoder passwordEncoder;
     private final AlterarSenhaUseCase alterarSenhaUseCase;
-    private final AuditoriaPersistenceService auditLogService;
+    private final AuditoriaPort auditLogService;
     private final LimitadorTentativas limitadorResetSenha;
     private final ResolvedorIpCliente resolvedorIp;
 
     public AuthController(
-            UsuarioJpaRepository usuarioRepository,
+            ConsultaCredencialUsuarioPort credencialUsuarioPort,
             PasswordEncoder passwordEncoder,
             AlterarSenhaUseCase alterarSenhaUseCase,
-            AuditoriaPersistenceService auditLogService,
+            AuditoriaPort auditLogService,
             @Qualifier("limitadorResetSenha") LimitadorTentativas limitadorResetSenha,
             ResolvedorIpCliente resolvedorIp) {
-        this.usuarioRepository = usuarioRepository;
+        this.credencialUsuarioPort = credencialUsuarioPort;
         this.passwordEncoder = passwordEncoder;
         this.alterarSenhaUseCase = alterarSenhaUseCase;
         this.auditLogService = auditLogService;
@@ -126,16 +126,16 @@ public class AuthController {
         if (userDetails == null) {
             throw new AccessDeniedException("Não autenticado");
         }
-        UsuarioEntity usuario = usuarioRepository.findById(userDetails.getUsuarioId())
+        CredencialUsuario usuario = credencialUsuarioPort.buscarPorId(userDetails.getUsuarioId())
                 .orElseThrow(() -> new UsuarioNaoEncontradoException(userDetails.getUsuarioId()));
 
-        if (!passwordEncoder.matches(request.senhaAtual(), usuario.getPasswordHash())) {
+        if (!passwordEncoder.matches(request.senhaAtual(), usuario.passwordHash())) {
             throw new IllegalArgumentException("A senha atual informada está incorreta");
         }
 
-        alterarSenhaUseCase.execute(usuario.getId(), request.novaSenha());
+        alterarSenhaUseCase.execute(usuario.id(), request.novaSenha());
         auditLogService.log(TARGET_USUARIO, "alterar-propria-senha", TARGET_USUARIO, SUCESSO, Map.of(
-                "usuarioId", usuario.getId(),
+                "usuarioId", usuario.id(),
                 "action", "ALTERAR_SENHA"
         ));
     }
@@ -166,10 +166,10 @@ public class AuthController {
                     .build();
         }
         limitadorResetSenha.registrarTentativa(chave);
-        usuarioRepository.findByUsernameIgnoreCase(request.username())
-                .filter(UsuarioEntity::isEnabled)
+        credencialUsuarioPort.buscarPorUsernameIgnoreCase(request.username())
+                .filter(CredencialUsuario::enabled)
                 .ifPresent(u -> auditLogService.log("anonimo", "solicitar-reset-senha", TARGET_USUARIO, SUCESSO, Map.of(
-                        "usuarioId", u.getId(),
+                        "usuarioId", u.id(),
                         "action", "SOLICITAR_RESET_SENHA"
                 )));
         return ResponseEntity.noContent().build();

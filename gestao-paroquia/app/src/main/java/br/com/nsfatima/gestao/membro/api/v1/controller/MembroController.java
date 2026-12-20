@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.membro.api.v1.controller;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContextResolver;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.membro.api.v1.dto.IdoneidadeRequest;
 import br.com.nsfatima.gestao.membro.api.v1.dto.IdoneidadeResponse;
 import br.com.nsfatima.gestao.membro.api.v1.dto.MembroRequest;
@@ -43,7 +43,7 @@ import java.util.UUID;
  * Expõe os endpoints REST de gestão de vínculos Fiel-organização (membros). Todas as operações exigem papel
  * {@code ADMIN} (exceto a promoção a coordenador, restrita a Pároco/Vigário/Mesa do CPP/Admin — ver
  * {@link PromoverACoordenadorUseCase}) e as mutações resolvem o ator autenticado via
- * {@link EventoActorContextResolver} para fins de auditoria. Participação em múltiplas organizações é
+ * {@link ResolvedorAtorPort} para fins de auditoria. Participação em múltiplas organizações é
  * simplesmente múltiplas chamadas a {@code POST /}, uma por organização — não há mais um recurso separado de
  * "participações".
  */
@@ -58,7 +58,7 @@ public class MembroController {
     private final ListarMembrosUseCase listarMembrosUseCase;
     private final PromoverACoordenadorUseCase promoverACoordenadorUseCase;
     private final RegistrarIdoneidadeUseCase registrarIdoneidadeUseCase;
-    private final EventoActorContextResolver actorContextResolver;
+    private final ResolvedorAtorPort actorContextResolver;
 
     public MembroController(
             AdicionarMembroUseCase adicionarMembroUseCase,
@@ -67,7 +67,7 @@ public class MembroController {
             ListarMembrosUseCase listarMembrosUseCase,
             PromoverACoordenadorUseCase promoverACoordenadorUseCase,
             RegistrarIdoneidadeUseCase registrarIdoneidadeUseCase,
-            EventoActorContextResolver actorContextResolver) {
+            ResolvedorAtorPort actorContextResolver) {
         this.adicionarMembroUseCase = adicionarMembroUseCase;
         this.atualizarMembroUseCase = atualizarMembroUseCase;
         this.obterMembroUseCase = obterMembroUseCase;
@@ -98,7 +98,7 @@ public class MembroController {
             @ApiResponse(responseCode = "403", description = "Acesso negado")
     })
     public MembroResponse criar(@RequestBody @Valid MembroRequest request) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         return adicionarMembroUseCase.execute(request, context.actor());
     }
 
@@ -174,7 +174,7 @@ public class MembroController {
     public MembroResponse atualizar(
             @Parameter(description = "Identificador único do membro") @PathVariable UUID id,
             @RequestBody @Valid MembroRequest request) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         return atualizarMembroUseCase.execute(id, request, context.actor());
     }
 
@@ -198,7 +198,7 @@ public class MembroController {
     public void alternarStatus(
             @Parameter(description = "Identificador único do membro") @PathVariable UUID id,
             @Parameter(description = "Novo status de ativação") @RequestParam boolean ativo) {
-        var context = actorContextResolver.resolveRequired();
+        var context = actorContextResolver.resolverObrigatorio();
         atualizarMembroUseCase.alternarAtivo(id, ativo, context.actor());
     }
 
@@ -241,7 +241,7 @@ public class MembroController {
     public IdoneidadeResponse registrarIdoneidade(
             @Parameter(description = "Identificador do vínculo", required = true) @PathVariable UUID id,
             @RequestBody @Valid IdoneidadeRequest request) {
-        return registrarIdoneidadeUseCase.registrar(id, request, actorContextResolver.resolveRequired().actor());
+        return registrarIdoneidadeUseCase.registrar(id, request, actorContextResolver.resolverObrigatorio().actor());
     }
 
     /**

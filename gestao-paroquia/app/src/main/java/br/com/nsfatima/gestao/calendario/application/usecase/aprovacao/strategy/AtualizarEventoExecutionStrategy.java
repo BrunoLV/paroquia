@@ -9,7 +9,7 @@ import br.com.nsfatima.gestao.calendario.api.v1.dto.evento.EventoResponse;
 import br.com.nsfatima.gestao.calendario.application.usecase.evento.AtualizarEventoUseCase;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
@@ -62,7 +62,7 @@ public class AtualizarEventoExecutionStrategy implements EstrategiaExecucaoAprov
      */
     @Override
     public DecisaoAprovacaoResponse.ActionExecution execute(AprovacaoEntity aprovacao,
-                                                             EventoActorContext actorContext) {
+                                                             AtorContexto actorContext) {
 
         AprovacaoAcaoPayload payload = aprovacaoAcaoPayloadMapper.toPayload(aprovacao.getActionPayloadJson());
         UUID eventoId = payload.eventoId() != null ? payload.eventoId() : aprovacao.getEventoId();

@@ -3,7 +3,7 @@ package br.com.nsfatima.gestao.dashboard.application.usecase;
 import br.com.nsfatima.gestao.aprovacao.domain.model.AprovacaoStatus;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.entity.EventoEntity;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.DashboardMetricasDTO;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.DetalheProjetoDTO;
 import br.com.nsfatima.gestao.dashboard.api.v1.dto.DistribuicaoEventosDTO;
@@ -125,7 +125,7 @@ public class ObterDashboardMetricasUseCase {
      */
     @Transactional(readOnly = true)
     public DashboardMetricasDTO execute(
-            EventoActorContext actorContext, PeriodoDashboard periodo, UUID organizacaoIdSolicitado) {
+            AtorContexto actorContext, PeriodoDashboard periodo, UUID organizacaoIdSolicitado) {
         Instant agora = relogio.agora();
         JanelaTemporal janela = janelaResolver.resolver(periodo, agora);
         UUID escopo = escopoResolver.resolver(actorContext, organizacaoIdSolicitado).orElse(null);

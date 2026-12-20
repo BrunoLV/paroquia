@@ -8,7 +8,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class DesincorporacaoPatrimonioPolicyTest {
 
-    private final PadraoAutorizacaoPatrimonioPolicy policy = new PadraoAutorizacaoPatrimonioPolicy();
+    private final AutorizacaoPatrimonioPolicy policy = new AutorizacaoPatrimonioPolicy();
 
     @Test
     void desincorporacaoExclusivaDeParocoEBispo() {

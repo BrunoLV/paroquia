@@ -1,10 +1,10 @@
 package br.com.nsfatima.gestao.iam.application.service;
 
+import br.com.nsfatima.gestao.iam.domain.policy.PapelGlobalMappingPolicy;
 import br.com.nsfatima.gestao.clero.domain.model.FuncaoEclesiastica;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.entity.EncargoClericalEntity;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.repository.EncargoClericalJpaRepository;
 import br.com.nsfatima.gestao.iam.domain.model.PapelGlobal;
-import br.com.nsfatima.gestao.iam.domain.policy.PadraoPapelGlobalMappingPolicy;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.PapelGlobalEntity;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.UsuarioEntity;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.PapelGlobalJpaRepository;
@@ -36,7 +36,7 @@ class PapelGlobalAuthorizationServiceTest {
                 papelGlobalRepository,
                 usuarioRepository,
                 encargoClericalRepository,
-                new PadraoPapelGlobalMappingPolicy());
+                new PapelGlobalMappingPolicy());
     }
 
     @Test

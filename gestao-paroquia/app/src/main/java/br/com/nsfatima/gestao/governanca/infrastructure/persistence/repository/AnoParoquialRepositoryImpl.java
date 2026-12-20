@@ -6,6 +6,7 @@ import br.com.nsfatima.gestao.governanca.domain.repository.AnoParoquialRepositor
 import br.com.nsfatima.gestao.governanca.infrastructure.persistence.mapper.AnoParoquialMapper;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -25,6 +26,11 @@ public class AnoParoquialRepositoryImpl implements AnoParoquialRepository {
     @Override
     public Optional<AnoParoquial> buscarPorAno(int ano) {
         return jpaRepository.findByAno(ano).map(mapper::toDomain);
+    }
+
+    @Override
+    public List<AnoParoquial> listarTodos() {
+        return jpaRepository.findAll().stream().map(mapper::toDomain).toList();
     }
 
     @Override

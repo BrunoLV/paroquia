@@ -3,6 +3,7 @@ package br.com.nsfatima.gestao.observabilidade.application.service;
 import br.com.nsfatima.gestao.iam.infrastructure.security.LeitorVinculoExterno;
 import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
 import br.com.nsfatima.gestao.observabilidade.domain.exception.PersistenciaAuditoriaObrigatoriaException;
+import br.com.nsfatima.gestao.observabilidade.domain.port.AuditoriaPort;
 import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.entity.AuditoriaOperacaoEntity;
 import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.repository.AuditoriaOperacaoJpaRepository;
 import org.slf4j.Logger;
@@ -40,7 +41,7 @@ import java.util.UUID;
  * fica apenas no log estruturado.
  */
 @Service
-public class AuditoriaPersistenceService {
+public class AuditoriaPersistenceService implements AuditoriaPort {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AuditoriaPersistenceService.class);
     private static final String KEY_CORRELATION_ID = "correlationId";
@@ -82,6 +83,7 @@ public class AuditoriaPersistenceService {
      * @param metadata contexto adicional; chaves reconhecidas incluem "usuarioId",
      *     "organizacaoId", "resourceType", "resourceId"/"id", "contextId"/"eventoId"
      */
+    @Override
     public void log(String actor, String action, String target, String result, Map<String, Object> metadata) {
         Map<String, Object> enriched = enrichMetadata(result, metadata);
 

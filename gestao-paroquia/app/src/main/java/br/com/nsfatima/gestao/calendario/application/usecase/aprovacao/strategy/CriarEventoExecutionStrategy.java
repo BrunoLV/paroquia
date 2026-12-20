@@ -9,7 +9,7 @@ import br.com.nsfatima.gestao.calendario.api.v1.dto.evento.EventoResponse;
 import br.com.nsfatima.gestao.calendario.application.usecase.evento.CriarEventoUseCase;
 import br.com.nsfatima.gestao.calendario.domain.type.TipoSolicitacaoInput;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import org.springframework.stereotype.Component;
 
 /**
@@ -62,7 +62,7 @@ public class CriarEventoExecutionStrategy implements EstrategiaExecucaoAprovacao
      */
     @Override
     public DecisaoAprovacaoResponse.ActionExecution execute(AprovacaoEntity aprovacao,
-                                                             EventoActorContext actorContext) {
+                                                             AtorContexto actorContext) {
 
         AprovacaoAcaoPayload payload = aprovacaoAcaoPayloadMapper.toPayload(aprovacao.getActionPayloadJson());
         String idempotencyKey = payload.idempotencyKey() == null

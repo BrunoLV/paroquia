@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.sacramento.application.service;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.security.EventoActorContext;
+import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import br.com.nsfatima.gestao.sacramento.domain.model.AssentoSacramental;
 import br.com.nsfatima.gestao.sacramento.domain.model.HistoricoEntrada;
 import br.com.nsfatima.gestao.sacramento.domain.repository.HistoricoAssentoRepository;
@@ -56,7 +56,7 @@ public class SacramentoAuditoriaService {
      * @param antes estado capturado antes da mutação, ou {@code null} na lavratura
      * @param depois agregado já mutado
      */
-    public void registrar(EventoActorContext ator, String acao, String antes, AssentoSacramental depois) {
+    public void registrar(AtorContexto ator, String acao, String antes, AssentoSacramental depois) {
         UUID assentoId = depois.getId().value();
         historico.registrar(new HistoricoEntrada(UUID.randomUUID(), assentoId, acao, ator.usuarioId(), ator.actor(),
                 ator.role(), enderecoIp(), antes, capturar(depois), Instant.now()));

@@ -29,12 +29,11 @@ public class HexagonalArchitectureTest {
 
     @ArchTest
     public static final ArchRule domain_nao_deve_depender_de_camadas_externas =
-            FreezingArchRule.freeze(
-                    noClasses()
-                            .that().resideInAPackage("..domain..")
-                            .should().dependOnClassesThat()
-                            .resideInAnyPackage("..application..", "..api..", "..infrastructure..")
-                            .as("domain nao deve depender de camadas externas"));
+            noClasses()
+                    .that().resideInAPackage("..domain..")
+                    .should().dependOnClassesThat()
+                    .resideInAnyPackage("..application..", "..api..", "..infrastructure..")
+                    .as("domain nao deve depender de camadas externas");
 
     @ArchTest
     public static final ArchRule domain_nao_deve_depender_de_frameworks_externos =
@@ -60,10 +59,9 @@ public class HexagonalArchitectureTest {
 
     @ArchTest
     public static final ArchRule api_nao_deve_acessar_repositorios_jpa_diretamente =
-            FreezingArchRule.freeze(
-                    noClasses()
-                            .that().resideInAPackage("..api..")
-                            .should().dependOnClassesThat()
-                            .resideInAPackage("..infrastructure.persistence.repository..")
-                            .as("api nao deve acessar repositorios jpa diretamente"));
+            noClasses()
+                    .that().resideInAPackage("..api..")
+                    .should().dependOnClassesThat()
+                    .resideInAPackage("..infrastructure.persistence.repository..")
+                    .as("api nao deve acessar repositorios jpa diretamente");
 }
