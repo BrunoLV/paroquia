@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.sacramento.infrastructure.observability;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -15,9 +15,9 @@ public class SacramentoAuditPublisher {
 
     private static final String TYPE_ASSENTO = "ASSENTO_SACRAMENTAL";
 
-    private final AuditoriaPersistenceService auditoria;
+    private final AuditoriaPort auditoria;
 
-    public SacramentoAuditPublisher(AuditoriaPersistenceService auditoria) {
+    public SacramentoAuditPublisher(AuditoriaPort auditoria) {
         this.auditoria = auditoria;
     }
 

@@ -11,7 +11,7 @@ import br.com.nsfatima.gestao.iam.infrastructure.security.LeitorVinculoExterno;
 import br.com.nsfatima.gestao.iam.infrastructure.security.LimitadorTentativas;
 import br.com.nsfatima.gestao.iam.infrastructure.security.ResolvedorIpCliente;
 import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
-import br.com.nsfatima.gestao.observabilidade.domain.port.AuditoriaPort;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.organizacao.api.v1.dto.OrganizacaoResponse;
 import br.com.nsfatima.gestao.organizacao.domain.model.TipoOrganizacao;
 import io.swagger.v3.oas.annotations.Operation;

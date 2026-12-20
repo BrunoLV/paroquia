@@ -4,7 +4,7 @@ import br.com.nsfatima.gestao.iam.domain.exception.UsuarioNaoEncontradoException
 import br.com.nsfatima.gestao.iam.domain.model.Papeis;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.UsuarioEntity;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,7 +17,7 @@ import java.util.UUID;
  * alterar papéis globais), reaplicando a checagem de autorização de escopo (admin global ou coordenador da
  * organização do usuário-alvo, via {@link UsuarioAuthorizationService}) independentemente do que o
  * controller já validou, e registrando cada ação na trilha de auditoria
- * ({@link AuditoriaPersistenceService}) para rastreabilidade de quem alterou o quê.
+ * ({@link AuditoriaPort}) para rastreabilidade de quem alterou o quê.
  */
 @Service
 @Transactional
@@ -34,12 +34,12 @@ public class UsuarioAdminService {
     private static final String KEY_ACTION = "action";
     private final UsuarioJpaRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
-    private final AuditoriaPersistenceService auditLogService;
+    private final AuditoriaPort auditLogService;
     private final UsuarioAuthorizationService authorizationService;
     public UsuarioAdminService(
             UsuarioJpaRepository usuarioRepository,
             PasswordEncoder passwordEncoder,
-            AuditoriaPersistenceService auditLogService,
+            AuditoriaPort auditLogService,
             UsuarioAuthorizationService authorizationService) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;

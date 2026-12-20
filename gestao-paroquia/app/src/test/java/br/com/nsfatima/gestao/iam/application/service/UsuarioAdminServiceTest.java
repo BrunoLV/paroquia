@@ -3,7 +3,7 @@ package br.com.nsfatima.gestao.iam.application.service;
 import br.com.nsfatima.gestao.iam.domain.exception.UsuarioNaoEncontradoException;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.UsuarioEntity;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -25,13 +25,13 @@ class UsuarioAdminServiceTest {
     private UsuarioAdminService service;
     private UsuarioJpaRepository repository;
     private PasswordEncoder passwordEncoder;
-    private AuditoriaPersistenceService auditLogService;
+    private AuditoriaPort auditLogService;
 
     @BeforeEach
     void setUp() {
         repository = mock(UsuarioJpaRepository.class);
         passwordEncoder = mock(PasswordEncoder.class);
-        auditLogService = mock(AuditoriaPersistenceService.class);
+        auditLogService = mock(AuditoriaPort.class);
         UsuarioAuthorizationService authorizationService = mock(UsuarioAuthorizationService.class);
         service = new UsuarioAdminService(repository, passwordEncoder, auditLogService, authorizationService);
     }

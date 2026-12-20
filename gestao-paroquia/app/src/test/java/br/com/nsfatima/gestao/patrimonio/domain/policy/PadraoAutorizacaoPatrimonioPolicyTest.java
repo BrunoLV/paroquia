@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.patrimonio.domain.policy;
 
-import br.com.nsfatima.gestao.calendario.domain.exception.OperacaoProibidaException;
+import br.com.nsfatima.gestao.patrimonio.domain.exception.OperacaoPatrimonioProibidaException;
 import br.com.nsfatima.gestao.iam.domain.model.PapelGlobal;
 import br.com.nsfatima.gestao.organizacao.domain.model.PapelOrganizacional;
 import org.junit.jupiter.api.DisplayName;
@@ -50,7 +50,7 @@ class PadraoAutorizacaoPatrimonioPolicyTest {
 
         assertThatThrownBy(() -> policy.assertPodeGerirPatrimonio(
                 PapelOrganizacional.COORDENADOR.storedValue(), outraUnidade, unidadeProprietaria))
-                .isInstanceOf(OperacaoProibidaException.class)
+                .isInstanceOf(OperacaoPatrimonioProibidaException.class)
                 .hasMessageContaining("outra unidade territorial");
     }
 
@@ -59,7 +59,7 @@ class PadraoAutorizacaoPatrimonioPolicyTest {
     void deveRejeitarPapeisSemPermissao() {
         assertThatThrownBy(() -> policy.assertPodeGerirPatrimonio(
                 PapelOrganizacional.MEMBRO_ATIVO.storedValue(), unidadeProprietaria, unidadeProprietaria))
-                .isInstanceOf(OperacaoProibidaException.class)
+                .isInstanceOf(OperacaoPatrimonioProibidaException.class)
                 .hasMessageContaining("não tem permissão");
     }
 }

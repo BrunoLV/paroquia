@@ -5,7 +5,7 @@ import br.com.nsfatima.gestao.conselho.domain.exception.AtaInvalidaException;
 import br.com.nsfatima.gestao.conselho.domain.exception.AtaNaoEncontradaException;
 import br.com.nsfatima.gestao.conselho.domain.exception.TipoReuniaoIncompativelException;
 import br.com.nsfatima.gestao.conselho.domain.exception.TransicaoAtaInvalidaException;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.support.api.v1.error.BaseExceptionHandler;
 import br.com.nsfatima.gestao.support.api.v1.error.ErrorCodes;
 import br.com.nsfatima.gestao.support.api.v1.error.ValidationErrorItem;
@@ -28,7 +28,7 @@ public class ConselhoExceptionHandler extends BaseExceptionHandler {
 
     private static final String CAMPO_ATA = "ata";
 
-    public ConselhoExceptionHandler(AuditoriaPersistenceService auditLogPersistenceService) {
+    public ConselhoExceptionHandler(AuditoriaPort auditLogPersistenceService) {
         super(auditLogPersistenceService);
     }
 

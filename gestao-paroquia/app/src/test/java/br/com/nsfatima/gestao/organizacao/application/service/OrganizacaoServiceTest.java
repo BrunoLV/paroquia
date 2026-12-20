@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.organizacao.application.service;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.organizacao.domain.exception.OrganizacaoNegocioException;
 import br.com.nsfatima.gestao.organizacao.domain.model.Organizacao;
 import br.com.nsfatima.gestao.organizacao.domain.model.SubtipoConselho;
@@ -52,14 +52,14 @@ class OrganizacaoServiceTest {
     private OrganizacaoService service;
     private OrganizacaoRepository repository;
     private UnidadeTerritorialJpaRepository unidadeTerritorialRepository;
-    private AuditoriaPersistenceService auditLogService;
+    private AuditoriaPort auditLogService;
     private MandatoCoordenacaoRepository mandatoRepository;
 
     @BeforeEach
     void setUp() {
         repository = mock(OrganizacaoRepository.class);
         unidadeTerritorialRepository = mock(UnidadeTerritorialJpaRepository.class);
-        auditLogService = mock(AuditoriaPersistenceService.class);
+        auditLogService = mock(AuditoriaPort.class);
         mandatoRepository = mock(MandatoCoordenacaoRepository.class);
         PastoralMovimentoOficialRepository pastoralOficialRepository = mock(PastoralMovimentoOficialRepository.class);
         service = new OrganizacaoService(repository, auditLogService,

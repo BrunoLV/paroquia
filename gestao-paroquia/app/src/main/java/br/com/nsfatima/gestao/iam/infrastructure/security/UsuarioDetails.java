@@ -1,5 +1,6 @@
 package br.com.nsfatima.gestao.iam.infrastructure.security;
 
+import br.com.nsfatima.gestao.support.domain.security.PrincipalAutenticado;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -20,7 +21,7 @@ import java.util.stream.Stream;
  * (retornado por {@link UsuarioDetailsService}) que fica disponível via
  * {@code @AuthenticationPrincipal} em toda a aplicação após o login.
  */
-public class UsuarioDetails implements UserDetails {
+public class UsuarioDetails implements UserDetails, PrincipalAutenticado {
 
     private static final String ROLE_PREFIX = "ROLE_";
 
@@ -98,8 +99,14 @@ public class UsuarioDetails implements UserDetails {
                 .collect(Collectors.toUnmodifiableList());
     }
 
+    @Override
     public UUID getUsuarioId() {
         return usuarioId;
+    }
+
+    @Override
+    public Optional<UUID> getOrganizacaoPrimariaId() {
+        return vinculoPrimario().map(LeitorVinculoExterno.Vinculo::organizationId);
     }
 
     public List<LeitorVinculoExterno.Vinculo> getVinculos() {

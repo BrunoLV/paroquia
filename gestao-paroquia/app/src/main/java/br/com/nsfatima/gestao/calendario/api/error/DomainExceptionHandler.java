@@ -10,7 +10,7 @@ import br.com.nsfatima.gestao.calendario.domain.exception.ObservacaoNaoEncontrad
 import br.com.nsfatima.gestao.calendario.domain.exception.ObservacaoTipoImutavelException;
 import br.com.nsfatima.gestao.calendario.domain.exception.ObservacaoTipoManualInvalidoException;
 import br.com.nsfatima.gestao.calendario.domain.exception.ViolacaoRegraNegocioException;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.projeto.domain.exception.ProjetoNaoEncontradoException;
 import br.com.nsfatima.gestao.support.api.v1.error.BaseExceptionHandler;
 import br.com.nsfatima.gestao.support.api.v1.error.ErrorCodes;
@@ -46,7 +46,7 @@ import java.util.List;
 @Order(2)
 public class DomainExceptionHandler extends BaseExceptionHandler {
 
-    public DomainExceptionHandler(AuditoriaPersistenceService auditLogPersistenceService) {
+    public DomainExceptionHandler(AuditoriaPort auditLogPersistenceService) {
         super(auditLogPersistenceService);
     }
 

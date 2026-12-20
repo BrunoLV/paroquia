@@ -3,7 +3,7 @@ package br.com.nsfatima.gestao.calendario.api.error;
 import br.com.nsfatima.gestao.calendario.domain.exception.OperacaoProibidaException;
 import br.com.nsfatima.gestao.calendario.infrastructure.security.PapelEscopoInvalidoException;
 import br.com.nsfatima.gestao.iam.domain.exception.GerenciamentoUsuarioNegadoException;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.support.api.v1.error.BaseExceptionHandler;
 import br.com.nsfatima.gestao.support.api.v1.error.ErrorCodes;
 import br.com.nsfatima.gestao.support.api.v1.error.ValidationErrorItem;
@@ -26,7 +26,7 @@ import java.util.List;
 @Order(1)
 public class SecurityExceptionHandler extends BaseExceptionHandler {
 
-    public SecurityExceptionHandler(AuditoriaPersistenceService auditLogPersistenceService) {
+    public SecurityExceptionHandler(AuditoriaPort auditLogPersistenceService) {
         super(auditLogPersistenceService);
     }
 

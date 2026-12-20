@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.patrimonio.application.service;
 
 import br.com.nsfatima.gestao.patrimonio.domain.policy.AutorizacaoPatrimonioPolicy;
-import br.com.nsfatima.gestao.calendario.domain.exception.OperacaoProibidaException;
+import br.com.nsfatima.gestao.patrimonio.domain.exception.OperacaoPatrimonioProibidaException;
 import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +22,7 @@ class PatrimonioAuthorizationServiceTest {
                 organizacaoId, UUID.randomUUID(), null);
 
         assertThatThrownBy(() -> service.assertPodeGerirPatrimonio(actor, organizacaoId))
-                .isInstanceOf(OperacaoProibidaException.class);
+                .isInstanceOf(OperacaoPatrimonioProibidaException.class);
     }
 
     @Test
@@ -32,7 +32,7 @@ class PatrimonioAuthorizationServiceTest {
         UUID outraOrganizacaoId = UUID.randomUUID();
 
         assertThatThrownBy(() -> service.assertPodeGerirPatrimonio(actor, outraOrganizacaoId))
-                .isInstanceOf(OperacaoProibidaException.class);
+                .isInstanceOf(OperacaoPatrimonioProibidaException.class);
     }
 
     @Test
@@ -49,7 +49,7 @@ class PatrimonioAuthorizationServiceTest {
                 null, UUID.randomUUID(), null);
 
         assertThatThrownBy(() -> service.assertPodeGerirPatrimonio(actor, UUID.randomUUID()))
-                .isInstanceOf(OperacaoProibidaException.class);
+                .isInstanceOf(OperacaoPatrimonioProibidaException.class);
     }
 
     @Test

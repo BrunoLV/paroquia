@@ -2,7 +2,7 @@ package br.com.nsfatima.gestao.support.api.error;
 
 import br.com.nsfatima.gestao.iam.domain.exception.UsuarioNaoEncontradoException;
 import br.com.nsfatima.gestao.local.domain.exception.LocalNegocioException;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.organizacao.domain.exception.OrganizacaoNegocioException;
 import br.com.nsfatima.gestao.support.api.v1.error.BaseExceptionHandler;
 import br.com.nsfatima.gestao.support.api.v1.error.ErrorCodes;
@@ -27,7 +27,7 @@ import java.util.List;
 @Order(2)
 public class GlobalDomainExceptionHandler extends BaseExceptionHandler {
 
-    public GlobalDomainExceptionHandler(AuditoriaPersistenceService auditLogPersistenceService) {
+    public GlobalDomainExceptionHandler(AuditoriaPort auditLogPersistenceService) {
         super(auditLogPersistenceService);
     }
 

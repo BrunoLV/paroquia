@@ -1,16 +1,18 @@
 package br.com.nsfatima.gestao.patrimonio.api.error;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoExclusaoBloqueadaException;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoOrganizacaoInvalidaException;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoManutencaoConflitanteException;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoManutencaoInvalidaException;
 import br.com.nsfatima.gestao.patrimonio.domain.exception.AtivoPatrimonialNaoEncontradoException;
+import br.com.nsfatima.gestao.patrimonio.domain.exception.OperacaoPatrimonioProibidaException;
 import br.com.nsfatima.gestao.patrimonio.domain.model.ReservaImpeditiva;
 import br.com.nsfatima.gestao.support.api.v1.error.BaseExceptionHandler;
 import br.com.nsfatima.gestao.support.api.v1.error.ErrorCodes;
 import br.com.nsfatima.gestao.support.api.v1.error.ValidationErrorItem;
 import br.com.nsfatima.gestao.support.api.v1.error.ValidationErrorResponse;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,8 +30,24 @@ import java.util.List;
 @Order(2)
 public class PatrimonioExceptionHandler extends BaseExceptionHandler {
 
-    public PatrimonioExceptionHandler(AuditoriaPersistenceService auditLogPersistenceService) {
+    public PatrimonioExceptionHandler(AuditoriaPort auditLogPersistenceService) {
         super(auditLogPersistenceService);
+    }
+
+    @ExceptionHandler(OperacaoPatrimonioProibidaException.class)
+    public ResponseEntity<ValidationErrorResponse> handleOperacaoProibida(
+            OperacaoPatrimonioProibidaException ex,
+            HttpServletRequest request) {
+        logSecurityDenial(ErrorCodes.FORBIDDEN, ex.getMessage(), request);
+        return buildValidation(
+                HttpStatus.FORBIDDEN,
+                ErrorCodes.FORBIDDEN,
+                ex.getMessage(),
+                List.of(new ValidationErrorItem(
+                        ErrorCodes.FORBIDDEN.name(),
+                        "authorization",
+                        ex.getMessage(),
+                        null)));
     }
 
     @ExceptionHandler(AtivoPatrimonialNaoEncontradoException.class)

@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.observabilidade.application.service;
 
-import br.com.nsfatima.gestao.calendario.api.v1.dto.metricas.AuditoriaOperacaoResponse;
+import br.com.nsfatima.gestao.observabilidade.domain.model.AuditoriaOperacaoItem;
 import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.entity.AuditoriaOperacaoEntity;
 import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.repository.AuditoriaOperacaoJpaRepository;
 import org.springframework.stereotype.Service;
@@ -53,7 +53,7 @@ public class AuditoriaQueryService {
      * @return itens da trilha de auditoria, com o JSON de detalhes já desserializado
      */
     @Transactional(readOnly = true)
-    public List<AuditoriaOperacaoResponse.RegistroAuditavelItem> findAuditTrail(
+    public List<AuditoriaOperacaoItem> findAuditTrail(
             UUID organizacaoId,
             Instant inicio,
             Instant fim,
@@ -74,8 +74,8 @@ public class AuditoriaQueryService {
                 .toList();
     }
 
-    private AuditoriaOperacaoResponse.RegistroAuditavelItem toItem(AuditoriaOperacaoEntity entity) {
-        return new AuditoriaOperacaoResponse.RegistroAuditavelItem(
+    private AuditoriaOperacaoItem toItem(AuditoriaOperacaoEntity entity) {
+        return new AuditoriaOperacaoItem(
                 entity.getId(),
                 entity.getOrganizacaoId(),
                 entity.getRecursoTipo(),

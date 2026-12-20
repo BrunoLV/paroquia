@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.organizacao.application.service;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.organizacao.domain.exception.OrganizacaoNegocioException;
 import br.com.nsfatima.gestao.organizacao.domain.model.Organizacao;
 import br.com.nsfatima.gestao.organizacao.domain.model.SetorPastoral;
@@ -25,7 +25,7 @@ import java.util.UUID;
  * Orquestra o ciclo de vida de {@link Organizacao} (criação, atualização, exclusão e consulta), aplicando a
  * regra de hierarquia organizacional da paróquia — qual {@code TipoOrganizacao} pode ter qual tipo de
  * organização-mãe, e qual vínculo obrigatório com o catálogo oficial de Pastorais/Movimentos — e registrando
- * cada mutação na auditoria via {@code AuditoriaPersistenceService}. É o único ponto de entrada de escrita
+ * cada mutação na auditoria via {@code AuditoriaPort}. É o único ponto de entrada de escrita
  * para o agregado {@code Organizacao}; nenhuma outra classe deve mutar organizações diretamente.
  */
 @Service
@@ -42,14 +42,14 @@ public class OrganizacaoService {
     private static final String KEY_ORGANIZACAO_ID = "organizacaoId";
     private static final String KEY_ACTION = "action";
     private final OrganizacaoRepository organizacaoRepository;
-    private final AuditoriaPersistenceService auditLogService;
+    private final AuditoriaPort auditLogService;
     private final ValidadorHierarquiaOrganizacional hierarquiaPolicy;
     private final MandatoCoordenacaoRepository mandatoRepository;
     private final Clock clock;
 
     public OrganizacaoService(
             OrganizacaoRepository organizacaoRepository,
-            AuditoriaPersistenceService auditLogService,
+            AuditoriaPort auditLogService,
             ValidadorHierarquiaOrganizacional hierarquiaPolicy,
             MandatoCoordenacaoRepository mandatoRepository,
             Clock clock) {

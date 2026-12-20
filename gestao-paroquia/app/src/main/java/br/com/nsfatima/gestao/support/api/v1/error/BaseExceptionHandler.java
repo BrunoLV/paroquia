@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.support.api.v1.error;
 
-import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
+import br.com.nsfatima.gestao.support.domain.security.PrincipalAutenticado;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.MDC;
 import org.springframework.http.HttpStatus;
@@ -12,6 +12,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * Base class for exception handlers providing common utilities for response building and logging.
@@ -19,9 +20,9 @@ import java.util.Map;
 @SuppressWarnings("PMD.AbstractClassWithoutAbstractMethod")
 public abstract class BaseExceptionHandler {
 
-    protected final AuditoriaPersistenceService auditLogPersistenceService;
+    protected final AuditoriaPort auditLogPersistenceService;
 
-    protected BaseExceptionHandler(AuditoriaPersistenceService auditLogPersistenceService) {
+    protected BaseExceptionHandler(AuditoriaPort auditLogPersistenceService) {
         this.auditLogPersistenceService = auditLogPersistenceService;
     }
 
@@ -77,19 +78,20 @@ public abstract class BaseExceptionHandler {
 
     protected String resolveUserId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !(authentication.getPrincipal() instanceof UsuarioDetails usuarioDetails)) {
+        if (authentication == null || !(authentication.getPrincipal() instanceof PrincipalAutenticado principal)) {
             return null;
         }
-        return usuarioDetails.getUsuarioId().toString();
+        UUID usuarioId = principal.getUsuarioId();
+        return usuarioId == null ? null : usuarioId.toString();
     }
 
     protected String resolveOrganizationId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !(authentication.getPrincipal() instanceof UsuarioDetails usuarioDetails)) {
+        if (authentication == null || !(authentication.getPrincipal() instanceof PrincipalAutenticado principal)) {
             return null;
         }
-        return usuarioDetails.vinculoPrimario()
-                .map(vinculo -> vinculo.organizationId() == null ? null : vinculo.organizationId().toString())
+        return principal.getOrganizacaoPrimariaId()
+                .map(UUID::toString)
                 .orElse(null);
     }
 

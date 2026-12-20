@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.patrimonio.infrastructure.observability;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import org.springframework.stereotype.Component;
 
 import java.util.LinkedHashMap;
@@ -10,7 +10,7 @@ import java.util.UUID;
 /**
  * Publica entradas de auditoria para as ações mutantes do contexto de patrimônio (criação,
  * transferência, alocação, desalocação, negação de escrita), delegando a persistência ao
- * {@code AuditoriaPersistenceService} comum, com os metadados padronizados por tipo de ação.
+ * {@code AuditoriaPort} comum, com os metadados padronizados por tipo de ação.
  */
 @Component
 public class PatrimonioAuditPublisher {
@@ -18,9 +18,9 @@ public class PatrimonioAuditPublisher {
     private static final String TYPE_ATIVO = "ATIVO_PATRIMONIAL";
     private static final String RESULT_SUCCESS = "success";
 
-    private final AuditoriaPersistenceService auditLogPersistenceService;
+    private final AuditoriaPort auditLogPersistenceService;
 
-    public PatrimonioAuditPublisher(AuditoriaPersistenceService auditLogPersistenceService) {
+    public PatrimonioAuditPublisher(AuditoriaPort auditLogPersistenceService) {
         this.auditLogPersistenceService = auditLogPersistenceService;
     }
 

@@ -1,11 +1,10 @@
 package br.com.nsfatima.gestao.observabilidade.application.service;
 
-import br.com.nsfatima.gestao.iam.infrastructure.security.LeitorVinculoExterno;
-import br.com.nsfatima.gestao.iam.infrastructure.security.UsuarioDetails;
 import br.com.nsfatima.gestao.observabilidade.domain.exception.PersistenciaAuditoriaObrigatoriaException;
-import br.com.nsfatima.gestao.observabilidade.domain.port.AuditoriaPort;
 import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.entity.AuditoriaOperacaoEntity;
 import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.repository.AuditoriaOperacaoJpaRepository;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
+import br.com.nsfatima.gestao.support.domain.security.PrincipalAutenticado;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -65,6 +64,7 @@ public class AuditoriaPersistenceService implements AuditoriaPort {
      * @param target identificador do recurso afetado (tipicamente um UUID)
      * @param result resultado da operação (ex.: "sucesso", "falha", "denied")
      */
+    @Override
     public void log(String actor, String action, String target, String result) {
         log(actor, action, target, result, Map.of());
     }
@@ -202,8 +202,8 @@ public class AuditoriaPersistenceService implements AuditoriaPort {
         }
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.getPrincipal() instanceof UsuarioDetails user) {
-            return user.vinculoPrimario().map(LeitorVinculoExterno.Vinculo::organizationId).orElse(null);
+        if (auth != null && auth.getPrincipal() instanceof PrincipalAutenticado user) {
+            return user.getOrganizacaoPrimariaId().orElse(null);
         }
         return null;
     }
@@ -214,7 +214,7 @@ public class AuditoriaPersistenceService implements AuditoriaPort {
             return explicit;
         }
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.getPrincipal() instanceof UsuarioDetails user) {
+        if (auth != null && auth.getPrincipal() instanceof PrincipalAutenticado user) {
             return user.getUsuarioId();
         }
         return null;

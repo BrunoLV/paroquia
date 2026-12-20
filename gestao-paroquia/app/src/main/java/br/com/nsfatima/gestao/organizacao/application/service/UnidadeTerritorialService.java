@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.organizacao.application.service;
 
-import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
+import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.organizacao.api.v1.dto.UnidadeTerritorialRequest;
 import br.com.nsfatima.gestao.organizacao.domain.exception.OrganizacaoNegocioException;
 import br.com.nsfatima.gestao.organizacao.domain.model.TipoUnidadeTerritorial;
@@ -34,11 +34,11 @@ public class UnidadeTerritorialService {
     private static final String MSG_MAE_NAO_ATIVA = "Unidade territorial mãe não está ativa.";
 
     private final UnidadeTerritorialJpaRepository repository;
-    private final AuditoriaPersistenceService auditLogService;
+    private final AuditoriaPort auditLogService;
 
     public UnidadeTerritorialService(
             UnidadeTerritorialJpaRepository repository,
-            AuditoriaPersistenceService auditLogService) {
+            AuditoriaPort auditLogService) {
         this.repository = repository;
         this.auditLogService = auditLogService;
     }
