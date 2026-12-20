@@ -369,67 +369,62 @@ public class AtualizarEventoUseCase {
     }
 
     private void validateDomainRules(EventoEntity entity, AtualizarEventoRequest request, EventoStatusInput status) {
-        FormatoEvento formato = request.formato() != null ? request.formato() : entity.getFormato();
-        if (formato == FormatoEvento.PRESENCIAL || formato == FormatoEvento.HIBRIDO) {
-            boolean hasLocais;
-            if (request.localIds() != null) {
-                hasLocais = !request.localIds().isEmpty();
-            } else if (request.localId() != null) {
-                hasLocais = true;
-            } else {
-                hasLocais = entity.getLocalId() != null
-                        || (entity.getLocais() != null && !entity.getLocais().isEmpty());
-            }
-            if (!hasLocais) {
-                throw new ViolacaoRegraNegocioException(
-                        "Ao menos um local deve ser informado para eventos presenciais ou híbridos.");
-            }
-        }
-
+        validarLocaisParaFormato(entity, request);
         Instant inicio = request.inicio() != null ? request.inicio() : entity.getInicioUtc();
         Instant fim = request.fim() != null ? request.fim() : entity.getFimUtc();
-        String justificativa = request.adicionadoExtraJustificativa() != null ? request.adicionadoExtraJustificativa() :
-                entity.getAdicionadoExtraJustificativa();
-
+        String justificativa = request.adicionadoExtraJustificativa() != null
+                ? request.adicionadoExtraJustificativa() : entity.getAdicionadoExtraJustificativa();
         domainService.validateEvento(inicio, fim, status, justificativa);
 
-        UUID org = request.organizacaoResponsavelId() != null ? request.organizacaoResponsavelId() :
-                entity.getOrganizacaoResponsavelId();
+        UUID org = request.organizacaoResponsavelId() != null
+                ? request.organizacaoResponsavelId() : entity.getOrganizacaoResponsavelId();
         List<UUID> part = request.participantes() != null ? request.participantes() :
-                envolvimentoRepository.findByEventoId(entity.getId()).stream().map(
-                        EventoEnvolvidoEntity::getOrganizacaoId).toList();
-
+                envolvimentoRepository.findByEventoId(entity.getId()).stream()
+                        .map(EventoEnvolvidoEntity::getOrganizacaoId).toList();
         domainService.validateOrganizacaoParticipantes(org, part);
 
+        validarVinculoProjeto(entity, request, inicio, fim);
+        validarPrioridadeECancelarConflitos(entity, request, inicio, fim);
+    }
+
+    private void validarLocaisParaFormato(EventoEntity entity, AtualizarEventoRequest request) {
+        FormatoEvento formato = request.formato() != null ? request.formato() : entity.getFormato();
+        if (formato != FormatoEvento.PRESENCIAL && formato != FormatoEvento.HIBRIDO) {
+            return;
+        }
+        boolean hasLocais = request.localIds() != null ? !request.localIds().isEmpty()
+                : request.localId() != null || entity.getLocalId() != null
+                || (entity.getLocais() != null && !entity.getLocais().isEmpty());
+        if (!hasLocais) {
+            throw new ViolacaoRegraNegocioException(
+                    "Ao menos um local deve ser informado para eventos presenciais ou híbridos.");
+        }
+    }
+
+    private void validarVinculoProjeto(
+            EventoEntity entity, AtualizarEventoRequest request, Instant inicio, Instant fim) {
         UUID projetoId = request.projetoId() != null ? request.projetoId() : entity.getProjetoId();
         boolean isRecurring = entity.getRecorrenciaId() != null
                 && request.escopoEdicao() != EscopoEdicaoEvento.SOMENTE_ESTE;
-        if (isRecurring && entity.getRecorrenciaId() != null) {
+        if (isRecurring) {
             EventoRecorrenciaEntity recurrence = recurrenceRepository.findById(entity.getRecorrenciaId())
                     .orElseThrow(() -> new IllegalStateException("Recurrence not found: " + entity.getRecorrenciaId()));
             validadorVinculoProjeto.validarRecorrencia(projetoId, inicio, fim, recurrence.getRegra());
-        } else {
-            validadorVinculoProjeto.validarEvento(projetoId, inicio, fim);
+            return;
         }
+        validadorVinculoProjeto.validarEvento(projetoId, inicio, fim);
+    }
 
-        CategoriaEvento cat = request.categoria() != null
-                ? request.categoria()
-                : entity.getCategoria();
+    private void validarPrioridadeECancelarConflitos(
+            EventoEntity entity, AtualizarEventoRequest request, Instant inicio, Instant fim) {
+        CategoriaEvento cat = request.categoria() != null ? request.categoria() : entity.getCategoria();
         UUID local = request.localId() != null ? request.localId() : entity.getLocalId();
         UUID igreja = request.igrejaVinculoId() != null ? request.igrejaVinculoId() : entity.getIgrejaVinculoId();
-
         List<EventoEntity> autoCancel = validadorPrioridadeAgendaService.validarPrioridadeEConflitos(
-                cat,
-                inicio,
-                fim,
-                local,
-                igreja,
-                entity.getId(),
-                request.isLiberarConflitoAgenda());
+                cat, inicio, fim, local, igreja, entity.getId(), request.isLiberarConflitoAgenda());
         validadorPrioridadeAgendaService.processarCancelamentosAutomaticos(
                 autoCancel,
-                "Cancelado automaticamente devido a agendamento"
-                + " de Solenidade Global / Evento de Maior Prioridade");
+                "Cancelado automaticamente devido a agendamento de Solenidade Global / Evento de Maior Prioridade");
     }
 
     private void applyParticipantChanges(UUID eventoId, List<UUID> participantes) {
@@ -446,71 +441,48 @@ public class AtualizarEventoUseCase {
         }
     }
 
-    private void publishMetrics(EventoEntity entity, AtualizarEventoRequest request) {
-        boolean scheduleChanged = request.inicio() != null || request.fim() != null;
-        boolean cancellation = request.status() == EventoStatusInput.CANCELADO;
-        boolean orgChanged = request.organizacaoResponsavelId() != null &&
-                !request.organizacaoResponsavelId().equals(entity.getOrganizacaoResponsavelId());
-
-        if (scheduleChanged || cancellation || orgChanged) {
-            metricsPublisher.publishAdministrativeRework(scheduleChanged, cancellation, orgChanged);
+    private record MudancasEvento(boolean agendaAlterada, boolean cancelamento, boolean organizacaoAlterada) {
+        static MudancasEvento de(EventoEntity entity, AtualizarEventoRequest request) {
+            boolean agenda = request.inicio() != null || request.fim() != null;
+            boolean cancelamento = request.status() == EventoStatusInput.CANCELADO;
+            boolean org = request.organizacaoResponsavelId() != null
+                    && !request.organizacaoResponsavelId().equals(entity.getOrganizacaoResponsavelId());
+            return new MudancasEvento(agenda, cancelamento, org);
         }
+    }
 
-        if (cancellation) {
+    private void publishMetrics(EventoEntity entity, AtualizarEventoRequest request) {
+        MudancasEvento mudancas = MudancasEvento.de(entity, request);
+        if (mudancas.agendaAlterada() || mudancas.cancelamento() || mudancas.organizacaoAlterada()) {
+            metricsPublisher.publishAdministrativeRework(
+                    mudancas.agendaAlterada(), mudancas.cancelamento(), mudancas.organizacaoAlterada());
+        }
+        if (mudancas.cancelamento()) {
             metricsPublisher.recordDelecao("EVENTO", "DIRETA");
         } else {
             metricsPublisher.recordEdicao("EVENTO", "DIRETA");
         }
     }
 
-    private void publishAudit(EventoEntity saved,
-                              AtualizarEventoRequest request, EventoActorContext actorContext, String result,
-                              boolean fluxoAprovacao) {
-
-        boolean scheduleChanged = request.inicio() != null || request.fim() != null;
-        boolean cancellation = request.status() == EventoStatusInput.CANCELADO;
-        boolean orgChanged = request.organizacaoResponsavelId() != null &&
-                !request.organizacaoResponsavelId().equals(saved.getOrganizacaoResponsavelId());
-
+    private void publishAudit(EventoEntity saved, AtualizarEventoRequest request,
+                              EventoActorContext actorContext, String result, boolean fluxoAprovacao) {
+        MudancasEvento mudancas = MudancasEvento.de(saved, request);
         auditPublisher.publish(actorContext.actor(), "atualizar", saved.getId().toString(), result, Map.of(
                 "organizacaoId", saved.getOrganizacaoResponsavelId(),
-                "agendaAlterada", scheduleChanged,
-                "cancelamento", cancellation,
-                "organizacaoResponsavelAlterada", orgChanged,
+                "agendaAlterada", mudancas.agendaAlterada(),
+                "cancelamento", mudancas.cancelamento(),
+                "organizacaoResponsavelAlterada", mudancas.organizacaoAlterada(),
                 "alteracaoSensivel", request.alteraCamposSensiveis(),
                 "fluxoAprovacao", fluxoAprovacao));
     }
 
-    /**
-     * Recupera a intenção original de modificação a partir de um registro de aprovação, permitindo que o
-     * sistema aplique as mudanças assim que a autorização for concedida.
-     * <p>
-     * Exemplo de uso:
-     * {@code
-     * AtualizarEventoRequest request = useCase.restaurarDoPayloadAprovacao(payload);
-     * }
-     */
+    /** Recupera a intenção original de modificação a partir de um registro de aprovação. */
     public AtualizarEventoRequest restaurarDoPayloadAprovacao(AprovacaoAcaoPayload payload) {
         return new AtualizarEventoRequest(
-                payload.titulo(),
-                payload.descricao(),
-                payload.categoria(),
-                payload.inicio(),
-                payload.fim(),
-                payload.status(),
-                payload.adicionadoExtraJustificativa(),
-                payload.canceladoMotivo(),
-                payload.organizacaoResponsavelId(),
-                payload.participantes(),
-                null,
-                payload.projetoId(),
-                payload.localId(),
-                payload.localIds(),
-                payload.igrejaVinculoId(),
-                false,
-                payload.ativoIds(),
-                payload.tipoHorario(),
-                payload.formato(),
-                payload.periodos());
+                payload.titulo(), payload.descricao(), payload.categoria(), payload.inicio(), payload.fim(),
+                payload.status(), payload.adicionadoExtraJustificativa(), payload.canceladoMotivo(),
+                payload.organizacaoResponsavelId(), payload.participantes(), null, payload.projetoId(),
+                payload.localId(), payload.localIds(), payload.igrejaVinculoId(), false,
+                payload.ativoIds(), payload.tipoHorario(), payload.formato(), payload.periodos());
     }
 }

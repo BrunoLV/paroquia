@@ -96,69 +96,90 @@ public class ReexecutarAprovacaoUseCase {
                         "Unsupported aprovacao type: " + aprovacao.getTipoSolicitacao()));
 
         try {
-            LOGGER.info("Iniciando reexecução da aprovação id={}, tipo={}", aprovacaoId, tipo);
-            DecisaoAprovacaoResponse.ActionExecution execution = strategy.execute(entity, actorContext);
+            return executarReexecucao(aprovacaoId, entity, aprovacao, actorContext, tipo, strategy);
+        } catch (RuntimeException ex) {
+            return tratarFalhaReexecucao(entity, aprovacao, actorContext, tipo, ex);
+        }
+    }
 
-            Instant executedAt = Instant.now();
-            aprovacao.registrarExecucaoConcluida(executedAt);
-            aprovacaoMapper.aplicar(aprovacao, entity);
-            aprovacaoJpaRepository.save(entity);
+    private DecisaoAprovacaoResponse executarReexecucao(
+            UUID aprovacaoId,
+            AprovacaoEntity entity,
+            Aprovacao aprovacao,
+            AtorContexto actorContext,
+            TipoSolicitacaoInput tipo,
+            EstrategiaExecucaoAprovacao strategy) {
+        LOGGER.info("Iniciando reexecução da aprovação id={}, tipo={}", aprovacaoId, tipo);
+        DecisaoAprovacaoResponse.ActionExecution execution = strategy.execute(entity, actorContext);
 
+        aprovacao.registrarExecucaoConcluida(Instant.now());
+        aprovacaoMapper.aplicar(aprovacao, entity);
+        aprovacaoJpaRepository.save(entity);
+
+        publicarSucesso(entity, actorContext, tipo, execution);
+        return new DecisaoAprovacaoResponse(aprovacao.getId(), aprovacao.getStatus().name(), execution);
+    }
+
+    private void publicarSucesso(
+            AprovacaoEntity entity,
+            AtorContexto actorContext,
+            TipoSolicitacaoInput tipo,
+            DecisaoAprovacaoResponse.ActionExecution execution) {
+        if (auditPublisher != null) {
             Map<String, Object> metadata = new HashMap<>();
             metadata.put("eventoId", execution.eventoId() == null ? "N/A" : execution.eventoId().toString());
             metadata.put("statusDecisao", AprovacaoStatus.APROVADA.name());
             metadata.put("reexecutado", Boolean.TRUE);
+            auditPublisher.publishAprovacaoDecision(actorContext.actor(), entity, "reexecutado_sucesso", metadata);
+        }
+        if (metricsPublisher != null) {
+            metricsPublisher.publishAprovacaoFlow(tipo.name(), "REEXECUTED_SUCCESS");
+            metricsPublisher.recordAprovacao(tipo.name());
+        }
+        publicarEventoDecisao(entity, null);
+        if (recalculoConflitoService != null) {
+            recalculoConflitoService.recalcularConflitosPendentes(entity.getId());
+        }
+    }
 
-            if (auditPublisher != null) {
-                auditPublisher.publishAprovacaoDecision(actorContext.actor(), entity, "reexecutado_sucesso", metadata);
-            }
-            if (metricsPublisher != null) {
-                metricsPublisher.publishAprovacaoFlow(tipo.name(), "REEXECUTED_SUCCESS");
-                metricsPublisher.recordAprovacao(tipo.name());
-            }
-            if (eventPublisher != null) {
-                eventPublisher.publishEvent(new AprovacaoDecisaoEvent(
-                        entity.getId(), entity.getEventoId(), entity.getSolicitanteId(),
-                        entity.getStatus(), entity.getAprovadorId(), null));
-            }
-            if (recalculoConflitoService != null) {
-                recalculoConflitoService.recalcularConflitosPendentes(entity.getId());
-            }
+    private DecisaoAprovacaoResponse tratarFalhaReexecucao(
+            AprovacaoEntity entity,
+            Aprovacao aprovacao,
+            AtorContexto actorContext,
+            TipoSolicitacaoInput tipo,
+            RuntimeException ex) {
+        boolean isNegocio = isFalhaNegocio(ex);
+        TipoFalhaAprovacao tipoFalha =
+                isNegocio ? TipoFalhaAprovacao.NEGOCIO_CADASTRAL : TipoFalhaAprovacao.SISTEMICA_APLICACAO;
+        if (isNegocio) {
+            LOGGER.warn("Reexecução da aprovação id={} falhou por regra cadastral/de negócio: {}",
+                    entity.getId(), ex.getMessage());
+        } else {
+            LOGGER.error("Falha sistêmica durante reexecução da aprovação id={}, tipo={}",
+                    entity.getId(), tipo, ex);
+        }
 
-            return new DecisaoAprovacaoResponse(aprovacao.getId(), aprovacao.getStatus().name(), execution);
-        } catch (RuntimeException ex) {
-            boolean isNegocio = isFalhaNegocio(ex);
-            TipoFalhaAprovacao tipoFalha =
-                    isNegocio ? TipoFalhaAprovacao.NEGOCIO_CADASTRAL : TipoFalhaAprovacao.SISTEMICA_APLICACAO;
-            String detalhe = extrairDetalheErro(ex);
+        aprovacao.registrarFalhaExecucao(tipoFalha, ex.getMessage(), extrairDetalheErro(ex));
+        aprovacaoMapper.aplicar(aprovacao, entity);
+        aprovacaoJpaRepository.save(entity);
 
-            if (isNegocio) {
-                LOGGER.warn("Reexecução da aprovação id={} falhou por regra cadastral/de negócio: {}",
-                        entity.getId(), ex.getMessage());
-            } else {
-                LOGGER.error("Falha sistêmica durante reexecução da aprovação id={}, tipo={}",
-                        entity.getId(), tipo, ex);
-            }
+        if (auditPublisher != null) {
+            auditPublisher.publishAprovacaoDecision(actorContext.actor(), entity, "reexecutado_falha",
+                    Map.of("error", ex.getClass().getSimpleName(), "tipoFalha", tipoFalha.name()));
+        }
+        if (metricsPublisher != null) {
+            metricsPublisher.publishAprovacaoFlow(tipo.name(), "REEXECUTED_FAILED");
+            metricsPublisher.recordFalhaExecucao(tipo.name(), tipoFalha.name());
+        }
+        publicarEventoDecisao(entity, ex.getMessage());
+        throw new AprovacaoExecucaoFalhouException("Falha na reexecução: " + ex.getMessage(), ex);
+    }
 
-            aprovacao.registrarFalhaExecucao(tipoFalha, ex.getMessage(), detalhe);
-            aprovacaoMapper.aplicar(aprovacao, entity);
-            aprovacaoJpaRepository.save(entity);
-
-            if (auditPublisher != null) {
-                auditPublisher.publishAprovacaoDecision(actorContext.actor(), entity, "reexecutado_falha",
-                        Map.of("error", ex.getClass().getSimpleName(), "tipoFalha", tipoFalha.name()));
-            }
-            if (metricsPublisher != null) {
-                metricsPublisher.publishAprovacaoFlow(tipo.name(), "REEXECUTED_FAILED");
-                metricsPublisher.recordFalhaExecucao(tipo.name(), tipoFalha.name());
-            }
-            if (eventPublisher != null) {
-                eventPublisher.publishEvent(new AprovacaoDecisaoEvent(
-                        entity.getId(), entity.getEventoId(), entity.getSolicitanteId(),
-                        entity.getStatus(), entity.getAprovadorId(), ex.getMessage()));
-            }
-
-            throw new AprovacaoExecucaoFalhouException("Falha na reexecução: " + ex.getMessage());
+    private void publicarEventoDecisao(AprovacaoEntity entity, String mensagemErro) {
+        if (eventPublisher != null) {
+            eventPublisher.publishEvent(new AprovacaoDecisaoEvent(
+                    entity.getId(), entity.getEventoId(), entity.getSolicitanteId(),
+                    entity.getStatus(), entity.getAprovadorId(), mensagemErro));
         }
     }
 

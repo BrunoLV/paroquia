@@ -92,7 +92,7 @@ public class MandatoCoordenacaoService {
         try {
             mandato = MandatoCoordenacao.propor(organizacaoId, fielId, funcao, inicio, fim);
         } catch (IllegalArgumentException ex) {
-            throw new OrganizacaoNegocioException(ex.getMessage());
+            throw new OrganizacaoNegocioException(ex.getMessage(), ex);
         }
         boolean conflito = mandatoRepository.findByOrganizacaoId(organizacaoId).stream()
                 .anyMatch(m -> m.ocupaCargo() && m.getFuncao() == funcao && m.sobrepoe(inicio, fim));
@@ -118,7 +118,7 @@ public class MandatoCoordenacaoService {
         try {
             mandato.homologar(atorAtual(), LocalDate.now(clock), Instant.now(clock));
         } catch (IllegalStateException ex) {
-            throw new OrganizacaoNegocioException(ex.getMessage());
+            throw new OrganizacaoNegocioException(ex.getMessage(), ex);
         }
         mandatoRepository.save(mandato);
         investir(mandato);
@@ -138,7 +138,7 @@ public class MandatoCoordenacaoService {
         try {
             mandato.vetar(atorAtual(), motivo, Instant.now(clock));
         } catch (IllegalStateException | IllegalArgumentException ex) {
-            throw new OrganizacaoNegocioException(ex.getMessage());
+            throw new OrganizacaoNegocioException(ex.getMessage(), ex);
         }
         mandatoRepository.save(mandato);
         return mandato;
@@ -156,7 +156,7 @@ public class MandatoCoordenacaoService {
         try {
             mandato.encerrar(Instant.now(clock));
         } catch (IllegalStateException ex) {
-            throw new OrganizacaoNegocioException(ex.getMessage());
+            throw new OrganizacaoNegocioException(ex.getMessage(), ex);
         }
         mandatoRepository.save(mandato);
         desinvestir(mandato);

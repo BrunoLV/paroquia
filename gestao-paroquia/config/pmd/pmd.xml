@@ -17,10 +17,8 @@
     <!-- ================================================================= -->
     <rule ref="category/java/bestpractices.xml">
         <exclude name="GuardLogStatement"/>
-        <exclude name="UseCollectionIsEmpty"/>
         <exclude name="LooseCoupling"/>
         <exclude name="UnusedFormalParameter"/>
-        <exclude name="PreserveStackTrace"/>
         <exclude name="MethodReturnsInternalArray"/>
         <exclude name="ArrayIsStoredDirectly"/>
         <exclude name="LiteralsFirstInComparisons"/>
@@ -47,10 +45,6 @@
         <exclude name="ExcessiveImports"/>
         <exclude name="ExcessiveParameterList"/>
         <exclude name="ExceptionAsFlowControl"/>
-        <exclude name="SimplifyBooleanReturns"/>
-        <exclude name="ClassWithOnlyPrivateConstructorsShouldBeFinal"/>
-        <exclude name="CollapsibleIfStatements"/>
-        <exclude name="SimplifiedTernary"/>
         <exclude name="NcssCount"/>
         <exclude name="ImmutableField"/>
         <exclude name="UseUtilityClass"/>
@@ -66,8 +60,6 @@
         <exclude name="MissingSerialVersionUID"/>
         <exclude name="NullAssignment"/>
         <exclude name="AssignmentInOperand"/>
-        <exclude name="EmptyCatchBlock"/>
-        <exclude name="UnusedNullCheckInEquals"/>
         <exclude name="AvoidDuplicateLiterals"/>
         <exclude name="UseLocaleWithCaseConversions"/>
     </rule>

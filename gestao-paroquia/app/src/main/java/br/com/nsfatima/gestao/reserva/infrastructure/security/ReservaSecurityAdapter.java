@@ -34,18 +34,7 @@ public class ReservaSecurityAdapter {
 
         List<UUID> coords = new ArrayList<>();
         List<UUID> membros = new ArrayList<>();
-
-        if (userDetails.getVinculos() != null) {
-            for (LeitorVinculoExterno.Vinculo v : userDetails.getVinculos()) {
-                if (v.organizationId() != null) {
-                    membros.add(v.organizationId());
-                    String papel = v.role() != null ? v.role().toUpperCase() : "";
-                    if ("COORDENADOR".equals(papel)) {
-                        coords.add(v.organizationId());
-                    }
-                }
-            }
-        }
+        extrairEscoposDeVinculos(userDetails.getVinculos(), coords, membros);
 
         return new UsuarioActor(
                 userDetails.getUsuarioId(),
@@ -54,5 +43,21 @@ public class ReservaSecurityAdapter {
                 coords,
                 membros
         );
+    }
+
+    private void extrairEscoposDeVinculos(
+            List<LeitorVinculoExterno.Vinculo> vinculos, List<UUID> coords, List<UUID> membros) {
+        if (vinculos == null) {
+            return;
+        }
+        for (LeitorVinculoExterno.Vinculo vinculo : vinculos) {
+            if (vinculo.organizationId() == null) {
+                continue;
+            }
+            membros.add(vinculo.organizationId());
+            if ("COORDENADOR".equalsIgnoreCase(vinculo.role())) {
+                coords.add(vinculo.organizationId());
+            }
+        }
     }
 }

@@ -16,16 +16,17 @@ const SearchField: React.FC<SearchFieldProps> = ({ value, onChange, placeholder,
   const [draft, setDraft] = useState(value);
   const onChangeRef = useRef(onChange);
   onChangeRef.current = onChange;
+  const valueRef = useRef(value);
+  valueRef.current = value;
 
   useEffect(() => {
     setDraft(value);
   }, [value]);
 
   useEffect(() => {
-    if (draft === value) return;
+    if (draft === valueRef.current) return;
     const timer = setTimeout(() => onChangeRef.current(draft), debounceMs);
     return () => clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [draft, debounceMs]);
 
   return (

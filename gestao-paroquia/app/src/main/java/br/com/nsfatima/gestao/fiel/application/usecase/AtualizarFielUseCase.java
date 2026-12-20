@@ -4,6 +4,7 @@ import br.com.nsfatima.gestao.fiel.api.v1.dto.FielResponse;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.AtualizarFielRequest;
 import br.com.nsfatima.gestao.fiel.domain.model.Sexo;
 import br.com.nsfatima.gestao.fiel.domain.service.ValidacaoDocumentoCivil;
+import br.com.nsfatima.gestao.fiel.infrastructure.persistence.entity.FielEntity;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.mapper.FielMapper;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielJpaRepository;
 import br.com.nsfatima.gestao.organizacao.domain.model.TipoUnidadeTerritorial;
@@ -36,10 +37,24 @@ public class AtualizarFielUseCase {
     }
 
     @Transactional
-    public FielResponse execute(UUID id, AtualizarFielRequest r, String actor) {
-        var fiel = repository.findById(id)
+    public FielResponse execute(UUID id, AtualizarFielRequest request, String actor) {
+        FielEntity fiel = repository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Fiel não encontrado."));
+        aplicarDadosBasicos(fiel, request);
+        aplicarDocumentosEContato(fiel, request);
+        aplicarPreferencias(fiel, request);
+        aplicarEndereco(fiel, request);
 
+        validacaoDocumento.validarPais(fiel.getPaisOrigem());
+        validacaoDocumento.validarDocumento(
+                fiel.getPaisOrigem(),
+                fiel.getCpf(),
+                fiel.getDocumentoEstrangeiroTipo(),
+                fiel.getDocumentoEstrangeiroNumero());
+        return mapper.toResponse(repository.save(fiel));
+    }
+
+    private void aplicarDadosBasicos(FielEntity fiel, AtualizarFielRequest r) {
         if (r.nome() != null) {
             fiel.setNome(r.nome());
         }
@@ -55,6 +70,9 @@ public class AtualizarFielUseCase {
         if (r.paisOrigem() != null) {
             fiel.setPaisOrigem(r.paisOrigem());
         }
+    }
+
+    private void aplicarDocumentosEContato(FielEntity fiel, AtualizarFielRequest r) {
         if (r.cpf() != null) {
             String cleanCpf = r.cpf().replaceAll("\\D", "");
             fiel.setCpf(cleanCpf.isBlank() ? null : cleanCpf);
@@ -80,6 +98,9 @@ public class AtualizarFielUseCase {
         if (r.telefoneFixo() != null) {
             fiel.setTelefoneFixo(r.telefoneFixo());
         }
+    }
+
+    private void aplicarPreferencias(FielEntity fiel, AtualizarFielRequest r) {
         if (r.unidadeTerritorialId() != null) {
             validarUnidade(r.unidadeTerritorialId());
             fiel.setUnidadeTerritorialId(r.unidadeTerritorialId());
@@ -100,26 +121,20 @@ public class AtualizarFielUseCase {
         if (r.usoImagemAutorizado() != null) {
             fiel.setUsoImagemAutorizado(r.usoImagemAutorizado());
         }
+    }
 
-        if (r.endereco() != null) {
-            fiel.setEnderecoLogradouro(r.endereco().logradouro());
-            fiel.setEnderecoNumero(r.endereco().numero());
-            fiel.setEnderecoComplemento(r.endereco().complemento());
-            fiel.setEnderecoBairro(r.endereco().bairro());
-            fiel.setEnderecoCep(r.endereco().cep() != null ? r.endereco().cep().replaceAll("\\D", "") : null);
-            fiel.setEnderecoCidade(r.endereco().cidade());
-            String uf = r.endereco().uf() != null ? r.endereco().uf() : r.endereco().estado();
-            fiel.setEnderecoEstado(uf != null ? uf.trim().toUpperCase() : null);
+    private void aplicarEndereco(FielEntity fiel, AtualizarFielRequest r) {
+        if (r.endereco() == null) {
+            return;
         }
-
-        validacaoDocumento.validarPais(fiel.getPaisOrigem());
-        validacaoDocumento.validarDocumento(
-                fiel.getPaisOrigem(),
-                fiel.getCpf(),
-                fiel.getDocumentoEstrangeiroTipo(),
-                fiel.getDocumentoEstrangeiroNumero());
-
-        return mapper.toResponse(repository.save(fiel));
+        fiel.setEnderecoLogradouro(r.endereco().logradouro());
+        fiel.setEnderecoNumero(r.endereco().numero());
+        fiel.setEnderecoComplemento(r.endereco().complemento());
+        fiel.setEnderecoBairro(r.endereco().bairro());
+        fiel.setEnderecoCep(r.endereco().cep() != null ? r.endereco().cep().replaceAll("\\D", "") : null);
+        fiel.setEnderecoCidade(r.endereco().cidade());
+        String uf = r.endereco().uf() != null ? r.endereco().uf() : r.endereco().estado();
+        fiel.setEnderecoEstado(uf != null ? uf.trim().toUpperCase() : null);
     }
 
     private void validarUnidade(UUID id) {

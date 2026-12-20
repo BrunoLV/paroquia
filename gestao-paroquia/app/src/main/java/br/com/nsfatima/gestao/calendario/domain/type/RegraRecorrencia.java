@@ -2,6 +2,7 @@ package br.com.nsfatima.gestao.calendario.domain.type;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,55 +56,60 @@ public record RegraRecorrencia(
     }
 
     private void gerarDatasSemanais(List<LocalDate> datas, LocalDate inicioParam, LocalDate dataFimReal) {
+        if (diasDaSemana == null || diasDaSemana.isEmpty()) {
+            return;
+        }
         LocalDate cursor = inicioParam;
         while (!cursor.isAfter(dataFimReal)) {
-            if (diasDaSemana != null && !diasDaSemana.isEmpty()) {
-                for (DayOfWeek dia : diasDaSemana) {
-                    LocalDate proximo = cursor.with(TemporalAdjusters.nextOrSame(dia));
-                    if (!proximo.isBefore(cursor) && !proximo.isAfter(dataFimReal) && !datas.contains(proximo)) {
-                        datas.add(proximo);
-                    }
-                }
-            }
+            adicionarOcorrenciasSemana(datas, cursor, dataFimReal);
             cursor = cursor.plusWeeks(intervalo);
         }
     }
 
+    private void adicionarOcorrenciasSemana(List<LocalDate> datas, LocalDate cursor, LocalDate dataFimReal) {
+        for (DayOfWeek dia : diasDaSemana) {
+            LocalDate proximo = cursor.with(TemporalAdjusters.nextOrSame(dia));
+            if (!proximo.isBefore(cursor) && !proximo.isAfter(dataFimReal) && !datas.contains(proximo)) {
+                datas.add(proximo);
+            }
+        }
+    }
+
     private void gerarDatasMensais(
-            List<LocalDate> datas,
-            LocalDate inicioParam,
-            LocalDate dataFimReal,
-            LocalDate inicio) {
+            List<LocalDate> datas, LocalDate inicioParam, LocalDate dataFimReal, LocalDate inicio) {
         LocalDate cursor = inicioParam;
         while (!cursor.isAfter(dataFimReal)) {
-            if (posicaoNoMes != null && !posicaoNoMes.isBlank() && diasDaSemana != null && !diasDaSemana.isEmpty()) {
-                int ordinal = getOrdinalFromPosicao(posicaoNoMes);
-                if (ordinal != 0) {
-                    for (DayOfWeek dia : diasDaSemana) {
-                        LocalDate proximo;
-                        if (ordinal > 0) {
-                            proximo = cursor.with(TemporalAdjusters.dayOfWeekInMonth(ordinal, dia));
-                        } else {
-                            proximo = cursor.with(TemporalAdjusters.lastInMonth(dia));
-                        }
-
-                        if (!proximo.isBefore(inicio) && !proximo.isAfter(dataFimReal) && !datas.contains(proximo)) {
-                            datas.add(proximo);
-                        }
-                    }
-                }
-            } else if (diaDoMes != null) {
-                try {
-                    int diaAjustado = Math.min(diaDoMes, cursor.lengthOfMonth());
-                    LocalDate dataFixa = cursor.withDayOfMonth(diaAjustado);
-                    if (!dataFixa.isBefore(inicio) && !dataFixa.isAfter(dataFimReal)) {
-                        datas.add(dataFixa);
-                    }
-                } catch (Exception e) {
-                    // Skip invalid days (e.g., Feb 30th)
+            if (usaPosicaoMensal()) {
+                adicionarOcorrenciasPosicaoMensal(datas, cursor, inicio, dataFimReal);
+            } else if (diaDoMes != null && diaDoMes >= 1) {
+                int diaAjustado = Math.min(diaDoMes, cursor.lengthOfMonth());
+                LocalDate dataFixa = cursor.withDayOfMonth(diaAjustado);
+                if (!dataFixa.isBefore(inicio) && !dataFixa.isAfter(dataFimReal)) {
+                    datas.add(dataFixa);
                 }
             }
             cursor = cursor.plusMonths(intervalo);
+        }
+    }
+
+    private boolean usaPosicaoMensal() {
+        return posicaoNoMes != null && !posicaoNoMes.isBlank()
+                && diasDaSemana != null && !diasDaSemana.isEmpty();
+    }
+
+    private void adicionarOcorrenciasPosicaoMensal(
+            List<LocalDate> datas, LocalDate cursor, LocalDate inicio, LocalDate dataFimReal) {
+        int ordinal = getOrdinalFromPosicao(posicaoNoMes);
+        if (ordinal == 0) {
+            return;
+        }
+        for (DayOfWeek dia : diasDaSemana) {
+            LocalDate proximo = ordinal > 0
+                    ? cursor.with(TemporalAdjusters.dayOfWeekInMonth(ordinal, dia))
+                    : cursor.with(TemporalAdjusters.lastInMonth(dia));
+            if (!proximo.isBefore(inicio) && !proximo.isAfter(dataFimReal) && !datas.contains(proximo)) {
+                datas.add(proximo);
+            }
         }
     }
 
@@ -158,18 +164,16 @@ public record RegraRecorrencia(
 
 
     private void gerarDatasAnuais(List<LocalDate> datas, LocalDate inicioParam, LocalDate dataFimReal) {
+        if (mesDoAno == null || diaDoMes == null || mesDoAno < 1 || mesDoAno > 12 || diaDoMes < 1) {
+            return;
+        }
         LocalDate cursor = inicioParam;
         while (!cursor.isAfter(dataFimReal)) {
-            if (mesDoAno != null && diaDoMes != null) {
-                try {
-                    LocalDate dataFixa = LocalDate.of(cursor.getYear(), mesDoAno, diaDoMes);
-                    if (!dataFixa.isBefore(cursor.withDayOfYear(1)) && !dataFixa.isAfter(dataFimReal)) {
-                        if (!dataFixa.isBefore(cursor)) {
-                            datas.add(dataFixa);
-                        }
-                    }
-                } catch (Exception e) {
-                    // Skip invalid dates
+            int maxDias = YearMonth.of(cursor.getYear(), mesDoAno).lengthOfMonth();
+            if (diaDoMes <= maxDias) {
+                LocalDate dataFixa = LocalDate.of(cursor.getYear(), mesDoAno, diaDoMes);
+                if (!dataFixa.isBefore(cursor) && !dataFixa.isAfter(dataFimReal)) {
+                    datas.add(dataFixa);
                 }
             }
             cursor = cursor.plusYears(intervalo);

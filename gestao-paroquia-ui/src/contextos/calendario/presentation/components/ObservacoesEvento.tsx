@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
     Avatar,
     Box,
@@ -35,6 +35,8 @@ interface ObservacoesEventoProps {
 const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
   const { user } = useAuth();
   const { showError, showSuccess } = useNotification();
+  const showErrorRef = useRef(showError);
+  showErrorRef.current = showError;
 
   const [observations, setObservations] = useState<Observacao[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -50,7 +52,7 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const fetchObservations = async () => {
+  const fetchObservations = useCallback(async () => {
     setIsLoading(true);
     try {
       const data = await getObservacoes(eventoId);
@@ -60,18 +62,17 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
       );
       setObservations(sorted);
     } catch {
-      showError('Não foi possível carregar as observações do evento.');
+      showErrorRef.current('Não foi possível carregar as observações do evento.');
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [eventoId]);
 
   useEffect(() => {
     if (eventoId) {
       fetchObservations();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eventoId]);
+  }, [eventoId, fetchObservations]);
 
   const handleAddNote = async (e: React.FormEvent) => {
     e.preventDefault();

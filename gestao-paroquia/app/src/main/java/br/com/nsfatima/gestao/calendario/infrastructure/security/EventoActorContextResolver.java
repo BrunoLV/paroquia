@@ -38,8 +38,32 @@ public class EventoActorContextResolver implements ResolvedorAtorPort {
     private static final String ORG_CLERO = "CLERO";
     private static final String ORG_SECRETARIA = "SECRETARIA";
 
+    private static final List<MapeamentoPapelGlobal> MAPEAMENTOS_PAPEL_GLOBAL = List.of(
+            new MapeamentoPapelGlobal(PapelGlobal.ADMIN, ORG_ADMIN,
+                    List.of(ORG_ADMIN, "ROLE_ADMIN", "ROLE_GLOBAL_ADMIN")),
+            new MapeamentoPapelGlobal(PapelGlobal.PAROCO, ORG_CLERO,
+                    List.of("ROLE_GLOBAL_PAROCO", "ROLE_CLERO_PAROCO", "PAROCO", "ROLE_PAROCO")),
+            new MapeamentoPapelGlobal(PapelGlobal.BISPO_DIOCESANO, ORG_CLERO,
+                    List.of("ROLE_GLOBAL_BISPO_DIOCESANO", "ROLE_CLERO_BISPO_DIOCESANO",
+                            "BISPO_DIOCESANO", "ROLE_BISPO_DIOCESANO")),
+            new MapeamentoPapelGlobal(PapelGlobal.VIGARIO, ORG_CLERO,
+                    List.of("ROLE_GLOBAL_VIGARIO", "ROLE_CLERO_VIGARIO", "VIGARIO", "ROLE_VIGARIO")),
+            new MapeamentoPapelGlobal(PapelGlobal.DIACONO_PAROQUIAL, ORG_CLERO,
+                    List.of("ROLE_GLOBAL_DIACONO_PAROQUIAL", "ROLE_CLERO_DIACONO_PAROQUIAL",
+                            "DIACONO_PAROQUIAL", "ROLE_DIACONO_PAROQUIAL")),
+            new MapeamentoPapelGlobal(PapelGlobal.SECRETARIA_PAROQUIAL, ORG_SECRETARIA,
+                    List.of("ROLE_GLOBAL_SECRETARIA_PAROQUIAL",
+                            "SECRETARIA_PAROQUIAL", "ROLE_SECRETARIA_PAROQUIAL"))
+    );
+
+    private static final List<String> ALIASES_FIEL =
+            List.of("ROLE_GLOBAL_FIEL", "FIEL", "ROLE_FIEL", "ROLE_USER");
+
     private final List<CompatibilidadePapelOrganizacionalPolicy> compatibilidadePolicies;
     private final PapelGlobalAuthorizationService papelGlobalAuthorizationService;
+
+    private record MapeamentoPapelGlobal(PapelGlobal papel, String organizacao, List<String> aliases) {
+    }
 
     public EventoActorContextResolver(List<CompatibilidadePapelOrganizacionalPolicy> compatibilidadePolicies,
                                        PapelGlobalAuthorizationService papelGlobalAuthorizationService) {
@@ -87,176 +111,104 @@ public class EventoActorContextResolver implements ResolvedorAtorPort {
 
         Object principal = authentication.getPrincipal();
         if (principal instanceof UsuarioDetails usuarioDetails) {
-            UUID primaryOrgId = usuarioDetails.vinculoPrimario()
-                    .map(LeitorVinculoExterno.Vinculo::organizationId)
-                    .orElse(null);
-            UUID primaryIgrejaId = usuarioDetails.vinculoPrimario()
-                    .map(LeitorVinculoExterno.Vinculo::igrejaVinculoId)
-                    .orElse(null);
+            return resolverPorUsuarioDetails(authentication.getName(), usuarioDetails);
+        }
+        return resolverPorAutoridades(authentication);
+    }
 
-            Set<String> autorizacoes = usuarioDetails.getAuthorities().stream()
-                    .map(GrantedAuthority::getAuthority)
-                    .filter(Objects::nonNull)
-                    .collect(Collectors.toSet());
+    private EventoActorContext resolverPorUsuarioDetails(String nomeAutenticado, UsuarioDetails usuarioDetails) {
+        UUID primaryOrgId = usuarioDetails.vinculoPrimario()
+                .map(LeitorVinculoExterno.Vinculo::organizationId)
+                .orElse(null);
+        UUID primaryIgrejaId = usuarioDetails.vinculoPrimario()
+                .map(LeitorVinculoExterno.Vinculo::igrejaVinculoId)
+                .orElse(null);
+        UUID usuarioId = usuarioDetails.getUsuarioId();
 
-            if (AutoridadeNormalizer.contemQualquer(
-                    autorizacoes, ORG_ADMIN, "ROLE_ADMIN", "ROLE_GLOBAL_ADMIN")) {
+        Set<String> autorizacoes = usuarioDetails.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+
+        for (MapeamentoPapelGlobal mapeamento : MAPEAMENTOS_PAPEL_GLOBAL) {
+            if (AutoridadeNormalizer.contemQualquer(autorizacoes, mapeamento.aliases().toArray(String[]::new))) {
                 return new EventoActorContext(
-                        authentication.getName(),
-                        PapelGlobal.ADMIN.storedValue(),
-                        ORG_ADMIN,
+                        nomeAutenticado,
+                        mapeamento.papel().storedValue(),
+                        mapeamento.organizacao(),
                         primaryOrgId,
-                        usuarioDetails.getUsuarioId(),
+                        usuarioId,
                         primaryIgrejaId);
             }
+        }
 
-            if (AutoridadeNormalizer.contemQualquer(
-                    autorizacoes, "ROLE_GLOBAL_PAROCO", "ROLE_CLERO_PAROCO", "PAROCO", "ROLE_PAROCO")) {
-                return new EventoActorContext(
-                        authentication.getName(),
-                        PapelGlobal.PAROCO.storedValue(),
-                        ORG_CLERO,
-                        primaryOrgId,
-                        usuarioDetails.getUsuarioId(),
-                        primaryIgrejaId);
-            }
-
-            if (AutoridadeNormalizer.contemQualquer(
-                    autorizacoes,
-                    "ROLE_GLOBAL_BISPO_DIOCESANO",
-                    "ROLE_CLERO_BISPO_DIOCESANO",
-                    "BISPO_DIOCESANO",
-                    "ROLE_BISPO_DIOCESANO")) {
-                return new EventoActorContext(
-                        authentication.getName(),
-                        PapelGlobal.BISPO_DIOCESANO.storedValue(),
-                        ORG_CLERO,
-                        primaryOrgId,
-                        usuarioDetails.getUsuarioId(),
-                        primaryIgrejaId);
-            }
-
-            if (AutoridadeNormalizer.contemQualquer(
-                    autorizacoes, "ROLE_GLOBAL_VIGARIO", "ROLE_CLERO_VIGARIO", "VIGARIO", "ROLE_VIGARIO")) {
-                return new EventoActorContext(
-                        authentication.getName(),
-                        PapelGlobal.VIGARIO.storedValue(),
-                        ORG_CLERO,
-                        primaryOrgId,
-                        usuarioDetails.getUsuarioId(),
-                        primaryIgrejaId);
-            }
-
-            if (AutoridadeNormalizer.contemQualquer(
-                    autorizacoes,
-                    "ROLE_GLOBAL_DIACONO_PAROQUIAL",
-                    "ROLE_CLERO_DIACONO_PAROQUIAL",
-                    "DIACONO_PAROQUIAL",
-                    "ROLE_DIACONO_PAROQUIAL")) {
-                return new EventoActorContext(
-                        authentication.getName(),
-                        PapelGlobal.DIACONO_PAROQUIAL.storedValue(),
-                        ORG_CLERO,
-                        primaryOrgId,
-                        usuarioDetails.getUsuarioId(),
-                        primaryIgrejaId);
-            }
-
-            if (AutoridadeNormalizer.contemQualquer(
-                    autorizacoes,
-                    "ROLE_GLOBAL_SECRETARIA_PAROQUIAL",
-                    "SECRETARIA_PAROQUIAL",
-                    "ROLE_SECRETARIA_PAROQUIAL")) {
-                return new EventoActorContext(
-                        authentication.getName(),
-                        PapelGlobal.SECRETARIA_PAROQUIAL.storedValue(),
-                        ORG_SECRETARIA,
-                        primaryOrgId,
-                        usuarioDetails.getUsuarioId(),
-                        primaryIgrejaId);
-            }
-
-            boolean isFiel = AutoridadeNormalizer.contemQualquer(
-                    autorizacoes, "ROLE_GLOBAL_FIEL", "FIEL", "ROLE_FIEL", "ROLE_USER")
-                    || usuarioDetails.getVinculos().isEmpty();
-
-            boolean hasValidOrganizationalVinculo = usuarioDetails.getVinculos().stream()
-                    .anyMatch(m -> aceitaPapel(m.organizationType(), m.role()));
-
-            if (isFiel && !hasValidOrganizationalVinculo) {
-                return new EventoActorContext(
-                        authentication.getName(),
-                        PapelGlobal.FIEL.storedValue(),
-                        "PAROQUIA",
-                        primaryOrgId,
-                        usuarioDetails.getUsuarioId(),
-                        primaryIgrejaId);
-            }
-
-            LeitorVinculoExterno.Vinculo vinculo = usuarioDetails.getVinculos().stream()
-                    .filter(m -> aceitaPapel(m.organizationType(), m.role()))
-                    .findFirst()
-                    .orElseThrow(() -> new PapelEscopoInvalidoException(
-                            "Papel incompatível com o tipo de organização"));
-
+        boolean isFiel = AutoridadeNormalizer.contemQualquer(autorizacoes, ALIASES_FIEL.toArray(String[]::new))
+                || usuarioDetails.getVinculos().isEmpty();
+        boolean hasValidOrganizationalVinculo = usuarioDetails.getVinculos().stream()
+                .anyMatch(m -> aceitaPapel(m.organizationType(), m.role()));
+        if (isFiel && !hasValidOrganizationalVinculo) {
             return new EventoActorContext(
-                    authentication.getName(),
-                    vinculo.role(),
-                    vinculo.organizationType(),
-                    vinculo.organizationId(),
-                    usuarioDetails.getUsuarioId(),
-                    vinculo.igrejaVinculoId());
+                    nomeAutenticado, PapelGlobal.FIEL.storedValue(), "PAROQUIA",
+                    primaryOrgId, usuarioId, primaryIgrejaId);
         }
 
+        LeitorVinculoExterno.Vinculo vinculo = usuarioDetails.getVinculos().stream()
+                .filter(m -> aceitaPapel(m.organizationType(), m.role()))
+                .findFirst()
+                .orElseThrow(() -> new PapelEscopoInvalidoException("Papel incompatível com o tipo de organização"));
+        return new EventoActorContext(
+                nomeAutenticado, vinculo.role(), vinculo.organizationType(),
+                vinculo.organizationId(), usuarioId, vinculo.igrejaVinculoId());
+    }
+
+    private EventoActorContext resolverPorAutoridades(Authentication authentication) {
+        String nomeAutenticado = authentication.getName();
         for (GrantedAuthority authority : authentication.getAuthorities()) {
-            String raw = authority.getAuthority();
-            if (raw == null || !raw.startsWith("ROLE_") || "ROLE_USER".equals(raw)) {
-                continue;
-            }
-
-            String stripped = raw.substring("ROLE_".length());
-            PapelGlobal directGlobal = PapelGlobal.fromStoredValue(stripped);
-            if (directGlobal != null) {
-                String defaultOrgType = resolveOrgTypeForPapelGlobal(directGlobal);
-                return new EventoActorContext(
-                        authentication.getName(), directGlobal.storedValue(), defaultOrgType, null, null, null);
-            }
-
-            PapelOrganizacional directPapel = PapelOrganizacional.fromStoredValue(stripped);
-            if (directPapel != null) {
-                String defaultOrgType = switch (directPapel) {
-                    case SECRETARIO_CONSELHO,
-                         MEMBRO_CONSELHO_PASTORAL,
-                         MEMBRO_CONSELHO_ECONOMICO -> TipoOrganizacao.CONSELHO.name();
-                    default -> TipoOrganizacao.PASTORAL.name();
-                };
-                return new EventoActorContext(
-                        authentication.getName(), directPapel.storedValue(), defaultOrgType, null, null, null);
-            }
-
-            String[] parts = stripped.split("_", 2);
-            if (parts.length != 2) {
-                continue;
-            }
-
-            PapelGlobal globalPapel = PapelGlobal.fromStoredValue(parts[1]);
-            if (globalPapel != null) {
-                String orgType = "GLOBAL".equalsIgnoreCase(parts[0])
-                        ? resolveOrgTypeForPapelGlobal(globalPapel)
-                        : parts[0].toUpperCase(Locale.ROOT);
-                return new EventoActorContext(
-                        authentication.getName(), globalPapel.storedValue(), orgType, null, null, null);
-            }
-
-            String organizationType = parts[0].toUpperCase(Locale.ROOT);
-            String role = parts[1].toLowerCase(Locale.ROOT).replace('_', '-');
-            if (aceitaPapel(organizationType, role)) {
-                return new EventoActorContext(
-                        authentication.getName(), role, organizationType, null, null, null);
+            EventoActorContext resolvido = tentarResolverAutoridade(nomeAutenticado, authority.getAuthority());
+            if (resolvido != null) {
+                return resolvido;
             }
         }
-
         throw new AccessDeniedException("Nenhum papel reconhecido para o usuário autenticado");
+    }
+
+    private EventoActorContext tentarResolverAutoridade(String nomeAutenticado, String raw) {
+        if (raw == null || !raw.startsWith("ROLE_") || "ROLE_USER".equals(raw)) {
+            return null;
+        }
+        String stripped = raw.substring("ROLE_".length());
+        PapelGlobal directGlobal = PapelGlobal.fromStoredValue(stripped);
+        if (directGlobal != null) {
+            return new EventoActorContext(
+                    nomeAutenticado, directGlobal.storedValue(), resolveOrgTypeForPapelGlobal(directGlobal),
+                    null, null, null);
+        }
+        PapelOrganizacional directPapel = PapelOrganizacional.fromStoredValue(stripped);
+        if (directPapel != null) {
+            String defaultOrgType = switch (directPapel) {
+                case SECRETARIO_CONSELHO, MEMBRO_CONSELHO_PASTORAL, MEMBRO_CONSELHO_ECONOMICO ->
+                        TipoOrganizacao.CONSELHO.name();
+                default -> TipoOrganizacao.PASTORAL.name();
+            };
+            return new EventoActorContext(
+                    nomeAutenticado, directPapel.storedValue(), defaultOrgType, null, null, null);
+        }
+        String[] parts = stripped.split("_", 2);
+        if (parts.length != 2) {
+            return null;
+        }
+        PapelGlobal globalPapel = PapelGlobal.fromStoredValue(parts[1]);
+        if (globalPapel != null) {
+            String orgType = "GLOBAL".equalsIgnoreCase(parts[0])
+                    ? resolveOrgTypeForPapelGlobal(globalPapel)
+                    : parts[0].toUpperCase(Locale.ROOT);
+            return new EventoActorContext(nomeAutenticado, globalPapel.storedValue(), orgType, null, null, null);
+        }
+        String organizationType = parts[0].toUpperCase(Locale.ROOT);
+        String role = parts[1].toLowerCase(Locale.ROOT).replace('_', '-');
+        return aceitaPapel(organizationType, role)
+                ? new EventoActorContext(nomeAutenticado, role, organizationType, null, null, null)
+                : null;
     }
 
     private boolean aceitaPapel(String tipoOrganizacaoBruto, String papelBruto) {

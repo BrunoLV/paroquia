@@ -209,10 +209,9 @@ public class ParoquiaConfiguracaoEntity extends BaseAuditableEntity {
      * @return bytes da imagem ou null se não houver imagem
      */
     public byte[] getLogoBytesPorVariante(VarianteFundoLogo variante) {
-        if (variante == VarianteFundoLogo.ESCURO) {
-            if (logoFundoEscuroBytes != null && logoFundoEscuroBytes.length > 0) {
-                return logoFundoEscuroBytes;
-            }
+        if (variante == VarianteFundoLogo.ESCURO
+                && logoFundoEscuroBytes != null && logoFundoEscuroBytes.length > 0) {
+            return logoFundoEscuroBytes;
         }
         return getLogoBytes();
     }

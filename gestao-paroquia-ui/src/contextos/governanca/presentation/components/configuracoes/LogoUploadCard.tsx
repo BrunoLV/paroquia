@@ -8,6 +8,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import logger from '@/shared/infrastructure/logging/logger';
 
 interface LogoUploadCardProps {
   titulo: string;
@@ -52,8 +53,11 @@ export const LogoUploadCard: React.FC<LogoUploadCardProps> = ({
       setSelectedFile(null);
       setUploadSuccess(true);
       setTimeout(() => setUploadSuccess(false), 4000);
-    } catch {
-      // Erro tratado pelo toast global / mutation
+    } catch (err) {
+      logger.debug('Upload de logo rejeitado; erro exibido pela mutation.', {
+        componente: 'LogoUploadCard',
+        detalhes: err instanceof Error ? err.message : String(err),
+      });
     }
   };
 

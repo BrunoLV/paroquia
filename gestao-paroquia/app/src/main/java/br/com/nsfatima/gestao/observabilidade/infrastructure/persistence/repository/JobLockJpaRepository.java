@@ -70,10 +70,7 @@ public interface JobLockJpaRepository extends JpaRepository<JobLockEntity, Strin
      */
     @Transactional
     default boolean acquireLock(String name, Instant until, Instant now) {
-        if (updateLock(name, until, now) > 0) {
-            return true;
-        }
-        return insertLock(name, until, now) > 0;
+        return updateLock(name, until, now) > 0 || insertLock(name, until, now) > 0;
     }
 
     /**

@@ -2,6 +2,8 @@ package br.com.nsfatima.gestao.calendario.application.usecase.configuracao;
 
 import br.com.nsfatima.gestao.calendario.domain.model.VarianteFundoLogo;
 import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.ParoquiaConfiguracaoRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Service;
@@ -18,6 +20,7 @@ public class ObterLogoParoquiaUseCase {
 
     public record LogoBinario(byte[] bytes, String contentType) {}
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(ObterLogoParoquiaUseCase.class);
     private static final String DEFAULT_PNG_MIME = "image/png";
 
     private final ParoquiaConfiguracaoRepository repository;
@@ -59,20 +62,15 @@ public class ObterLogoParoquiaUseCase {
         String fileName = variante == VarianteFundoLogo.ESCURO
                 ? "logo-paroquia-escuro.png"
                 : "logo-paroquia-claro.png";
-
-        try {
-            Resource resource = resourceLoader.getResource("classpath:" + fileName);
-            if (resource != null && resource.exists()) {
-                try (InputStream is = resource.getInputStream()) {
-                    byte[] bytes = is.readAllBytes();
-                    if (bytes.length > 0) {
-                        return bytes;
-                    }
-                }
-            }
-        } catch (Exception ignored) {
+        Resource resource = resourceLoader.getResource("classpath:" + fileName);
+        if (resource == null || !resource.exists()) {
+            return new byte[0];
         }
-
-        return new byte[0];
+        try (InputStream is = resource.getInputStream()) {
+            return is.readAllBytes();
+        } catch (Exception ex) {
+            LOGGER.debug("Falha ao ler logo fallback '{}' do classpath: {}", fileName, ex.getMessage());
+            return new byte[0];
+        }
     }
 }

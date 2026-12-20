@@ -83,82 +83,70 @@ public class ProvisionamentoLiturgicoService {
      */
     private AnoLiturgicoEntity provisionNewLiturgicalYear(int year) {
         List<SolenidadeLiturgicaEntity> solenidadesDoBanco = solenidadeLiturgicaJpaRepository.findByAtivoTrue();
-
         SaidaLiturgica output = motorLiturgico.calcularAnoLiturgico(year, solenidadesDoBanco);
-
         Instant inicioAdvento = output.dataInicio().atStartOfDay(ZoneOffset.UTC).toInstant();
         Instant fimAnoLiturgico = output.dataFim().atTime(23, 59, 59).atZone(ZoneOffset.UTC).toInstant();
 
-        AnoLiturgicoEntity anoEntity = new AnoLiturgicoEntity(
-                year, output.cicloLetra(), inicioAdvento, fimAnoLiturgico, Instant.now());
-        AnoLiturgicoEntity savedAno = anoLiturgicoRepository.save(anoEntity);
+        AnoLiturgicoEntity savedAno = anoLiturgicoRepository.save(new AnoLiturgicoEntity(
+                year, output.cicloLetra(), inicioAdvento, fimAnoLiturgico, Instant.now()));
+        cicloLiturgicoRepository.saveAll(montarCiclosLiturgicos(year, output));
+        provisionSolemnityEvents(year, output.marcosCalculados());
+        return savedAno;
+    }
 
-        List<CicloLiturgicoEntity> ciclos = new ArrayList<>();
+    private List<CicloLiturgicoEntity> montarCiclosLiturgicos(int year, SaidaLiturgica output) {
         Map<String, MarcoLiturgico> marcos = output.marcosCalculados();
-
         LocalDate batismoSenhor = motorLiturgico.calcularBatismoDoSenhor(year);
-        LocalDate adventoInicio = output.dataInicio();
-        LocalDate cinzasData = marcos.containsKey("QUARTA_CINZAS")
+        LocalDate cinzas = marcos.containsKey("QUARTA_CINZAS")
                 ? marcos.get("QUARTA_CINZAS").data() : motorLiturgico.calcularQuartaDeCinzas(year);
-        LocalDate quintaSantaData = marcos.containsKey(MARCO_QUINTA_SANTA)
+        LocalDate quintaSanta = marcos.containsKey(MARCO_QUINTA_SANTA)
                 ? marcos.get(MARCO_QUINTA_SANTA).data() : motorLiturgico.calcularQuintaSanta(year);
-        LocalDate pascoaData = marcos.containsKey(MARCO_PASCOA)
+        LocalDate pascoa = marcos.containsKey(MARCO_PASCOA)
                 ? marcos.get(MARCO_PASCOA).data() : motorLiturgico.calcularPascoa(year);
-        LocalDate pentecostesData = marcos.containsKey("PENTECOSTES")
+        LocalDate pentecostes = marcos.containsKey("PENTECOSTES")
                 ? marcos.get("PENTECOSTES").data() : motorLiturgico.calcularPentecostes(year);
 
+        List<CicloLiturgicoEntity> ciclos = new ArrayList<>();
         // 1. Advento (1º Domingo do Advento até 24/12 — GNLYC n. 39)
         ciclos.add(createCiclo("Advento " + year, TipoCicloLiturgico.ADVENTO, "ROXO",
-                adventoInicio.getMonthValue(), adventoInicio.getDayOfMonth(), 12, 24, 1.8,
+                output.dataInicio().getMonthValue(), output.dataInicio().getDayOfMonth(), 12, 24, 1.8,
                 "Tempo de preparação e expectativa do nascimento de Cristo", year));
-
         // 2. Natal (25/12 até o Batismo do Senhor — GNLYC n. 33)
         ciclos.add(createCiclo("Tempo do Natal " + year, TipoCicloLiturgico.NATAL, COR_BRANCO,
                 12, 25, batismoSenhor.getMonthValue(), batismoSenhor.getDayOfMonth(), 2.0,
                 "Celebração do Nascimento do Senhor até o Batismo do Senhor", year));
-
-        // 3. Tempo Comum — Parte I (dia seguinte ao Batismo do Senhor até a véspera de Cinzas — GNLYC n. 44)
+        // 3. Tempo Comum — Parte I (dia seguinte ao Batismo até a véspera de Cinzas — GNLYC n. 44)
         LocalDate inicioComumI = batismoSenhor.plusDays(1);
-        LocalDate fimComumI = cinzasData.minusDays(1);
+        LocalDate fimComumI = cinzas.minusDays(1);
         if (!inicioComumI.isAfter(fimComumI)) {
             ciclos.add(createCiclo("Tempo Comum (Parte I) " + year, TipoCicloLiturgico.TEMPO_COMUM, "VERDE",
                     inicioComumI.getMonthValue(), inicioComumI.getDayOfMonth(),
                     fimComumI.getMonthValue(), fimComumI.getDayOfMonth(), 1.0,
                     "Primeira parte do Tempo Comum até a véspera da Quarta-feira de Cinzas", year));
         }
-
-        // 4. Quaresma (Quarta-feira de Cinzas até a Quinta-feira Santa — GNLYC n. 28)
+        // 4. Quaresma (Cinzas até Quinta-feira Santa — GNLYC n. 28)
         ciclos.add(createCiclo("Quaresma " + year, TipoCicloLiturgico.QUARESMA, "ROXO",
-                cinzasData.getMonthValue(), cinzasData.getDayOfMonth(),
-                quintaSantaData.getMonthValue(), quintaSantaData.getDayOfMonth(), 2.2,
+                cinzas.getMonthValue(), cinzas.getDayOfMonth(),
+                quintaSanta.getMonthValue(), quintaSanta.getDayOfMonth(), 2.2,
                 "Tempo de penitência, conversão e oração até a Missa da Ceia do Senhor", year));
-
         // 5. Tríduo Pascal (Quinta-feira Santa ao Domingo de Páscoa — GNLYC n. 18)
         ciclos.add(createCiclo("Tríduo Pascal " + year, TipoCicloLiturgico.TRIDUO_PASCAL, COR_BRANCO,
-                quintaSantaData.getMonthValue(), quintaSantaData.getDayOfMonth(),
-                pascoaData.getMonthValue(), pascoaData.getDayOfMonth(), 3.0,
+                quintaSanta.getMonthValue(), quintaSanta.getDayOfMonth(),
+                pascoa.getMonthValue(), pascoa.getDayOfMonth(), 3.0,
                 "Tríduo Pascal da Paixão, Morte e Ressurreição do Senhor", year));
-
         // 6. Tempo Pascal (Domingo de Páscoa a Pentecostes — GNLYC n. 22)
         ciclos.add(createCiclo("Tempo Pascal " + year, TipoCicloLiturgico.PASCOA, COR_BRANCO,
-                pascoaData.getMonthValue(), pascoaData.getDayOfMonth(),
-                pentecostesData.getMonthValue(), pentecostesData.getDayOfMonth(), 2.5,
+                pascoa.getMonthValue(), pascoa.getDayOfMonth(),
+                pentecostes.getMonthValue(), pentecostes.getDayOfMonth(), 2.5,
                 "Cinquenta dias de alegria da Ressurreição até Pentecostes", year));
-
         // 7. Tempo Comum — Parte II (após Pentecostes até o fim do Ano Litúrgico — GNLYC n. 44)
-        LocalDate inicioComumII = pentecostesData.plusDays(1);
+        LocalDate inicioComumII = pentecostes.plusDays(1);
         LocalDate fimAno = output.dataFim();
         ciclos.add(createCiclo("Tempo Comum (Parte II) " + year, TipoCicloLiturgico.TEMPO_COMUM, "VERDE",
                 inicioComumII.getMonthValue(), inicioComumII.getDayOfMonth(),
                 fimAno.getMonthValue(), fimAno.getDayOfMonth(), 1.0,
                 "Segunda parte do Tempo Comum até a véspera do 1º Domingo do Advento", year));
-
-        cicloLiturgicoRepository.saveAll(ciclos);
-
-        // Provisionar os Eventos de Solenidades/Marcos Litúrgicos na Matriz e Comunidades
-        provisionSolemnityEvents(year, output.marcosCalculados());
-
-        return savedAno;
+        return ciclos;
     }
 
     /**

@@ -102,9 +102,9 @@ Antes de iniciar qualquer intervenção, o agente DEVE consultar e respeitar os 
 * **Injeção de Dependências:**
   * Exclusivamente via **construtor com propriedades `private final`**.
   * **ESTRITAMENTE PROIBIDO** o uso de `@Autowired` em campos (*field injection*).
-* **Limites de Complexidade:**
+* **Limites de Complexidade e Clean Code ([`.agents/rules/qualidade-arquitetura.md`](../.agents/rules/qualidade-arquitetura.md)):**
   * Arquivos de classe/interface: Máximo de **500 linhas**.
-  * Métodos: Máximo de **20 linhas** (decompor métodos que excederem).
+  * Métodos: Máximo de **20 linhas**, aninhamento **≤ 3** (*guard clauses* / tabelas declarativas) e **≤ 5 parâmetros posicionais** (acima disso, usar `record` de comando).
 
 ### 5.1. REGRAS TÁTICAS DE MODELAGEM: MODELO DE DOMÍNIO RICO (DDD)
 
@@ -171,6 +171,7 @@ Antes de iniciar qualquer intervenção, o agente DEVE consultar e respeitar os 
     * **DRY:** Use exclusivamente `support/` (`AutoridadeNormalizer`, `AtorContexto`, `ResolvedorAtorPort`) para parsing/resolução de segurança e `AuditoriaPort` para auditoria em controllers/use cases (proibido importar `calendario.infrastructure.security.*` fora de `calendario` ou `AuditoriaPersistenceService` em `@RestController`).
     * **YAGNI:** Políticas sem polimorfismo real devem ser `public final class <NomePolicy>`; proibido criar pares interface/`Padrao*Policy` ou `*Impl` em `domain/policy/` (enforçado por `DomainPolicyArchitectureTest`).
     * **KISS/SRP:** Exportadores e geradores complexos separam estilo, grade, cartões/blocos e paginação em colaboradores de pacote; decisões ramificadas em UseCases migram para `*Policy` pura.
+    * **Clean Code & PMD ativo:** Zero `catch` vazio (`EmptyCatchBlock`), `PreserveStackTrace`, `UseCollectionIsEmpty`, `CollapsibleIfStatements`, `SimplifiedTernary`, `SimplifyBooleanReturns`, `ClassWithOnlyPrivateConstructorsShouldBeFinal` e `UnusedNullCheckInEquals` ativos em `config/pmd/pmd.xml`. Proibidos `@SuppressWarnings("null")` e warnings de depreciação em build/testes.
   * Se uma alteração de escopo (ex.: nova classe/branch) reduzir a cobertura do `jacocoTestCoverageVerification` abaixo do mínimo configurado, a correção é escrever testes que fechem o gap, não reduzir o `minimum`.
 
 ### 6.2. Teste Falhando Não É o Alvo do Ajuste

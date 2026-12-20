@@ -15,6 +15,8 @@ import org.apache.poi.xslf.usermodel.XSLFSlide;
 import org.apache.poi.xslf.usermodel.XSLFTextBox;
 import org.apache.poi.xslf.usermodel.XSLFTextParagraph;
 import org.apache.poi.xslf.usermodel.XSLFTextRun;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.awt.Color;
@@ -42,6 +44,8 @@ import java.util.stream.Collectors;
  */
 @Component
 public class ExportadorCalendarioPptx implements ExportadorCalendario {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(ExportadorCalendarioPptx.class);
 
     private static final ZoneId BR_ZONE = ZoneId.of("America/Sao_Paulo");
     private static final DateTimeFormatter TIME_FORMATTER = DateTimeFormatter.ofPattern("HH:mm");
@@ -149,7 +153,7 @@ public class ExportadorCalendarioPptx implements ExportadorCalendario {
                 XSLFPictureData pictureData = slideShow.addPicture(logoBytes, PictureData.PictureType.PNG);
                 slide.createPicture(pictureData).setAnchor(new Rectangle((int) (SLIDE_WIDTH / 2 - 45), 30, 90, 90));
             } catch (Exception ex) {
-                // ignore falha ao carregar logo
+                LOGGER.debug("Falha ao inserir logo na capa PPTX: {}", ex.getMessage());
             }
         }
 

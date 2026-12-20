@@ -35,7 +35,7 @@ public class ProjetoAuthorizationService {
                     actorContext.organizationId(),
                     organizacaoResponsavelId);
         } catch (OperacaoProibidaException e) {
-            throw new AccessDeniedException(e.getMessage());
+            throw new AccessDeniedException(e.getMessage(), e);
         }
     }
 

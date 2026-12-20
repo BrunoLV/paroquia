@@ -52,4 +52,25 @@ Esta regra é **ALWAYS-ON (PERMANENTE)** e é a fonte única de verdade para DRY
 * **DIP & Isolamento Hexagonal:**
   * **Backend (ArchUnit estrito):** As 3 regras descongeladas — `domain` puro (sem camadas externas/frameworks), `api` sem `*JpaRepository` e `@RestController` sem `@Entity` — falham o build em qualquer regressão. As regras ainda congeladas em `archunit_store` só podem **encolher**, nunca crescer.
   * **Backend (YAGNI automatizado):** `DomainPolicyArchitectureTest` bloqueia nomes `Padrao*` e `*Impl` em `..domain..policy..`.
-  * **Frontend (ESLint estrito):** `npm run lint` executa `eslint . --max-warnings=0` (`0` erros e `0` warnings), com fronteiras DDD em `no-restricted-imports` e regras `no-explicit-any`, `no-unused-vars`, `no-useless-catch` e `jsx-a11y/no-autofocus` como `error`.
+  * **Frontend (ESLint estrito):** `npm run lint` executa `eslint . --max-warnings=0` (`0` erros e `0` warnings), com fronteiras DDD em `no-restricted-imports` e regras `no-empty` (sem `allowEmptyCatch`), `no-explicit-any`, `no-unused-vars`, `no-useless-catch` e `jsx-a11y/no-autofocus` como `error`.
+
+---
+
+## 5. Clean Code — Funções, Erros, Nomenclatura e Modularidade
+
+* **Funções pequenas e legíveis:**
+  * Um único nível de abstração por método/função; prefira *guard clauses* (*early returns*) e aninhamento máximo **≤ 3**.
+  * Cadeias repetitivas de `if`/`else` com mesma estrutura devem virar tabelas/mapas declarativos imutáveis (ex.: mapeamentos de papéis e aliases).
+* **Argumentos enxutos:**
+  * Máximo de **≤ 5 parâmetros posicionais** em métodos de domínio ou serviço. Acima disso, encapsule em um *Parameter Object* / `record` de comando imutável (ex.: `UnidadeTerritorialComando`).
+* **Tratamento explícito de erros:**
+  * **Zero `catch` vazio:** enforçado por PMD `EmptyCatchBlock` no backend e ESLint `'no-empty': 'error'` (sem `allowEmptyCatch`) no frontend.
+  * **Preserve a causa raiz (`PreserveStackTrace`):** ao traduzir uma exceção em outra, passe sempre a exceção original como `cause`.
+  * **Sem exceção como controle de fluxo:** valide diretamente quando existir API determinística (ex.: `YearMonth.lengthOfMonth()` antes de montar data).
+  * **Logs *best-effort*:** falhas recuperáveis (ex.: renderização de logo, `sessionStorage`, logout remoto) registram `debug`/`warn` estruturado e **sem PII**.
+* **Higiene estática e zero *workarounds*:**
+  * Proibidos `@SuppressWarnings("null")`, `eslint-disable` para `react-hooks/exhaustive-deps` (use `useCallback`/`useMemo`/refs/deps primitivas), warnings de depreciação em build ou testes e comentários boilerplate/residuais.
+  * **PMD Clean Code ativo (`gestao-paroquia/config/pmd/pmd.xml`):** `UseCollectionIsEmpty`, `PreserveStackTrace`, `CollapsibleIfStatements`, `SimplifiedTernary`, `SimplifyBooleanReturns`, `ClassWithOnlyPrivateConstructorsShouldBeFinal`, `UnusedNullCheckInEquals` e `EmptyCatchBlock`.
+* **Modularidade e nomenclatura:**
+  * Nomes revelam intenção na Linguagem Ubíqua; proibido acumular múltiplos domínios ou formatos em arquivos `*Utils` ou barris gigantes (**≤ 400 linhas**; fatiar por formato/domínio com barrel de re-export fino quando necessário).
+  * Memoize funções expostas por React Contexts (`useCallback` + `useMemo`) para evitar loops de `useEffect` em consumidores e testes.

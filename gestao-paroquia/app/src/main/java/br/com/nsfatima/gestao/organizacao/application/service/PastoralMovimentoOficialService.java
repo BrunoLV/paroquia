@@ -146,7 +146,7 @@ public class PastoralMovimentoOficialService {
         try {
             return new ReconhecimentoEstatuto(autoridade, data, referencia);
         } catch (IllegalArgumentException ex) {
-            throw new PastoralMovimentoOficialNegocioException(ex.getMessage());
+            throw new PastoralMovimentoOficialNegocioException(ex.getMessage(), ex);
         }
     }
 

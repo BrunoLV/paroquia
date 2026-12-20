@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import logger from '@/shared/infrastructure/logging/logger';
 import {
   Alert,
   Box,
@@ -62,8 +63,11 @@ export const DpoSolicitacoesSection: React.FC = () => {
     try {
       const dados = await listarSolicitacoesDpo();
       setSolicitacoes(dados);
-    } catch {
-      // Ignora erro se sem permissão
+    } catch (err) {
+      logger.debug('Listagem de solicitações DPO indisponível para o perfil atual.', {
+        componente: 'DpoSolicitacoesSection',
+        detalhes: err instanceof Error ? err.message : String(err),
+      });
     } finally {
       setLoadingSolicitacoes(false);
     }

@@ -1,30 +1,27 @@
-import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
 import React, { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Box, Card, CardContent, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Grid, Paper, Skeleton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import {
+  Box,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Paper,
+  Stack,
+} from '@mui/material';
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import AddHomeWorkIcon from '@mui/icons-material/AddHomeWork';
 import ChurchIcon from '@mui/icons-material/Church';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import VisibilityIcon from '@mui/icons-material/Visibility';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import PageHeader from '@/shared/presentation/components/PageHeader';
 import SearchField from '@/shared/presentation/components/SearchField';
-import StatusIcon from '@/shared/presentation/components/StatusIcon';
-import TableActionMenu from '@/shared/presentation/components/TableActionMenu';
-import {
-  getUnidadeTerritorialTipoMeta,
-  getSacrarioMeta,
-  getPiaBatismalMeta,
-  getAvcbStatusMeta,
-} from '@/shared/utils/statusMeta/unidadeTerritorialStatus';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import { canManageUnidadesTerritoriais } from '@/contextos/iam/presentation/auth/permissions';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
 import { extractErrorMessage } from '@/shared/utils/errorUtils';
-import { formatDateBr } from '@/shared/utils/masks';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import { UnidadeTerritorial } from '@/shared/domain/types/types';
 import {
@@ -43,6 +40,8 @@ import {
   GovernoEclesiasticoFormData,
 } from '@/contextos/clero/infrastructure/http/governoEclesiastico';
 import { listarClerigos } from '@/contextos/clero/infrastructure/http/clerigos';
+import { GovernoEclesiasticoCard } from '../components/unidadesTerritoriais/GovernoEclesiasticoCard';
+import { UnidadesTerritoriaisTabela } from '../components/unidadesTerritoriais/UnidadesTerritoriaisTabela';
 import UnidadeTerritorialFormModal from '../components/unidadesTerritoriais/UnidadeTerritorialFormModal';
 import UnidadeTerritorialViewModal from '../components/unidadesTerritoriais/UnidadeTerritorialViewModal';
 import GovernoEclesiasticoModal from '@/contextos/clero/presentation/components/governoEclesiastico/GovernoEclesiasticoModal';
@@ -232,78 +231,7 @@ export const UnidadesTerritoriais: React.FC = () => {
         }
       />
 
-      {/* Card do Governo Eclesiástico */}
-      <Card variant="outlined" sx={{ borderRadius: 2 }}>
-        <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
-            <ChurchIcon color="primary" fontSize="small" />
-            <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
-              Estrutura Canônica de Governo Paroquial
-            </Typography>
-          </Stack>
-
-          {isLoadingGoverno ? (
-            <Skeleton height={80} />
-          ) : governo ? (
-            <Grid container spacing={2}>
-              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontWeight: 600 }}>
-                  Diocese Circunscricional
-                </Typography>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                  {governo.dioceseNome || 'Diocese não identificada'}
-                </Typography>
-                {governo.bispoDiocesano && (
-                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
-                    Bispo: {governo.bispoDiocesano}
-                  </Typography>
-                )}
-              </Grid>
-
-              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontWeight: 600 }}>
-                  Pároco (Administrador Canônico)
-                </Typography>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-                  {governo.parocoNome || governo.parocoNomeEclesiastico || 'Pároco não vinculado'}
-                </Typography>
-                {governo.dataPosseParoco && (
-                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
-                    Posse Canônica: {formatDateBr(governo.dataPosseParoco)}
-                  </Typography>
-                )}
-              </Grid>
-
-              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontWeight: 600 }}>
-                  Ereção e Instalação Paroquial
-                </Typography>
-                <Typography variant="body2">
-                  <strong>Decreto:</strong> {governo.decretoErecaoParoquia || 'Não registrado'}
-                </Typography>
-                {governo.dataInstalacaoParoquia && (
-                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
-                    Instalada em: {formatDateBr(governo.dataInstalacaoParoquia)}
-                  </Typography>
-                )}
-              </Grid>
-
-              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-                <Typography variant="caption" color="text.secondary" sx={{ display: 'block', fontWeight: 600 }}>
-                  Registro Eclesiástico
-                </Typography>
-                <Typography variant="body2">
-                  <strong>Livro Tombo:</strong> {governo.livroTomboNumero || 'Não informado'}
-                </Typography>
-              </Grid>
-            </Grid>
-          ) : (
-            <Typography variant="body2" color="text.secondary">
-              O Governo Eclesiástico ainda não foi configurado para esta paróquia. Clique em &quot;Governo Eclesiástico&quot; para associar a Diocese e o Pároco.
-            </Typography>
-          )}
-        </CardContent>
-      </Card>
+      <GovernoEclesiasticoCard governo={governo} isLoading={isLoadingGoverno} />
 
       {/* Pesquisa e Filtros */}
       <Paper sx={{ p: 2, mb: 3 }}>
@@ -319,142 +247,19 @@ export const UnidadesTerritoriais: React.FC = () => {
         </Box>
       </Paper>
 
-      {/* Tabela de Unidades Territoriais */}
-      <TableContainer component={Paper}>
-            <Table size="small">
-              <TableHead sx={{ backgroundColor: 'action.hover' }}>
-                <TableRow>
-                  <TableCell sx={{ fontWeight: 600 }}>Nome da Unidade</TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>Tipo</TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>Padroeiro / Festa</TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>Sacrário / Pia Batismal</TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>Segurança AVCB</TableCell>
-                  <TableCell sx={{ fontWeight: 600 }}>Cidade / UF</TableCell>
-                  <TableCell align="right" sx={{ fontWeight: 600 }}>Ações</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {isLoadingUnidades ? (
-                  Array.from({ length: 4 }).map((_, idx) => (
-                    <TableRow key={idx}>
-                      <TableCell colSpan={7}>
-                        <Skeleton height={40} />
-                      </TableCell>
-                    </TableRow>
-                  ))
-                ) : unidadesPaginadas.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={7} align="center" sx={{ py: 4 }}>
-                      <Typography color="text.secondary">
-                        Nenhuma unidade territorial encontrada.
-                      </Typography>
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  unidadesPaginadas.map((u) => (
-                    <TableRow
-                      key={u.id}
-                      hover
-                      tabIndex={0}
-                      role="button"
-                      onClick={() => setUnidadeVisualizando(u)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setUnidadeVisualizando(u);
-                        }
-                      }}
-                      sx={{ cursor: 'pointer' }}
-                    >
-                      <TableCell>
-                        <Typography variant="body2" sx={{ fontWeight: 700 }}>
-                          {u.nome}
-                        </Typography>
-                        {u.tipo === 'COMUNIDADE' && u.parentId && (
-                          <Typography variant="caption" color="text.secondary">
-                            Vinculada à Matriz
-                          </Typography>
-                        )}
-                      </TableCell>
-                      <TableCell>
-                        <StatusIcon {...getUnidadeTerritorialTipoMeta(u.tipo)} />
-                      </TableCell>
-                      <TableCell>
-                        {u.padroeiro ? (
-                          <>
-                            <Typography variant="body2">{u.padroeiro}</Typography>
-                            {u.dataFestaPadroeira && (
-                              <Typography variant="caption" color="text.secondary">
-                                Festa: {u.dataFestaPadroeira}
-                              </Typography>
-                            )}
-                          </>
-                        ) : (
-                          '-'
-                        )}
-                      </TableCell>
-                      <TableCell>
-                        {!u.possuiSacrario && !u.possuiPiaBatismal ? (
-                          <Typography variant="body2" color="text.secondary">-</Typography>
-                        ) : (
-                          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-                            {u.possuiSacrario && <StatusIcon {...getSacrarioMeta(true)} />}
-                            {u.possuiPiaBatismal && <StatusIcon {...getPiaBatismalMeta(true)} />}
-                          </Stack>
-                        )}
-                      </TableCell>
-                      <TableCell>
-                        <StatusIcon {...getAvcbStatusMeta(u.avcbNumero, u.avcbValidade)} />
-                      </TableCell>
-                      <TableCell>
-                        {u.enderecoCidade ? `${u.enderecoCidade} - ${u.enderecoUf || ''}` : '-'}
-                      </TableCell>
-                      <TableCell align="right" onClick={(e) => e.stopPropagation()}>
-                        <TableActionMenu
-                          actions={[
-                            {
-                              label: 'Visualizar detalhes',
-                              icon: <VisibilityIcon fontSize="small" color="primary" />,
-                              onClick: () => setUnidadeVisualizando(u),
-                            },
-                            ...(podeGerenciar
-                              ? [
-                                  {
-                                    label: 'Editar unidade',
-                                    icon: <EditIcon fontSize="small" color="primary" />,
-                                    onClick: () => handleOpenEditarUnidade(u),
-                                  },
-                                  {
-                                    label: 'Excluir unidade',
-                                    icon: <DeleteIcon fontSize="small" color="error" />,
-                                    onClick: () => handleOpenConfirmDelete(u),
-                                  },
-                                ]
-                              : []),
-                          ]}
-                        />
-                      </TableCell>
-                    </TableRow>
-                  ))
-                )}
-              </TableBody>
-              <SearchableTablePagination colSpan={7}
-                rowsPerPageOptions={[5, 10, 25]}
-                count={unidadesFiltradas.length}
-                rowsPerPage={rowsPerPage}
-                page={page}
-                onPageChange={(_, newPage) => setPage(newPage)}
-                onRowsPerPageChange={(e) => {
-                  setRowsPerPage(parseInt(e.target.value, 10));
-                  setPage(0);
-                }}
-                labelRowsPerPage="Linhas por página:"
-                labelDisplayedRows={({ from, to, count }) =>
-                  `${from}–${to} de ${count !== -1 ? count : `mais de ${to}`}`
-                }
-              />
-            </Table>
-      </TableContainer>
+      <UnidadesTerritoriaisTabela
+        unidades={unidadesPaginadas}
+        totalCount={unidadesFiltradas.length}
+        isLoading={isLoadingUnidades}
+        podeGerenciar={podeGerenciar}
+        page={page}
+        rowsPerPage={rowsPerPage}
+        onPageChange={setPage}
+        onRowsPerPageChange={setRowsPerPage}
+        onVisualizar={setUnidadeVisualizando}
+        onEditar={handleOpenEditarUnidade}
+        onExcluir={handleOpenConfirmDelete}
+      />
 
       {/* Modais */}
       {unidadeVisualizando && (

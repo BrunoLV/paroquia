@@ -9,4 +9,8 @@ public class ViolacaoRegraNegocioException extends RuntimeException {
     public ViolacaoRegraNegocioException(String message) {
         super(message);
     }
+
+    public ViolacaoRegraNegocioException(String message, Throwable cause) {
+        super(message, cause);
+    }
 }

@@ -81,69 +81,70 @@ public class UnidadeTerritorial {
         this.tipo = Objects.requireNonNull(tipo, MSG_TIPO_OBRIGATORIO);
         this.ativo = ativo;
         this.parentId = parentId;
-        this.padroeiro = padroeiro != null ? padroeiro.trim() : null;
-        this.dataFestaPadroeira = dataFestaPadroeira != null ? dataFestaPadroeira.trim() : null;
+        this.padroeiro = normalizarTexto(padroeiro);
+        this.dataFestaPadroeira = normalizarTexto(dataFestaPadroeira);
         this.dataDedicacaoAltar = dataDedicacaoAltar;
         this.possuiSacrario = possuiSacrario;
         this.possuiPiaBatismal = possuiPiaBatismal;
         this.clerigoResponsavelId = clerigoResponsavelId;
-        this.cnpj = cnpj != null ? cnpj.trim() : null;
-        this.inscricaoMunicipal = inscricaoMunicipal != null ? inscricaoMunicipal.trim() : null;
-        this.inscricaoImobiliariaIptu = inscricaoImobiliariaIptu != null ? inscricaoImobiliariaIptu.trim() : null;
-        this.processoImunidadeIptu = processoImunidadeIptu != null ? processoImunidadeIptu.trim() : null;
-        this.cartorioRgi = cartorioRgi != null ? cartorioRgi.trim() : null;
-        this.matriculaImovel = matriculaImovel != null ? matriculaImovel.trim() : null;
-        this.tipoAquisicao = tipoAquisicao != null ? tipoAquisicao.trim() : null;
+        this.cnpj = normalizarTexto(cnpj);
+        this.inscricaoMunicipal = normalizarTexto(inscricaoMunicipal);
+        this.inscricaoImobiliariaIptu = normalizarTexto(inscricaoImobiliariaIptu);
+        this.processoImunidadeIptu = normalizarTexto(processoImunidadeIptu);
+        this.cartorioRgi = normalizarTexto(cartorioRgi);
+        this.matriculaImovel = normalizarTexto(matriculaImovel);
+        this.tipoAquisicao = normalizarTexto(tipoAquisicao);
         this.areaTerrenoM2 = areaTerrenoM2;
         this.areaConstruidaM2 = areaConstruidaM2;
-        this.avcbNumero = avcbNumero != null ? avcbNumero.trim() : null;
+        this.avcbNumero = normalizarTexto(avcbNumero);
         this.avcbValidade = avcbValidade;
         this.lotacaoMaximaBombeiros = lotacaoMaximaBombeiros;
-        this.codigoConsumidorEnergia = codigoConsumidorEnergia != null ? codigoConsumidorEnergia.trim() : null;
-        this.codigoConsumidorAgua = codigoConsumidorAgua != null ? codigoConsumidorAgua.trim() : null;
-        this.telefone = telefone != null ? telefone.trim() : null;
-        this.email = email != null ? email.trim() : null;
+        this.codigoConsumidorEnergia = normalizarTexto(codigoConsumidorEnergia);
+        this.codigoConsumidorAgua = normalizarTexto(codigoConsumidorAgua);
+        this.telefone = normalizarTexto(telefone);
+        this.email = normalizarTexto(email);
         this.endereco = endereco != null ? endereco : EnderecoUnidade.vazio();
         validarInvariantes();
     }
 
-    public void atualizar(String nome, TipoUnidadeTerritorial tipo, boolean ativo, UUID parentId,
-                          String padroeiro, String dataFestaPadroeira, LocalDate dataDedicacaoAltar,
-                          boolean possuiSacrario, boolean possuiPiaBatismal, UUID clerigoResponsavelId,
-                          String cnpj, String inscricaoMunicipal, String inscricaoImobiliariaIptu,
-                          String processoImunidadeIptu, String cartorioRgi, String matriculaImovel,
-                          String tipoAquisicao, BigDecimal areaTerrenoM2, BigDecimal areaConstruidaM2,
-                          String avcbNumero, LocalDate avcbValidade, Integer lotacaoMaximaBombeiros,
-                          String codigoConsumidorEnergia, String codigoConsumidorAgua,
-                          String telefone, String email, EnderecoUnidade endereco) {
-        this.nome = Objects.requireNonNull(nome, MSG_NOME_OBRIGATORIO).trim();
-        this.tipo = Objects.requireNonNull(tipo, MSG_TIPO_OBRIGATORIO);
-        this.ativo = ativo;
-        this.parentId = parentId;
-        this.padroeiro = padroeiro != null ? padroeiro.trim() : null;
-        this.dataFestaPadroeira = dataFestaPadroeira != null ? dataFestaPadroeira.trim() : null;
-        this.dataDedicacaoAltar = dataDedicacaoAltar;
-        this.possuiSacrario = possuiSacrario;
-        this.possuiPiaBatismal = possuiPiaBatismal;
-        this.clerigoResponsavelId = clerigoResponsavelId;
-        this.cnpj = cnpj != null ? cnpj.trim() : null;
-        this.inscricaoMunicipal = inscricaoMunicipal != null ? inscricaoMunicipal.trim() : null;
-        this.inscricaoImobiliariaIptu = inscricaoImobiliariaIptu != null ? inscricaoImobiliariaIptu.trim() : null;
-        this.processoImunidadeIptu = processoImunidadeIptu != null ? processoImunidadeIptu.trim() : null;
-        this.cartorioRgi = cartorioRgi != null ? cartorioRgi.trim() : null;
-        this.matriculaImovel = matriculaImovel != null ? matriculaImovel.trim() : null;
-        this.tipoAquisicao = tipoAquisicao != null ? tipoAquisicao.trim() : null;
-        this.areaTerrenoM2 = areaTerrenoM2;
-        this.areaConstruidaM2 = areaConstruidaM2;
-        this.avcbNumero = avcbNumero != null ? avcbNumero.trim() : null;
-        this.avcbValidade = avcbValidade;
-        this.lotacaoMaximaBombeiros = lotacaoMaximaBombeiros;
-        this.codigoConsumidorEnergia = codigoConsumidorEnergia != null ? codigoConsumidorEnergia.trim() : null;
-        this.codigoConsumidorAgua = codigoConsumidorAgua != null ? codigoConsumidorAgua.trim() : null;
-        this.telefone = telefone != null ? telefone.trim() : null;
-        this.email = email != null ? email.trim() : null;
-        this.endereco = endereco != null ? endereco : EnderecoUnidade.vazio();
+    /** Atualiza os dados cadastrais, canônicos e prediais a partir de um comando imutável. */
+    public void atualizar(UnidadeTerritorialComando comando) {
+        Objects.requireNonNull(comando, "Comando de atualização é obrigatório.");
+        this.nome = Objects.requireNonNull(comando.nome(), MSG_NOME_OBRIGATORIO).trim();
+        this.tipo = Objects.requireNonNull(comando.tipo(), MSG_TIPO_OBRIGATORIO);
+        this.ativo = comando.ativo();
+        this.parentId = comando.parentId();
+        this.padroeiro = normalizarTexto(comando.padroeiro());
+        this.dataFestaPadroeira = normalizarTexto(comando.dataFestaPadroeira());
+        this.dataDedicacaoAltar = comando.dataDedicacaoAltar();
+        this.possuiSacrario = Boolean.TRUE.equals(comando.possuiSacrario());
+        this.possuiPiaBatismal = Boolean.TRUE.equals(comando.possuiPiaBatismal());
+        this.clerigoResponsavelId = comando.clerigoResponsavelId();
+        this.cnpj = normalizarTexto(comando.cnpj());
+        this.inscricaoMunicipal = normalizarTexto(comando.inscricaoMunicipal());
+        this.inscricaoImobiliariaIptu = normalizarTexto(comando.inscricaoImobiliariaIptu());
+        this.processoImunidadeIptu = normalizarTexto(comando.processoImunidadeIptu());
+        this.cartorioRgi = normalizarTexto(comando.cartorioRgi());
+        this.matriculaImovel = normalizarTexto(comando.matriculaImovel());
+        this.tipoAquisicao = normalizarTexto(comando.tipoAquisicao());
+        this.areaTerrenoM2 = comando.areaTerrenoM2();
+        this.areaConstruidaM2 = comando.areaConstruidaM2();
+        this.avcbNumero = normalizarTexto(comando.avcbNumero());
+        this.avcbValidade = comando.avcbValidade();
+        this.lotacaoMaximaBombeiros = comando.lotacaoMaximaBombeiros();
+        this.codigoConsumidorEnergia = normalizarTexto(comando.codigoConsumidorEnergia());
+        this.codigoConsumidorAgua = normalizarTexto(comando.codigoConsumidorAgua());
+        this.telefone = normalizarTexto(comando.telefone());
+        this.email = normalizarTexto(comando.email());
+        this.endereco = new EnderecoUnidade(
+                comando.enderecoCep(), comando.enderecoLogradouro(), comando.enderecoNumero(),
+                comando.enderecoComplemento(), comando.enderecoBairro(),
+                comando.enderecoCidade(), comando.enderecoUf());
         validarInvariantes();
+    }
+
+    private static String normalizarTexto(String valor) {
+        return valor != null ? valor.trim() : null;
     }
 
     private void validarInvariantes() {

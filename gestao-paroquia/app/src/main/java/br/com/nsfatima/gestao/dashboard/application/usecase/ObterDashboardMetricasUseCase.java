@@ -193,11 +193,9 @@ public class ObterDashboardMetricasUseCase {
     }
 
     private boolean estaAtrasado(ProjetoEventoEntity p, IndicadoresProjetos indicadores, Instant agora) {
-        if (p.getFimUtc() != null && p.getFimUtc().isBefore(agora)) {
-            return true;
-        }
-        return projetoAgregacaoDomainService.verificarSeEstaEmRisco(
-                p.getInicioUtc(), p.getFimUtc(), (int) indicadores.estatistica(p.getId()).pendentes());
+        return (p.getFimUtc() != null && p.getFimUtc().isBefore(agora))
+                || projetoAgregacaoDomainService.verificarSeEstaEmRisco(
+                        p.getInicioUtc(), p.getFimUtc(), (int) indicadores.estatistica(p.getId()).pendentes());
     }
 
     private DetalheProjetoDTO detalheProjeto(ProjetoEventoEntity p, IndicadoresProjetos indicadores, Instant agora) {

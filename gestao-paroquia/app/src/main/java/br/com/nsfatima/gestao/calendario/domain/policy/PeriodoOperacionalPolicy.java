@@ -54,78 +54,70 @@ public class PeriodoOperacionalPolicy {
         boolean hasGranularidade = granularidade != null && !granularidade.isBlank();
         boolean hasInicio = inicio != null;
         boolean hasFim = fim != null;
+        validarCombinacaoParametros(hasGranularidade, hasInicio, hasFim);
+        if (hasGranularidade) {
+            return resolverPorGranularidade(Objects.requireNonNull(granularidade));
+        }
+        return resolverPorIntervalo(Objects.requireNonNull(inicio), Objects.requireNonNull(fim));
+    }
 
+    private void validarCombinacaoParametros(boolean hasGranularidade, boolean hasInicio, boolean hasFim) {
         if (hasGranularidade && (hasInicio || hasFim)) {
             throw new PeriodoOperacionalInvalidoException(
-                    "periodo",
-                    "Granularidade e inicio/fim nao podem ser informados juntos",
-                    false);
+                    "periodo", "Granularidade e inicio/fim nao podem ser informados juntos", false);
         }
-
         if (!hasGranularidade && !hasInicio && !hasFim) {
             throw new PeriodoOperacionalInvalidoException(
-                    "periodo",
-                    "Granularidade ou inicio/fim devem ser informados",
-                    true);
+                    "periodo", "Granularidade ou inicio/fim devem ser informados", true);
         }
-
         if (!hasGranularidade && (hasInicio != hasFim)) {
             throw new PeriodoOperacionalInvalidoException(
-                    hasInicio ? "fim" : "inicio",
-                    "inicio e fim devem ser informados juntos",
-                    true);
+                    hasInicio ? "fim" : "inicio", "inicio e fim devem ser informados juntos", true);
         }
+    }
 
-        if (hasGranularidade) {
-            String normalized = Objects.requireNonNull(granularidade).trim().toUpperCase();
-            Granularidade granularidadeEnum = Granularidade.fromCode(normalized);
-            if (granularidadeEnum == null) {
-                throw new PeriodoOperacionalInvalidoException(
-                        "granularidade",
-                        "Granularidade operacional nao suportada",
-                        false);
-            }
-            Instant now = clock.instant();
-            LocalDate today = LocalDate.ofInstant(now, ZoneOffset.UTC);
-            return switch (granularidadeEnum) {
-                case DIARIO -> new ResolvedPeriod(
-                        normalized,
-                        today.atStartOfDay().toInstant(ZoneOffset.UTC),
-                        today.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC));
-                case SEMANAL -> {
-                    LocalDate start = today.with(DayOfWeek.MONDAY);
-                    yield new ResolvedPeriod(
-                            normalized,
-                            start.atStartOfDay().toInstant(ZoneOffset.UTC),
-                            start.plusWeeks(1).atStartOfDay().toInstant(ZoneOffset.UTC));
-                }
-                case MENSAL -> {
-                    LocalDate start = today.withDayOfMonth(1);
-                    yield new ResolvedPeriod(
-                            normalized,
-                            start.atStartOfDay().toInstant(ZoneOffset.UTC),
-                            start.plusMonths(1).atStartOfDay().toInstant(ZoneOffset.UTC));
-                }
-                case ANUAL -> {
-                    LocalDate start = today.with(TemporalAdjusters.firstDayOfYear());
-                    yield new ResolvedPeriod(
-                            normalized,
-                            start.atStartOfDay().toInstant(ZoneOffset.UTC),
-                            start.plusYears(1).atStartOfDay().toInstant(ZoneOffset.UTC));
-                }
-            };
-        }
-
-        Instant requiredInicio = Objects.requireNonNull(inicio);
-        Instant requiredFim = Objects.requireNonNull(fim);
-        if (!requiredFim.isAfter(requiredInicio)) {
+    private ResolvedPeriod resolverPorGranularidade(String granularidade) {
+        String normalized = granularidade.trim().toUpperCase();
+        Granularidade granularidadeEnum = Granularidade.fromCode(normalized);
+        if (granularidadeEnum == null) {
             throw new PeriodoOperacionalInvalidoException(
-                    "fim",
-                    "fim deve ser maior que inicio",
-                    false);
+                    "granularidade", "Granularidade operacional nao suportada", false);
         }
+        LocalDate today = LocalDate.ofInstant(clock.instant(), ZoneOffset.UTC);
+        return switch (granularidadeEnum) {
+            case DIARIO -> new ResolvedPeriod(
+                    normalized,
+                    today.atStartOfDay().toInstant(ZoneOffset.UTC),
+                    today.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC));
+            case SEMANAL -> {
+                LocalDate start = today.with(DayOfWeek.MONDAY);
+                yield new ResolvedPeriod(
+                        normalized,
+                        start.atStartOfDay().toInstant(ZoneOffset.UTC),
+                        start.plusWeeks(1).atStartOfDay().toInstant(ZoneOffset.UTC));
+            }
+            case MENSAL -> {
+                LocalDate start = today.withDayOfMonth(1);
+                yield new ResolvedPeriod(
+                        normalized,
+                        start.atStartOfDay().toInstant(ZoneOffset.UTC),
+                        start.plusMonths(1).atStartOfDay().toInstant(ZoneOffset.UTC));
+            }
+            case ANUAL -> {
+                LocalDate start = today.with(TemporalAdjusters.firstDayOfYear());
+                yield new ResolvedPeriod(
+                        normalized,
+                        start.atStartOfDay().toInstant(ZoneOffset.UTC),
+                        start.plusYears(1).atStartOfDay().toInstant(ZoneOffset.UTC));
+            }
+        };
+    }
 
-        return new ResolvedPeriod(null, requiredInicio, requiredFim);
+    private ResolvedPeriod resolverPorIntervalo(Instant inicio, Instant fim) {
+        if (!fim.isAfter(inicio)) {
+            throw new PeriodoOperacionalInvalidoException("fim", "fim deve ser maior que inicio", false);
+        }
+        return new ResolvedPeriod(null, inicio, fim);
     }
 
     /**

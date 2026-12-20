@@ -1,4 +1,4 @@
-import React, {createContext, ReactNode, useContext, useState} from 'react';
+import React, { createContext, ReactNode, useCallback, useContext, useMemo, useState } from 'react';
 import {Alert, Snackbar} from '@mui/material';
 
 type NotificationSeverity = 'success' | 'error' | 'warning' | 'info';
@@ -26,26 +26,31 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
   const [message, setMessage] = useState('');
   const [severity, setSeverity] = useState<NotificationSeverity>('info');
 
-  const showNotification = (msg: string, sev: NotificationSeverity = 'info') => {
+  const showNotification = useCallback((msg: string, sev: NotificationSeverity = 'info') => {
     setMessage(msg);
     setSeverity(sev);
     setOpen(true);
-  };
+  }, []);
 
-  const showSuccess = (msg: string) => showNotification(msg, 'success');
-  const showError = (msg: string) => showNotification(msg, 'error');
-  const showWarning = (msg: string) => showNotification(msg, 'warning');
-  const showInfo = (msg: string) => showNotification(msg, 'info');
+  const showSuccess = useCallback((msg: string) => showNotification(msg, 'success'), [showNotification]);
+  const showError = useCallback((msg: string) => showNotification(msg, 'error'), [showNotification]);
+  const showWarning = useCallback((msg: string) => showNotification(msg, 'warning'), [showNotification]);
+  const showInfo = useCallback((msg: string) => showNotification(msg, 'info'), [showNotification]);
 
-  const handleClose = (_event?: React.SyntheticEvent | Event | null, reason?: string) => {
+  const handleClose = useCallback((_event?: React.SyntheticEvent | Event | null, reason?: string) => {
     if (reason === 'clickaway') {
       return;
     }
     setOpen(false);
-  };
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({ showNotification, showSuccess, showError, showWarning, showInfo }),
+    [showNotification, showSuccess, showError, showWarning, showInfo],
+  );
 
   return (
-    <NotificationContext.Provider value={{ showNotification, showSuccess, showError, showWarning, showInfo }}>
+    <NotificationContext.Provider value={contextValue}>
       {children}
       <Snackbar
         open={open}
