@@ -8,6 +8,19 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.13.2] - 2026-12-20
+
+### Segurança / LGPD
+- **Frontend (`npm audit`: `29 → 0` vulnerabilidades, sem `--legacy-peer-deps`):** eliminação das `6` vulnerabilidades críticas, `9` altas e `14` moderadas via atualização de `axios` (`1.22.0`), `zod` (`4.6.7`), `react-router-dom` (`7.18.4`), upgrade coordenado de `vite` (`8.4.4`) + `@vitejs/plugin-react` (`6.3.1`) + `vitest` (`5.1.2`) + `@vitest/coverage-v8` (`5.1.2`) + `@types/node` (`22.15.0`) e `overrides` de `jspdf` (`$jspdf`) e `dompurify` (`^3.5.1`) para transitivas de `@dabeng/react-orgchart`.
+
+### Modificado
+- **Backend (`gestao-paroquia`):** Gradle Wrapper `9.6.1 → 9.9.3` (com verificação SHA256), `spring-boot-plugin` `4.1.0 → 4.2.0`, `spotbugs-plugin` `6.4.8 → 6.5.15`, `springdoc-openapi` `3.0.3 → 3.2.1`, `archunit` `1.4.2 → 1.5.1`, `testcontainers` `1.20.4 → 1.21.4`, `caffeine` `3.2.4 → 3.3.1` e `junit-jupiter` `6.1.0 → 6.1.3` (preservados `flyway-plugin = 13.11.1` e `apache-poi = 6.0.0`).
+- **Frontend (`gestao-paroquia-ui`):** consolidação dos 21 pacotes minor/patch (`@mui/* 9.6.0`, `react 19.3.1`, `react-dom 19.3.1`, `@tanstack/react-query 5.108.7`, `docx 9.17.0`, `recharts 3.11.3`, `react-hook-form 7.93.0`, `typescript-eslint 8.76.0`, `prettier 3.10.3`, etc.), `web-vitals 6.2.3`, `vite.config.ts` atualizado com `import.meta.dirname`, `testTimeout: 25000` e recalibração dos pisos de `@vitest/coverage-v8@5.x` (`statements: 60`, `lines: 61`, `branches: 52`, `functions: 49`). `eslint 9.39.5` mantido devido a peer dependency de `eslint-plugin-jsx-a11y@6.10.2`.
+
+### Corrigido
+- **Backend (Spring Boot 4.2 / Jackson 3 / SpotBugs 6.5.15):** migração de `com.fasterxml.jackson.databind.ObjectMapper` para `tools.jackson.databind.json.JsonMapper` em `ClerigoControllerTest`, `LogClienteControllerTest` e `ParoquiaConfiguracaoControllerTest`; correção dos 21 avisos `NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE` (JSpecify `@Nullable`) em `EventoActorContextResolver`, `AtorAutenticadoAdapter` e `ImportacaoService`.
+- **Frontend (MUI 9.6 / React 19.3 / Vitest 5):** ajuste de tipagem `Snackbar.onClose` (`event?: ... | null`) em `NotificationContext.tsx`, `waitFor` em `IdoneidadeModal.test.tsx` e remoção de 3 diretivas `@ts-expect-error` obsoletas em `App.test.tsx` e `Relatorios.test.tsx`.
+
 ## [0.13.1] - 2026-12-19
 
 ### Adicionado
