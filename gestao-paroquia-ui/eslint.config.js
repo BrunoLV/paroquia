@@ -49,8 +49,7 @@ export default tseslint.config(
     rules: {
       ...reactHooks.configs.recommended.rules,
       'no-console': ['error', { allow: ['warn', 'error'] }],
-      // Legado: catch vazio intencional (best effort em logout/mapeamentos); o resto de no-empty continua erro.
-      'no-empty': ['error', { allowEmptyCatch: true }],
+      'no-empty': 'error',
       'no-useless-catch': 'error',
       'jsx-a11y/no-autofocus': 'error',
       '@typescript-eslint/no-explicit-any': 'error',

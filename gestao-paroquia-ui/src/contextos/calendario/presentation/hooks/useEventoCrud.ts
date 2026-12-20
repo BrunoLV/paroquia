@@ -4,6 +4,7 @@ import type { ApiHttpError } from '@/shared/infrastructure/http/apiError';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
 import apiClient from '@/shared/infrastructure/http/client';
+import logger from '@/shared/infrastructure/logging/logger';
 import { getRecorrencia } from '@/contextos/calendario/infrastructure/http/eventos';
 import { extractErrorMessage } from '@/shared/utils/errorUtils';
 import { Evento, ReservaConflitoDetalhe } from '@/shared/domain/types/types';
@@ -186,8 +187,11 @@ export const useEventoCrud = (refetchCalendario: () => void) => {
               setIsSubmitting(false);
               return;
             }
-          } catch {
-            // Continua com a submissão direta se falhar o check prévio
+          } catch (err) {
+            logger.debug('Check prévio de conflitos falhou; prosseguindo com submissão direta.', {
+              componente: 'useEventoCrud',
+              detalhes: err instanceof Error ? err.message : String(err),
+            });
           }
         }
 

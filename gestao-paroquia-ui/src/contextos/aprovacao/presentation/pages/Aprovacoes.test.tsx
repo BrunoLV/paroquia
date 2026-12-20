@@ -36,6 +36,7 @@ vi.mock('@/contextos/aprovacao/infrastructure/http/aprovacoes', () => ({
 }));
 
 vi.mock('@/contextos/projeto/infrastructure/http/projetos', () => ({
+  listarProjetos: jest.fn(() => Promise.resolve([])),
   obterAprovacoesProjeto: jest.fn(),
   decidirAprovacaoProjeto: jest.fn(),
 }));

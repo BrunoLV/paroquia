@@ -106,7 +106,8 @@ class ClientLogger {
         body: JSON.stringify({ logs: batch }),
       });
     } catch {
-      // Falha graciosa: evita loop recursivo se a API de observabilidade estiver indisponível
+      // Falha graciosa: evita loop recursivo se a API de observabilidade estiver indisponível.
+      return;
     } finally {
       this.isFlushing = false;
     }

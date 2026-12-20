@@ -1,6 +1,6 @@
 import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
 import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
-import {useEffect, useRef, useState} from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {useMutation, useQuery} from '@tanstack/react-query';
 import { Alert, Box, Card, Checkbox, CircularProgress, Container, Dialog, DialogActions, DialogContent, DialogTitle, Divider, Drawer, FormControl, FormControlLabel, Grid, LinearProgress, MenuItem, Paper, Skeleton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from '@mui/material';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
@@ -43,7 +43,7 @@ const Projetos = () => {
   const projetosQuery = useProjetos();
   const organizacoesQuery = useQuery({ queryKey: ['organizacoes'], queryFn: getOrganizacoes });
   const projects = projetosQuery.data ?? [];
-  const organizations = organizacoesQuery.data ?? [];
+  const organizations = useMemo(() => organizacoesQuery.data ?? [], [organizacoesQuery.data]);
   const isLoading = projetosQuery.isLoading || organizacoesQuery.isLoading;
 
   // Drawer states (Project Details & Summary)
@@ -76,25 +76,18 @@ const Projetos = () => {
     return userCanManageProjetos(user);
   };
 
-  const isGlobalCreator = () => {
-    return userIsGlobalCreator(user);
-  };
+  const canTransitionProjeto = (project: Projeto) =>
+    userCanTransitionProjeto(user, project.organizacaoResponsavelId);
 
-  const canTransitionProjeto = (project: Projeto) => {
-    return userCanTransitionProjeto(user, project.organizacaoResponsavelId);
-  };
-
-  // Determine which organizations are selectable in the form
-  const getSelectableOrgs = () => {
-    if (isGlobalCreator()) {
+  const getSelectableOrgs = useCallback(() => {
+    if (userIsGlobalCreator(user)) {
       return organizations;
     }
-    // Lock to user's linked organizations
     if (user && Array.isArray(user.organizations)) {
       return user.organizations;
     }
     return [];
-  };
+  }, [organizations, user]);
 
   const [page, setPage] = useState<number>(0);
   const [rowsPerPage, setRowsPerPage] = useState<number>(10);
@@ -108,7 +101,7 @@ const Projetos = () => {
   };
 
   // 4. Form Actions
-  const handleOpenCreate = () => {
+  const handleOpenCreate = useCallback(() => {
     setFormId('');
     setFormNome('');
     setFormDescricao('');
@@ -127,11 +120,8 @@ const Projetos = () => {
     setFormFim(endDate);
     setFormStatus('ABERTO');
     setIsEditMode(false);
-
-
-
     setDialogOpen(true);
-  };
+  }, [getSelectableOrgs]);
 
   // Abre o formulário de criação automaticamente quando chega de "Novo Projeto" no dashboard
   // (`/projects?novo=1`), depois limpa o parâmetro para não reabrir em refresh/voltar.
@@ -142,8 +132,7 @@ const Projetos = () => {
     abriuPorParametro.current = true;
     handleOpenCreate();
     window.history.replaceState({}, '', window.location.pathname);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoading]);
+  }, [isLoading, handleOpenCreate]);
 
   const handleOpenEdit = (project: Projeto) => {
     // TableCell já chama e.stopPropagation() antes de disparar o onClick da TableRow

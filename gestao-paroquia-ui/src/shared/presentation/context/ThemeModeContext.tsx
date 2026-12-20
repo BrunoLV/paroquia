@@ -18,7 +18,8 @@ const getInitialMode = (): PaletteMode => {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored === 'light' || stored === 'dark') return stored;
   } catch {
-    // localStorage indisponível (ex.: navegação privada) — cai no fallback do sistema.
+    // localStorage indisponível (ex.: navegação privada) — usa preferência do sistema.
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
@@ -31,7 +32,8 @@ export const ThemeModeProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     try {
       localStorage.setItem(STORAGE_KEY, mode);
     } catch {
-      // ignora falha de persistência — modo continua válido só nesta sessão.
+      // Falha de persistência não impede o uso do tema na sessão atual.
+      return;
     }
   }, [mode]);
 

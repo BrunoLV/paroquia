@@ -1,5 +1,6 @@
 import {createContext, ReactNode, useContext, useEffect, useState} from 'react';
 import apiClient from '@/shared/infrastructure/http/client';
+import logger from '@/shared/infrastructure/logging/logger';
 
 interface Organization {
   id: string;
@@ -136,7 +137,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = async () => {
     try {
       await apiClient.post('/autenticacao/logout');
-    } catch {
+    } catch (err) {
+      logger.debug('Logout remoto falhou; limpando sessão local.', {
+        componente: 'AuthContext',
+        detalhes: err instanceof Error ? err.message : String(err),
+      });
     } finally {
       setUser(null);
     }

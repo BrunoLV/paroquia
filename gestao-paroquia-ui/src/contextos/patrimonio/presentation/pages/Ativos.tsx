@@ -77,19 +77,16 @@ const Ativos = () => {
     enabled: Boolean(selectedOrgId),
   });
 
-  const getSelectableOrgs = () => {
-    if (isGlobalCreator(user)) {
-      return organizations;
-    }
-    if (user && Array.isArray(user.organizations)) {
-      const userOrgIds = user.organizations.map((o: { id: string }) => o.id);
-      return organizations.filter((o) => userOrgIds.includes(o.id));
-    }
-    return [];
-  };
+  const orgsElegiveis = useMemo(() => {
+    const selectable = isGlobalCreator(user)
+      ? organizations
+      : user && Array.isArray(user.organizations)
+        ? organizations.filter((o) => user.organizations.some((uo: { id: string }) => uo.id === o.id))
+        : [];
+    return selectable.filter(isOrganizacaoElegivelProprietaria);
+  }, [organizations, user]);
 
-  const getOrganizacoesElegiveisProprietarias = () =>
-    getSelectableOrgs().filter(isOrganizacaoElegivelProprietaria);
+  const primeiraOrgElegivelId = orgsElegiveis[0]?.id ?? '';
 
   const filteredAtivos = useMemo(() => {
     return ativos.filter((a) => {
@@ -106,14 +103,10 @@ const Ativos = () => {
   }, [ativos, searchTerm, categoryFilter, statusFilter, apenasReservaveis]);
 
   useEffect(() => {
-    if (!selectedOrgId && organizations.length > 0) {
-      const elegiveis = getOrganizacoesElegiveisProprietarias();
-      if (elegiveis.length > 0) {
-        setSelectedOrgId(elegiveis[0].id);
-      }
+    if (!selectedOrgId && primeiraOrgElegivelId) {
+      setSelectedOrgId(primeiraOrgElegivelId);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [organizations, selectedOrgId]);
+  }, [primeiraOrgElegivelId, selectedOrgId]);
 
   const invalidateAtivos = () => queryClient.invalidateQueries({ queryKey: ['ativos'] });
 
@@ -216,8 +209,6 @@ const Ativos = () => {
     }
     return actions;
   };
-
-  const orgsElegiveis = getOrganizacoesElegiveisProprietarias();
 
   return (
     <Stack spacing={3}>

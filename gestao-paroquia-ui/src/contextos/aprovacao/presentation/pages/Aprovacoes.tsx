@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Box, Card, Container, Tab, Tabs, Typography } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
@@ -33,9 +33,10 @@ import {
   decidirAprovacaoProjeto,
   obterAprovacoesProjeto,
 } from '@/contextos/projeto/infrastructure/http/projetos';
+import { useProjetos } from '@/contextos/projeto/presentation/hooks/useProjetosQueries';
 import VinculosPendentesPanel from '@/contextos/sacramento/presentation/components/VinculosPendentesPanel';
-import { AprovacaoResponse, Projeto, ProjetoAprovacaoResponse } from '@/shared/domain/types/types';
-import apiClient from '@/shared/infrastructure/http/client';
+import { AprovacaoResponse, ProjetoAprovacaoResponse } from '@/shared/domain/types/types';
+import logger from '@/shared/infrastructure/logging/logger';
 import PageHeader from '@/shared/presentation/components/PageHeader';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
 import { extractErrorMessage } from '@/shared/utils/errorUtils';
@@ -68,25 +69,16 @@ const Aprovacoes = () => {
   const [aprovacaoSelecionada, setAprovacaoSelecionada] = useState<AprovacaoResponse | null>(null);
   const [aprovacaoProjetoSelecionada, setAprovacaoProjetoSelecionada] =
     useState<ProjetoAprovacaoResponse | null>(null);
-  const [projectsMap, setProjectsMap] = useState<Record<string, string>>({});
   const [observacao, setObservacao] = useState('');
+  const projetosQuery = useProjetos();
 
-  useEffect(() => {
-    const loadProjects = async () => {
-      try {
-        const res = await apiClient.get<Projeto[]>('/projetos');
-        const mapping: Record<string, string> = {};
-        if (Array.isArray(res.data)) {
-          res.data.forEach((p) => {
-            mapping[p.id] = p.nome;
-          });
-        }
-        setProjectsMap(mapping);
-      } catch {
-      }
-    };
-    loadProjects();
-  }, []);
+  const projectsMap = useMemo(() => {
+    const mapping: Record<string, string> = {};
+    (projetosQuery.data ?? []).forEach((p) => {
+      mapping[p.id] = p.nome;
+    });
+    return mapping;
+  }, [projetosQuery.data]);
 
   const currentStatus = STATUSES[tabValue];
   const projectStatus = (tabValue === 3 ? 'PENDENTE' : STATUSES[tabValue]) as
@@ -256,7 +248,11 @@ const Aprovacoes = () => {
     if (payload) {
       try {
         sessionStorage.setItem('recadastro_evento_payload', JSON.stringify(payload));
-      } catch {
+      } catch (err) {
+        logger.debug('Não foi possível salvar payload de recadastro no sessionStorage.', {
+          componente: 'Aprovacoes',
+          detalhes: err instanceof Error ? err.message : String(err),
+        });
       }
     }
     showSuccess('Dados da proposta carregados para recadastro. Redirecionando para o calendário...');

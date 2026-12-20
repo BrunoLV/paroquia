@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import logger from '@/shared/infrastructure/logging/logger';
 import {
   Alert,
   Box,
@@ -93,8 +94,11 @@ export const DpoIncidentesSection: React.FC = () => {
     try {
       const dados = await listarIncidentesSeguranca();
       setIncidentes(dados);
-    } catch {
-      // Ignora erro se sem permissão
+    } catch (err) {
+      logger.debug('Listagem de incidentes indisponível para o perfil atual.', {
+        componente: 'DpoIncidentesSection',
+        detalhes: err instanceof Error ? err.message : String(err),
+      });
     } finally {
       setLoadingIncidentes(false);
     }

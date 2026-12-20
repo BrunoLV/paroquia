@@ -49,7 +49,9 @@ export const MeuPerfilPrivacidadeModal: React.FC<MeuPerfilPrivacidadeModalProps>
     showSuccess = notify.showSuccess;
     showError = notify.showError;
   } catch {
-    // Fallback gracioso caso renderizado fora de NotificationProvider em testes
+    // Fallback gracioso caso renderizado fora de NotificationProvider em testes.
+    showSuccess = () => undefined;
+    showError = () => undefined;
   }
 
   const [usoImagemAutorizado, setUsoImagemAutorizado] = useState(false);
