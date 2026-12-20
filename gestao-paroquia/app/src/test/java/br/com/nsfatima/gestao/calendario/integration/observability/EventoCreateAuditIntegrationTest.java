@@ -3,7 +3,7 @@ package br.com.nsfatima.gestao.calendario.integration.observability;
 import br.com.nsfatima.gestao.calendario.infrastructure.observability.CadastroEventoMetricsPublisher;
 import br.com.nsfatima.gestao.calendario.infrastructure.observability.EventoAuditPublisher;
 import br.com.nsfatima.gestao.observabilidade.application.service.AuditoriaPersistenceService;
-import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.repository.AuditoriaOperacaoJpaRepository;
+import br.com.nsfatima.gestao.observabilidade.domain.port.AuditoriaOperacaoRepositoryPort;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.ObjectMapper;
 
@@ -15,7 +15,7 @@ class EventoCreateAuditIntegrationTest {
     @Test
     void devePublicarCriarAuditarParaSucessoEFalha() {
         AuditoriaPersistenceService auditLogPersistenceService = new AuditoriaPersistenceService(
-                mock(AuditoriaOperacaoJpaRepository.class),
+                mock(AuditoriaOperacaoRepositoryPort.class),
                 new ObjectMapper());
         EventoAuditPublisher auditPublisher = new EventoAuditPublisher(auditLogPersistenceService);
         CadastroEventoMetricsPublisher metricsPublisher = new CadastroEventoMetricsPublisher();

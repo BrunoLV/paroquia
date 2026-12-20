@@ -152,4 +152,22 @@ public class ReservaRepositoryImpl implements ReservaRepository {
     public long countDevolucoesPendentesHoje(Instant inicioHoje, Instant fimHoje) {
         return jpaRepository.countDevolucoesPendentesHoje(fimHoje);
     }
+
+    @Override
+    public boolean existeReservaAtivaNoInstante(UUID ativoId, Instant instante) {
+        return jpaRepository.existeReservaAtivaNoInstante(ativoId, instante);
+    }
+
+    @Override
+    public boolean existeReservaFuturaImpeditiva(UUID ativoId, Instant instante) {
+        return jpaRepository.existeReservaFuturaImpeditiva(ativoId, instante);
+    }
+
+    @Override
+    public List<Reserva> findImpeditivasParaManutencao(UUID ativoId, Instant inicio, Instant fim) {
+        return jpaRepository.findImpeditivasParaManutencao(ativoId, inicio, fim)
+                .stream()
+                .map(mapper::toDomain)
+                .toList();
+    }
 }

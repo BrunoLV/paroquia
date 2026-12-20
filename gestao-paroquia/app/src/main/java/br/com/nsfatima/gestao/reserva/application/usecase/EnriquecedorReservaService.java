@@ -1,15 +1,10 @@
 package br.com.nsfatima.gestao.reserva.application.usecase;
 
-import br.com.nsfatima.gestao.calendario.infrastructure.persistence.entity.EventoEntity;
-import br.com.nsfatima.gestao.calendario.infrastructure.persistence.repository.EventoJpaRepository;
-import br.com.nsfatima.gestao.iam.infrastructure.persistence.entity.UsuarioEntity;
-import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
-import br.com.nsfatima.gestao.local.infrastructure.persistence.entity.LocalEntity;
-import br.com.nsfatima.gestao.local.infrastructure.persistence.repository.LocalJpaRepository;
-import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.entity.OrganizacaoEntity;
-import br.com.nsfatima.gestao.organizacao.infrastructure.persistence.repository.OrganizacaoJpaRepository;
-import br.com.nsfatima.gestao.patrimonio.infrastructure.persistence.entity.AtivoPatrimonialEntity;
-import br.com.nsfatima.gestao.patrimonio.infrastructure.persistence.repository.AtivoPatrimonialJpaRepository;
+import br.com.nsfatima.gestao.calendario.domain.port.ConsultaTituloEventoPort;
+import br.com.nsfatima.gestao.iam.domain.port.ConsultaNomeUsuarioPort;
+import br.com.nsfatima.gestao.local.domain.port.ConsultaNomeLocalPort;
+import br.com.nsfatima.gestao.organizacao.domain.port.ConsultaNomeOrganizacaoPort;
+import br.com.nsfatima.gestao.patrimonio.domain.port.ConsultaNomeAtivoPort;
 import br.com.nsfatima.gestao.reserva.application.dto.ReservaDetalheDto;
 import br.com.nsfatima.gestao.reserva.domain.model.Reserva;
 import br.com.nsfatima.gestao.reserva.domain.model.TipoItemReserva;
@@ -17,7 +12,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -27,24 +21,24 @@ import java.util.UUID;
 @Service
 public class EnriquecedorReservaService {
 
-    private final LocalJpaRepository localRepository;
-    private final AtivoPatrimonialJpaRepository ativoRepository;
-    private final OrganizacaoJpaRepository organizacaoRepository;
-    private final UsuarioJpaRepository usuarioRepository;
-    private final EventoJpaRepository eventoRepository;
+    private final ConsultaNomeLocalPort consultaNomeLocal;
+    private final ConsultaNomeAtivoPort consultaNomeAtivo;
+    private final ConsultaNomeOrganizacaoPort consultaNomeOrganizacao;
+    private final ConsultaNomeUsuarioPort consultaNomeUsuario;
+    private final ConsultaTituloEventoPort consultaTituloEvento;
 
     public EnriquecedorReservaService(
-            LocalJpaRepository localRepository,
-            AtivoPatrimonialJpaRepository ativoRepository,
-            OrganizacaoJpaRepository organizacaoRepository,
-            UsuarioJpaRepository usuarioRepository,
-            EventoJpaRepository eventoRepository
+            ConsultaNomeLocalPort consultaNomeLocal,
+            ConsultaNomeAtivoPort consultaNomeAtivo,
+            ConsultaNomeOrganizacaoPort consultaNomeOrganizacao,
+            ConsultaNomeUsuarioPort consultaNomeUsuario,
+            ConsultaTituloEventoPort consultaTituloEvento
     ) {
-        this.localRepository = localRepository;
-        this.ativoRepository = ativoRepository;
-        this.organizacaoRepository = organizacaoRepository;
-        this.usuarioRepository = usuarioRepository;
-        this.eventoRepository = eventoRepository;
+        this.consultaNomeLocal = consultaNomeLocal;
+        this.consultaNomeAtivo = consultaNomeAtivo;
+        this.consultaNomeOrganizacao = consultaNomeOrganizacao;
+        this.consultaNomeUsuario = consultaNomeUsuario;
+        this.consultaTituloEvento = consultaTituloEvento;
     }
 
     @Transactional(readOnly = true)
@@ -85,36 +79,16 @@ public class EnriquecedorReservaService {
     }
 
     private NomesResolvidos carregarNomes(IdsParaEnriquecimento ids) {
-        Map<UUID, String> nomesLocais = new HashMap<>();
-        if (!ids.locais().isEmpty()) {
-            for (LocalEntity e : localRepository.findAllById(ids.locais())) {
-                nomesLocais.put(e.getId(), e.getNome());
-            }
-        }
-        Map<UUID, String> nomesAtivos = new HashMap<>();
-        if (!ids.ativos().isEmpty()) {
-            for (AtivoPatrimonialEntity e : ativoRepository.findAllById(ids.ativos())) {
-                nomesAtivos.put(e.getId(), e.getNome());
-            }
-        }
-        Map<UUID, String> nomesOrgs = new HashMap<>();
-        if (!ids.organizacoes().isEmpty()) {
-            for (OrganizacaoEntity e : organizacaoRepository.findAllById(ids.organizacoes())) {
-                nomesOrgs.put(e.getId(), e.getNome());
-            }
-        }
-        Map<UUID, String> nomesUsuarios = new HashMap<>();
-        if (!ids.usuarios().isEmpty()) {
-            for (UsuarioEntity e : usuarioRepository.findAllById(ids.usuarios())) {
-                nomesUsuarios.put(e.getId(), e.getUsername());
-            }
-        }
-        Map<UUID, String> titulosEventos = new HashMap<>();
-        if (!ids.eventos().isEmpty()) {
-            for (EventoEntity e : eventoRepository.findAllById(ids.eventos())) {
-                titulosEventos.put(e.getId(), e.getTitulo());
-            }
-        }
+        Map<UUID, String> nomesLocais = ids.locais().isEmpty()
+                ? Map.of() : consultaNomeLocal.buscarNomesPorIds(ids.locais());
+        Map<UUID, String> nomesAtivos = ids.ativos().isEmpty()
+                ? Map.of() : consultaNomeAtivo.buscarNomesPorIds(ids.ativos());
+        Map<UUID, String> nomesOrgs = ids.organizacoes().isEmpty()
+                ? Map.of() : consultaNomeOrganizacao.buscarNomesPorIds(ids.organizacoes());
+        Map<UUID, String> nomesUsuarios = ids.usuarios().isEmpty()
+                ? Map.of() : consultaNomeUsuario.buscarUsernamesPorIds(ids.usuarios());
+        Map<UUID, String> titulosEventos = ids.eventos().isEmpty()
+                ? Map.of() : consultaTituloEvento.buscarTitulosPorIds(ids.eventos());
         return new NomesResolvidos(nomesLocais, nomesAtivos, nomesOrgs, nomesUsuarios, titulosEventos);
     }
 

@@ -1,8 +1,8 @@
 package br.com.nsfatima.gestao.observabilidade.application.service;
 
 import br.com.nsfatima.gestao.observabilidade.domain.exception.PersistenciaAuditoriaObrigatoriaException;
-import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.entity.AuditoriaOperacaoEntity;
-import br.com.nsfatima.gestao.observabilidade.infrastructure.persistence.repository.AuditoriaOperacaoJpaRepository;
+import br.com.nsfatima.gestao.observabilidade.domain.model.AuditoriaOperacaoRegistro;
+import br.com.nsfatima.gestao.observabilidade.domain.port.AuditoriaOperacaoRepositoryPort;
 import br.com.nsfatima.gestao.support.application.port.out.AuditoriaPort;
 import br.com.nsfatima.gestao.support.domain.security.PrincipalAutenticado;
 import org.slf4j.Logger;
@@ -44,11 +44,11 @@ public class AuditoriaPersistenceService implements AuditoriaPort {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AuditoriaPersistenceService.class);
     private static final String KEY_CORRELATION_ID = "correlationId";
-    private final AuditoriaOperacaoJpaRepository repository;
+    private final AuditoriaOperacaoRepositoryPort repository;
     private final ObjectMapper objectMapper;
 
     public AuditoriaPersistenceService(
-            AuditoriaOperacaoJpaRepository repository,
+            AuditoriaOperacaoRepositoryPort repository,
             ObjectMapper objectMapper) {
         this.repository = repository;
         this.objectMapper = objectMapper;
@@ -126,22 +126,22 @@ public class AuditoriaPersistenceService implements AuditoriaPort {
 
     private void executeSave(String actor, String action, String result, Map<String, Object> enriched,
                              String resType, String resId, UUID contextId, UUID orgId) {
-        AuditoriaOperacaoEntity entity = new AuditoriaOperacaoEntity();
-        entity.setId(UUID.randomUUID());
-        entity.setOrganizacaoId(orgId);
-        entity.setEventoId(contextId);
-        entity.setRecursoTipo(resType);
-        entity.setRecursoId(resId);
-        entity.setAcao(action);
-        entity.setResultado(result);
-        entity.setAtor(actor == null || actor.isBlank() ? "anonymous" : actor);
-        entity.setAtorUsuarioId(resolverIdUsuarioAtor(enriched));
-        entity.setCorrelationId((String) enriched.getOrDefault(KEY_CORRELATION_ID, "n/a"));
-        entity.setOcorridoEmUtc(Instant.now());
-        entity.setDetalhesAuditaveisJson(writeDetails(enriched));
+        AuditoriaOperacaoRegistro registro = new AuditoriaOperacaoRegistro(
+                UUID.randomUUID(),
+                orgId,
+                contextId,
+                resType,
+                resId,
+                action,
+                result,
+                actor == null || actor.isBlank() ? "anonymous" : actor,
+                resolverIdUsuarioAtor(enriched),
+                (String) enriched.getOrDefault(KEY_CORRELATION_ID, "n/a"),
+                writeDetails(enriched),
+                Instant.now());
 
         try {
-            repository.save(entity);
+            repository.salvar(registro);
         } catch (RuntimeException ex) {
             throw new PersistenciaAuditoriaObrigatoriaException("Persistence failed", ex);
         }

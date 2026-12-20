@@ -37,4 +37,10 @@ public interface ReservaRepository {
     long countPendentesAprovacao(UUID pastoralId);
 
     long countDevolucoesPendentesHoje(Instant inicioHoje, Instant fimHoje);
+
+    boolean existeReservaAtivaNoInstante(UUID ativoId, Instant instante);
+
+    boolean existeReservaFuturaImpeditiva(UUID ativoId, Instant instante);
+
+    List<Reserva> findImpeditivasParaManutencao(UUID ativoId, Instant inicio, Instant fim);
 }
