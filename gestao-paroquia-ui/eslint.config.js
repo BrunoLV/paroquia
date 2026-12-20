@@ -51,15 +51,10 @@ export default tseslint.config(
       'no-console': ['error', { allow: ['warn', 'error'] }],
       // Legado: catch vazio intencional (best effort em logout/mapeamentos); o resto de no-empty continua erro.
       'no-empty': ['error', { allowEmptyCatch: true }],
-      // Legado: try/catch que só relança em Aprovacoes/AuthContext/useOrganogramaExport; limpar em refactor dedicado.
-      'no-useless-catch': 'warn',
-      // autoFocus em campo principal de Dialog é decisão de UX do Design System (foco inicial previsível);
-      // aviso mantém visibilidade sem bloquear. Revisar contra DESIGN_SYSTEM.md antes de voltar a error.
-      'jsx-a11y/no-autofocus': 'warn',
-      // Legado: any/unknown sem narrowing é proibido pelo AGENTS.md, mas ainda existe em código antigo.
-      '@typescript-eslint/no-explicit-any': 'warn',
-      // Legado: variáveis e catch não usados em código antigo; limpar gradualmente.
-      '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
+      'no-useless-catch': 'error',
+      'jsx-a11y/no-autofocus': 'error',
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
       // Axios só em infrastructure (adapters de contexto e shared/infrastructure).
       'no-restricted-imports': [
         'error',

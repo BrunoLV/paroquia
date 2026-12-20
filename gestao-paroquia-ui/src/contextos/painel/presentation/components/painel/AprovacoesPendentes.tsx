@@ -21,7 +21,7 @@ const AprovacoesPendentes: React.FC = () => {
     queryFn: () => getAprovacoes('PENDENTE', 0, 100),
   });
 
-  const pendentes = data?.content ?? [];
+  const pendentes = React.useMemo(() => data?.content ?? [], [data?.content]);
   const total = data?.totalElements ?? pendentes.length;
 
   // Agrupamento estrito por tipo de solicitação

@@ -24,7 +24,7 @@ export const getAprovacoes = async (
   page: number = 0,
   size: number = 10
 ): Promise<PaginatedResponse<AprovacaoResponse>> => {
-  const params: Record<string, any> = { page, size };
+  const params: Record<string, string | number> = { page, size };
   if (status) {
     params.status = status;
   }

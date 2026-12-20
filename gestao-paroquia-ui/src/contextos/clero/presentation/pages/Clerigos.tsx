@@ -50,9 +50,8 @@ const Clerigos: React.FC = () => {
   const fonteDados = podeGerenciarClero ? consulta : diretorio;
   const isLoading = fonteDados.isLoading;
   const isError = fonteDados.isError;
-  const dados = fonteDados.data || [];
-
   const linhas = useMemo(() => {
+    const dados = fonteDados.data || [];
     if (!busca.trim()) return dados;
     const termo = busca.toLowerCase();
     return dados.filter((item) => {
@@ -67,7 +66,7 @@ const Clerigos: React.FC = () => {
         cpf.includes(termo)
       );
     });
-  }, [dados, busca]);
+  }, [fonteDados.data, busca]);
 
   const linhasPaginadas = useMemo(() => {
     return linhas.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);

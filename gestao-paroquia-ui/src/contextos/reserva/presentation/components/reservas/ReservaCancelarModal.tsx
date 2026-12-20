@@ -67,7 +67,6 @@ export const ReservaCancelarModal: FC<ReservaCancelarModalProps> = ({
           </DialogContentText>
           <TextField
             {...register('motivo')}
-            autoFocus
             fullWidth
             size="small"
             multiline

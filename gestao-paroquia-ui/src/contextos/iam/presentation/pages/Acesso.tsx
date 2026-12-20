@@ -204,8 +204,7 @@ const Acesso = () => {
                 label="Nome de Usuário"
                 name="username"
                 autoComplete="username"
-                autoFocus
-                value={username}
+                    value={username}
                 onChange={(e) => setUsername(e.target.value)}
               />
               <TextField
@@ -293,7 +292,6 @@ const Acesso = () => {
             size="small"
             fullWidth
             required
-            autoFocus
             value={resetUsername}
             onChange={(e) => setResetUsername(e.target.value)}
           />

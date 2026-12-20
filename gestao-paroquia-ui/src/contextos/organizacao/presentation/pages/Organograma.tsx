@@ -309,7 +309,13 @@ const Organograma: React.FC = () => {
    * enquanto `children` (o campo que o orgchart de fato percorre para desenhar a árvore) é
    * filtrado para conter apenas sub-organizações, recursivamente.
    */
-  const transformToOrgchartData = (node: OrganogramaNode): Record<string, unknown> | null => {
+  type OrganogramaChartNode = OrganogramaNode & {
+    name: string;
+    title: OrganogramaNode['subtype'];
+    orgChildren: OrganogramaNode['children'];
+  };
+
+  const transformToOrgchartData = (node: OrganogramaNode): OrganogramaChartNode | null => {
     if (!node) return null;
     const childrenOrgs = (node.children || []).filter(c => c && c.type !== 'MEMBRO');
     return {
@@ -317,7 +323,9 @@ const Organograma: React.FC = () => {
       name: node.label,
       title: node.subtype,
       orgChildren: node.children,
-      children: childrenOrgs.map(c => transformToOrgchartData(c)),
+      children: childrenOrgs
+        .map(c => transformToOrgchartData(c))
+        .filter((c): c is OrganogramaChartNode => c !== null),
     };
   };
 

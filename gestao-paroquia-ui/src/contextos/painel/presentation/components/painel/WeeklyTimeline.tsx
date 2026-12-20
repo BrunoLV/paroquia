@@ -22,7 +22,7 @@ const WeeklyTimeline: React.FC<WeeklyTimelineProps> = ({ events }) => {
         dayMonth,
         time,
       };
-    } catch (e) {
+    } catch {
       return { weekday: '---', dayMonth: '--/--', time: '--:--' };
     }
   };

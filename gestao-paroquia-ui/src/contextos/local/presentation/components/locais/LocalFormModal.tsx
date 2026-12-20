@@ -86,13 +86,15 @@ export const LocalFormModal: React.FC<LocalFormModalProps> = ({
     },
   });
 
+  const primeiraUnidadeId = matrizComunidades[0]?.id || '';
+
   useEffect(() => {
     if (open) {
       if (local) {
         reset({
           nome: local.nome || '',
           tipo: local.tipo || 'SALAO_PAROQUIAL',
-          igrejaId: local.igrejaId || (matrizComunidades[0]?.id || ''),
+          igrejaId: local.igrejaId || primeiraUnidadeId,
           capacidadeMaxima: local.capacidadeMaxima ?? 50,
           descricao: local.descricao || '',
           cep: local.cep || '',
@@ -108,7 +110,7 @@ export const LocalFormModal: React.FC<LocalFormModalProps> = ({
         reset({
           nome: '',
           tipo: 'SALAO_PAROQUIAL',
-          igrejaId: matrizComunidades[0]?.id || '',
+          igrejaId: primeiraUnidadeId,
           capacidadeMaxima: 50,
           descricao: '',
           cep: '',
@@ -122,7 +124,7 @@ export const LocalFormModal: React.FC<LocalFormModalProps> = ({
         });
       }
     }
-  }, [open, local, reset, matrizComunidades.length]);
+  }, [open, local, reset, primeiraUnidadeId]);
 
   const onSubmit = (formData: LocalFormInput) => {
     const payload: Omit<Local, 'id'> = {

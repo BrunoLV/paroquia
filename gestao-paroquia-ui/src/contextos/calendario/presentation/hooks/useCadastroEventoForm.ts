@@ -63,7 +63,7 @@ export const useCadastroEventoForm = ({
   onSubmit,
   organizations,
   locais,
-  ativos,
+  ativos: _ativos,
   projetos,
   anosParoquiais,
   initialDate,
@@ -119,11 +119,10 @@ export const useCadastroEventoForm = ({
     return organizacaoOptions.filter((org) => userOrgIds.includes(org.id) || org.id === orgId);
   }, [user, organizacaoOptions, orgId]);
 
-  const selectedLocalIds = Array.isArray(localIds) ? localIds : [];
-  const localOptions = useMemo(
-    () => locais.filter((l) => l.ativo || l.id === localId || selectedLocalIds.includes(l.id)),
-    [locais, localId, selectedLocalIds]
-  );
+  const localOptions = useMemo(() => {
+    const selectedLocalIds = Array.isArray(localIds) ? localIds : [];
+    return locais.filter((l) => l.ativo || l.id === localId || selectedLocalIds.includes(l.id));
+  }, [locais, localId, localIds]);
   const projetoOptions = useMemo(() => projetos.filter((p) => p.status === 'ABERTO' || p.status === 'EM_ANDAMENTO' || p.id === projetoId), [projetos, projetoId]);
   const selectedProject = useMemo(() => (projetoId ? projetos.find((p) => p.id === projetoId) || null : null), [projetoId, projetos]);
 

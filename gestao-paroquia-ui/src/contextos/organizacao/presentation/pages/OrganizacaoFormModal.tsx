@@ -52,7 +52,7 @@ const OrganizacaoFormModal: React.FC<OrganizacaoFormModalProps> = ({
   onSave,
   organizacao,
   isPending,
-  igrejas = [],
+  igrejas: _igrejas = [],
   organizacoes = [],
   pastoraisOficiais = [],
 }) => {

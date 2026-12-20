@@ -88,7 +88,7 @@ const Aprovacoes = () => {
           });
         }
         setProjectsMap(mapping);
-      } catch (err) {
+      } catch {
       }
     };
     loadProjects();
@@ -194,7 +194,7 @@ const Aprovacoes = () => {
     try {
       const list = JSON.parse(aprovacaoSelecionada.conflitosJson);
       if (!Array.isArray(list)) return false;
-      return list.some((c: any) => {
+      return list.some((c: { tipo?: string; tipoConflito?: string }) => {
         const t = (c.tipo || c.tipoConflito || '').toUpperCase();
         return t === 'LOCAL' || t === 'ATIVO';
       });
@@ -841,7 +841,7 @@ const Aprovacoes = () => {
                         </Typography>
                         {Array.isArray(payload.periodos) && payload.periodos.length > 0 && (
                           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 0.75, mb: 1 }}>
-                            {payload.periodos.map((p: any) => (
+                            {payload.periodos.map((p: string) => (
                               <Chip
                                 key={p}
                                 label={obterLabelTurno(p)}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import GovernoEclesiasticoModal from './GovernoEclesiasticoModal';
 import { Diocese, GovernoEclesiastico, Clerigo } from '@/shared/domain/types/types';

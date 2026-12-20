@@ -226,7 +226,6 @@ const PortalConsentimentoPage: React.FC = () => {
                 value={cpf}
                 onChange={(e) => setCpf(formatarCpfInput(e.target.value))}
                 slotProps={{ htmlInput: { maxLength: 14 } }}
-                autoFocus
               />
             </Card>
             <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -265,7 +264,6 @@ const PortalConsentimentoPage: React.FC = () => {
                     style: { letterSpacing: 8, fontSize: '1.2rem', textAlign: 'center' },
                   },
                 }}
-                autoFocus
               />
             </Card>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

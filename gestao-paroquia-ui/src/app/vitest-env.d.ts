@@ -7,7 +7,6 @@ import type { Mock as VitestMock, Mocked as VitestMocked, vi } from 'vitest';
  */
 declare global {
   const jest: typeof vi;
-  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace jest {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     type Mock<T extends (...args: any[]) => any = (...args: any[]) => any> = VitestMock<T>;

@@ -75,7 +75,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({
     try {
       await downloadTemplate(entityType, formato);
       showSuccess(`Modelo ${formato} de ${entityType} baixado com sucesso!`);
-    } catch (err) {
+    } catch {
       showError('Não foi possível baixar o modelo de importação.');
     }
   };

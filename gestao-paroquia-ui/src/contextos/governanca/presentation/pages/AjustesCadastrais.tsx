@@ -236,7 +236,6 @@ const AjustesCadastrais = () => {
             )}
 
             <TextField
-              autoFocus
               required
               fullWidth
               size="small"

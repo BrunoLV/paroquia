@@ -42,7 +42,7 @@ function validarIdentificacaoCivil(
   }
 }
 
-function calcularIdade(dataNascStr?: string): number | null {
+export function calcularIdade(dataNascStr?: string): number | null {
   if (!dataNascStr) return null;
   const parts = dataNascStr.split('-');
   if (parts.length === 3) {
@@ -128,45 +128,11 @@ function validarEnderecoCompleto(
   }
 }
 
-/** Schema de cadastro de novo fiel — espelha `CreateFielPayload` + regras de `podeSalvarNovo`. */
-export const fielCreateSchema = z
-  .object({
-    nome: z.string().trim().min(1, 'Nome completo é obrigatório'),
-    sexo: z.enum(['MASCULINO', 'FEMININO', 'NAO_INFORMADO']),
-    paisOrigem: z.string().min(1),
-    cpf: z.string().optional(),
-    rg: z.string().optional(),
-    tipoDocumentoEstrangeiro: z.enum(['RNE_RNM', 'PASSAPORTE']).optional(),
-    numeroDocumentoEstrangeiro: z.string().optional(),
-    dataNascimento: z.string().min(1, 'Data de nascimento é obrigatória'),
-    email: z.string().trim().min(1, 'E-mail é obrigatório'),
-    celular: z.string().trim().min(1, 'Celular é obrigatório'),
-    isWhatsapp: z.boolean(),
-    telefoneFixo: z.string().optional(),
-    unidadeTerritorialId: z.string().min(1, 'Selecione a igreja que frequenta'),
-    isDizimista: z.boolean(),
-    permitirDivulgacaoAniversario: z.boolean(),
-    termoConsentimentoAceito: z.boolean().optional(),
-    usoImagemAutorizado: z.boolean().optional(),
-    responsavelMenorNome: z.string().optional(),
-    responsavelMenorCpf: z.string().optional(),
-    endereco: enderecoSchema,
-  })
-  .superRefine((data, ctx) => {
-    validarIdentificacaoCivil(data, ctx);
-    validarEnderecoCompleto(data.endereco, ctx);
-    validarSalvaguardaMenor(data, ctx);
-  });
-
-export type FielCreateFormInput = z.infer<typeof fielCreateSchema>;
-
 /**
- * Schema de edição cadastral do fiel — espelha `UpdateFielPayload`.
- * Os campos marcados `required` na UI original (sem bloqueio efetivo antes
- * da migração) passam a ser realmente exigidos, alinhando a tela de edição
- * ao mesmo padrão de integridade de dados do cadastro.
+ * Schema unificado de cadastro e edição cadastral do fiel — espelha `CreateFielPayload` e
+ * `UpdateFielPayload`, garantindo as mesmas invariantes civis, de endereço e LGPD (Art. 14).
  */
-export const fielEditSchema = z
+export const fielFormSchema = z
   .object({
     nome: z.string().trim().min(1, 'Nome completo é obrigatório'),
     sexo: z.enum(['MASCULINO', 'FEMININO', 'NAO_INFORMADO']),
@@ -195,4 +161,10 @@ export const fielEditSchema = z
     validarSalvaguardaMenor(data, ctx);
   });
 
-export type FielEditFormInput = z.infer<typeof fielEditSchema>;
+export type FielFormInput = z.infer<typeof fielFormSchema>;
+
+export const fielCreateSchema = fielFormSchema;
+export type FielCreateFormInput = FielFormInput;
+
+export const fielEditSchema = fielFormSchema;
+export type FielEditFormInput = FielFormInput;

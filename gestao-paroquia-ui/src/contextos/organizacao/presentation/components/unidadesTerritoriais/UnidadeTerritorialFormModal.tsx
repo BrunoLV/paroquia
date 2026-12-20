@@ -85,7 +85,7 @@ export const UnidadeTerritorialFormModal: React.FC<UnidadeTerritorialFormModalPr
     setValue,
     reset,
     formState: { errors, isDirty },
-  } = useForm<UnidadeTerritorialFormInput, any, UnidadeTerritorialFormOutput>({
+  } = useForm<UnidadeTerritorialFormInput, unknown, UnidadeTerritorialFormOutput>({
     resolver: zodResolver(unidadeTerritorialSchema),
     defaultValues,
   });

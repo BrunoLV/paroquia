@@ -5,7 +5,6 @@ import {
   getLiturgicalSeasonStyle,
   getLiturgicalCycleLetter,
   getPrecedenciaPeso,
-  LiturgicalSeason,
 } from './liturgicalCalendar';
 
 describe('liturgicalCalendar utils', () => {

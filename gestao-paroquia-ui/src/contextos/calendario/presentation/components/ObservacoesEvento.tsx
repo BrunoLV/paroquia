@@ -59,7 +59,7 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
         (a, b) => new Date(a.criadoEmUtc).getTime() - new Date(b.criadoEmUtc).getTime()
       );
       setObservations(sorted);
-    } catch (err: unknown) {
+    } catch {
       showError('Não foi possível carregar as observações do evento.');
     } finally {
       setIsLoading(false);
@@ -83,7 +83,7 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
       setNewNote('');
       showSuccess('Observação adicionada com sucesso.');
       await fetchObservations();
-    } catch (err: unknown) {
+    } catch (err) {
       showError(extractErrorMessage(err, 'Erro ao adicionar observação.'));
     } finally {
       setIsSubmitting(false);
@@ -110,7 +110,7 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
       setEditText('');
       showSuccess('Observação atualizada com sucesso.');
       await fetchObservations();
-    } catch (err: unknown) {
+    } catch (err) {
       showError(extractErrorMessage(err, 'Erro ao atualizar observação.'));
     } finally {
       setIsUpdating(false);
@@ -126,7 +126,7 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
       setDeleteConfirmId(null);
       showSuccess('Observação excluída com sucesso.');
       await fetchObservations();
-    } catch (err: unknown) {
+    } catch (err) {
       showError(extractErrorMessage(err, 'Erro ao excluir observação.'));
     } finally {
       setIsDeleting(false);
