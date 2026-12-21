@@ -150,6 +150,7 @@ sequenceDiagram
 
 - **`fiel`:** Aplicação da cifragem de PII civil, blind index de CPF e persistência de consentimento.
 - **`dizimo`:** Exigência de consentimento específico destacado (Art. 11, I) para cadastro, duplo opt-in para intenções de aniversariantes, contribuição interoperável ao payload de portabilidade (`ProvedorPortabilidadeTitularPort`), isolamento do `ADMIN` técnico e anonimização reativa ao `FielAnonimizadoEvent` preservando lançamentos contábeis anônimos (Cân. 1284).
+- **`catequese`:** Salvaguarda de menores (Art. 14 § 1º — nome e CPF válido do responsável legal), consentimento registrado via `RegistroConsentimentoPort`, adaptação pedagógica sem diagnóstico clínico, cifragem AES-256-GCM dos campos pastorais e de responsável, isolamento do `ADMIN` técnico, auditoria de leitura (`AuditoriaLeituraPiiInterceptor`), portabilidade (chave `"catequese"`) e anonimização reativa ao `FielAnonimizadoEvent`.
 - **`clero`:** Aplicação do princípio da paridade para ministros sagrados e seus dependentes.
 - **`sacramento`:** Harmonização entre preservação histórica perpétua e direitos de privacidade (fé pública canônica).
 - **`iam`:** Desativação imediata de credenciais de acesso de titulares anonimizados e controle de papéis (RBAC).

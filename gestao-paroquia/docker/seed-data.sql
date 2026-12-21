@@ -1690,3 +1690,280 @@ VALUES (
     'seed'
 )
 ON CONFLICT (id) DO NOTHING;
+
+-- ============================================================================
+-- MÓDULO CATEQUESE (SEED IDEMPOTENTE)
+-- ============================================================================
+INSERT INTO calendario.planos_catequese (
+    id, ano_referencia, unidade_territorial_id, titulo, diretriz_diocesana, objetivos_pastorais,
+    plano_formacao_catequistas, plano_encontros_familias,
+    idade_minima_infantil, idade_minima_crisma, idade_minima_adultos,
+    status, homologado_por, homologado_em_utc, criado_por, atualizado_por
+) VALUES (
+    'c1000000-0000-0000-0000-000000000001',
+    2026,
+    NULL,
+    'Plano Paroquial de Catequese 2026',
+    'Diretório Nacional de Catequese (CNBB Doc. 107) e Diretório para a Catequese (Vaticano 2020).',
+    'Fortalecer a iniciação à vida cristã com acompanhamento próximo às famílias e integração litúrgica.',
+    'Encontros mensais de espiritualidade, estudo bíblico e formação sobre proteção de menores (Cân. 780).',
+    'Três encontros anuais com pais e responsáveis integrados ao ano litúrgico.',
+    7, 14, 18,
+    'VIGENTE',
+    'padre.pedro',
+    CURRENT_TIMESTAMP,
+    'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO calendario.itinerarios_catequeticos (
+    id, codigo, nome, modalidade, modelo_itinerario, descricao, ativo, criado_por, atualizado_por
+) VALUES
+(
+    'c2000000-0000-0000-0000-000000000001',
+    'ITIN-INF-IVC-01',
+    'Iniciação à Vida Cristã — Crianças (IVC/RICA)',
+    'INFANTIL_EUCARISTIA',
+    'IVC_RICA',
+    'Itinerário de inspiração catecumenal para preparação à Primeira Eucaristia.',
+    TRUE, 'seed', 'seed'
+),
+(
+    'c2000000-0000-0000-0000-000000000002',
+    'ITIN-ADU-PROPRIO-01',
+    'Catequese de Adultos — Planejamento Paroquial',
+    'ADULTOS_IVC',
+    'PLANEJAMENTO_PROPRIO',
+    'Percurso temático próprio para adultos em preparação aos sacramentos da iniciação.',
+    TRUE, 'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO calendario.etapas_itinerario (
+    id, itinerario_id, ordem, nome, tempo_catecumenal, sacramentos_alvo, descricao, criado_por, atualizado_por
+) VALUES
+(
+    'c2100000-0000-0000-0000-000000000001',
+    'c2000000-0000-0000-0000-000000000001',
+    1,
+    'Tempo do Catecumenato — Etapa 1',
+    'CATECUMENATO',
+    'PRIMEIRA_EUCARISTIA',
+    'Aprofundamento bíblico, oração e vida comunitária.',
+    'seed', 'seed'
+),
+(
+    'c2100000-0000-0000-0000-000000000002',
+    'c2000000-0000-0000-0000-000000000002',
+    1,
+    'Módulo Único — Fundamentos da Fé',
+    NULL,
+    'BATISMO,PRIMEIRA_EUCARISTIA,CONFIRMACAO',
+    'Planejamento próprio paroquial com base no Catecismo e na Sagrada Escritura.',
+    'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO calendario.encontros_conteudo (
+    id, etapa_id, ordem, tema, tempo_catecumenal, tarefa_catequese,
+    referencia_biblica, objetivo_pastoral, atividade_familia, rito_sugerido, criado_por, atualizado_por
+) VALUES
+(
+    'c2200000-0000-0000-0000-000000000001',
+    'c2100000-0000-0000-0000-000000000001',
+    1,
+    'Acolhida: Jesus nos chama pelo nome',
+    'PRE_CATECUMENATO',
+    'CONHECIMENTO_FE',
+    'Jo 10, 14-16',
+    'Despertar o senso de pertença à comunidade e à amizade com Cristo.',
+    'Ler em família o Evangelho de João 10 e conversar sobre o batismo.',
+    'RITO_ADMISSAO',
+    'seed', 'seed'
+),
+(
+    'c2200000-0000-0000-0000-000000000002',
+    'c2100000-0000-0000-0000-000000000001',
+    2,
+    'O Pai-Nosso: oração dos filhos de Deus',
+    'CATECUMENATO',
+    'ENSINO_ORACAO',
+    'Mt 6, 9-13',
+    'Introduzir a oração dominical na vida cotidiana da criança.',
+    'Rezar juntos o Pai-Nosso antes da refeição.',
+    'ENTREGA_PAI_NOSSO',
+    'seed', 'seed'
+),
+(
+    'c2200000-0000-0000-0000-000000000003',
+    'c2100000-0000-0000-0000-000000000002',
+    1,
+    'Creio em Deus Pai, Filho e Espírito Santo',
+    NULL,
+    'CONHECIMENTO_FE',
+    'CIC 185-197',
+    'Apresentar a profissão de fé cristã de forma acessível e vivencial.',
+    'Partilhar o testemunho pessoal de fé.',
+    NULL,
+    'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO calendario.itinerario_materiais_didaticos (
+    id, itinerario_id, etapa_id, titulo, editora, autor_organizador,
+    edicao_isbn, tipo_material, observacao, criado_por, atualizado_por
+) VALUES
+(
+    'c2300000-0000-0000-0000-000000000001',
+    'c2000000-0000-0000-0000-000000000001',
+    'c2100000-0000-0000-0000-000000000001',
+    'Crescer em Comunhão — Etapa 1',
+    'Editora Vozes',
+    'Comissão Episcopal para a Animação Bíblico-Catequética',
+    'Edição Revisada',
+    'LIVRO_CATEQUIZANDO',
+    'Exemplar sugerido; paróquia assegura gratuidade aos que necessitarem (Cân. 848).',
+    'seed', 'seed'
+),
+(
+    'c2300000-0000-0000-0000-000000000002',
+    'c2000000-0000-0000-0000-000000000002',
+    'c2100000-0000-0000-0000-000000000002',
+    'Confirmados na Fé',
+    'Editora Paulus',
+    'Equipe Catequética',
+    'Edição Pastoral',
+    'LIVRO_CATEQUIZANDO',
+    'Material impresso de apoio para os encontros de adultos.',
+    'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO calendario.ministros_catequistas (
+    id, fiel_id, data_instituicao, diocese_instituicao, referencia_decreto,
+    termo_protecao_menores_em, termo_protecao_menores_valido_ate, ativo, criado_por, atualizado_por
+) VALUES (
+    'c3000000-0000-0000-0000-000000000001',
+    '1f000000-0000-0000-0000-000000000002',
+    '2025-05-10',
+    'Diocese de São Paulo',
+    'Decreto nº 042/2025',
+    '2026-01-15',
+    '2028-01-15',
+    TRUE, 'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO calendario.turmas_catequese (
+    id, plano_catequese_id, itinerario_id, etapa_itinerario_id,
+    unidade_territorial_id, organizacao_id, local_id, codigo, nome,
+    modalidade, modelo_itinerario, dia_semana, horario_inicio, horario_fim,
+    data_inicio, data_fim_prevista, capacidade_vagas, status, criado_por, atualizado_por
+) VALUES
+(
+    'c4000000-0000-0000-0000-000000000001',
+    'c1000000-0000-0000-0000-000000000001',
+    'c2000000-0000-0000-0000-000000000001',
+    'c2100000-0000-0000-0000-000000000001',
+    '00000000-0000-0000-0000-000000000100',
+    '00000000-0000-0000-0000-0000000000ee',
+    '00000000-0000-0000-0000-000000000003',
+    'CAT-INF-2026-A',
+    'Infantil Etapa 1 — Sábado Manhã',
+    'INFANTIL_EUCARISTIA',
+    'IVC_RICA',
+    'SABADO',
+    '09:00:00',
+    '10:30:00',
+    '2026-03-07',
+    '2026-11-28',
+    25,
+    'EM_ANDAMENTO',
+    'seed', 'seed'
+),
+(
+    'c4000000-0000-0000-0000-000000000002',
+    'c1000000-0000-0000-0000-000000000001',
+    NULL,
+    NULL,
+    '00000000-0000-0000-0000-000000000100',
+    '00000000-0000-0000-0000-0000000000ee',
+    '00000000-0000-0000-0000-000000000003',
+    'CAT-ADU-2026-B',
+    'Adultos — Turma Noturna',
+    'ADULTOS_IVC',
+    'PLANEJAMENTO_PROPRIO',
+    'TERCA',
+    '19:30:00',
+    '21:00:00',
+    '2026-04-07',
+    '2026-12-08',
+    20,
+    'INSCRICOES_ABERTAS',
+    'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO calendario.turma_catequistas (
+    id, turma_id, fiel_id, qualificacao, papel_na_turma, criado_por, atualizado_por
+) VALUES (
+    'c4100000-0000-0000-0000-000000000001',
+    'c4000000-0000-0000-0000-000000000001',
+    '1f000000-0000-0000-0000-000000000002',
+    'MINISTRO_CATEQUISTA',
+    'CATEQUISTA',
+    'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO calendario.inscricoes_catequese (
+    id, turma_id, catequizando_fiel_id, modalidade, unidade_territorial_id, data_inscricao,
+    ja_batizado, ja_fez_primeira_eucaristia, ja_crismado, condicao_catecumenal,
+    consentimento_lgpd_aceito, consentimento_data_hora_utc, admissao_tardia, status, criado_por, atualizado_por
+) VALUES (
+    'c5000000-0000-0000-0000-000000000001',
+    'c4000000-0000-0000-0000-000000000002',
+    '1f000000-0000-0000-0000-000000000010',
+    'ADULTOS_IVC',
+    '00000000-0000-0000-0000-000000000100',
+    '2026-03-20',
+    TRUE, FALSE, FALSE, 'BATIZADO_EM_INICIACAO',
+    TRUE, CURRENT_TIMESTAMP, FALSE, 'INSCRITA', 'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO calendario.encontros_turma (
+    id, turma_id, tipo_evento_turma, titulo, descricao,
+    data_hora_inicio_utc, data_hora_fim_utc, local_id, encontro_conteudo_id, status, criado_por, atualizado_por
+) VALUES (
+    'c4200000-0000-0000-0000-000000000001',
+    'c4000000-0000-0000-0000-000000000001',
+    'ENCONTRO_REGULAR',
+    'Encontro 1 — Acolhida',
+    'Abertura da caminhada com crianças e pais.',
+    '2026-03-07T12:00:00Z',
+    '2026-03-07T13:30:00Z',
+    '00000000-0000-0000-0000-000000000003',
+    'c2200000-0000-0000-0000-000000000001',
+    'REALIZADO',
+    'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO calendario.diario_bordo_catequese (
+    id, turma_id, encontro_turma_id, data_atividade, titulo_atividade,
+    resumo_atividades, materiais_utilizados, encaminhamentos_proximo_encontro,
+    conteudos_trabalhados_json, criado_por, atualizado_por
+) VALUES (
+    'c4300000-0000-0000-0000-000000000001',
+    'c4000000-0000-0000-0000-000000000001',
+    'c4200000-0000-0000-0000-000000000001',
+    '2026-03-07',
+    'Acolhida e apresentação da turma',
+    'Dinâmica de nomes, oração inicial e apresentação do percurso do ano.',
+    'Crescer em Comunhão — Etapa 1 (Editora Vozes)',
+    'Trazer a Bíblia e conversar em família sobre o dia do batismo.',
+    '[{"encontroConteudoId":"c2200000-0000-0000-0000-000000000001","status":"TRABALHADO"}]',
+    'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;

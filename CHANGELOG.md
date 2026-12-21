@@ -8,6 +8,22 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-21
+
+### Adicionado
+- **Banco & Seed (`V046__modulo_catequese.sql`):** criação de 14 tabelas no schema `calendario` (`planos_catequese`, `itinerarios_catequeticos`, `etapas_itinerario`, `encontros_conteudo`, `itinerario_materiais_didaticos`, `ministros_catequistas`, `turmas_catequese`, `turma_catequistas`, `encontros_turma`, `inscricoes_catequese`, `diario_bordo_catequese`, `presencas_encontro`, `agendamentos_celebracao_catequese`, `participantes_celebracao_catequese`) com 4 colunas `BaseAuditableEntity`, índices sargáveis e `COMMENT ON` integral; seed idempotente em `gestao-paroquia/docker/seed-data.sql` e atualização de `SeedDataSqlIntegrityTest` (`44` migrações).
+- **Portas Inter-Contexto & Auditoria:** `ConsultaIdoneidadeCatequistaPort` (`membro`), `AgendamentoEventoPastoralPort` (`calendario` — sincronização e reservas automáticas de locais/ativos em cascata), `CriacaoRascunhoAssentoPort` (`sacramento` — geração assistida de `DRAFT` exclusivamente para Batismo e Confirmação) e inclusão de `/api/v1/catequese` em `AuditoriaLeituraPiiInterceptor`.
+- **Backend — Bounded Context `catequese` (CIC 1983, *Antiquum Ministerium*, Vaticano 2020, CNBB Doc. 107 e LGPD):**
+  - Domínio puro Java 25 com 17 enums, 8 agregados/records (`PlanoCatequese`, `ItinerarioCatequetico` com materiais impressos, `MinistroCatequista`, `TurmaCatequese` com modelo explícito `IVC_RICA`/`PLANEJAMENTO_PROPRIO` e marcador `semItinerarioVinculado`, `EncontroTurma`, `DiarioBordoCatequese`, `InscricaoCatequese`, `AgendamentoCelebracaoCatequese`) e 4 policies stateless (`PoliticaAcessoCatequese`, `PoliticaQualificacaoCatequista`, `PoliticaElegibilidadeCelebracaoCatequese`, `PoliticaAcompanhamentoFrequencia`).
+  - Persistência JPA com cifragem AES-256-GCM nos campos sensíveis (`responsavel_nome`, `responsavel_cpf`, `necessidade_adaptacao_pedagogica`, `observacao_acompanhamento`, `motivo_admissao_tardia`, `parecer_discernimento`, `observacoes_pastorais`, `padrinho_nome`).
+  - Portabilidade (`PortabilidadeCatequeseAdapter`, chave `"catequese"`), anonimização reativa (`AnonimizarCatequeseAoAnonimizarFielListener`), 7 casos de uso, 4 controllers REST em `/api/v1/catequese/*`, `CatequeseExceptionHandler` (`@Order(2)`) e gate estrito em `HexagonalArchitectureTest`.
+  - Testes unitários das 4 policies e `InscricaoCatequeseTest`, além de `CatequeseIntegrationTest` ponta a ponta contra PostgreSQL 16 (Testcontainers).
+- **Frontend — Módulo `/catequese` (`gestao-paroquia-ui/src/contextos/catequese/`):**
+  - Navegação *Vida pastoral* (`AutoStoriesIcon`, `ADMIN` bloqueado), rota lazy `/catequese`, página `Catequese.tsx` com 5 abas (`Turmas`, `Inscrições`, `Itinerários`, `Planos & Ministros`, `Celebrações`) e visão pessoal `MinhaCatequeseView` para `FIEL`.
+  - Indicador visual/filtro/KPI **`Sem itinerário vinculado`**, gestão de materiais impressos (ex.: *Confirmados na Fé* — *Editora Paulus*), admissão tardia por discernimento colegiado, workspace da turma (**Agenda Vinculada**, **Diário de Bordo** flexível com chamada e exportação CSV, **Catequistas**), salvaguarda Art. 14 para menores com CPF estrito, certificado pastoral imprimível de 1ª Eucaristia e ação **Gerar rascunhos em Sacramentos**.
+  - Testes unitários e de integração (`catequeseSchemas.test.ts`, `catequese.test.ts`, `catequeseExport.test.ts`, `CatequeseComponents.test.tsx`, `Catequese.test.tsx`) e atualização de `navigation.test.ts` e `SidebarNavigation.test.tsx` (`20` itens).
+- **Living Documentation & Grafo:** criação de `docs/business-rules/catequese.md`, atualização de `README.md`, `lgpd.md`, `calendario.md` e `sacramento.md`, e atualização de `graphify-out/` (`18.502` nós, `55.954` arestas, `602` comunidades).
+
 ## [0.14.1] - 2026-12-21
 
 ### Adicionado

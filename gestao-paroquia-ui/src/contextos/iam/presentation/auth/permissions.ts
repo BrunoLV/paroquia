@@ -424,3 +424,49 @@ export const isDizimoOnlyFiel = (user: User | null): boolean => {
   return !canManageDizimo(user) && !canViewDizimoGerencial(user) && !canViewDizimoAniversariantes(user);
 };
 
+// ─── Módulo Catequese (CIC 1983, Antiquum Ministerium, CNBB Doc. 107 e LGPD) ──
+
+const hasPastoralCatequeseOrg = (user: User | null): boolean => {
+  if (!user || !Array.isArray(user.organizations)) return false;
+  return user.organizations.some((org) => {
+    const normalized = org.nome.normalize('NFD').replaceAll(/\p{M}+/gu, '').toLowerCase();
+    return org.ativo && normalized.includes('catequese');
+  });
+};
+
+/** Acesso ao módulo Catequese. ADMIN técnico é estritamente bloqueado (RN-IAM-04 / LGPD). */
+export const canViewCatequese = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return user.roles.length > 0;
+};
+
+/** Alçada para gerir turmas, inscrições, agenda e celebrações (complementada por ABAC no servidor). */
+export const canManageCatequese = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return isParoco(user) || hasRole(user, 'SECRETARIA_PAROQUIAL') || (isCoordenador(user) && hasPastoralCatequeseOrg(user));
+};
+
+/** Homologação e encerramento de planos de catequese (Cân. 776): Pároco ou Bispo. */
+export const canHomologarPlanoCatequese = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return isParoco(user);
+};
+
+/** Decisão colegiada de admissão tardia: Pároco, Bispo ou Coordenação da Catequese. */
+export const canDecidirAdmissaoTardiaCatequese = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return isParoco(user) || (isCoordenador(user) && hasPastoralCatequeseOrg(user));
+};
+
+/** Geração assistida de rascunhos (DRAFT) no livro de Sacramentos (Cân. 535): Pároco ou Secretaria. */
+export const canGerarRascunhosSacramentosCatequese = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return isParoco(user) || hasRole(user, 'SECRETARIA_PAROQUIAL');
+};
+
+/** Verdadeiro quando o usuário deve ver exclusivamente a área "Minha Catequese". */
+export const isCatequeseOnlyFiel = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return !canManageCatequese(user) && !isClero(user) && !hasPastoralCatequeseOrg(user);
+};
+

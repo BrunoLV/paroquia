@@ -112,6 +112,7 @@ Endpoints em `/api/v1/sacramentos`: `POST` (lavrar), `GET` (listar, `?tipo=`), `
 - **`aprovacao` / `fiel` (notificações):** a fila de vínculos aparece na tela de Aprovações e a pendência gera notificação persistente aos Párocos.
 - **`iam`:** papéis `PAROCO`, `SECRETARIA_PAROQUIAL` e `BISPO_DIOCESANO` definem as alçadas; `ADMIN` é excluído.
 - **`observabilidade`:** ações registradas com identificadores opacos.
+- **`catequese`:** Consome `CriacaoRascunhoAssentoPort` para gerar rascunhos (`DRAFT`) de Batismo e Confirmação após agendamento/celebração catequética, preservando a homologação exclusiva do Pároco.
 
 ---
 

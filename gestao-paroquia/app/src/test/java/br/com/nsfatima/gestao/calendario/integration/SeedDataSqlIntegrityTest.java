@@ -90,8 +90,8 @@ public class SeedDataSqlIntegrityTest {
 
     @Test
     void seedDataSqlShouldExecuteWithoutErrorsAndPopulateTables() throws Exception {
-        assertEquals(43, flyway.info().applied().length,
-                "O esquema deve conter as 43 migrações Flyway versionadas (incluindo V045 LGPD integral)");
+        assertEquals(44, flyway.info().applied().length,
+                "O esquema deve conter as 44 migrações Flyway versionadas (incluindo V046 módulo Catequese)");
         assertThat(contar("SELECT COUNT(*) FROM calendario.ropa_operacoes")).isGreaterThanOrEqualTo(9);
         assertThat(contar("SELECT COUNT(*) FROM calendario.ripd_avaliacoes")).isGreaterThanOrEqualTo(3);
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canApprove, canManageAnoParoquial, canManageLocais, canManageOrganizacoes, canManageUnidadesTerritoriais, canViewDizimo, canViewSacramentos, type User } from '@/contextos/iam/presentation/auth/permissions';
+import { canApprove, canManageAnoParoquial, canManageLocais, canManageOrganizacoes, canManageUnidadesTerritoriais, canViewCatequese, canViewDizimo, canViewSacramentos, type User } from '@/contextos/iam/presentation/auth/permissions';
 import { getNavigationSections } from './navigation';
 
 /** Reagrupamento não redefine autorização: cada papel conserva exatamente os predicados anteriores. */
@@ -12,6 +12,7 @@ describe('paridade de autorização do menu', () => {
     if (canManageOrganizacoes(user)) expected.push('/organizacoes');
     if (canViewSacramentos(user)) expected.push('/sacramentos');
     if (canViewDizimo(user)) expected.push('/dizimo');
+    if (canViewCatequese(user)) expected.push('/catequese');
     if (canApprove(user)) expected.push('/ajustes-cadastrais', '/aprovacoes');
     if (canManageAnoParoquial(user) || canManageOrganizacoes(user)) expected.push('/configuracoes');
     if (canManageLocais(user)) expected.push('/locais');

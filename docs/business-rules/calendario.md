@@ -93,3 +93,4 @@ stateDiagram-v2
 - **`local`:** Consulta de disponibilidade e capacidade máxima de fiéis do espaço.
 - **`reserva` e `patrimonio`:** ocupação de locais e de ativos pelo evento, por reserva.
 - **`organizacao`:** Associação obrigatória à pastoral, movimento ou setor responsável.
+- **`catequese`:** Consome `AgendamentoEventoPastoralPort` para sincronizar encontros, retiros e celebrações das turmas no calendário oficial (com criação e cancelamento em cascata de reservas de locais e ativos patrimoniais).
