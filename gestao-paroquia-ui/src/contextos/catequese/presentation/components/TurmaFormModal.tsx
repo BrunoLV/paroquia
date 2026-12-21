@@ -243,7 +243,7 @@ export const TurmaFormModal = ({
         </DialogContent>
         <DialogActions>
           <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={onClose} />
-          <ActionButton title="Salvar turma" label="Salvar" type="submit" variant="contained" icon={<SaveIcon />} disabled={isPending} />
+          <ActionButton title="Salvar turma" label="Salvar" type="submit" icon={<SaveIcon />} disabled={isPending} />
         </DialogActions>
       </Box>
     </Dialog>

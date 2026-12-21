@@ -106,14 +106,12 @@ export const CelebracaoCatequeseViewModal = ({ celebracao, canGerarRascunhos, on
         {canGerarRascunhos && celebracao.permiteGerarRascunhoAssento && celebracao.participantes.length > 0 && onGerarRascunhos && (
           <ActionButton
             title="Gerar rascunhos em Sacramentos"
-            label="Gerar rascunhos em Sacramentos"
-            variant="contained"
             color="primary"
             icon={<MenuBookIcon />}
             onClick={() => onGerarRascunhos(celebracao.id)}
           />
         )}
-        <ActionButton title="Fechar" label="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

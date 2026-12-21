@@ -103,7 +103,7 @@ export const ItinerarioFormModal = ({ open, editing, isPending, onClose, onSave 
               <CardContent>
                 <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
                   <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Materiais Impressos e Subsídios</Typography>
-                  <ActionButton title="Adicionar material" label="Adicionar material" size="small" variant="outlined" icon={<AddIcon />}
+                  <ActionButton title="Adicionar material" size="small" variant="outlined" icon={<AddIcon />}
                     onClick={() => setMateriais((prev) => [...prev, { titulo: '', editora: '', tipoMaterial: 'LIVRO_CATEQUIZANDO' }])} />
                 </Stack>
                 <Stack spacing={1.5}>
@@ -140,7 +140,7 @@ export const ItinerarioFormModal = ({ open, editing, isPending, onClose, onSave 
               <CardContent>
                 <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
                   <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Etapas e Conteúdos Planejados (guia flexível)</Typography>
-                  <ActionButton title="Adicionar etapa" label="Adicionar etapa" size="small" variant="outlined" icon={<AddIcon />}
+                  <ActionButton title="Adicionar etapa" size="small" variant="outlined" icon={<AddIcon />}
                     onClick={() => setEtapas((prev) => [...prev, { ordem: prev.length + 1, nome: '', conteudos: [] }])} />
                 </Stack>
                 <Stack spacing={2}>
@@ -194,7 +194,7 @@ export const ItinerarioFormModal = ({ open, editing, isPending, onClose, onSave 
         </DialogContent>
         <DialogActions>
           <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={onClose} />
-          <ActionButton title="Salvar itinerário" label="Salvar" type="submit" variant="contained" icon={<SaveIcon />} disabled={isPending} />
+          <ActionButton title="Salvar itinerário" label="Salvar" type="submit" icon={<SaveIcon />} disabled={isPending} />
         </DialogActions>
       </Box>
     </Dialog>

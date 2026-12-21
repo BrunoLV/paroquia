@@ -79,8 +79,8 @@ export const DiscernimentoAdmissaoTardiaDialog = ({ inscricao, isPending, onClos
       </DialogContent>
       <DialogActions>
         <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={onClose} />
-        <ActionButton title="Fila de espera" label="Fila de espera" color="warning" variant="outlined" icon={<HourglassEmptyIcon />} disabled={isPending} onClick={() => confirmar(false)} />
-        <ActionButton title="Acolher na turma" label="Acolher na turma" color="success" variant="contained" icon={<CheckCircleIcon />} disabled={isPending} onClick={() => confirmar(true)} />
+        <ActionButton title="Fila de espera" color="warning" variant="outlined" icon={<HourglassEmptyIcon />} disabled={isPending} onClick={() => confirmar(false)} />
+        <ActionButton title="Acolher na turma" color="success" icon={<CheckCircleIcon />} disabled={isPending} onClick={() => confirmar(true)} />
       </DialogActions>
     </Dialog>
   );

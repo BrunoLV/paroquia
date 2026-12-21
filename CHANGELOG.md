@@ -8,6 +8,14 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-21
+
+### Corrigido
+- **Seleção do fiel na adesão de dizimista:** a tela do Dízimo lia `f.id`, ausente na resposta de `GET /api/v1/fieis` (que devolve `fielId`), e o fiel escolhido não permanecia selecionado; passa a usar `fielId ?? id`.
+
+### Alterado
+- **Padronização dos botões (Dízimo e Catequese):** "Novo dizimista" usa o título completo e `PersonAddIcon`; "Cadastrar novo fiel" (`primary`/`contained`) e "Editar cadastro do fiel" (`primary`/`outlined`) seguem o catálogo do Design System; removidos `label` idêntico ao `title` e `variant="contained"` redundantes.
+
 ## [0.16.0] - 2026-12-21
 
 ### Adicionado

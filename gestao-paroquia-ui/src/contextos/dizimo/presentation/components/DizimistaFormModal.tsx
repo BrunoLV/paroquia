@@ -239,9 +239,9 @@ export const DizimistaFormModal = ({
                     {!isEditing && (
                       canCadastrarFiel ? (
                         <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap' }}>
-                          <ActionButton title="Cadastrar novo fiel" icon={<PersonAddIcon />} color="secondary" onClick={() => onNovoFiel?.()} />
+                          <ActionButton title="Cadastrar novo fiel" icon={<PersonAddIcon />} color="primary" onClick={() => onNovoFiel?.()} />
                           {selectedFiel && (
-                            <ActionButton title="Editar cadastro do fiel" icon={<EditIcon />} color="secondary" onClick={() => onEditarFiel?.(selectedFiel.id)} />
+                            <ActionButton title="Editar cadastro do fiel" icon={<EditIcon />} color="primary" variant="outlined" onClick={() => onEditarFiel?.(selectedFiel.id)} />
                           )}
                         </Stack>
                       ) : (

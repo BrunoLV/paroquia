@@ -57,7 +57,7 @@ export const CelebracoesCatequeseTab = ({ celebracoes, canManage, canGerarRascun
             </SearchableSelect>
           </Grid>
           <Grid size={{ xs: 12, sm: 3 }} sx={{ display: 'flex', justifyContent: { sm: 'flex-end' } }}>
-            {canManage && <ActionButton title="Agendar Celebração" label="Agendar Celebração" variant="contained" icon={<AddIcon />} onClick={onNova} />}
+            {canManage && <ActionButton title="Agendar Celebração" icon={<AddIcon />} onClick={onNova} />}
           </Grid>
         </Grid>
       </Paper>

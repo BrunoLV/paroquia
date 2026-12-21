@@ -85,7 +85,7 @@ export const TurmasCatequeseTab = ({ turmas, canManage, onNova, onEditar, onAbri
             />
           </Grid>
           <Grid size={{ xs: 12, sm: 2 }} sx={{ display: 'flex', justifyContent: { sm: 'flex-end' } }}>
-            {canManage && <ActionButton title="Nova Turma" label="Nova Turma" variant="contained" icon={<AddIcon />} onClick={onNova} />}
+            {canManage && <ActionButton title="Nova Turma" icon={<AddIcon />} onClick={onNova} />}
           </Grid>
         </Grid>
       </Paper>

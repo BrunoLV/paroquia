@@ -13,7 +13,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import CancelIcon from '@mui/icons-material/Cancel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import EditIcon from '@mui/icons-material/Edit';
@@ -144,7 +144,7 @@ export const DizimistasTab = ({
           </Grid>
           {canManage && (
             <Grid size={{ xs: 12, sm: 2 }} sx={{ display: 'flex', justifyContent: { xs: 'flex-start', sm: 'flex-end' } }}>
-              <ActionButton title="Novo dizimista" label="Novo" icon={<AddIcon />} color="primary" onClick={onNovo} />
+              <ActionButton title="Novo dizimista" icon={<PersonAddIcon />} color="primary" onClick={onNovo} />
             </Grid>
           )}
         </Grid>

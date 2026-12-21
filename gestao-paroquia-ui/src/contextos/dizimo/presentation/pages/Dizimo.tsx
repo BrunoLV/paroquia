@@ -86,7 +86,7 @@ const Dizimo = () => {
   const unidades = unidadesData.map((u) => ({ id: u.id, nome: u.nome }));
   const fieis = fieisData
     .filter((f) => Boolean(f.nome))
-    .map((f) => ({ id: f.id, nome: f.nome ?? '', dataNascimento: f.dataNascimento }));
+    .map((f) => ({ id: f.fielId ?? f.id, nome: f.nome ?? '', dataNascimento: f.dataNascimento }));
 
   if (!allowed) {
     return (

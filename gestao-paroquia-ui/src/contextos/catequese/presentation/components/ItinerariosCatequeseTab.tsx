@@ -54,7 +54,7 @@ export const ItinerariosCatequeseTab = ({ itinerarios, canManage, onNovo, onVisu
             </SearchableSelect>
           </Grid>
           <Grid size={{ xs: 12, sm: 3 }} sx={{ display: 'flex', justifyContent: { sm: 'flex-end' } }}>
-            {canManage && <ActionButton title="Novo Itinerário" label="Novo Itinerário" variant="contained" icon={<AddIcon />} onClick={onNovo} />}
+            {canManage && <ActionButton title="Novo Itinerário" icon={<AddIcon />} onClick={onNovo} />}
           </Grid>
         </Grid>
       </Paper>
