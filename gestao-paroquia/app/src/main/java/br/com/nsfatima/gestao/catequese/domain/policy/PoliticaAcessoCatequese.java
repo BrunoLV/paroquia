@@ -136,5 +136,11 @@ public final class PoliticaAcessoCatequese {
         public boolean podeListarVisaoGeral() {
             return nivel != NivelAcessoCatequese.NEGADO && nivel != NivelAcessoCatequese.PROPRIO_FIEL;
         }
+
+        public boolean podeVerRelatorioGerencial() {
+            return nivel == NivelAcessoCatequese.PLENO
+                    || nivel == NivelAcessoCatequese.COORDENACAO_CATEQUESE
+                    || nivel == NivelAcessoCatequese.SECRETARIA;
+        }
     }
 }

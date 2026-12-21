@@ -1,21 +1,37 @@
-import { useState } from 'react';
-import { Alert, Box, Card, CardContent, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Grid, MenuItem, Stack, Tab, Tabs, TextField, Typography } from '@mui/material';
+import { useEffect, useState } from 'react';
+import { Alert, Box, Card, CardContent, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Divider, Grid, MenuItem, Stack, Tab, Tabs, TextField, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import AddIcon from '@mui/icons-material/Add';
+import BadgeIcon from '@mui/icons-material/Badge';
+import CategoryIcon from '@mui/icons-material/Category';
+import ChurchIcon from '@mui/icons-material/Church';
 import DownloadIcon from '@mui/icons-material/Download';
 import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import EditNoteIcon from '@mui/icons-material/EditNote';
+import EventIcon from '@mui/icons-material/Event';
+import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import EventBusyIcon from '@mui/icons-material/EventBusy';
+import GroupsIcon from '@mui/icons-material/Groups';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
+import SaveIcon from '@mui/icons-material/Save';
+import ScheduleIcon from '@mui/icons-material/Schedule';
 import ActionButton from '@/shared/presentation/components/ActionButton';
+import { InfoField } from '@/shared/presentation/components/InfoField';
 import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
+import StatusIcon from '@/shared/presentation/components/StatusIcon';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
 import { extractErrorMessage } from '@/shared/utils/errorUtils';
 import { useAgendaTurma, useCatequeseMutations, useDiarioBordo, useInscricoesCatequese } from '@/contextos/catequese/presentation/hooks/useCatequese';
 import { exportarDiarioBordoCsv } from '@/contextos/catequese/presentation/utils/catequeseExport';
 import {
+  MODALIDADE_LABELS,
+  MODELO_ITINERARIO_META,
   PRESENCA_LABELS,
   QUALIFICACAO_CATEQUISTA_LABELS,
   STATUS_ENCONTRO_META,
+  STATUS_TURMA_META,
   TIPO_EVENTO_TURMA_LABELS,
 } from '@/shared/utils/statusMeta/catequeseStatus';
 import type {
@@ -26,21 +42,31 @@ import type {
   TurmaCatequese,
 } from '@/contextos/catequese/domain/catequese';
 
+export type TurmaWorkspaceTab = 'DETALHES' | 'AGENDA' | 'DIARIO' | 'CATEQUISTAS';
+
 interface Props {
   turma: TurmaCatequese | null;
+  initialTab?: TurmaWorkspaceTab;
   itinerarios: ItinerarioCatequetico[];
   locais: { id: string; nome: string }[];
   ativos: { id: string; nome: string }[];
   fieis: { id: string; nome: string }[];
   canManageTurma: boolean;
+  onEditar?: (t: TurmaCatequese) => void;
   onClose: () => void;
 }
 
-/** Workspace da turma: Agenda Vinculada (/calendario), Diário de Bordo flexível e Catequistas qualificados. */
-export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis, canManageTurma, onClose }: Props) => {
+/** Workspace da turma: Detalhes (somente leitura), Agenda Vinculada (/calendario), Diário de Bordo e Catequistas. */
+export const TurmaWorkspaceModal = ({
+  turma, initialTab = 'DETALHES', itinerarios, locais, ativos, fieis, canManageTurma, onEditar, onClose,
+}: Props) => {
   const { showSuccess, showError } = useNotification();
-  const [tab, setTab] = useState<'AGENDA' | 'DIARIO' | 'CATEQUISTAS'>('AGENDA');
+  const [tab, setTab] = useState<TurmaWorkspaceTab>(initialTab);
   const mutations = useCatequeseMutations();
+
+  useEffect(() => {
+    if (turma) setTab(initialTab);
+  }, [turma, initialTab]);
 
   const turmaId = turma?.id ?? null;
   const { data: agenda = [] } = useAgendaTurma(turmaId, Boolean(turma));
@@ -63,7 +89,7 @@ export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis,
   const [obsPastoral, setObsPastoral] = useState('');
   const [dataDiario, setDataDiario] = useState(() => new Date().toISOString().slice(0, 10));
   const [encontroRef, setEncontroRef] = useState('');
-  const [coberturaMap, setCoberturaMap] = useState<Record<string, StatusCoberturaConteudo>>({});
+  const [coberturaMap, setCoberturaMap] = useState<Record<string, StatusCoberturaConteudo | 'NAO_ABORDADO'>>({});
   const [presencaMap, setPresencaMap] = useState<Record<string, StatusPresencaEncontro>>({});
 
   const [catequistaFielId, setCatequistaFielId] = useState('');
@@ -72,7 +98,9 @@ export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis,
   if (!turma) return null;
 
   const itinerarioTurma = itinerarios.find((i) => i.id === turma.itinerarioId);
-  const conteudosPrevistos = itinerarioTurma?.etapas.flatMap((e) => e.conteudos) ?? [];
+  const conteudosPrevistos = itinerarioTurma?.etapas.flatMap((e) =>
+    e.conteudos.map((c) => ({ ...c, etapaOrdem: e.ordem })),
+  ) ?? [];
 
   const handleAgendar = async () => {
     if (!tituloEnc.trim()) {
@@ -110,8 +138,11 @@ export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis,
     }
     try {
       const conteudosTrabalhados = Object.entries(coberturaMap)
-        .filter(([, status]) => Boolean(status))
-        .map(([encontroConteudoId, statusCobertura]) => ({ encontroConteudoId, statusCobertura }));
+        .filter(([, status]) => Boolean(status) && status !== 'NAO_ABORDADO')
+        .map(([encontroConteudoId, statusCobertura]) => ({
+          encontroConteudoId,
+          statusCobertura: statusCobertura as StatusCoberturaConteudo,
+        }));
       const presencas = inscritos.map((ins) => ({
         inscricaoId: ins.id,
         statusPresenca: presencaMap[ins.id] ?? 'PRESENTE',
@@ -157,21 +188,69 @@ export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis,
     <Dialog open={Boolean(turma)} onClose={onClose} maxWidth="lg" fullWidth>
       <DialogTitle>{turma.nome} ({turma.codigo})</DialogTitle>
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-        <Stack spacing={2}>
+        <Stack spacing={2.5}>
           {turma.semItinerarioVinculado && (
             <Alert severity="warning">Esta turma ainda está marcada como <strong>Sem itinerário vinculado</strong>. Vincule na edição da turma quando definido.</Alert>
           )}
-          <Tabs value={tab} onChange={(_, v) => setTab(v)}>
+          <Tabs value={tab} onChange={(_, v: TurmaWorkspaceTab) => setTab(v)} variant="scrollable" scrollButtons="auto">
+            <Tab value="DETALHES" label="Detalhes" />
             <Tab value="AGENDA" label={`Agenda Vinculada (${agenda.length})`} />
             <Tab value="DIARIO" label={`Diário de Bordo (${diario.length})`} />
             <Tab value="CATEQUISTAS" label={`Catequistas (${turma.catequistas.length})`} />
           </Tabs>
 
-          {tab === 'AGENDA' && (
-            <Stack spacing={2}>
+          {tab === 'DETALHES' && (
+            <Stack spacing={2.5}>
               <Card variant="outlined" sx={{ borderRadius: 2 }}>
                 <CardContent>
-                  <Typography variant="subtitle2" sx={{ mb: 1.5, fontWeight: 700 }}>Agendar Encontro / Evento (sincroniza com /calendario e /reservas)</Typography>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 2, flexWrap: 'wrap', gap: 1 }}>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>{turma.nome}</Typography>
+                    <Stack direction="row" spacing={1}>
+                      <StatusIcon {...MODELO_ITINERARIO_META[turma.modeloItinerario]} />
+                      <StatusIcon {...STATUS_TURMA_META[turma.status]} />
+                    </Stack>
+                  </Stack>
+                  <Grid container spacing={2}>
+                    <Grid size={{ xs: 12, sm: 4 }}><InfoField label="Código" icon={<BadgeIcon fontSize="inherit" />} value={turma.codigo} /></Grid>
+                    <Grid size={{ xs: 12, sm: 4 }}><InfoField label="Modalidade" icon={<CategoryIcon fontSize="inherit" />} value={MODALIDADE_LABELS[turma.modalidade]} /></Grid>
+                    <Grid size={{ xs: 12, sm: 4 }}><InfoField label="Comunidade" icon={<ChurchIcon fontSize="inherit" />} value={turma.unidadeTerritorialNome} /></Grid>
+                    <Grid size={{ xs: 12, sm: 6 }}><InfoField label="Itinerário vinculado" icon={<MenuBookIcon fontSize="inherit" />} value={turma.itinerarioNome ?? 'Sem itinerário vinculado'} /></Grid>
+                    <Grid size={{ xs: 12, sm: 6 }}><InfoField label="Inscritos / Vagas orientativas" icon={<GroupsIcon fontSize="inherit" />} value={`${turma.totalInscritosAtivos} / ${turma.capacidadeVagas}`} /></Grid>
+                    <Grid size={{ xs: 12, sm: 4 }}><InfoField label="Dia habitual" icon={<EventIcon fontSize="inherit" />} value={turma.diaSemana || 'Variável'} /></Grid>
+                    <Grid size={{ xs: 12, sm: 4 }}><InfoField label="Horário" icon={<ScheduleIcon fontSize="inherit" />} value={turma.horarioInicio ? `${turma.horarioInicio.slice(0, 5)} – ${turma.horarioFim?.slice(0, 5) ?? ''}` : 'A definir'} /></Grid>
+                    <Grid size={{ xs: 12, sm: 4 }}><InfoField label="Início" icon={<EventAvailableIcon fontSize="inherit" />} value={new Date(`${turma.dataInicio}T12:00:00`).toLocaleDateString('pt-BR')} /></Grid>
+                  </Grid>
+                </CardContent>
+              </Card>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                    <GroupsIcon color="primary" fontSize="small" />
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                      Catequistas alocados ({turma.catequistas.length})
+                    </Typography>
+                  </Stack>
+                  <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1 }}>
+                    {turma.catequistas.map((c) => (
+                      <Chip key={c.id} size="small" variant="outlined" label={`${c.fielNome} (${QUALIFICACAO_CATEQUISTA_LABELS[c.qualificacao]})`} />
+                    ))}
+                    {turma.catequistas.length === 0 && <Typography variant="body2" color="text.secondary">Nenhum catequista alocado.</Typography>}
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Stack>
+          )}
+
+          {tab === 'AGENDA' && (
+            <Stack spacing={2.5}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                    <EventIcon color="primary" fontSize="small" />
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                      Agendar Encontro / Evento (sincroniza com /calendario e /reservas)
+                    </Typography>
+                  </Stack>
                   <Grid container spacing={2}>
                     <Grid size={{ xs: 12, sm: 4 }}>
                       <SearchableSelect<TipoEventoTurma> label="Tipo" value={tipoEvento} onChange={(e) => setTipoEvento(e.target.value)}>
@@ -241,11 +320,14 @@ export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis,
           )}
 
           {tab === 'DIARIO' && (
-            <Stack spacing={2}>
+            <Stack spacing={2.5}>
               <Card variant="outlined" sx={{ borderRadius: 2 }}>
                 <CardContent>
-                  <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Novo Registro no Diário de Bordo</Typography>
+                  <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                      <EditNoteIcon color="primary" fontSize="small" />
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Novo Registro no Diário de Bordo</Typography>
+                    </Stack>
                     {diario.length > 0 && (
                       <ActionButton title="Exportar CSV" label="Exportar CSV" size="small" variant="outlined" icon={<DownloadIcon />}
                         onClick={() => exportarDiarioBordoCsv(turma, diario)} />
@@ -279,16 +361,26 @@ export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis,
                   </Grid>
 
                   {conteudosPrevistos.length > 0 && (
-                    <Box sx={{ mt: 2 }}>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
-                        Cobertura flexível do itinerário (opcional):
-                      </Typography>
-                      <Grid container spacing={1}>
+                    <>
+                      <Divider sx={{ my: 2.5 }} />
+                      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                        <MenuBookIcon color="primary" fontSize="small" />
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                          Cobertura flexível do itinerário (opcional)
+                        </Typography>
+                      </Stack>
+                      <Grid container spacing={2}>
                         {conteudosPrevistos.map((c) => c.id ? (
                           <Grid key={c.id} size={{ xs: 12, sm: 6 }}>
-                            <SearchableSelect label={`${c.ordem}. ${c.tema}`} value={coberturaMap[c.id] ?? ''}
-                              onChange={(e) => setCoberturaMap((prev) => ({ ...prev, [c.id!]: e.target.value as StatusCoberturaConteudo }))}>
-                              <MenuItem value="">Não abordado hoje</MenuItem>
+                            <SearchableSelect
+                              label={`Etapa ${c.etapaOrdem} · ${c.ordem}. ${c.tema}`}
+                              value={coberturaMap[c.id] ?? 'NAO_ABORDADO'}
+                              onChange={(e) => setCoberturaMap((prev) => ({
+                                ...prev,
+                                [c.id!]: e.target.value as StatusCoberturaConteudo | 'NAO_ABORDADO',
+                              }))}
+                            >
+                              <MenuItem value="NAO_ABORDADO">Não abordado hoje</MenuItem>
                               <MenuItem value="TRABALHADO">Trabalhado</MenuItem>
                               <MenuItem value="ADAPTADO">Adaptado</MenuItem>
                               <MenuItem value="DISPENSADO">Dispensado</MenuItem>
@@ -296,15 +388,19 @@ export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis,
                           </Grid>
                         ) : null)}
                       </Grid>
-                    </Box>
+                    </>
                   )}
 
                   {inscritos.length > 0 && (
-                    <Box sx={{ mt: 2 }}>
-                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
-                        Chamada de presença pastoral (não punitiva):
-                      </Typography>
-                      <Grid container spacing={1}>
+                    <>
+                      <Divider sx={{ my: 2.5 }} />
+                      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                        <GroupsIcon color="primary" fontSize="small" />
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                          Chamada de presença pastoral (não punitiva)
+                        </Typography>
+                      </Stack>
+                      <Grid container spacing={2}>
                         {inscritos.map((ins) => (
                           <Grid key={ins.id} size={{ xs: 12, sm: 4 }}>
                             <SearchableSelect<StatusPresencaEncontro> label={ins.catequizandoNome} value={presencaMap[ins.id] ?? 'PRESENTE'}
@@ -314,11 +410,12 @@ export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis,
                           </Grid>
                         ))}
                       </Grid>
-                    </Box>
+                    </>
                   )}
 
-                  <Box sx={{ mt: 2, display: 'flex', justifyContent: 'flex-end' }}>
-                    <ActionButton title="Registrar no diário" label="Salvar no Diário" variant="contained" icon={<AddIcon />}
+                  <Divider sx={{ my: 2 }} />
+                  <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+                    <ActionButton title="Salvar no Diário" label="Salvar no Diário" variant="contained" icon={<SaveIcon />}
                       onClick={handleRegistrarDiario} disabled={mutations.registrarDiario.isPending} />
                   </Box>
                 </CardContent>
@@ -340,11 +437,16 @@ export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis,
           )}
 
           {tab === 'CATEQUISTAS' && (
-            <Stack spacing={2}>
+            <Stack spacing={2.5}>
               {canManageTurma && (
                 <Card variant="outlined" sx={{ borderRadius: 2 }}>
                   <CardContent>
-                    <Typography variant="subtitle2" sx={{ mb: 1.5, fontWeight: 700 }}>Alocar Catequista (Pastoral da Catequese ou Ministro Catequista)</Typography>
+                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                      <GroupsIcon color="primary" fontSize="small" />
+                      <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                        Alocar Catequista (Pastoral da Catequese ou Ministro Catequista)
+                      </Typography>
+                    </Stack>
                     <Grid container spacing={2} sx={{ alignItems: 'center' }}>
                       <Grid size={{ xs: 12, sm: 6 }}>
                         <SearchableSelect label="Fiel catequista" value={catequistaFielId} onChange={(e) => setCatequistaFielId(e.target.value)}>
@@ -383,7 +485,10 @@ export const TurmaWorkspaceModal = ({ turma, itinerarios, locais, ativos, fieis,
         </Stack>
       </DialogContent>
       <DialogActions>
-        <ActionButton title="Fechar" label="Fechar" icon={<CloseIcon />} onClick={onClose} />
+        {canManageTurma && onEditar && (
+          <ActionButton title="Editar turma" label="Editar" variant="outlined" color="primary" icon={<EditIcon />} onClick={() => { onClose(); onEditar(turma); }} />
+        )}
+        <ActionButton title="Fechar" label="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

@@ -29,6 +29,8 @@ import {
   listarTurmasCatequese,
   obterAcessoCatequese,
   obterMinhaCatequese,
+  obterRelatorioGerencialCatequese,
+  obterRelatorioSinteticoCatequese,
   registrarDiarioBordo,
   removerCatequistaDaTurma,
   transferirInscricaoTurma,
@@ -91,6 +93,20 @@ export const useCelebracoesCatequese = (turmaId?: string, enabled = true) =>
 
 export const useMinhaCatequese = (enabled = true) =>
   useQuery({ queryKey: ['catequese', 'minha-catequese'], queryFn: obterMinhaCatequese, enabled });
+
+export const useRelatorioSinteticoCatequese = (ano: number, unidadeTerritorialId?: string, enabled = true) =>
+  useQuery({
+    queryKey: ['catequese', 'relatorios', 'sintetico', ano, unidadeTerritorialId ?? 'all'],
+    queryFn: () => obterRelatorioSinteticoCatequese(ano, unidadeTerritorialId),
+    enabled,
+  });
+
+export const useRelatorioGerencialCatequese = (ano: number, unidadeTerritorialId?: string, enabled = true) =>
+  useQuery({
+    queryKey: ['catequese', 'relatorios', 'gerencial', ano, unidadeTerritorialId ?? 'all'],
+    queryFn: () => obterRelatorioGerencialCatequese(ano, unidadeTerritorialId),
+    enabled,
+  });
 
 export const useCatequeseMutations = () => {
   const qc = useQueryClient();

@@ -5,6 +5,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
 import PrintIcon from '@mui/icons-material/Print';
 import EventBusyIcon from '@mui/icons-material/EventBusy';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import SearchField from '@/shared/presentation/components/SearchField';
 import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
@@ -19,12 +20,13 @@ interface Props {
   canManage: boolean;
   canGerarRascunhos: boolean;
   onNova: () => void;
+  onVisualizar: (c: CelebracaoCatequese) => void;
   onAtualizarStatus: (id: string, status: StatusCelebracaoCatequese) => void;
   onGerarRascunhos: (id: string) => void;
 }
 
 /** Aba de Celebrações e Ritos com certificado pastoral de 1ª Eucaristia e geração de rascunhos em Sacramentos. */
-export const CelebracoesCatequeseTab = ({ celebracoes, canManage, canGerarRascunhos, onNova, onAtualizarStatus, onGerarRascunhos }: Props) => {
+export const CelebracoesCatequeseTab = ({ celebracoes, canManage, canGerarRascunhos, onNova, onVisualizar, onAtualizarStatus, onGerarRascunhos }: Props) => {
   const [busca, setBusca] = useState('');
   const [tipoFiltro, setTipoFiltro] = useState('');
   const [page, setPage] = useState(0);
@@ -75,7 +77,9 @@ export const CelebracoesCatequeseTab = ({ celebracoes, canManage, canGerarRascun
           <TableBody>
             {paginadas.map((c) => {
               const meta = STATUS_CELEBRACAO_META[c.status];
-              const actions: TableAction[] = [];
+              const actions: TableAction[] = [
+                { label: 'Visualizar', icon: <VisibilityIcon fontSize="small" color="primary" />, onClick: () => onVisualizar(c) },
+              ];
               if (canGerarRascunhos && c.permiteGerarRascunhoAssento && c.participantes.length > 0) {
                 actions.push({
                   label: 'Gerar rascunhos em Sacramentos',
@@ -95,7 +99,15 @@ export const CelebracoesCatequeseTab = ({ celebracoes, canManage, canGerarRascun
                 actions.push({ label: 'Cancelar', icon: <EventBusyIcon fontSize="small" color="error" />, onClick: () => onAtualizarStatus(c.id, 'CANCELADA') });
               }
               return (
-                <TableRow key={c.id} hover>
+                <TableRow
+                  key={c.id}
+                  hover
+                  role="button"
+                  tabIndex={0}
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => onVisualizar(c)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onVisualizar(c); } }}
+                >
                   <TableCell>{new Date(c.dataHoraInicioUtc).toLocaleString('pt-BR')}</TableCell>
                   <TableCell>
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>{c.titulo}</Typography>
@@ -108,7 +120,7 @@ export const CelebracoesCatequeseTab = ({ celebracoes, canManage, canGerarRascun
                   <TableCell>{c.participantes.length}</TableCell>
                   <TableCell><Chip size="small" icon={meta.icon} label={meta.label} color={meta.color} /></TableCell>
                   <TableCell align="right" onClick={(e) => e.stopPropagation()}>
-                    {actions.length > 0 && <TableActionMenu actions={actions} />}
+                    <TableActionMenu actions={actions} />
                   </TableCell>
                 </TableRow>
               );

@@ -84,6 +84,7 @@ public class ResolvedorAcessoCatequeseService {
                 d.podeDecidirAdmissaoTardia(),
                 d.podeGerenciarCelebracoes(),
                 d.podeGerarRascunhosSacramentos(),
+                d.podeVerRelatorioGerencial(),
                 List.copyOf(d.turmasDoCatequista()));
     }
 

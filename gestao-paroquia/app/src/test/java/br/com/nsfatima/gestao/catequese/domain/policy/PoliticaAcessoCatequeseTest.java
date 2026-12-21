@@ -32,7 +32,9 @@ class PoliticaAcessoCatequeseTest {
         assertThat(paroco.nivel()).isEqualTo(NivelAcessoCatequese.PLENO);
         assertThat(paroco.podeHomologarPlano()).isTrue();
         assertThat(paroco.podeGerarRascunhosSacramentos()).isTrue();
+        assertThat(paroco.podeVerRelatorioGerencial()).isTrue();
         assertThat(bispo.nivel()).isEqualTo(NivelAcessoCatequese.PLENO);
+        assertThat(bispo.podeVerRelatorioGerencial()).isTrue();
     }
 
     @Test
@@ -42,6 +44,7 @@ class PoliticaAcessoCatequeseTest {
         assertThat(sec.podeGerarRascunhosSacramentos()).isTrue();
         assertThat(sec.podeHomologarPlano()).isFalse();
         assertThat(sec.podeVerDadosSensivelResponsavel()).isTrue();
+        assertThat(sec.podeVerRelatorioGerencial()).isTrue();
     }
 
     @Test
@@ -55,6 +58,7 @@ class PoliticaAcessoCatequeseTest {
         assertThat(cat.podeGerenciarAgendaEDiario(minhaTurma)).isTrue();
         assertThat(cat.podeVisualizarTurma(outraTurma)).isFalse();
         assertThat(cat.podeVerDadosSensivelResponsavel()).isFalse();
+        assertThat(cat.podeVerRelatorioGerencial()).isFalse();
     }
 
     @Test
@@ -64,6 +68,7 @@ class PoliticaAcessoCatequeseTest {
         assertThat(coord.podeDecidirAdmissaoTardia()).isTrue();
         assertThat(coord.podeGerenciarItinerarios()).isTrue();
         assertThat(coord.podeHomologarPlano()).isFalse();
+        assertThat(coord.podeVerRelatorioGerencial()).isTrue();
     }
 
     @Test
@@ -71,6 +76,7 @@ class PoliticaAcessoCatequeseTest {
         DecisaoAcesso fiel = policy.resolver(new EntradaAcesso("FIEL", UUID.randomUUID(), false, Set.of()));
         assertThat(fiel.nivel()).isEqualTo(NivelAcessoCatequese.PROPRIO_FIEL);
         assertThat(fiel.podeListarVisaoGeral()).isFalse();
+        assertThat(fiel.podeVerRelatorioGerencial()).isFalse();
         assertThat(fiel.podeAcessarModulo()).isTrue();
     }
 }

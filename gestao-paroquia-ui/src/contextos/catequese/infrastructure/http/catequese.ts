@@ -13,6 +13,8 @@ import type {
   MinistroCatequista,
   PlanoCatequese,
   RegistrarDiarioPayload,
+  RelatorioGerencialCatequese,
+  RelatorioSinteticoCatequese,
   ResultadoAlocacaoCatequista,
   ResultadoGeracaoRascunhos,
   SalvarItinerarioPayload,
@@ -139,3 +141,19 @@ export const atualizarStatusCelebracao = async (
 
 export const gerarRascunhosSacramentos = async (id: string): Promise<ResultadoGeracaoRascunhos> =>
   (await apiClient.post<ResultadoGeracaoRascunhos>(`${BASE}/celebracoes/${id}/gerar-rascunhos-sacramentos`)).data;
+
+export const obterRelatorioSinteticoCatequese = async (
+  ano: number,
+  unidadeTerritorialId?: string,
+): Promise<RelatorioSinteticoCatequese> =>
+  (await apiClient.get<RelatorioSinteticoCatequese>(`${BASE}/relatorios/sintetico`, {
+    params: unidadeTerritorialId ? { ano, unidadeTerritorialId } : { ano },
+  })).data;
+
+export const obterRelatorioGerencialCatequese = async (
+  ano: number,
+  unidadeTerritorialId?: string,
+): Promise<RelatorioGerencialCatequese> =>
+  (await apiClient.get<RelatorioGerencialCatequese>(`${BASE}/relatorios/gerencial`, {
+    params: unidadeTerritorialId ? { ano, unidadeTerritorialId } : { ano },
+  })).data;

@@ -85,7 +85,14 @@ describe('catequese http client', () => {
     await api.atualizarStatusCelebracao('c1', 'REALIZADA');
     await api.gerarRascunhosSacramentos('c1');
 
+    await api.obterRelatorioSinteticoCatequese(2026);
+    await api.obterRelatorioSinteticoCatequese(2026, 'u1');
+    await api.obterRelatorioGerencialCatequese(2026);
+    await api.obterRelatorioGerencialCatequese(2026, 'u1');
+
     expect(apiClient.get).toHaveBeenCalledWith('/catequese/acesso');
+    expect(apiClient.get).toHaveBeenCalledWith('/catequese/relatorios/sintetico', { params: { ano: 2026, unidadeTerritorialId: 'u1' } });
+    expect(apiClient.get).toHaveBeenCalledWith('/catequese/relatorios/gerencial', { params: { ano: 2026, unidadeTerritorialId: 'u1' } });
     expect(apiClient.post).toHaveBeenCalledWith('/catequese/celebracoes/c1/gerar-rascunhos-sacramentos');
     expect(apiClient.delete).toHaveBeenCalledWith('/catequese/turmas/t1/catequistas/f1');
   });

@@ -17,6 +17,12 @@ import { TurmaFormModal } from './TurmaFormModal';
 import { InscricaoCatequeseFormModal } from './InscricaoCatequeseFormModal';
 import { DiscernimentoAdmissaoTardiaDialog } from './DiscernimentoAdmissaoTardiaDialog';
 import { CelebracaoCatequeseFormModal } from './CelebracaoCatequeseFormModal';
+import { PlanoCatequeseViewModal } from './PlanoCatequeseViewModal';
+import { MinistroCatequistaViewModal } from './MinistroCatequistaViewModal';
+import { ItinerarioViewModal } from './ItinerarioViewModal';
+import { InscricaoCatequeseViewModal } from './InscricaoCatequeseViewModal';
+import { CelebracaoCatequeseViewModal } from './CelebracaoCatequeseViewModal';
+import { RelatoriosCatequeseTab } from './RelatoriosCatequeseTab';
 import type {
   CelebracaoCatequese,
   InscricaoCatequese,
@@ -116,46 +122,103 @@ describe('Componentes do módulo Catequese', () => {
       proximosEncontros: [],
       celebracoes: [celebracaoMock],
     });
+    vi.mocked(api.obterRelatorioSinteticoCatequese).mockResolvedValue({
+      ano: 2026, unidadeTerritorialId: null, totalTurmas: 6, turmasEmAndamento: 3,
+      turmasSemItinerario: 2, totalInscritosAtivos: 12, totalCatequistasAlocados: 6, totalCelebracoes: 4,
+      inscritosPorModalidade: [{ chave: 'CRISMA_JOVENS', rotulo: 'Crisma de Jovens', total: 6 }],
+      turmasPorModelo: [{ chave: 'IVC_RICA', rotulo: 'IVC / RICA', total: 3 }],
+      porComunidade: [{ unidadeTerritorialId: 'u1', unidadeTerritorialNome: 'Matriz', totalTurmas: 6, turmasSemItinerario: 2, totalInscritosAtivos: 12, totalCelebracoes: 4 }],
+      celebracoesPorTipo: [{ chave: 'CONFIRMACAO', rotulo: 'Confirmação (Crisma)', total: 2 }],
+    });
+    vi.mocked(api.obterRelatorioGerencialCatequese).mockResolvedValue({
+      ano: 2026, unidadeTerritorialId: null, totalTurmasSemItinerario: 2,
+      totalDiscernimentosPendentes: 2, totalAtencaoPastoral: 1, totalRascunhosPendentes: 1,
+      turmas: [{
+        turmaId: 't1', codigo: 'CRI-2026', nome: 'Crisma Sábado', modalidade: 'CRISMA_JOVENS',
+        unidadeTerritorialNome: 'Matriz', semItinerarioVinculado: false, inscritosAtivos: 1,
+        capacidadeVagas: 20, encontrosAgendados: 8, registrosDiario: 4, conteudosTrabalhados: 3,
+      }],
+      atencaoPastoral: [{
+        inscricaoId: 'ins1', catequizandoNome: 'Lucas Jovem', turmaNome: 'Crisma Sábado',
+        unidadeTerritorialNome: 'Matriz', totalEncontros: 4, faltasConsecutivasAtuais: 3,
+        percentualParticipacao: 25, motivoAtencao: 'Três faltas consecutivas',
+      }],
+      discernimentosPendentes: [{
+        inscricaoId: 'ins2', catequizandoNome: 'Pedro Novo', turmaNome: 'Crisma Sábado',
+        unidadeTerritorialNome: 'Matriz', dataInscricao: '2026-04-10', motivoAdmissaoTardia: 'Mudança recente',
+      }],
+      celebracoesSacramentais: [{
+        celebracaoId: 'c1', titulo: 'Crisma Paroquial', tipoCelebracao: 'CONFIRMACAO',
+        turmaNome: 'Crisma Sábado', dataCelebracao: '2026-11-10T22:00:00Z',
+        totalParticipantes: 1, rascunhosGerados: 0,
+      }],
+    });
   });
 
   it('renderiza Planos, Itinerários, Inscrições, Celebrações e MinhaCatequeseView', async () => {
     wrap(
       <PlanosCatequeseTab
         planos={[planoMock]} ministros={[ministroMock]} canManagePlanos canHomologar canManageMinistros
-        onNovoPlano={vi.fn()} onEditarPlano={vi.fn()} onHomologarPlano={vi.fn()} onEncerrarPlano={vi.fn()}
-        onNovoMinistro={vi.fn()} onEditarMinistro={vi.fn()}
+        onNovoPlano={vi.fn()} onVisualizarPlano={vi.fn()} onEditarPlano={vi.fn()} onHomologarPlano={vi.fn()} onEncerrarPlano={vi.fn()}
+        onNovoMinistro={vi.fn()} onVisualizarMinistro={vi.fn()} onEditarMinistro={vi.fn()}
       />,
     );
     expect(screen.getByText('Plano Paroquial 2026')).toBeInTheDocument();
     expect(screen.getByText('Maria Catequista')).toBeInTheDocument();
 
-    wrap(<ItinerariosCatequeseTab itinerarios={[itinerarioMock]} canManage onNovo={vi.fn()} onEditar={vi.fn()} />);
+    wrap(<ItinerariosCatequeseTab itinerarios={[itinerarioMock]} canManage onNovo={vi.fn()} onVisualizar={vi.fn()} onEditar={vi.fn()} />);
     expect(screen.getByText('Confirmados na Fé (Editora Paulus)')).toBeInTheDocument();
 
-    wrap(<InscricoesCatequeseTab inscricoes={[inscricaoMock]} canManage canDecidirTardia onNova={vi.fn()} onDecidirTardia={vi.fn()} onAtualizarStatus={vi.fn()} />);
+    wrap(<InscricoesCatequeseTab inscricoes={[inscricaoMock]} canManage canDecidirTardia onNova={vi.fn()} onVisualizar={vi.fn()} onDecidirTardia={vi.fn()} onAtualizarStatus={vi.fn()} />);
     expect(screen.getByText('Lucas Jovem')).toBeInTheDocument();
 
-    wrap(<CelebracoesCatequeseTab celebracoes={[celebracaoMock]} canManage canGerarRascunhos onNova={vi.fn()} onAtualizarStatus={vi.fn()} onGerarRascunhos={vi.fn()} />);
+    wrap(<CelebracoesCatequeseTab celebracoes={[celebracaoMock]} canManage canGerarRascunhos onNova={vi.fn()} onVisualizar={vi.fn()} onAtualizarStatus={vi.fn()} onGerarRascunhos={vi.fn()} />);
     expect(screen.getByText('Crisma Paroquial')).toBeInTheDocument();
 
     wrap(<MinhaCatequeseView />);
     expect(await screen.findByText('Minhas Inscrições')).toBeInTheDocument();
   });
 
-  it('navega pelas sub-abas Agenda, Diário de Bordo e Catequistas no TurmaWorkspaceModal', async () => {
+  it('navega pelas sub-abas Detalhes, Agenda, Diário de Bordo e Catequistas no TurmaWorkspaceModal', async () => {
     const user = userEvent.setup();
     wrap(
       <TurmaWorkspaceModal
         turma={turmaMock} itinerarios={[itinerarioMock]} locais={[{ id: 'l1', nome: 'Sala 1' }]}
         ativos={[{ id: 'a1', nome: 'Projetor' }]} fieis={[{ id: 'f1', nome: 'Maria Catequista' }]}
-        canManageTurma onClose={vi.fn()}
+        canManageTurma onEditar={vi.fn()} onClose={vi.fn()}
       />,
     );
+    expect(screen.getByRole('tab', { name: /Detalhes/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /Agenda/i }));
     expect(await screen.findByText('Encontro 1')).toBeInTheDocument();
     await user.click(screen.getByRole('tab', { name: /Diário de Bordo/i }));
     expect(await screen.findByText(/Abertura/)).toBeInTheDocument();
     await user.click(screen.getByRole('tab', { name: /Catequistas/i }));
     expect(screen.getByText('Maria Catequista')).toBeInTheDocument();
+  });
+
+  it('renderiza todos os modais de visualização somente-leitura e aba Relatórios', async () => {
+    const user = userEvent.setup();
+    wrap(<PlanoCatequeseViewModal plano={planoMock} onClose={vi.fn()} onEditar={vi.fn()} />);
+    expect(screen.getByText('Detalhes do Plano de Catequese')).toBeInTheDocument();
+
+    wrap(<MinistroCatequistaViewModal ministro={ministroMock} onClose={vi.fn()} onEditar={vi.fn()} />);
+    expect(screen.getByText('Detalhes do Ministro Catequista')).toBeInTheDocument();
+
+    wrap(<ItinerarioViewModal itinerario={itinerarioMock} onClose={vi.fn()} onEditar={vi.fn()} />);
+    expect(screen.getByText('Detalhes do Itinerário Catequético')).toBeInTheDocument();
+
+    wrap(<InscricaoCatequeseViewModal inscricao={inscricaoMock} canDecidirTardia onClose={vi.fn()} onDecidirTardia={vi.fn()} />);
+    expect(screen.getByText('Detalhes da Inscrição')).toBeInTheDocument();
+
+    wrap(<CelebracaoCatequeseViewModal celebracao={celebracaoMock} canGerarRascunhos onClose={vi.fn()} onGerarRascunhos={vi.fn()} />);
+    expect(screen.getByText('Detalhes da Celebração / Rito')).toBeInTheDocument();
+
+    wrap(<RelatoriosCatequeseTab unidades={[{ id: 'u1', nome: 'Matriz' }]} canViewGerencial />);
+    expect(await screen.findByText('Resumo por comunidade')).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: /Gerencial/i }));
+    expect(await screen.findByText('Catequizandos em atenção pastoral')).toBeInTheDocument();
+    expect(screen.getByText('Pedro Novo')).toBeInTheDocument();
   });
 
   it('renderiza todos os modais de formulário e diálogo de discernimento', () => {

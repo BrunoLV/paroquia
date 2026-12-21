@@ -3,6 +3,7 @@ import { Card, CardContent, Checkbox, Chip, FormControlLabel, Grid, MenuItem, Pa
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import EventNoteIcon from '@mui/icons-material/EventNote';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import SearchField from '@/shared/presentation/components/SearchField';
@@ -106,6 +107,7 @@ export const TurmasCatequeseTab = ({ turmas, canManage, onNova, onEditar, onAbri
               const statusMeta = STATUS_TURMA_META[t.status];
               const modeloMeta = MODELO_ITINERARIO_META[t.modeloItinerario];
               const actions: TableAction[] = [
+                { label: 'Visualizar', icon: <VisibilityIcon fontSize="small" color="primary" />, onClick: () => onAbrirWorkspace(t) },
                 { label: 'Agenda e Diário', icon: <EventNoteIcon fontSize="small" color="primary" />, onClick: () => onAbrirWorkspace(t) },
               ];
               if (canManage) {

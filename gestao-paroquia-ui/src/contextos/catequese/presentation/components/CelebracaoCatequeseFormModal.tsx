@@ -80,7 +80,7 @@ export const CelebracaoCatequeseFormModal = ({ open, turmas, inscricoes, unidade
       <DialogTitle>Agendar Celebração / Rito</DialogTitle>
       <Box component="form" onSubmit={handleSubmit} noValidate>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <Stack spacing={2}>
+          <Stack spacing={2.5}>
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
               <CardContent>
                 <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 700 }}>Dados da Celebração</Typography>

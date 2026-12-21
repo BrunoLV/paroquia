@@ -67,7 +67,7 @@ export const ItinerarioFormModal = ({ open, editing, isPending, onClose, onSave 
       <DialogTitle>{editing ? 'Editar Itinerário Catequético' : 'Novo Itinerário Catequético'}</DialogTitle>
       <Box component="form" onSubmit={handleSubmit} noValidate>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <Stack spacing={2}>
+          <Stack spacing={2.5}>
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
               <CardContent>
                 <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 700 }}>Dados do Itinerário</Typography>
@@ -108,7 +108,7 @@ export const ItinerarioFormModal = ({ open, editing, isPending, onClose, onSave 
                 </Stack>
                 <Stack spacing={1.5}>
                   {materiais.map((mat, idx) => (
-                    <Grid key={idx} container spacing={1} sx={{ alignItems: 'center' }}>
+                    <Grid key={idx} container spacing={2} sx={{ alignItems: 'center' }}>
                       <Grid size={{ xs: 12, sm: 4 }}>
                         <TextField size="small" fullWidth label="Título (ex.: Confirmados na Fé)" value={mat.titulo}
                           onChange={(e) => setMateriais((prev) => prev.map((x, i) => i === idx ? { ...x, titulo: e.target.value } : x))} />
@@ -147,7 +147,7 @@ export const ItinerarioFormModal = ({ open, editing, isPending, onClose, onSave 
                   {etapas.map((etapa, ei) => (
                     <Card key={ei} variant="outlined" sx={{ p: 1.5, borderRadius: 2 }}>
                       <Stack spacing={1.5}>
-                        <Grid container spacing={1} sx={{ alignItems: 'center' }}>
+                        <Grid container spacing={2} sx={{ alignItems: 'center' }}>
                           <Grid size={{ xs: 3, sm: 2 }}>
                             <TextField size="small" type="number" fullWidth label="Ordem" value={etapa.ordem}
                               onChange={(e) => setEtapas((prev) => prev.map((x, i) => i === ei ? { ...x, ordem: Number(e.target.value) } : x))} />
@@ -162,7 +162,7 @@ export const ItinerarioFormModal = ({ open, editing, isPending, onClose, onSave 
                           </Grid>
                         </Grid>
                         {etapa.conteudos.map((c, ci) => (
-                          <Grid key={ci} container spacing={1} sx={{ alignItems: 'center', pl: 1 }}>
+                          <Grid key={ci} container spacing={2} sx={{ alignItems: 'center', pl: 1 }}>
                             <Grid size={{ xs: 10, sm: 7 }}>
                               <TextField size="small" fullWidth label={`Encontro ${c.ordem} — Tema`} value={c.tema}
                                 onChange={(e) => setEtapas((prev) => prev.map((x, i) => i === ei ? { ...x, conteudos: x.conteudos.map((y, j) => j === ci ? { ...y, tema: e.target.value } : y) } : x))} />

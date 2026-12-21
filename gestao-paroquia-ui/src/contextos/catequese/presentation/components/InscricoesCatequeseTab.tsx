@@ -3,6 +3,7 @@ import { Chip, Grid, MenuItem, Paper, Stack, Table, TableBody, TableCell, TableC
 import AddIcon from '@mui/icons-material/Add';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import GavelIcon from '@mui/icons-material/Gavel';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import SearchField from '@/shared/presentation/components/SearchField';
@@ -17,12 +18,13 @@ interface Props {
   canManage: boolean;
   canDecidirTardia: boolean;
   onNova: () => void;
+  onVisualizar: (i: InscricaoCatequese) => void;
   onDecidirTardia: (i: InscricaoCatequese) => void;
   onAtualizarStatus: (id: string, status: StatusInscricaoCatequese) => void;
 }
 
 /** Aba de Inscrições com acompanhamento de frequência pastoral e discernimento de admissões tardias. */
-export const InscricoesCatequeseTab = ({ inscricoes, canManage, canDecidirTardia, onNova, onDecidirTardia, onAtualizarStatus }: Props) => {
+export const InscricoesCatequeseTab = ({ inscricoes, canManage, canDecidirTardia, onNova, onVisualizar, onDecidirTardia, onAtualizarStatus }: Props) => {
   const [busca, setBusca] = useState('');
   const [statusFiltro, setStatusFiltro] = useState('');
   const [page, setPage] = useState(0);
@@ -73,7 +75,9 @@ export const InscricoesCatequeseTab = ({ inscricoes, canManage, canDecidirTardia
           <TableBody>
             {paginadas.map((i) => {
               const meta = STATUS_INSCRICAO_META[i.status];
-              const actions: TableAction[] = [];
+              const actions: TableAction[] = [
+                { label: 'Visualizar', icon: <VisibilityIcon fontSize="small" color="primary" />, onClick: () => onVisualizar(i) },
+              ];
               if (canDecidirTardia && i.status === 'EM_DISCERNIMENTO_ADMISSAO_TARDIA') {
                 actions.push({ label: 'Registrar discernimento', icon: <GavelIcon fontSize="small" color="primary" />, onClick: () => onDecidirTardia(i) });
               }
@@ -84,7 +88,15 @@ export const InscricoesCatequeseTab = ({ inscricoes, canManage, canDecidirTardia
                 actions.push({ label: 'Marcar pronto p/ celebração', icon: <CheckCircleIcon fontSize="small" color="success" />, onClick: () => onAtualizarStatus(i.id, 'PRONTO_CELEBRACAO') });
               }
               return (
-                <TableRow key={i.id} hover>
+                <TableRow
+                  key={i.id}
+                  hover
+                  role="button"
+                  tabIndex={0}
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => onVisualizar(i)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onVisualizar(i); } }}
+                >
                   <TableCell>
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>{i.catequizandoNome}</Typography>
                     {i.responsavelNome && (
@@ -112,7 +124,7 @@ export const InscricoesCatequeseTab = ({ inscricoes, canManage, canDecidirTardia
                   </TableCell>
                   <TableCell><Chip size="small" icon={meta.icon} label={meta.label} color={meta.color} /></TableCell>
                   <TableCell align="right" onClick={(e) => e.stopPropagation()}>
-                    {actions.length > 0 && <TableActionMenu actions={actions} />}
+                    <TableActionMenu actions={actions} />
                   </TableCell>
                 </TableRow>
               );

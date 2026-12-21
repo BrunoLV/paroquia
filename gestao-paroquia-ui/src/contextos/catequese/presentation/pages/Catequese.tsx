@@ -23,6 +23,7 @@ import {
   useTurmasCatequese,
 } from '@/contextos/catequese/presentation/hooks/useCatequese';
 import type {
+  CelebracaoCatequese,
   ItinerarioCatequetico,
   InscricaoCatequese,
   MinistroCatequista,
@@ -34,17 +35,23 @@ import { TurmaFormModal } from '@/contextos/catequese/presentation/components/Tu
 import { TurmaWorkspaceModal } from '@/contextos/catequese/presentation/components/TurmaWorkspaceModal';
 import { InscricoesCatequeseTab } from '@/contextos/catequese/presentation/components/InscricoesCatequeseTab';
 import { InscricaoCatequeseFormModal } from '@/contextos/catequese/presentation/components/InscricaoCatequeseFormModal';
+import { InscricaoCatequeseViewModal } from '@/contextos/catequese/presentation/components/InscricaoCatequeseViewModal';
 import { DiscernimentoAdmissaoTardiaDialog } from '@/contextos/catequese/presentation/components/DiscernimentoAdmissaoTardiaDialog';
 import { ItinerariosCatequeseTab } from '@/contextos/catequese/presentation/components/ItinerariosCatequeseTab';
 import { ItinerarioFormModal } from '@/contextos/catequese/presentation/components/ItinerarioFormModal';
+import { ItinerarioViewModal } from '@/contextos/catequese/presentation/components/ItinerarioViewModal';
 import { PlanosCatequeseTab } from '@/contextos/catequese/presentation/components/PlanosCatequeseTab';
 import { PlanoCatequeseFormModal } from '@/contextos/catequese/presentation/components/PlanoCatequeseFormModal';
+import { PlanoCatequeseViewModal } from '@/contextos/catequese/presentation/components/PlanoCatequeseViewModal';
 import { MinistroCatequistaModal } from '@/contextos/catequese/presentation/components/MinistroCatequistaModal';
+import { MinistroCatequistaViewModal } from '@/contextos/catequese/presentation/components/MinistroCatequistaViewModal';
 import { CelebracoesCatequeseTab } from '@/contextos/catequese/presentation/components/CelebracoesCatequeseTab';
 import { CelebracaoCatequeseFormModal } from '@/contextos/catequese/presentation/components/CelebracaoCatequeseFormModal';
+import { CelebracaoCatequeseViewModal } from '@/contextos/catequese/presentation/components/CelebracaoCatequeseViewModal';
+import { RelatoriosCatequeseTab } from '@/contextos/catequese/presentation/components/RelatoriosCatequeseTab';
 import { MinhaCatequeseView } from '@/contextos/catequese/presentation/components/MinhaCatequeseView';
 
-type AbaCatequese = 'TURMAS' | 'INSCRICOES' | 'ITINERARIOS' | 'PLANOS' | 'CELEBRACOES';
+type AbaCatequese = 'TURMAS' | 'INSCRICOES' | 'ITINERARIOS' | 'PLANOS' | 'CELEBRACOES' | 'RELATORIOS';
 
 /** Orquestradora fina do módulo Catequese (CIC 1983, Antiquum Ministerium, CNBB Doc. 107 e LGPD). */
 const Catequese = () => {
@@ -60,14 +67,19 @@ const Catequese = () => {
   const [editingTurma, setEditingTurma] = useState<TurmaCatequese | null>(null);
   const [workspaceTurmaId, setWorkspaceTurmaId] = useState<string | null>(null);
   const [inscricaoFormOpen, setInscricaoFormOpen] = useState(false);
+  const [viewingInscricao, setViewingInscricao] = useState<InscricaoCatequese | null>(null);
   const [discernimentoAlvo, setDiscernimentoAlvo] = useState<InscricaoCatequese | null>(null);
   const [itinerarioFormOpen, setItinerarioFormOpen] = useState(false);
+  const [viewingItinerario, setViewingItinerario] = useState<ItinerarioCatequetico | null>(null);
   const [editingItinerario, setEditingItinerario] = useState<ItinerarioCatequetico | null>(null);
   const [planoFormOpen, setPlanoFormOpen] = useState(false);
+  const [viewingPlano, setViewingPlano] = useState<PlanoCatequese | null>(null);
   const [editingPlano, setEditingPlano] = useState<PlanoCatequese | null>(null);
   const [ministroFormOpen, setMinistroFormOpen] = useState(false);
+  const [viewingMinistro, setViewingMinistro] = useState<MinistroCatequista | null>(null);
   const [editingMinistro, setEditingMinistro] = useState<MinistroCatequista | null>(null);
   const [celebracaoFormOpen, setCelebracaoFormOpen] = useState(false);
+  const [viewingCelebracao, setViewingCelebracao] = useState<CelebracaoCatequese | null>(null);
 
   const { data: planos = [] } = usePlanosCatequese(habilitadoGestao);
   const { data: itinerarios = [] } = useItinerariosCatequese(habilitadoGestao);
@@ -142,6 +154,7 @@ const Catequese = () => {
           <Tab value="ITINERARIOS" label="Itinerários" />
           <Tab value="PLANOS" label="Planos & Ministros" />
           <Tab value="CELEBRACOES" label="Celebrações" />
+          <Tab value="RELATORIOS" label="Relatórios" />
         </Tabs>
       </Paper>
 
@@ -160,6 +173,7 @@ const Catequese = () => {
           canManage={Boolean(acesso?.podeGerenciarInscricoes)}
           canDecidirTardia={Boolean(acesso?.podeDecidirAdmissaoTardia)}
           onNova={() => setInscricaoFormOpen(true)}
+          onVisualizar={setViewingInscricao}
           onDecidirTardia={setDiscernimentoAlvo}
           onAtualizarStatus={(id, status) => executar(() => mutations.atualizarStatusInscricao.mutateAsync({ id, status }), 'Status atualizado.', 'Erro ao atualizar status.')}
         />
@@ -169,6 +183,7 @@ const Catequese = () => {
           itinerarios={itinerarios}
           canManage={Boolean(acesso?.podeGerenciarItinerarios)}
           onNovo={() => { setEditingItinerario(null); setItinerarioFormOpen(true); }}
+          onVisualizar={setViewingItinerario}
           onEditar={(i) => { setEditingItinerario(i); setItinerarioFormOpen(true); }}
         />
       )}
@@ -180,10 +195,12 @@ const Catequese = () => {
           canHomologar={Boolean(acesso?.podeHomologarPlano)}
           canManageMinistros={Boolean(acesso?.podeGerenciarMinistros)}
           onNovoPlano={() => { setEditingPlano(null); setPlanoFormOpen(true); }}
+          onVisualizarPlano={setViewingPlano}
           onEditarPlano={(p) => { setEditingPlano(p); setPlanoFormOpen(true); }}
           onHomologarPlano={(id) => executar(() => mutations.homologarPlano.mutateAsync(id), 'Plano homologado.', 'Erro ao homologar plano.')}
           onEncerrarPlano={(id) => executar(() => mutations.encerrarPlano.mutateAsync(id), 'Plano encerrado.', 'Erro ao encerrar plano.')}
           onNovoMinistro={() => { setEditingMinistro(null); setMinistroFormOpen(true); }}
+          onVisualizarMinistro={setViewingMinistro}
           onEditarMinistro={(m) => { setEditingMinistro(m); setMinistroFormOpen(true); }}
         />
       )}
@@ -193,6 +210,7 @@ const Catequese = () => {
           canManage={Boolean(acesso?.podeGerenciarCelebracoes)}
           canGerarRascunhos={Boolean(acesso?.podeGerarRascunhosSacramentos)}
           onNova={() => setCelebracaoFormOpen(true)}
+          onVisualizar={setViewingCelebracao}
           onAtualizarStatus={(id, status) => executar(() => mutations.atualizarStatusCelebracao.mutateAsync({ id, status }), 'Status atualizado.', 'Erro ao atualizar celebração.')}
           onGerarRascunhos={(id) => executar(
             async () => {
@@ -202,6 +220,12 @@ const Catequese = () => {
             '',
             'Erro ao gerar rascunhos em Sacramentos.',
           )}
+        />
+      )}
+      {aba === 'RELATORIOS' && (
+        <RelatoriosCatequeseTab
+          unidades={unidades}
+          canViewGerencial={Boolean(acesso?.podeVerRelatorioGerencial)}
         />
       )}
 
@@ -229,7 +253,43 @@ const Catequese = () => {
         ativos={ativos}
         fieis={fieis}
         canManageTurma={Boolean(acesso?.podeGerenciarTurmas)}
+        onEditar={(t) => { setWorkspaceTurmaId(null); setEditingTurma(t); setTurmaFormOpen(true); }}
         onClose={() => setWorkspaceTurmaId(null)}
+      />
+      <InscricaoCatequeseViewModal
+        inscricao={viewingInscricao}
+        canDecidirTardia={Boolean(acesso?.podeDecidirAdmissaoTardia)}
+        onClose={() => setViewingInscricao(null)}
+        onDecidirTardia={(i) => { setViewingInscricao(null); setDiscernimentoAlvo(i); }}
+      />
+      <ItinerarioViewModal
+        itinerario={viewingItinerario}
+        onClose={() => setViewingItinerario(null)}
+        onEditar={acesso?.podeGerenciarItinerarios ? (i) => { setViewingItinerario(null); setEditingItinerario(i); setItinerarioFormOpen(true); } : undefined}
+      />
+      <PlanoCatequeseViewModal
+        plano={viewingPlano}
+        onClose={() => setViewingPlano(null)}
+        onEditar={acesso?.podeGerenciarPlanos ? (p) => { setViewingPlano(null); setEditingPlano(p); setPlanoFormOpen(true); } : undefined}
+      />
+      <MinistroCatequistaViewModal
+        ministro={viewingMinistro}
+        onClose={() => setViewingMinistro(null)}
+        onEditar={acesso?.podeGerenciarMinistros ? (m) => { setViewingMinistro(null); setEditingMinistro(m); setMinistroFormOpen(true); } : undefined}
+      />
+      <CelebracaoCatequeseViewModal
+        celebracao={viewingCelebracao}
+        canGerarRascunhos={Boolean(acesso?.podeGerarRascunhosSacramentos)}
+        onClose={() => setViewingCelebracao(null)}
+        onGerarRascunhos={(id) => executar(
+          async () => {
+            const r = await mutations.gerarRascunhos.mutateAsync(id);
+            showSuccess(`${r.rascunhosGerados} rascunho(s) criado(s) em Sacramentos (status DRAFT).`);
+          },
+          '',
+          'Erro ao gerar rascunhos em Sacramentos.',
+          () => setViewingCelebracao(null),
+        )}
       />
       <InscricaoCatequeseFormModal
         open={inscricaoFormOpen}

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Alert, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField, Typography } from '@mui/material';
+import { Alert, Card, CardContent, Dialog, DialogActions, DialogContent, DialogTitle, Grid, Stack, TextField, Typography } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CloseIcon from '@mui/icons-material/Close';
+import GavelIcon from '@mui/icons-material/Gavel';
 import HourglassEmptyIcon from '@mui/icons-material/HourglassEmpty';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
@@ -38,24 +39,42 @@ export const DiscernimentoAdmissaoTardiaDialog = ({ inscricao, isPending, onClos
     <Dialog open={Boolean(inscricao)} onClose={onClose} maxWidth="sm" fullWidth>
       <DialogTitle>Discernimento de Admissão Tardia</DialogTitle>
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-        <Stack spacing={2}>
-          <Typography variant="body2">
-            Catequizando: <strong>{inscricao?.catequizandoNome}</strong> · Turma: <strong>{inscricao?.turmaNome}</strong>
-          </Typography>
-          {inscricao?.motivoAdmissaoTardia && (
-            <Alert severity="info">Contexto da família: {inscricao.motivoAdmissaoTardia}</Alert>
-          )}
-          <TextField
-            label="Parecer colegiado (catequistas, coordenador, Pároco e família) *"
-            size="small"
-            fullWidth
-            multiline
-            minRows={3}
-            value={parecer}
-            onChange={(e) => setParecer(e.target.value)}
-            error={Boolean(erro)}
-            helperText={erro || 'Este texto é armazenado criptografado (AES-256-GCM).'}
-          />
+        <Stack spacing={2.5}>
+          <Card variant="outlined" sx={{ borderRadius: 2 }}>
+            <CardContent>
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                <GavelIcon color="primary" fontSize="small" />
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                  Parecer Pastoral Colegiado
+                </Typography>
+              </Stack>
+              <Grid container spacing={2}>
+                <Grid size={{ xs: 12 }}>
+                  <Typography variant="body2">
+                    Catequizando: <strong>{inscricao?.catequizandoNome}</strong> · Turma: <strong>{inscricao?.turmaNome}</strong>
+                  </Typography>
+                </Grid>
+                {inscricao?.motivoAdmissaoTardia && (
+                  <Grid size={{ xs: 12 }}>
+                    <Alert severity="info">Contexto da família: {inscricao.motivoAdmissaoTardia}</Alert>
+                  </Grid>
+                )}
+                <Grid size={{ xs: 12 }}>
+                  <TextField
+                    label="Parecer colegiado (catequistas, coordenador, Pároco e família) *"
+                    size="small"
+                    fullWidth
+                    multiline
+                    minRows={3}
+                    value={parecer}
+                    onChange={(e) => setParecer(e.target.value)}
+                    error={Boolean(erro)}
+                    helperText={erro || 'Este texto é armazenado criptografado (AES-256-GCM).'}
+                  />
+                </Grid>
+              </Grid>
+            </CardContent>
+          </Card>
         </Stack>
       </DialogContent>
       <DialogActions>

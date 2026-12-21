@@ -5,6 +5,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ArchiveIcon from '@mui/icons-material/Archive';
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import TableActionMenu, { type TableAction } from '@/shared/presentation/components/TableActionMenu';
 import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
@@ -18,10 +19,12 @@ interface Props {
   canHomologar: boolean;
   canManageMinistros: boolean;
   onNovoPlano: () => void;
+  onVisualizarPlano: (p: PlanoCatequese) => void;
   onEditarPlano: (p: PlanoCatequese) => void;
   onHomologarPlano: (id: string) => void;
   onEncerrarPlano: (id: string) => void;
   onNovoMinistro: () => void;
+  onVisualizarMinistro: (m: MinistroCatequista) => void;
   onEditarMinistro: (m: MinistroCatequista) => void;
 }
 
@@ -33,10 +36,12 @@ export const PlanosCatequeseTab = ({
   canHomologar,
   canManageMinistros,
   onNovoPlano,
+  onVisualizarPlano,
   onEditarPlano,
   onHomologarPlano,
   onEncerrarPlano,
   onNovoMinistro,
+  onVisualizarMinistro,
   onEditarMinistro,
 }: Props) => {
   const [pageP, setPageP] = useState(0);
@@ -71,7 +76,9 @@ export const PlanosCatequeseTab = ({
               <TableBody>
                 {planosPaginados.map((p) => {
                   const meta = STATUS_PLANO_META[p.status];
-                  const actions: TableAction[] = [];
+                  const actions: TableAction[] = [
+                    { label: 'Visualizar', icon: <VisibilityIcon fontSize="small" color="primary" />, onClick: () => onVisualizarPlano(p) },
+                  ];
                   if (canManagePlanos) {
                     actions.push({ label: 'Editar', icon: <EditIcon fontSize="small" color="primary" />, onClick: () => onEditarPlano(p) });
                   }
@@ -82,13 +89,21 @@ export const PlanosCatequeseTab = ({
                     actions.push({ label: 'Encerrar', icon: <ArchiveIcon fontSize="small" color="error" />, onClick: () => onEncerrarPlano(p.id) });
                   }
                   return (
-                    <TableRow key={p.id} hover>
+                    <TableRow
+                      key={p.id}
+                      hover
+                      role="button"
+                      tabIndex={0}
+                      sx={{ cursor: 'pointer' }}
+                      onClick={() => onVisualizarPlano(p)}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onVisualizarPlano(p); } }}
+                    >
                       <TableCell>{p.anoReferencia}</TableCell>
                       <TableCell>{p.titulo}</TableCell>
                       <TableCell>{p.unidadeTerritorialNome}</TableCell>
                       <TableCell><Chip size="small" icon={meta.icon} label={meta.label} color={meta.color} /></TableCell>
                       <TableCell align="right" onClick={(e) => e.stopPropagation()}>
-                        {actions.length > 0 && <TableActionMenu actions={actions} />}
+                        <TableActionMenu actions={actions} />
                       </TableCell>
                     </TableRow>
                   );
@@ -134,11 +149,22 @@ export const PlanosCatequeseTab = ({
               </TableHead>
               <TableBody>
                 {ministrosPaginados.map((m) => {
-                  const actions: TableAction[] = canManageMinistros
-                    ? [{ label: 'Editar', icon: <EditIcon fontSize="small" color="primary" />, onClick: () => onEditarMinistro(m) }]
-                    : [];
+                  const actions: TableAction[] = [
+                    { label: 'Visualizar', icon: <VisibilityIcon fontSize="small" color="primary" />, onClick: () => onVisualizarMinistro(m) },
+                  ];
+                  if (canManageMinistros) {
+                    actions.push({ label: 'Editar', icon: <EditIcon fontSize="small" color="primary" />, onClick: () => onEditarMinistro(m) });
+                  }
                   return (
-                    <TableRow key={m.id} hover>
+                    <TableRow
+                      key={m.id}
+                      hover
+                      role="button"
+                      tabIndex={0}
+                      sx={{ cursor: 'pointer' }}
+                      onClick={() => onVisualizarMinistro(m)}
+                      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onVisualizarMinistro(m); } }}
+                    >
                       <TableCell>{m.fielNome}</TableCell>
                       <TableCell>{m.dioceseInstituicao}{m.referenciaDecreto ? ` · ${m.referenciaDecreto}` : ''}</TableCell>
                       <TableCell>{new Date(`${m.dataInstituicao}T12:00:00`).toLocaleDateString('pt-BR')}</TableCell>
@@ -150,7 +176,7 @@ export const PlanosCatequeseTab = ({
                         />
                       </TableCell>
                       <TableCell align="right" onClick={(e) => e.stopPropagation()}>
-                        {actions.length > 0 && <TableActionMenu actions={actions} />}
+                        <TableActionMenu actions={actions} />
                       </TableCell>
                     </TableRow>
                   );

@@ -18,6 +18,7 @@ import br.com.nsfatima.gestao.catequese.domain.type.StatusPresencaEncontro;
 import br.com.nsfatima.gestao.catequese.domain.type.StatusTurmaCatequese;
 import br.com.nsfatima.gestao.catequese.domain.type.TipoCelebracaoCatequese;
 import br.com.nsfatima.gestao.catequese.domain.type.TipoEventoTurma;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -353,6 +354,91 @@ public interface CatequeseModelos {
             boolean podeDecidirAdmissaoTardia,
             boolean podeGerenciarCelebracoes,
             boolean podeGerarRascunhosSacramentos,
+            boolean podeVerRelatorioGerencial,
             List<UUID> turmasDoCatequista) {
+    }
+
+    record ContagemRotulo(String chave, String rotulo, long total) {
+    }
+
+    record ResumoPorComunidade(
+            UUID unidadeTerritorialId,
+            String unidadeTerritorialNome,
+            long totalTurmas,
+            long turmasSemItinerario,
+            long totalInscritosAtivos,
+            long totalCelebracoes) {
+    }
+
+    record RelatorioSinteticoCatequese(
+            int ano,
+            UUID unidadeTerritorialId,
+            long totalTurmas,
+            long turmasEmAndamento,
+            long turmasSemItinerario,
+            long totalInscritosAtivos,
+            long totalCatequistasAlocados,
+            long totalCelebracoes,
+            List<ContagemRotulo> inscritosPorModalidade,
+            List<ContagemRotulo> turmasPorModelo,
+            List<ResumoPorComunidade> porComunidade,
+            List<ContagemRotulo> celebracoesPorTipo) {
+    }
+
+    record TurmaCoberturaItem(
+            UUID turmaId,
+            String codigo,
+            String nome,
+            String modalidade,
+            String unidadeTerritorialNome,
+            boolean semItinerarioVinculado,
+            long inscritosAtivos,
+            long capacidadeVagas,
+            long encontrosAgendados,
+            long registrosDiario,
+            int conteudosTrabalhados) {
+    }
+
+    record AtencaoPastoralItem(
+            UUID inscricaoId,
+            String catequizandoNome,
+            String turmaNome,
+            String unidadeTerritorialNome,
+            int totalEncontros,
+            int faltasConsecutivasAtuais,
+            BigDecimal percentualParticipacao,
+            String motivoAtencao) {
+    }
+
+    record DiscernimentoPendenteItem(
+            UUID inscricaoId,
+            String catequizandoNome,
+            String turmaNome,
+            String unidadeTerritorialNome,
+            String dataInscricao,
+            String motivoAdmissaoTardia) {
+    }
+
+    record CelebracaoRascunhosItem(
+            UUID celebracaoId,
+            String titulo,
+            String tipoCelebracao,
+            String turmaNome,
+            String dataCelebracao,
+            int totalParticipantes,
+            int rascunhosGerados) {
+    }
+
+    record RelatorioGerencialCatequese(
+            int ano,
+            UUID unidadeTerritorialId,
+            long totalTurmasSemItinerario,
+            long totalDiscernimentosPendentes,
+            long totalAtencaoPastoral,
+            long totalRascunhosPendentes,
+            List<TurmaCoberturaItem> turmas,
+            List<AtencaoPastoralItem> atencaoPastoral,
+            List<DiscernimentoPendenteItem> discernimentosPendentes,
+            List<CelebracaoRascunhosItem> celebracoesSacramentais) {
     }
 }

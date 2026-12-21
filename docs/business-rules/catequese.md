@@ -53,6 +53,11 @@ O módulo **Catequese** (`br.com.nsfatima.gestao.catequese` / `/catequese`) gere
 3. **Turmas, Agenda e Diário de Bordo:** abertura da turma, alocação qualificada de catequistas, agendamento individual ou em série semanal de encontros (sincronizado ao `/calendario` com reserva automática de sala/ativos) e registro no diário de bordo com cobertura flexível, chamada e exportação CSV.
 4. **Inscrições e Discernimento:** vínculo obrigatório a `Fiel`, validação Art. 14 para menores (< 18 anos), encaminhamento de admissão tardia para discernimento e área pessoal `MinhaCatequeseView`.
 5. **Celebrações e Ritos:** agendamento sincronizado com `/calendario`, certificado pastoral de 1ª Eucaristia e geração assistida de rascunhos em `/sacramentos`.
+6. **Consulta somente-leitura:** cada entidade (Planos, Ministros Catequistas, Itinerários, Turmas, Inscrições e Celebrações) dispõe de ficha dedicada de visualização somente-leitura (clique na linha ou ação `Visualizar` do menu), sem exigir abertura de formulário de edição.
+7. **Relatórios Pastorais e Gerenciais (`/api/v1/catequese/relatorios/*`):**
+   - **Sintético Pastoral:** indicadores agregados e anônimos por ano e comunidade (turmas, turmas em andamento, turmas sem itinerário, inscritos ativos, catequistas alocados, celebrações, distribuição por modalidade e modelo), sem exposição de PII (LGPD / CNBB Doc. 107).
+   - **Gerencial & Acompanhamento:** cobertura de itinerário/agenda/diário por turma, catequizandos em atenção pastoral, discernimentos de admissão tardia pendentes e situação dos rascunhos sacramentais de Batismo/Confirmação. Restrito a `PAROCO`, `BISPO_DIOCESANO`, `COORDENACAO_CATEQUESE` e `SECRETARIA`.
+   - Exportação nos formatos **CSV**, **PDF** e **DOCX**.
 
 ---
 

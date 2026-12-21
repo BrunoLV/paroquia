@@ -3,10 +3,11 @@ import { Chip, Grid, MenuItem, Paper, Stack, Table, TableBody, TableCell, TableC
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import SearchField from '@/shared/presentation/components/SearchField';
 import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
-import TableActionMenu from '@/shared/presentation/components/TableActionMenu';
+import TableActionMenu, { type TableAction } from '@/shared/presentation/components/TableActionMenu';
 import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
 import { MODALIDADE_LABELS, MODELO_ITINERARIO_META } from '@/shared/utils/statusMeta/catequeseStatus';
 import type { ItinerarioCatequetico, ModalidadeCatequese } from '@/contextos/catequese/domain/catequese';
@@ -15,11 +16,12 @@ interface Props {
   itinerarios: ItinerarioCatequetico[];
   canManage: boolean;
   onNovo: () => void;
+  onVisualizar: (i: ItinerarioCatequetico) => void;
   onEditar: (i: ItinerarioCatequetico) => void;
 }
 
 /** Aba de catálogo de itinerários, etapas, conteúdos e materiais impressos. */
-export const ItinerariosCatequeseTab = ({ itinerarios, canManage, onNovo, onEditar }: Props) => {
+export const ItinerariosCatequeseTab = ({ itinerarios, canManage, onNovo, onVisualizar, onEditar }: Props) => {
   const [busca, setBusca] = useState('');
   const [modalidadeFiltro, setModalidadeFiltro] = useState('');
   const [page, setPage] = useState(0);
@@ -74,15 +76,21 @@ export const ItinerariosCatequeseTab = ({ itinerarios, canManage, onNovo, onEdit
             {paginados.map((i) => {
               const totalConteudos = i.etapas.reduce((acc, e) => acc + e.conteudos.length, 0);
               const modeloMeta = MODELO_ITINERARIO_META[i.modeloItinerario];
+              const actions: TableAction[] = [
+                { label: 'Visualizar', icon: <VisibilityIcon fontSize="small" color="primary" />, onClick: () => onVisualizar(i) },
+              ];
+              if (canManage) {
+                actions.push({ label: 'Editar', icon: <EditIcon fontSize="small" color="primary" />, onClick: () => onEditar(i) });
+              }
               return (
                 <TableRow
                   key={i.id}
                   hover
-                  role={canManage ? 'button' : undefined}
-                  tabIndex={canManage ? 0 : undefined}
-                  sx={canManage ? { cursor: 'pointer' } : undefined}
-                  onClick={canManage ? () => onEditar(i) : undefined}
-                  onKeyDown={canManage ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onEditar(i); } } : undefined}
+                  role="button"
+                  tabIndex={0}
+                  sx={{ cursor: 'pointer' }}
+                  onClick={() => onVisualizar(i)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onVisualizar(i); } }}
                 >
                   <TableCell>{i.codigo}</TableCell>
                   <TableCell>
@@ -100,9 +108,7 @@ export const ItinerariosCatequeseTab = ({ itinerarios, canManage, onNovo, onEdit
                     </Stack>
                   </TableCell>
                   <TableCell align="right" onClick={(e) => e.stopPropagation()}>
-                    {canManage && (
-                      <TableActionMenu actions={[{ label: 'Editar', icon: <EditIcon fontSize="small" color="primary" />, onClick: () => onEditar(i) }]} />
-                    )}
+                    <TableActionMenu actions={actions} />
                   </TableCell>
                 </TableRow>
               );

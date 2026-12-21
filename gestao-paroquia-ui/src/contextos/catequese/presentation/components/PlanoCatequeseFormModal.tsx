@@ -65,7 +65,7 @@ export const PlanoCatequeseFormModal = ({ open, editing, unidades, isPending, on
       <DialogTitle>{editing ? 'Editar Plano de Catequese' : 'Novo Plano de Catequese'}</DialogTitle>
       <Box component="form" onSubmit={submit} noValidate>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <Stack spacing={2}>
+          <Stack spacing={2.5}>
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
               <CardContent>
                 <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 700 }}>Identificação e Âmbito</Typography>

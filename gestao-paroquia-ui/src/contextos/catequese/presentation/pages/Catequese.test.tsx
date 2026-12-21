@@ -69,6 +69,7 @@ describe('Catequese page', () => {
       podeDecidirAdmissaoTardia: true,
       podeGerenciarCelebracoes: true,
       podeGerarRascunhosSacramentos: true,
+      podeVerRelatorioGerencial: true,
       turmasDoCatequista: [],
     });
     vi.mocked(api.listarTurmasCatequese).mockResolvedValue([

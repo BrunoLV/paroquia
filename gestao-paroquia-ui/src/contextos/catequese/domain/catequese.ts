@@ -44,6 +44,7 @@ export interface ContextoAcessoCatequese {
   podeDecidirAdmissaoTardia: boolean;
   podeGerenciarCelebracoes: boolean;
   podeGerarRascunhosSacramentos: boolean;
+  podeVerRelatorioGerencial: boolean;
   turmasDoCatequista: string[];
 }
 
@@ -412,4 +413,91 @@ export interface MinhaCatequese {
   inscricoes: InscricaoCatequese[];
   proximosEncontros: EncontroTurma[];
   celebracoes: CelebracaoCatequese[];
+}
+
+export interface ContagemRotulo {
+  chave: string;
+  rotulo: string;
+  total: number;
+}
+
+export interface ResumoPorComunidadeCatequese {
+  unidadeTerritorialId: string;
+  unidadeTerritorialNome: string;
+  totalTurmas: number;
+  turmasSemItinerario: number;
+  totalInscritosAtivos: number;
+  totalCelebracoes: number;
+}
+
+export interface RelatorioSinteticoCatequese {
+  ano: number;
+  unidadeTerritorialId: string | null;
+  totalTurmas: number;
+  turmasEmAndamento: number;
+  turmasSemItinerario: number;
+  totalInscritosAtivos: number;
+  totalCatequistasAlocados: number;
+  totalCelebracoes: number;
+  inscritosPorModalidade: ContagemRotulo[];
+  turmasPorModelo: ContagemRotulo[];
+  porComunidade: ResumoPorComunidadeCatequese[];
+  celebracoesPorTipo: ContagemRotulo[];
+}
+
+export interface TurmaCoberturaItem {
+  turmaId: string;
+  codigo: string;
+  nome: string;
+  modalidade: string;
+  unidadeTerritorialNome: string;
+  semItinerarioVinculado: boolean;
+  inscritosAtivos: number;
+  capacidadeVagas: number;
+  encontrosAgendados: number;
+  registrosDiario: number;
+  conteudosTrabalhados: number;
+}
+
+export interface AtencaoPastoralCatequeseItem {
+  inscricaoId: string;
+  catequizandoNome: string;
+  turmaNome: string;
+  unidadeTerritorialNome: string;
+  totalEncontros: number;
+  faltasConsecutivasAtuais: number;
+  percentualParticipacao: number;
+  motivoAtencao: string;
+}
+
+export interface DiscernimentoPendenteItem {
+  inscricaoId: string;
+  catequizandoNome: string;
+  turmaNome: string;
+  unidadeTerritorialNome: string;
+  dataInscricao: string;
+  motivoAdmissaoTardia: string;
+}
+
+export interface CelebracaoRascunhosItem {
+  celebracaoId: string;
+  titulo: string;
+  tipoCelebracao: string;
+  turmaNome: string;
+  dataCelebracao: string;
+  totalParticipantes: number;
+  rascunhosGerados: number;
+}
+
+export interface RelatorioGerencialCatequese {
+  ano: number;
+  unidadeTerritorialId: string | null;
+  totalTurmasSemItinerario: number;
+  totalDiscernimentosPendentes: number;
+  totalAtencaoPastoral: number;
+  totalRascunhosPendentes: number;
+  turmas: TurmaCoberturaItem[];
+  atencaoPastoral: AtencaoPastoralCatequeseItem[];
+  discernimentosPendentes: DiscernimentoPendenteItem[];
+  celebracoesSacramentais: CelebracaoRascunhosItem[];
 }

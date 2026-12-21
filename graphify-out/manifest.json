@@ -1,7 +1,7 @@
 {
   "gestao-paroquia-ui/package.json": {
-    "mtime": 1797828736.875259,
-    "ast_hash": "9705fb24281af4d592784e91d673a6c3",
+    "mtime": 1797854585.8632128,
+    "ast_hash": "4ff65ca90ed786a4a4d2084c6f74cbc6",
     "semantic_hash": ""
   },
   "gestao-paroquia-ui/public/manifest.json": {
@@ -20,8 +20,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/app/build.gradle.kts": {
-    "mtime": 1797828736.8770642,
-    "ast_hash": "c100d9f13f34a48a3dbd867e5be792de",
+    "mtime": 1797854585.812213,
+    "ast_hash": "2f63d2b5b4d52ff8e15fa6ede6778ae3",
     "semantic_hash": ""
   },
   "gestao-paroquia/app/src/main/java/br/com/nsfatima/gestao/GestaoParoquiaApplication.java": {
@@ -2540,8 +2540,8 @@
     "semantic_hash": ""
   },
   "gestao-paroquia/docker/seed-data.sql": {
-    "mtime": 1797828794.228266,
-    "ast_hash": "277e003d1c26e070941887ffaeb58fd9",
+    "mtime": 1797861481.1656537,
+    "ast_hash": "4e5f8fcfe76d4746898a3ea00c7081c0",
     "semantic_hash": ""
   },
   "gestao-paroquia/gradlew": {
@@ -6840,8 +6840,8 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1797828736.8734267,
-    "ast_hash": "746af94b94a835b696085c66df1ec473",
+    "mtime": 1797854585.9662123,
+    "ast_hash": "557349be2fd556d6d6f1cc50053a3aad",
     "semantic_hash": ""
   },
   "docs/business-rules/README.md": {

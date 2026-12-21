@@ -319,6 +319,29 @@ class CatequeseIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.rascunhosGerados").value(1));
 
+        // 9.1 Relatórios sintético (agregado) e gerencial (restrito)
+        mockMvc.perform(get(BASE + "/relatorios/sintetico")
+                        .with(user(paroco))
+                        .param("ano", "2026")
+                        .param("unidadeTerritorialId", unidadeId.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalTurmas").value(1))
+                .andExpect(jsonPath("$.turmasSemItinerario").value(1))
+                .andExpect(jsonPath("$.totalInscritosAtivos").value(1))
+                .andExpect(jsonPath("$.totalCelebracoes").value(1));
+
+        mockMvc.perform(get(BASE + "/relatorios/gerencial")
+                        .with(user(paroco))
+                        .param("ano", "2026")
+                        .param("unidadeTerritorialId", unidadeId.toString()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.totalTurmasSemItinerario").value(1))
+                .andExpect(jsonPath("$.turmas[0].registrosDiario").value(1))
+                .andExpect(jsonPath("$.celebracoesSacramentais[0].rascunhosGerados").value(1));
+
+        mockMvc.perform(get(BASE + "/relatorios/gerencial").with(user(admin)))
+                .andExpect(status().isForbidden());
+
         // 10. Portabilidade e anonimização reativa LGPD
         assertThat(portabilidadeAdapter.chave()).isEqualTo("catequese");
         assertThat(portabilidadeAdapter.exportarParaFiel(fielMenor)).isNotNull();
