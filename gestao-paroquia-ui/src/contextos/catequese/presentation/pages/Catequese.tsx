@@ -1,17 +1,18 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Alert, Paper, Stack, Tab, Tabs } from '@mui/material';
 import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import PageHeader from '@/shared/presentation/components/PageHeader';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
-import { canViewCatequese } from '@/contextos/iam/presentation/auth/permissions';
+import { canManageCadastroFieis, canViewCatequese } from '@/contextos/iam/presentation/auth/permissions';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
 import { extractErrorMessage } from '@/shared/utils/errorUtils';
 import { getUnidadesTerritoriais } from '@/contextos/organizacao/infrastructure/http/unidadesTerritoriais';
 import { getOrganizacoes } from '@/contextos/organizacao/infrastructure/http/organizacoes';
 import { getLocais } from '@/contextos/local/infrastructure/http/locais';
 import { getAtivos } from '@/contextos/patrimonio/infrastructure/http/ativos';
-import { getFieis } from '@/contextos/fiel/infrastructure/http/fieis';
+import { getFiel, getFieis } from '@/contextos/fiel/infrastructure/http/fieis';
+import { FielCadastroDialog } from '@/contextos/fiel/presentation/components/fieis/FielCadastroDialog';
 import {
   useAcessoCatequese,
   useCatequeseMutations,
@@ -58,6 +59,7 @@ const Catequese = () => {
   const { user } = useAuth();
   const { showSuccess, showError } = useNotification();
   const allowed = canViewCatequese(user);
+  const canCadastrarFiel = canManageCadastroFieis(user);
   const { data: acesso, isLoading: loadingAcesso } = useAcessoCatequese(allowed);
   const isOnlyFiel = acesso?.nivel === 'PROPRIO_FIEL';
   const habilitadoGestao = allowed && Boolean(acesso) && !isOnlyFiel;
@@ -67,6 +69,9 @@ const Catequese = () => {
   const [editingTurma, setEditingTurma] = useState<TurmaCatequese | null>(null);
   const [workspaceTurmaId, setWorkspaceTurmaId] = useState<string | null>(null);
   const [inscricaoFormOpen, setInscricaoFormOpen] = useState(false);
+  // Cadastro civil é do módulo fiel: aqui só se guarda se o diálogo está aberto (e qual fiel) e o id a selecionar.
+  const [fielDialog, setFielDialog] = useState<{ open: boolean; fielId: string | null }>({ open: false, fielId: null });
+  const [fielSelecionadoId, setFielSelecionadoId] = useState<string | null>(null);
   const [viewingInscricao, setViewingInscricao] = useState<InscricaoCatequese | null>(null);
   const [discernimentoAlvo, setDiscernimentoAlvo] = useState<InscricaoCatequese | null>(null);
   const [itinerarioFormOpen, setItinerarioFormOpen] = useState(false);
@@ -96,6 +101,23 @@ const Catequese = () => {
 
   const mutations = useCatequeseMutations();
 
+  const { data: fielDetalhe } = useQuery({
+    queryKey: ['fiel', fielSelecionadoId],
+    queryFn: () => getFiel(fielSelecionadoId!),
+    enabled: habilitadoGestao && inscricaoFormOpen && Boolean(fielSelecionadoId),
+  });
+  const fielOrigem = useMemo(() => (fielDetalhe && fielSelecionadoId ? {
+    id: fielSelecionadoId,
+    unidadeTerritorialId: fielDetalhe.igrejaFrequenta?.id ?? null,
+    responsavelNome: fielDetalhe.responsavelMenorNome ?? null,
+    responsavelCpf: fielDetalhe.responsavelMenorCpf ?? null,
+    jaBatizado: fielDetalhe.batizado,
+    jaFezPrimeiraEucaristia: fielDetalhe.primeiraComunhao,
+    jaCrismado: fielDetalhe.crismado,
+  } : null), [fielDetalhe, fielSelecionadoId]);
+
+  const unidades = useMemo(() => unidadesData.map((u) => ({ id: u.id, nome: u.nome })), [unidadesData]);
+
   if (!allowed) {
     return (
       <Stack spacing={3}>
@@ -122,11 +144,10 @@ const Catequese = () => {
     );
   }
 
-  const unidades = unidadesData.map((u) => ({ id: u.id, nome: u.nome }));
   const organizacoes = orgsData.filter((o) => o.ativo).map((o) => ({ id: o.id, nome: o.nome }));
   const locais = locaisData.map((l) => ({ id: l.id, nome: l.nome }));
   const ativos = ativosData.map((a) => ({ id: a.id, nome: a.nome }));
-  const fieis = fieisData.filter((f) => Boolean(f.nome)).map((f) => ({ id: f.id, nome: f.nome ?? '', dataNascimento: f.dataNascimento }));
+  const fieis = fieisData.filter((f) => Boolean(f.nome)).map((f) => ({ id: f.fielId ?? f.id, nome: f.nome ?? '', dataNascimento: f.dataNascimento }));
   const workspaceTurma = turmas.find((t) => t.id === workspaceTurmaId) ?? null;
 
   const executar = async (fn: () => Promise<unknown>, okMsg: string, errMsg: string, onDone?: () => void) => {
@@ -297,14 +318,28 @@ const Catequese = () => {
         turmas={turmas}
         unidades={unidades}
         isPending={mutations.criarInscricao.isPending}
-        onClose={() => setInscricaoFormOpen(false)}
+        canCadastrarFiel={canCadastrarFiel}
+        onNovoFiel={() => setFielDialog({ open: true, fielId: null })}
+        selecionarFielId={fielSelecionadoId}
+        fielOrigem={fielOrigem}
+        onFielSelecionado={setFielSelecionadoId}
+        onEditarFiel={(id) => setFielDialog({ open: true, fielId: id })}
+        onClose={() => { setInscricaoFormOpen(false); setFielSelecionadoId(null); }}
         onSave={(payload) => executar(
           () => mutations.criarInscricao.mutateAsync(payload),
           'Inscrição registrada.',
           'Erro ao registrar inscrição.',
-          () => setInscricaoFormOpen(false),
+          () => { setInscricaoFormOpen(false); setFielSelecionadoId(null); },
         )}
       />
+      {canCadastrarFiel && (
+        <FielCadastroDialog
+          open={fielDialog.open}
+          fielId={fielDialog.fielId}
+          onClose={() => setFielDialog({ open: false, fielId: null })}
+          onSaved={(id) => { setFielSelecionadoId(id); setFielDialog({ open: false, fielId: null }); }}
+        />
+      )}
       <DiscernimentoAdmissaoTardiaDialog
         inscricao={discernimentoAlvo}
         isPending={mutations.decidirAdmissaoTardia.isPending}

@@ -4,6 +4,7 @@ package br.com.nsfatima.gestao.sacramento.domain.model;
 public enum PapelParticipante {
     BATIZANDO(false),
     CRISMANDO(false),
+    COMUNGANTE(false),
     CONJUGE(false),
     ORDENADO(true),
     PAI(false),

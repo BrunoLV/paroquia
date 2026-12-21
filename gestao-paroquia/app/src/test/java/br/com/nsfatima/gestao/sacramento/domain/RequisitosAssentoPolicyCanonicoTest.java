@@ -13,6 +13,7 @@ import br.com.nsfatima.gestao.sacramento.domain.model.TipoSacramento;
 import br.com.nsfatima.gestao.sacramento.domain.model.Visibilidade;
 import br.com.nsfatima.gestao.sacramento.domain.policy.BatismoRequisitosPolicy;
 import br.com.nsfatima.gestao.sacramento.domain.policy.ConfirmacaoRequisitosPolicy;
+import br.com.nsfatima.gestao.sacramento.domain.policy.PrimeiraEucaristiaRequisitosPolicy;
 import br.com.nsfatima.gestao.sacramento.domain.policy.MatrimonioRequisitosPolicy;
 import org.junit.jupiter.api.Test;
 
@@ -91,6 +92,28 @@ class RequisitosAssentoPolicyCanonicoTest {
         List<String> pendencias = new ConfirmacaoRequisitosPolicy().pendencias(teor);
         assertThat(pendencias).anyMatch(m -> m.contains("Cân. 882"));
         assertThat(pendencias).anyMatch(m -> m.contains("Cân. 895"));
+    }
+
+    @Test
+    void primeiraEucaristiaFacultativaExigeUmComungantePresbiteroOuDiaconoSemExigirBatismoNemPadrinhos() {
+        TeorAssento valido = new TeorAssento(
+                new ReferenciaLivro("1", "2", "3"), "Matriz", CELEBRACAO, "Igreja",
+                List.of(
+                        p(PapelParticipante.COMUNGANTE, "Maria", null, null),
+                        p(PapelParticipante.MINISTRO_CELEBRANTE, "Pe. João", "PRESBITERO", null)),
+                Map.of(), false);
+        assertThat(new PrimeiraEucaristiaRequisitosPolicy().pendencias(valido)).isEmpty();
+
+        TeorAssento invalido = new TeorAssento(
+                new ReferenciaLivro("1", "2", "3"), "Matriz", CELEBRACAO, "Igreja",
+                List.of(
+                        p(PapelParticipante.COMUNGANTE, "Maria", null, null),
+                        p(PapelParticipante.COMUNGANTE, "Pedro", null, null),
+                        p(PapelParticipante.MINISTRO_CELEBRANTE, "Leigo", "LEIGO_DELEGADO", null)),
+                Map.of(), false);
+        assertThat(new PrimeiraEucaristiaRequisitosPolicy().pendencias(invalido))
+                .anyMatch(m -> m.contains("exatamente um comungante"))
+                .anyMatch(m -> m.contains("Cân. 910"));
     }
 
     @Test

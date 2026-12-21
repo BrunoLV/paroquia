@@ -16,6 +16,7 @@ import GroupsIcon from '@mui/icons-material/Groups';
 import ShieldIcon from '@mui/icons-material/Shield';
 import WaterDropIcon from '@mui/icons-material/WaterDrop';
 import ActionButton from '@/shared/presentation/components/ActionButton';
+import { SACRAMENTO_DECLARADO_LABELS } from '@/shared/utils/statusMeta/sacramentos';
 import { InfoField } from '@/shared/presentation/components/InfoField';
 import StatusIcon from '@/shared/presentation/components/StatusIcon';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
@@ -49,6 +50,12 @@ export const InscricaoCatequeseViewModal = ({ inscricao, canDecidirTardia, onClo
                 </Stack>
                 <StatusIcon {...meta} />
               </Stack>
+              {inscricao.pendenciasSacramentais.length > 0 && (
+                <Alert severity="warning" sx={{ mb: 2 }}>
+                  Pendência de informação sacramental: {inscricao.pendenciasSacramentais.map((s) => SACRAMENTO_DECLARADO_LABELS[s]).join(', ')}
+                  {' '}declarado(s) nesta inscrição e ainda não comprovado(s) no cadastro do fiel. A Secretaria deve ajustar o cadastro.
+                </Alert>
+              )}
               <Grid container spacing={2}>
                 <Grid size={{ xs: 12, sm: 4 }}><InfoField label="Turma" icon={<GroupsIcon fontSize="inherit" />} value={inscricao.turmaNome ?? 'Fila de espera'} /></Grid>
                 <Grid size={{ xs: 12, sm: 4 }}><InfoField label="Modalidade" icon={<CategoryIcon fontSize="inherit" />} value={MODALIDADE_LABELS[inscricao.modalidade]} /></Grid>

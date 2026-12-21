@@ -1,3 +1,4 @@
+import type { SacramentoDeclarado } from '@/shared/domain/types/fiel';
 export type ModalidadeCatequese = 'INFANTIL_EUCARISTIA' | 'PERSEVERANCA' | 'CRISMA_JOVENS' | 'ADULTOS_IVC';
 export type ModeloItinerario = 'IVC_RICA' | 'PLANEJAMENTO_PROPRIO';
 export type StatusPlanoCatequese = 'RASCUNHO' | 'VIGENTE' | 'ENCERRADO' | 'ARQUIVADO';
@@ -327,6 +328,8 @@ export interface InscricaoCatequese {
   discernimentoDecididoEmUtc: string | null;
   status: StatusInscricaoCatequese;
   frequencia: ResumoFrequencia;
+  /** Sacramentos declarados na inscrição e ainda não comprovados no cadastro do fiel. */
+  pendenciasSacramentais: SacramentoDeclarado[];
 }
 
 export interface CriarInscricaoPayload {

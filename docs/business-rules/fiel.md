@@ -48,8 +48,9 @@ Manter o livro de registro pastoral, sacramental e cadastral dos membros da comu
 ## 4. Fluxos Operacionais e Casos de Uso
 1. **Cadastro Pastoral de Fiel:** registro civil, sacramental e termo de consentimento.
 2. **Relacionamentos Familiares:** vínculo entre fiéis (filiação, tutela e cônjuge).
-3. **Ajuste Cadastral:** o fiel solicita a correção de seus dados por meio de uma solicitação, analisada e aplicada se aceita; uma solicitação já analisada não se analisa de novo.
-4. **Ciclo de Vida:** desativação, reativação e anonimização do cadastro (LGPD), que limpa os dados pessoais em um único ponto: dados civis, blind index do CPF, nascimento, sexo e consentimento, além de eliminar dependentes e vínculos familiares, anonimizar IP e responsável legal na trilha de consentimento e desativar a conta de acesso (ver `lgpd.md`, RN-LGP-06).
+3. **Pendência de Informação Sacramental:** sacramento declarado em inscrição de catequese e ainda não comprovado gera marca de pendência no fiel (`pendencias_sacramentais_fiel`, visível apenas a `PAROCO`, `BISPO_DIOCESANO` e `SECRETARIA_PAROQUIAL`). Batismo e Confirmação se resolvem pelo assento selado do módulo `sacramento` (o fiel continua sem espelhar `VidaSacramental`); a Primeira Eucaristia, pelo assento selado do livro facultativo (Cân. 535 §1) ou, se a paróquia não o mantém, por confirmação manual com ator e data registrados.
+4. **Ajuste Cadastral:** o fiel solicita a correção de seus dados por meio de uma solicitação, analisada e aplicada se aceita; uma solicitação já analisada não se analisa de novo.
+5. **Ciclo de Vida:** desativação, reativação e anonimização do cadastro (LGPD), que limpa os dados pessoais em um único ponto: dados civis, blind index do CPF, nascimento, sexo e consentimento, além de eliminar dependentes e vínculos familiares, anonimizar IP e responsável legal na trilha de consentimento e desativar a conta de acesso (ver `lgpd.md`, RN-LGP-06).
 
 ---
 

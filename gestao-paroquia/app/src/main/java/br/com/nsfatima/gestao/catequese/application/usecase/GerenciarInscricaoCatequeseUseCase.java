@@ -18,8 +18,11 @@ import br.com.nsfatima.gestao.catequese.domain.model.InscricaoCatequese.DadosAdm
 import br.com.nsfatima.gestao.catequese.domain.model.InscricaoCatequese.DadosBatismoPrevio;
 import br.com.nsfatima.gestao.catequese.domain.model.InscricaoCatequese.DadosResponsavelLegal;
 import br.com.nsfatima.gestao.catequese.domain.model.TurmaCatequese;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaAcompanhamentoFrequencia;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaAcompanhamentoFrequencia.ResumoFrequencia;
+import br.com.nsfatima.gestao.catequese.domain.policy.AcompanhamentoFrequenciaPolicy;
+import br.com.nsfatima.gestao.catequese.domain.policy.AcompanhamentoFrequenciaPolicy.ResumoFrequencia;
+import br.com.nsfatima.gestao.catequese.domain.policy.ElegibilidadeInscricaoCatequesePolicy;
+import br.com.nsfatima.gestao.catequese.domain.policy.ElegibilidadeInscricaoCatequesePolicy.SacramentosRecebidos;
+import br.com.nsfatima.gestao.catequese.domain.type.ModalidadeCatequese;
 import br.com.nsfatima.gestao.catequese.domain.port.CelebracaoCatequeseRepository;
 import br.com.nsfatima.gestao.catequese.domain.port.DiarioBordoCatequeseRepository;
 import br.com.nsfatima.gestao.catequese.domain.port.EncontroTurmaRepository;
@@ -28,7 +31,11 @@ import br.com.nsfatima.gestao.catequese.domain.port.TurmaCatequeseRepository;
 import br.com.nsfatima.gestao.catequese.domain.type.StatusInscricaoCatequese;
 import br.com.nsfatima.gestao.catequese.domain.type.StatusPresencaEncontro;
 import br.com.nsfatima.gestao.fiel.domain.model.FielResumo;
+import br.com.nsfatima.gestao.fiel.domain.model.SacramentoDeclarado;
 import br.com.nsfatima.gestao.fiel.domain.repository.ConsultaFielResumoPort;
+import br.com.nsfatima.gestao.fiel.domain.repository.PendenciaSacramentalFielPort;
+import br.com.nsfatima.gestao.sacramento.domain.port.ConsultaSacramentosCanonicosFielPort;
+import br.com.nsfatima.gestao.sacramento.domain.port.ConsultaSacramentosCanonicosFielPort.SacramentosCanonicos;
 import br.com.nsfatima.gestao.support.application.port.out.RegistroConsentimentoPort;
 import br.com.nsfatima.gestao.support.application.port.out.RegistroConsentimentoPort.RegistroConsentimentoSecretariaComando;
 import br.com.nsfatima.gestao.support.application.port.out.RegistroConsentimentoPort.TipoTitular;
@@ -58,9 +65,13 @@ public class GerenciarInscricaoCatequeseUseCase {
     private final DiarioBordoCatequeseRepository diarioRepository;
     private final CelebracaoCatequeseRepository celebracaoRepository;
     private final ConsultaFielResumoPort consultaFiel;
+    private final ConsultaSacramentosCanonicosFielPort consultaSacramentos;
+    private final PendenciaSacramentalFielPort pendenciasSacramentais;
     private final RegistroConsentimentoPort registroConsentimento;
     private final ResolvedorAcessoCatequeseService acessoService;
-    private final PoliticaAcompanhamentoFrequencia politicaFrequencia = new PoliticaAcompanhamentoFrequencia();
+    private final AcompanhamentoFrequenciaPolicy politicaFrequencia = new AcompanhamentoFrequenciaPolicy();
+    private final ElegibilidadeInscricaoCatequesePolicy politicaElegibilidade =
+            new ElegibilidadeInscricaoCatequesePolicy();
 
     public GerenciarInscricaoCatequeseUseCase(
             InscricaoCatequeseRepository inscricaoRepository,
@@ -69,6 +80,8 @@ public class GerenciarInscricaoCatequeseUseCase {
             DiarioBordoCatequeseRepository diarioRepository,
             CelebracaoCatequeseRepository celebracaoRepository,
             ConsultaFielResumoPort consultaFiel,
+            ConsultaSacramentosCanonicosFielPort consultaSacramentos,
+            PendenciaSacramentalFielPort pendenciasSacramentais,
             RegistroConsentimentoPort registroConsentimento,
             ResolvedorAcessoCatequeseService acessoService) {
         this.inscricaoRepository = inscricaoRepository;
@@ -77,6 +90,8 @@ public class GerenciarInscricaoCatequeseUseCase {
         this.diarioRepository = diarioRepository;
         this.celebracaoRepository = celebracaoRepository;
         this.consultaFiel = consultaFiel;
+        this.consultaSacramentos = consultaSacramentos;
+        this.pendenciasSacramentais = pendenciasSacramentais;
         this.registroConsentimento = registroConsentimento;
         this.acessoService = acessoService;
     }
@@ -138,6 +153,8 @@ public class GerenciarInscricaoCatequeseUseCase {
         }
         FielResumo fiel = consultaFiel.buscarPorId(cmd.catequizandoFielId())
                 .orElseThrow(() -> new RecursoCatequeseNaoEncontradoException("Fiel catequizando não encontrado."));
+        SacramentosCanonicos canonicos = consultaSacramentos.consultar(cmd.catequizandoFielId());
+        politicaElegibilidade.validar(cmd.modalidade(), sacramentosRecebidos(cmd, canonicos));
         boolean menorDe18 = ehMenorDe18(fiel.dataNascimento(), cmd.dataInscricao());
         DadosResponsavelLegal responsavel = new DadosResponsavelLegal(
                 cmd.responsavelFielId(), cmd.responsavelNome(), cmd.responsavelCpf(), cmd.parentescoResponsavel());
@@ -176,6 +193,7 @@ public class GerenciarInscricaoCatequeseUseCase {
                 statusInicial);
 
         InscricaoCatequese salva = inscricaoRepository.salvar(nova);
+        registrarPendenciasSacramentais(cmd, canonicos, salva.id());
         registroConsentimento.registrarEventoSecretaria(new RegistroConsentimentoSecretariaComando(
                 TipoTitular.FIEL,
                 fiel.id(),
@@ -234,6 +252,50 @@ public class GerenciarInscricaoCatequeseUseCase {
                 .orElseThrow(() -> new RecursoCatequeseNaoEncontradoException("Inscrição não encontrada."));
     }
 
+    /**
+     * União, somente leitura, de: assentos canônicos selados (módulo sacramento), declarado na inscrição
+     * (pré-preenchido do cadastro do fiel) e histórico de catequese já cursada (cobre a Primeira Eucaristia,
+     * que não gera assento).
+     */
+    private SacramentosRecebidos sacramentosRecebidos(CriarInscricaoComando cmd, SacramentosCanonicos canonicos) {
+        SacramentosRecebidos total = new SacramentosRecebidos(
+                cmd.jaBatizado() || canonicos.batizado(),
+                cmd.jaFezPrimeiraEucaristia() || canonicos.primeiraEucaristia(),
+                cmd.jaCrismado() || canonicos.crismado());
+        for (InscricaoCatequese anterior : inscricaoRepository.listarPorFiel(cmd.catequizandoFielId())) {
+            var previo = anterior.batismoPrevio();
+            total = total.ou(new SacramentosRecebidos(
+                    previo.jaBatizado(), previo.jaFezPrimeiraEucaristia(), previo.jaCrismado()));
+            if (anterior.status() == StatusInscricaoCatequese.CONCLUIDA) {
+                total = total.ou(new SacramentosRecebidos(
+                        true,
+                        anterior.modalidade() == ModalidadeCatequese.INFANTIL_EUCARISTIA,
+                        anterior.modalidade() == ModalidadeCatequese.CRISMA_JOVENS));
+            }
+        }
+        return total;
+    }
+
+    /**
+     * Marca no fiel (e, por derivação, na inscrição) o sacramento declarado que o cadastro não comprova:
+     * Batismo/Confirmação sem assento selado e Primeira Eucaristia, que só se confirma manualmente.
+     */
+    private void registrarPendenciasSacramentais(
+            CriarInscricaoComando cmd, SacramentosCanonicos canonicos, UUID inscricaoId) {
+        if (cmd.jaBatizado() && !canonicos.batizado()) {
+            pendenciasSacramentais.registrarSeAusente(
+                    cmd.catequizandoFielId(), SacramentoDeclarado.BATISMO, inscricaoId);
+        }
+        if (cmd.jaFezPrimeiraEucaristia() && !canonicos.primeiraEucaristia()) {
+            pendenciasSacramentais.registrarSeAusente(
+                    cmd.catequizandoFielId(), SacramentoDeclarado.PRIMEIRA_EUCARISTIA, inscricaoId);
+        }
+        if (cmd.jaCrismado() && !canonicos.crismado()) {
+            pendenciasSacramentais.registrarSeAusente(
+                    cmd.catequizandoFielId(), SacramentoDeclarado.CONFIRMACAO, inscricaoId);
+        }
+    }
+
     private static boolean ehMenorDe18(LocalDate dataNascimento, LocalDate dataRef) {
         return dataNascimento != null && Period.between(dataNascimento, dataRef).getYears() < 18;
     }
@@ -246,6 +308,7 @@ public class GerenciarInscricaoCatequeseUseCase {
                 .map(InscricaoCatequese::catequizandoFielId)
                 .collect(Collectors.toSet());
         Map<UUID, FielResumo> fieis = consultaFiel.buscarPorIds(fielIds);
+        var pendencias = pendenciasSacramentais.listarAbertasPorFieis(fielIds);
         Map<UUID, String> turmas = turmaRepository.listarTodas().stream()
                 .collect(Collectors.toMap(TurmaCatequese::id, TurmaCatequese::nome));
         Map<UUID, String> unidades = acessoService.mapaNomesUnidades();
@@ -289,7 +352,9 @@ public class GerenciarInscricaoCatequeseUseCase {
                             i.admissaoTardia().decididoPor(),
                             i.admissaoTardia().decididoEmUtc(),
                             i.status(),
-                            freq);
+                            freq,
+                            pendencias.getOrDefault(i.catequizandoFielId(), Set.of()).stream()
+                                    .map(Enum::name).sorted().toList());
                 })
                 .toList();
     }

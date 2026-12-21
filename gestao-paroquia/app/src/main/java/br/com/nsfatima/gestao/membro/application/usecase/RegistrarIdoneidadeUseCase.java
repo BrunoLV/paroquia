@@ -4,7 +4,7 @@ import br.com.nsfatima.gestao.membro.api.v1.dto.IdoneidadeRequest;
 import br.com.nsfatima.gestao.membro.api.v1.dto.IdoneidadeResponse;
 import br.com.nsfatima.gestao.membro.domain.model.IdoneidadeAgente;
 import br.com.nsfatima.gestao.membro.domain.model.MembroGrupo;
-import br.com.nsfatima.gestao.membro.domain.policy.PoliticaIdoneidadeFuncao;
+import br.com.nsfatima.gestao.membro.domain.policy.IdoneidadeFuncaoPolicy;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.entity.MembroGrupoEntity;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.mapper.MembroGrupoMapper;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.repository.MembroGrupoJpaRepository;
@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 /**
  * Registra e consulta a idoneidade pastoral de um agente (formação, vivência sacramental, proteção de menores e
  * envio). O vínculo exige discernimento pastoral antes de a pessoa assumir uma função; a decisão sobre as
- * pendências é da {@link PoliticaIdoneidadeFuncao}, aqui apenas carregada e aplicada.
+ * pendências é da {@link IdoneidadeFuncaoPolicy}, aqui apenas carregada e aplicada.
  */
 @Service
 public class RegistrarIdoneidadeUseCase {
@@ -85,7 +85,7 @@ public class RegistrarIdoneidadeUseCase {
     }
 
     private IdoneidadeResponse resposta(MembroGrupo membro, MembroGrupoEntity entity) {
-        var pendencias = PoliticaIdoneidadeFuncao.pendencias(
+        var pendencias = IdoneidadeFuncaoPolicy.pendencias(
                 membro.getPapel().isCoordenacao(),
                 organizacaoRepository.findById(entity.getOrganizacaoId())
                         .map(OrganizacaoEntity::getSetorPastoral).orElse(null),

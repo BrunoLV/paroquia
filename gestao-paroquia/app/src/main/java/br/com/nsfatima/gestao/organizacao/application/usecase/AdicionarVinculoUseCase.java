@@ -3,7 +3,7 @@ package br.com.nsfatima.gestao.organizacao.application.usecase;
 import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJpaRepository;
 import br.com.nsfatima.gestao.membro.domain.model.IdoneidadeAgente;
 import br.com.nsfatima.gestao.membro.domain.model.MembroGrupo;
-import br.com.nsfatima.gestao.membro.domain.policy.PoliticaIdoneidadeFuncao;
+import br.com.nsfatima.gestao.membro.domain.policy.IdoneidadeFuncaoPolicy;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.entity.MembroGrupoEntity;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.mapper.MembroGrupoMapper;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.repository.MembroGrupoJpaRepository;
@@ -228,7 +228,7 @@ public class AdicionarVinculoUseCase {
         SetorPastoral setor = organizacaoRepository.findById(organizacaoId)
                 .map(OrganizacaoEntity::getSetorPastoral)
                 .orElse(null);
-        List<String> pendencias = PoliticaIdoneidadeFuncao.pendencias(true, setor, idoneidade, LocalDate.now());
+        List<String> pendencias = IdoneidadeFuncaoPolicy.pendencias(true, setor, idoneidade, LocalDate.now());
         if (!pendencias.isEmpty()) {
             throw new IllegalArgumentException("Agente sem idoneidade para a função: " + String.join(" ", pendencias));
         }

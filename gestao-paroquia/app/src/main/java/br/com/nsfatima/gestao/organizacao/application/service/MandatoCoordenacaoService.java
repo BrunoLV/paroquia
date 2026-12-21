@@ -2,7 +2,7 @@ package br.com.nsfatima.gestao.organizacao.application.service;
 
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielJpaRepository;
 import br.com.nsfatima.gestao.membro.domain.model.MembroGrupo;
-import br.com.nsfatima.gestao.membro.domain.policy.PoliticaIdoneidadeFuncao;
+import br.com.nsfatima.gestao.membro.domain.policy.IdoneidadeFuncaoPolicy;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.entity.MembroGrupoEntity;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.mapper.MembroGrupoMapper;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.repository.MembroGrupoJpaRepository;
@@ -187,14 +187,14 @@ public class MandatoCoordenacaoService {
 
     /**
      * Exige que o agente seja idôneo para coordenar: formação, vivência sacramental atestada, termo de proteção
-     * de menores vigente e envio conferido pelo Pároco, conforme {@link PoliticaIdoneidadeFuncao}.
+     * de menores vigente e envio conferido pelo Pároco, conforme {@link IdoneidadeFuncaoPolicy}.
      */
     private void exigirIdoneidade(OrganizacaoEntity organizacao, UUID fielId) {
         MembroGrupoEntity entity = membroRepository
                 .findByFielIdAndOrganizacaoIdAndAtivoTrue(fielId, organizacao.getId())
                 .orElseThrow(() -> new OrganizacaoNegocioException(
                         "O fiel precisa ser membro ativo da organização para coordená-la."));
-        List<String> pendencias = PoliticaIdoneidadeFuncao.pendencias(true, organizacao.getSetorPastoral(),
+        List<String> pendencias = IdoneidadeFuncaoPolicy.pendencias(true, organizacao.getSetorPastoral(),
                 membroMapper.toDomain(entity).getIdoneidade(), LocalDate.now(clock));
         if (!pendencias.isEmpty()) {
             throw new OrganizacaoNegocioException("Agente sem idoneidade para coordenar: "

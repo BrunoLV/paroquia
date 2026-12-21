@@ -6,6 +6,7 @@ import Fieis from './Fieis';
 const useAuthMock = vi.fn();
 vi.mock('@/contextos/fiel/infrastructure/http/fieis', () => ({
   getFieis: vi.fn(), getFiel: vi.fn(), createFiel: vi.fn(), updateFiel: vi.fn(), alterarStatusFiel: vi.fn(),
+  getPendenciasSacramentais: vi.fn(), confirmarPrimeiraEucaristia: vi.fn(),
 }));
 vi.mock('@/contextos/fiel/infrastructure/http/familiares', () => ({ listarFamiliares: vi.fn(), criarRelacionamentoFamiliar: vi.fn(), removerRelacionamentoFamiliar: vi.fn() }));
 vi.mock('@/contextos/governanca/infrastructure/http/ajustesCadastrais', () => ({ listarAjustesPendentesDoFiel: vi.fn() }));
@@ -13,7 +14,7 @@ vi.mock('@/contextos/organizacao/infrastructure/http/unidadesTerritoriais', () =
 vi.mock('@/contextos/iam/presentation/auth/AuthContext', () => ({ useAuth: () => useAuthMock() }));
 vi.mock('@/shared/presentation/context/NotificationContext', () => ({ useNotification: () => ({ showSuccess: vi.fn(), showError: vi.fn() }) }));
 
-import { getFiel, getFieis } from '@/contextos/fiel/infrastructure/http/fieis';
+import { confirmarPrimeiraEucaristia, getFiel, getFieis, getPendenciasSacramentais } from '@/contextos/fiel/infrastructure/http/fieis';
 import { listarAjustesPendentesDoFiel } from '@/contextos/governanca/infrastructure/http/ajustesCadastrais';
 import { listarFamiliares } from '@/contextos/fiel/infrastructure/http/familiares';
 import { getUnidadesTerritoriais } from '@/contextos/organizacao/infrastructure/http/unidadesTerritoriais';
@@ -30,6 +31,8 @@ describe('Ficha civil de fiéis', () => {
     vi.mocked(getUnidadesTerritoriais).mockResolvedValue([{id:'matriz',nome:'Matriz',tipo:'MATRIZ'}] as never);
     vi.mocked(listarFamiliares).mockResolvedValue([]);
     vi.mocked(listarAjustesPendentesDoFiel).mockResolvedValue([]);
+    vi.mocked(getPendenciasSacramentais).mockResolvedValue({});
+    vi.mocked(confirmarPrimeiraEucaristia).mockResolvedValue(undefined);
   });
 
   it('lista sem CPF e abre a ficha civil completa', async () => {
@@ -99,5 +102,26 @@ describe('Ficha civil de fiéis', () => {
 
     expect(await screen.findByText(/tem certeza que deseja inativar o cadastro de/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /inativar/i })).toBeInTheDocument();
+  });
+
+  it('marca na lista o fiel com pendência sacramental e permite confirmar a 1ª Eucaristia na ficha', async () => {
+    vi.mocked(getPendenciasSacramentais).mockResolvedValue({ 'fiel-1': ['BATISMO', 'PRIMEIRA_EUCARISTIA'] });
+    renderPage();
+    await screen.findByText('Maria da Silva');
+    expect(await screen.findByText('Pendência sacramental')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('Maria da Silva'));
+    expect(await screen.findByText(/Batismo, 1ª Eucaristia/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Confirmar 1ª Eucaristia/i }));
+    await waitFor(() => expect(confirmarPrimeiraEucaristia).toHaveBeenCalledWith('fiel-1'));
+  });
+
+  it('não consulta nem exibe pendência sacramental para quem não gere o cadastro', async () => {
+    useAuthMock.mockReturnValue({ user:{id:'coord',roles:['COORDENADOR']}, isAuthenticated:true });
+    vi.mocked(getPendenciasSacramentais).mockResolvedValue({ 'fiel-1': ['BATISMO'] });
+    renderPage();
+    await screen.findByText('Maria da Silva');
+    expect(screen.queryByText('Pendência sacramental')).not.toBeInTheDocument();
+    expect(getPendenciasSacramentais).not.toHaveBeenCalled();
   });
 });

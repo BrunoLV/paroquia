@@ -8,7 +8,7 @@ import java.util.UUID;
 
 /**
  * Proposta de mandato de coordenação, sujeita à homologação do Pároco. O período respeita a duração máxima
- * definida em {@code PoliticaDuracaoMandato}.
+ * definida em {@code DuracaoMandatoPolicy}.
  */
 @Schema(description = "Proposta de mandato de coordenação")
 public record MandatoCoordenacaoRequest(

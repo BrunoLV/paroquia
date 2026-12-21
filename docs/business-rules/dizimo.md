@@ -48,7 +48,7 @@ Organizar a partilha sistemática e voluntária dos bens em espírito de gratid�
 - Correções ocorrem exclusivamente por estorno formal com justificativa obrigatória (`motivo`) e registro em `AuditoriaPort`.
 - **Alçada de estorno:** `PAROCO` e `BISPO_DIOCESANO` podem estornar devoluções de qualquer competência; `SECRETARIA_PAROQUIAL` pode estornar exclusivamente devoluções da **competência corrente**.
 
-### RN-DIZ-05: Política de Assiduidade (`PoliticaAssiduidadeDizimista`)
+### RN-DIZ-05: Política de Assiduidade (`AssiduidadeDizimistaPolicy`)
 - Considera exclusivamente devoluções `MENSAL` com status `CONFIRMADA` nos últimos 6 meses elegíveis a partir da `dataAdesao` (mantendo grade histórica de 12 meses).
 - Classificação pastoral:
   - `NOVO`: adesão na competência de referência ou futura;
@@ -65,7 +65,7 @@ Organizar a partilha sistemática e voluntária dos bens em espírito de gratid�
 - A lista litúrgica de aniversariantes (natalício e matrimônio) exige duplo consentimento ativo: `Dizimista.autorizarIntencaoAniversario = true` e `Fiel.permitirDivulgacaoAniversario = true`.
 - O contrato expõe exclusivamente `dia`, `mes`, `nomeExibicao`, `tipoAniversario` e `unidadeNome`; jamais expõe ano de nascimento, idade, CPF ou valores financeiros.
 
-### RN-DIZ-08: Sorteio Mensal Auditável (`PoliticaElegibilidadeSorteio`)
+### RN-DIZ-08: Sorteio Mensal Auditável (`ElegibilidadeSorteioPolicy`)
 - Os sorteios utilizam `java.security.SecureRandom` exclusivamente entre dizimistas `ATIVO` com `autorizarParticipacaoSorteio = true`.
 - Critério padrão: `COM_DEVOLUCAO_NA_COMPETENCIA` (selecionável com `TODOS_ATIVOS_AUTORIZADOS`).
 - A janela padrão de rodízio é de `12` meses (`excluirGanhadoresMeses`), evitando repetição recente de ganhadores.

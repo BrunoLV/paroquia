@@ -8,7 +8,7 @@ import br.com.nsfatima.gestao.organizacao.application.usecase.ObterOrganogramaUs
 import br.com.nsfatima.gestao.organizacao.application.usecase.ListarOrganizacaoMembrosUseCase;
 import br.com.nsfatima.gestao.organizacao.domain.model.Organizacao;
 import br.com.nsfatima.gestao.organizacao.application.service.OrganizacaoService;
-import br.com.nsfatima.gestao.organizacao.domain.policy.PoliticaAcessoMembrosOrganizacao;
+import br.com.nsfatima.gestao.organizacao.domain.policy.AcessoMembrosOrganizacaoPolicy;
 import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import org.springframework.security.access.AccessDeniedException;
 import io.swagger.v3.oas.annotations.Operation;
@@ -227,11 +227,11 @@ public class OrganizacaoController {
             @Parameter(description = "Identificador único da organização", required = true)
             @PathVariable UUID id) {
         var ator = resolvedorAtor.resolverObrigatorio();
-        if (!PoliticaAcessoMembrosOrganizacao.podeConsultar(ator, id)) {
+        if (!AcessoMembrosOrganizacaoPolicy.podeConsultar(ator, id)) {
             throw new AccessDeniedException("Acesso negado à lista de membros desta organização.");
         }
         var membros = listarOrganizacaoMembrosUseCase.execute(id);
-        if (PoliticaAcessoMembrosOrganizacao.podeVerPendenciasIdoneidade(ator)) {
+        if (AcessoMembrosOrganizacaoPolicy.podeVerPendenciasIdoneidade(ator)) {
             return membros;
         }
         return membros.stream()

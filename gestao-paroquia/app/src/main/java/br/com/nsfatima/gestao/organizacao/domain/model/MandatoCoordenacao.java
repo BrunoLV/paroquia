@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.organizacao.domain.model;
 
-import br.com.nsfatima.gestao.organizacao.domain.policy.PoliticaDuracaoMandato;
+import br.com.nsfatima.gestao.organizacao.domain.policy.DuracaoMandatoPolicy;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Objects;
@@ -11,7 +11,7 @@ import java.util.UUID;
  * {@code Fiel} que só é legítimo após a confirmação do Pároco (Cân. 519 e 317).
  *
  * <p>Invariantes: nasce {@code PROPOSTO}; só um mandato proposto pode ser homologado ou vetado; vetar exige
- * motivo; só um mandato homologado pode ser encerrado; a duração respeita {@link PoliticaDuracaoMandato}.
+ * motivo; só um mandato homologado pode ser encerrado; a duração respeita {@link DuracaoMandatoPolicy}.
  * Associa-se à organização e ao fiel apenas por identificador.</p>
  */
 public class MandatoCoordenacao {
@@ -34,7 +34,7 @@ public class MandatoCoordenacao {
         this.organizacaoId = Objects.requireNonNull(organizacaoId, "Organização do mandato é obrigatória.");
         this.fielId = Objects.requireNonNull(fielId, "Fiel do mandato é obrigatório.");
         this.funcao = Objects.requireNonNull(funcao, "Função do mandato é obrigatória.");
-        PoliticaDuracaoMandato.violacao(inicio, fim).ifPresent(msg -> {
+        DuracaoMandatoPolicy.violacao(inicio, fim).ifPresent(msg -> {
             throw new IllegalArgumentException(msg);
         });
         this.inicio = inicio;

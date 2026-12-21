@@ -3,7 +3,7 @@
  * Penitência não existe como tipo — jamais é registrada (Cân. 983).
  */
 
-export type TipoSacramento = 'BATISMO' | 'CONFIRMACAO' | 'MATRIMONIO' | 'ORDEM';
+export type TipoSacramento = 'BATISMO' | 'CONFIRMACAO' | 'PRIMEIRA_EUCARISTIA' | 'MATRIMONIO' | 'ORDEM';
 export type StatusAssento = 'DRAFT' | 'SEALED' | 'CANCELADO';
 export type VisibilidadeAssento = 'COMUM' | 'RESERVADO';
 export type StatusAverbacao = 'PENDENTE_HOMOLOGACAO' | 'HOMOLOGADA';
@@ -11,6 +11,7 @@ export type StatusAverbacao = 'PENDENTE_HOMOLOGACAO' | 'HOMOLOGADA';
 export type PapelParticipante =
   | 'BATIZANDO'
   | 'CRISMANDO'
+  | 'COMUNGANTE'
   | 'CONJUGE'
   | 'ORDENADO'
   | 'PAI'
@@ -57,15 +58,17 @@ export const CONDICAO_CANONICA_LABEL: Record<CondicaoCanonica, string> = {
 export const CONDICOES_POR_TIPO: Record<TipoSacramento, CondicaoCanonica[]> = {
   BATISMO: ['BISPO', 'PRESBITERO', 'DIACONO', 'MINISTRO_EXTRAORDINARIO'],
   CONFIRMACAO: ['BISPO', 'PRESBITERO'],
+  PRIMEIRA_EUCARISTIA: ['BISPO', 'PRESBITERO', 'DIACONO'],
   MATRIMONIO: ['BISPO', 'PRESBITERO', 'DIACONO', 'LEIGO_DELEGADO'],
   ORDEM: ['BISPO'],
 };
 
-export const TIPOS_SACRAMENTO: TipoSacramento[] = ['BATISMO', 'CONFIRMACAO', 'MATRIMONIO', 'ORDEM'];
+export const TIPOS_SACRAMENTO: TipoSacramento[] = ['BATISMO', 'CONFIRMACAO', 'PRIMEIRA_EUCARISTIA', 'MATRIMONIO', 'ORDEM'];
 
 export const TIPO_SACRAMENTO_LABEL: Record<TipoSacramento, string> = {
   BATISMO: 'Batismo',
   CONFIRMACAO: 'Confirmação',
+  PRIMEIRA_EUCARISTIA: 'Primeira Eucaristia (livro facultativo)',
   MATRIMONIO: 'Matrimônio',
   ORDEM: 'Ordem Sacra',
 };
@@ -73,6 +76,7 @@ export const TIPO_SACRAMENTO_LABEL: Record<TipoSacramento, string> = {
 export const PAPEL_LABEL: Record<PapelParticipante, string> = {
   BATIZANDO: 'Batizando',
   CRISMANDO: 'Crismando',
+  COMUNGANTE: 'Comungante',
   CONJUGE: 'Cônjuge',
   ORDENADO: 'Ordenado',
   PAI: 'Pai',
@@ -97,6 +101,7 @@ export const PAPEIS_CLERICAIS: PapelParticipante[] = [
 export const PAPEIS_POR_TIPO: Record<TipoSacramento, PapelParticipante[]> = {
   BATISMO: ['BATIZANDO', 'PAI', 'MAE', 'ADOTANTE', 'PADRINHO', 'MADRINHA', 'TESTEMUNHA', 'MINISTRO_CELEBRANTE'],
   CONFIRMACAO: ['CRISMANDO', 'PAI', 'MAE', 'PADRINHO', 'MADRINHA', 'MINISTRO_CELEBRANTE'],
+  PRIMEIRA_EUCARISTIA: ['COMUNGANTE', 'MINISTRO_CELEBRANTE'],
   MATRIMONIO: ['CONJUGE', 'TESTEMUNHA', 'MINISTRO_ASSISTENTE'],
   ORDEM: ['ORDENADO', 'BISPO_ORDENANTE'],
 };
@@ -142,6 +147,7 @@ export const CAMPOS_ESPECIFICOS: Record<TipoSacramento, CampoEspecifico[]> = {
     { chave: 'batismoFolha', label: 'Folha do batismo' },
     { chave: 'batismoTermo', label: 'Termo do batismo' },
   ],
+  PRIMEIRA_EUCARISTIA: [],
   MATRIMONIO: [
     { chave: 'numeroProcessoHabilitacao', label: 'Nº do processo de habilitação' },
     { chave: 'delegacaoAssistencia', label: 'Delegação de assistência (opcional)' },

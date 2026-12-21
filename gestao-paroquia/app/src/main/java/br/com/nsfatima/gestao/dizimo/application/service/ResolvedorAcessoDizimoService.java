@@ -1,9 +1,9 @@
 package br.com.nsfatima.gestao.dizimo.application.service;
 
 import br.com.nsfatima.gestao.dizimo.domain.exception.AcessoDizimoNegadoException;
-import br.com.nsfatima.gestao.dizimo.domain.policy.PoliticaAcessoDizimo;
-import br.com.nsfatima.gestao.dizimo.domain.policy.PoliticaAcessoDizimo.DecisaoAcesso;
-import br.com.nsfatima.gestao.dizimo.domain.policy.PoliticaAcessoDizimo.EntradaAcesso;
+import br.com.nsfatima.gestao.dizimo.domain.policy.AcessoDizimoPolicy;
+import br.com.nsfatima.gestao.dizimo.domain.policy.AcessoDizimoPolicy.DecisaoAcesso;
+import br.com.nsfatima.gestao.dizimo.domain.policy.AcessoDizimoPolicy.EntradaAcesso;
 import br.com.nsfatima.gestao.iam.domain.repository.ConsultaFielDoUsuarioPort;
 import br.com.nsfatima.gestao.membro.domain.repository.ConsultaVinculoMembroPort;
 import br.com.nsfatima.gestao.organizacao.domain.model.Organizacao;
@@ -35,7 +35,7 @@ public class ResolvedorAcessoDizimoService {
     private final ConsultaVinculoMembroPort consultaVinculoMembro;
     private final OrganizacaoRepository organizacaoRepository;
     private final UnidadeTerritorialOperacoesPort unidadeTerritorialPort;
-    private final PoliticaAcessoDizimo politicaAcesso = new PoliticaAcessoDizimo();
+    private final AcessoDizimoPolicy politicaAcesso = new AcessoDizimoPolicy();
 
     public ResolvedorAcessoDizimoService(
             ResolvedorAtorPort resolvedorAtor,

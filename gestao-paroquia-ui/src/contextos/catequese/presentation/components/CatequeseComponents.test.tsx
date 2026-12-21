@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import React from 'react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -86,6 +87,7 @@ const inscricaoMock: InscricaoCatequese = {
   discernimentoDecididoPor: null, discernimentoDecididoEmUtc: null,
   status: 'EM_DISCERNIMENTO_ADMISSAO_TARDIA',
   frequencia: { totalEncontros: 4, presentes: 2, justificadas: 0, ausentes: 2, percentualParticipacao: 50, faltasConsecutivasAtuais: 2, atencaoPastoral: true, motivoAtencao: 'Frequência baixa' },
+  pendenciasSacramentais: [],
 };
 
 const celebracaoMock: CelebracaoCatequese = {
@@ -247,5 +249,173 @@ describe('Componentes do módulo Catequese', () => {
 
     wrap(<CelebracaoCatequeseFormModal open turmas={[turmaMock]} inscricoes={[inscricaoMock]} unidades={unidades} locais={locais} ativos={[]} isPending={false} onClose={vi.fn()} onSave={vi.fn()} />);
     expect(screen.getByText('Agendar Celebração / Rito')).toBeInTheDocument();
+  });
+
+  it('aciona cadastro integrado de fiel quando autorizado e orienta LGPD quando não autorizado', async () => {
+    const user = userEvent.setup();
+    const onNovoFiel = vi.fn();
+    const unidades = [{ id: 'u1', nome: 'Matriz' }];
+    const fieis = [{ id: 'f1', nome: 'Maria', dataNascimento: '2015-01-01' }];
+
+    const { unmount } = wrap(
+      <InscricaoCatequeseFormModal
+        open fieis={fieis} turmas={[turmaMock]} unidades={unidades}
+        isPending={false} canCadastrarFiel onNovoFiel={onNovoFiel}
+        onClose={vi.fn()} onSave={vi.fn()}
+      />,
+    );
+    await user.click(screen.getByRole('button', { name: /Cadastrar novo fiel/i }));
+    expect(onNovoFiel).toHaveBeenCalledOnce();
+    unmount();
+
+    wrap(
+      <InscricaoCatequeseFormModal
+        open fieis={fieis} turmas={[turmaMock]} unidades={unidades}
+        isPending={false} canCadastrarFiel={false}
+        onClose={vi.fn()} onSave={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole('button', { name: /Cadastrar novo fiel/i })).not.toBeInTheDocument();
+    expect(screen.getByText(/Solicite o cadastro civil no módulo Fiéis/i)).toBeInTheDocument();
+  });
+
+  it('pré-preenche a inscrição a partir do cadastro do fiel (fonte primária) e atualiza quando ele muda', async () => {
+    const unidades = [{ id: 'u1', nome: 'Matriz' }, { id: 'u2', nome: 'Capela' }];
+    const fieis = [{ id: 'f1', nome: 'Beatriz Menor', dataNascimento: '2016-05-10' }, { id: 'f2', nome: 'Bruno Adulto', dataNascimento: '1990-01-01' }];
+    const props = { open: true, fieis, turmas: [turmaMock], unidades, isPending: false, canCadastrarFiel: true, onNovoFiel: vi.fn(), onClose: vi.fn(), onSave: vi.fn() };
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const ui = (id: string | null, origem: React.ComponentProps<typeof InscricaoCatequeseFormModal>['fielOrigem']) => (
+      <QueryClientProvider client={qc}><NotificationProvider>
+        <InscricaoCatequeseFormModal {...props} selecionarFielId={id} fielOrigem={origem} />
+      </NotificationProvider></QueryClientProvider>
+    );
+    const { rerender } = render(ui('f1', null));
+    rerender(ui('f1', { id: 'f1', unidadeTerritorialId: 'u2', responsavelNome: 'Carlos Pai', responsavelCpf: '52998224725', jaBatizado: true }));
+    expect(await screen.findByDisplayValue('Beatriz Menor')).toBeInTheDocument();
+    expect(await screen.findByDisplayValue('Carlos Pai')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('52998224725')).toBeInTheDocument();
+    expect(screen.getByLabelText(/Já batizado/i)).toBeChecked();
+    expect(screen.getByDisplayValue('Capela')).toBeInTheDocument();
+    expect(screen.getByText(/vieram do cadastro do fiel/i)).toBeInTheDocument();
+
+    // cadastro do fiel corrigido no módulo fiel -> inscrição reflete a fonte primária
+    rerender(ui('f1', { id: 'f1', unidadeTerritorialId: 'u2', responsavelNome: 'Carlos Corrigido', responsavelCpf: '52998224725', jaBatizado: true }));
+    expect(await screen.findByDisplayValue('Carlos Corrigido')).toBeInTheDocument();
+
+    // outro fiel sem esses dados: nada herdado do anterior
+    rerender(ui('f2', { id: 'f2', unidadeTerritorialId: 'u1' }));
+    expect(await screen.findByDisplayValue('Bruno Adulto')).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByDisplayValue('Carlos Corrigido')).not.toBeInTheDocument());
+    expect(screen.getByLabelText(/Já batizado/i)).not.toBeChecked();
+  });
+
+  it('não pré-preenche enquanto o cadastro do fiel selecionado não carregou', async () => {
+    wrap(
+      <InscricaoCatequeseFormModal
+        open fieis={[{ id: 'f1', nome: 'Maria', dataNascimento: '2015-01-01' }]} turmas={[turmaMock]}
+        unidades={[{ id: 'u1', nome: 'Matriz' }]} isPending={false} selecionarFielId="f1"
+        fielOrigem={{ id: 'outro', responsavelNome: 'Não deve aparecer', jaBatizado: true }} onClose={vi.fn()} onSave={vi.fn()}
+      />,
+    );
+    expect(await screen.findByDisplayValue('Maria')).toBeInTheDocument();
+    expect(screen.queryByDisplayValue('Não deve aparecer')).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/Já batizado/i)).not.toBeChecked();
+  });
+
+  it('oferece editar o cadastro do fiel selecionado apenas quando há fiel selecionado e permissão', async () => {
+    const user = userEvent.setup();
+    const onEditarFiel = vi.fn();
+    wrap(
+      <InscricaoCatequeseFormModal
+        open fieis={[{ id: 'f1', nome: 'Maria', dataNascimento: '2015-01-01' }]} turmas={[turmaMock]}
+        unidades={[{ id: 'u1', nome: 'Matriz' }]} isPending={false} canCadastrarFiel onNovoFiel={vi.fn()}
+        selecionarFielId="f1" onEditarFiel={onEditarFiel} onClose={vi.fn()} onSave={vi.fn()}
+      />,
+    );
+    await user.click(await screen.findByRole('button', { name: /Editar cadastro do fiel/i }));
+    expect(onEditarFiel).toHaveBeenCalledWith('f1');
+  });
+
+  it('não exibe editar cadastro do fiel antes de selecionar um fiel', () => {
+    wrap(
+      <InscricaoCatequeseFormModal
+        open fieis={[]} turmas={[turmaMock]} unidades={[{ id: 'u1', nome: 'Matriz' }]} isPending={false}
+        canCadastrarFiel onNovoFiel={vi.fn()} onEditarFiel={vi.fn()} onClose={vi.fn()} onSave={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole('button', { name: /Editar cadastro do fiel/i })).not.toBeInTheDocument();
+  });
+
+  it('cancelar e reabrir a inscrição começa limpo, sem rastro da anterior', async () => {
+    const user = userEvent.setup();
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    // Imita a página: ela guarda o fiel selecionado e o devolve ao modal como `selecionarFielId`.
+    function Pagina() {
+      const [open, setOpen] = React.useState(true);
+      const [sel, setSel] = React.useState<string | null>('f1');
+      return (
+        <QueryClientProvider client={qc}><NotificationProvider>
+          <button onClick={() => setOpen(true)}>reabrir</button>
+          <InscricaoCatequeseFormModal
+            open={open} fieis={[{ id: 'f1', nome: 'Maria', dataNascimento: '2015-01-01' }]} turmas={[turmaMock]}
+            unidades={[{ id: 'u1', nome: 'Matriz' }]} isPending={false} onSave={vi.fn()}
+            onClose={() => { setOpen(false); setSel(null); }}
+            selecionarFielId={sel} onFielSelecionado={setSel}
+            fielOrigem={sel ? { id: sel, responsavelNome: 'Carlos Pai', jaBatizado: true } : null} />
+        </NotificationProvider></QueryClientProvider>
+      );
+    }
+    render(<Pagina />);
+    expect(await screen.findByDisplayValue('Carlos Pai')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Cancelar/i }));
+    await waitFor(() => expect(screen.queryByDisplayValue('Carlos Pai')).not.toBeInTheDocument());
+    await user.click(screen.getByRole('button', { name: /reabrir/i, hidden: true }));
+    await screen.findByRole('button', { name: /Inscrever/i });
+    expect(screen.queryByDisplayValue('Maria')).not.toBeInTheDocument();
+    expect(screen.queryByDisplayValue('Carlos Pai')).not.toBeInTheDocument();
+    expect(screen.getByLabelText(/Já batizado/i)).not.toBeChecked();
+  });
+
+  it('acusa fiel que já recebeu o sacramento da catequese e bloqueia a inscrição', async () => {
+    const base = {
+      open: true, fieis: [{ id: 'f1', nome: 'Maria', dataNascimento: '2015-01-01' }], turmas: [turmaMock],
+      unidades: [{ id: 'u1', nome: 'Matriz' }], isPending: false, onClose: vi.fn(), onSave: vi.fn(),
+    };
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const ui = (origem: React.ComponentProps<typeof InscricaoCatequeseFormModal>['fielOrigem']) => (
+      <QueryClientProvider client={qc}><NotificationProvider>
+        <InscricaoCatequeseFormModal {...base} selecionarFielId="f1" fielOrigem={origem} />
+      </NotificationProvider></QueryClientProvider>
+    );
+    const { rerender } = render(ui(null));
+    expect(await screen.findByDisplayValue('Maria')).toBeInTheDocument();
+    expect(screen.queryByText(/já recebeu a Primeira Eucaristia/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Inscrever/i })).toBeEnabled();
+
+    // modalidade padrão = 1ª Eucaristia; fiel já fez a 1ª Eucaristia
+    rerender(ui({ id: 'f1', jaBatizado: true, jaFezPrimeiraEucaristia: true }));
+    expect(await screen.findByText(/já recebeu a Primeira Eucaristia/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Inscrever/i })).toBeDisabled();
+
+    // cadastro corrigido (dado estava errado) -> libera
+    rerender(ui({ id: 'f1', jaBatizado: true, jaFezPrimeiraEucaristia: false }));
+    await waitFor(() => expect(screen.queryByText(/já recebeu a Primeira Eucaristia/i)).not.toBeInTheDocument());
+    expect(screen.getByRole('button', { name: /Inscrever/i })).toBeEnabled();
+  });
+
+  it('exibe a marca de pendência sacramental na lista e na ficha da inscrição', async () => {
+    const comPendencia = { ...inscricaoMock, pendenciasSacramentais: ['BATISMO', 'PRIMEIRA_EUCARISTIA'] as InscricaoCatequese['pendenciasSacramentais'] };
+    const { unmount } = wrap(<InscricoesCatequeseTab inscricoes={[comPendencia]} canManage canDecidirTardia onNova={vi.fn()} onVisualizar={vi.fn()} onDecidirTardia={vi.fn()} onAtualizarStatus={vi.fn()} />);
+    expect(await screen.findByText('Pendência: Batismo, 1ª Eucaristia')).toBeInTheDocument();
+    unmount();
+
+    wrap(<InscricaoCatequeseViewModal inscricao={comPendencia} canDecidirTardia onClose={vi.fn()} onDecidirTardia={vi.fn()} />);
+    expect(await screen.findByText(/Pendência de informação sacramental: Batismo, 1ª Eucaristia/)).toBeInTheDocument();
+  });
+
+  it('não exibe marca de pendência quando não há sacramento pendente', async () => {
+    wrap(<InscricoesCatequeseTab inscricoes={[inscricaoMock]} canManage canDecidirTardia onNova={vi.fn()} onVisualizar={vi.fn()} onDecidirTardia={vi.fn()} onAtualizarStatus={vi.fn()} />);
+    expect(await screen.findByText(inscricaoMock.catequizandoNome)).toBeInTheDocument();
+    expect(screen.queryByText(/Pendência:/)).not.toBeInTheDocument();
   });
 });

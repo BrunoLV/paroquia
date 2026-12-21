@@ -8,7 +8,7 @@ import br.com.nsfatima.gestao.clero.domain.model.Clerigo;
 import br.com.nsfatima.gestao.clero.domain.model.DadosCadastraisClerigo;
 import br.com.nsfatima.gestao.clero.domain.model.EnderecoClerigo;
 import br.com.nsfatima.gestao.clero.domain.model.FuncaoEclesiastica;
-import br.com.nsfatima.gestao.clero.domain.policy.PoliticaProvisaoEncargo;
+import br.com.nsfatima.gestao.clero.domain.policy.ProvisaoEncargoPolicy;
 import br.com.nsfatima.gestao.clero.infrastructure.observability.ClerigoAuditPublisher;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.entity.ClerigoEntity;
 import br.com.nsfatima.gestao.clero.infrastructure.persistence.entity.EncargoClericalEntity;
@@ -237,8 +237,8 @@ public class GerenciarClerigoUseCase {
     }
 
     private void exigirProvisao(UUID clerigoId, FuncaoEclesiastica funcao, String papelAtor) {
-        if (!PoliticaProvisaoEncargo.podeConferirFuncao(papelAtor, funcao)) {
-            if (PoliticaProvisaoEncargo.exigeProvisaoEpiscopal(funcao)) {
+        if (!ProvisaoEncargoPolicy.podeConferirFuncao(papelAtor, funcao)) {
+            if (ProvisaoEncargoPolicy.exigeProvisaoEpiscopal(funcao)) {
                 throw new AccessDeniedException(
                         "A provisão de Bispo Diocesano, Pároco ou Administrador Paroquial é privativa"
                                 + " do Bispo Diocesano (Cânn. 523 e 539).");
@@ -246,8 +246,8 @@ public class GerenciarClerigoUseCase {
             throw new AccessDeniedException(
                     "Apenas o Pároco ou o Bispo Diocesano podem conferir ou registrar a função de um clérigo.");
         }
-        if (PoliticaProvisaoEncargo.exigeTitularUnico(funcao)) {
-            boolean outroTitular = PoliticaProvisaoEncargo.funcoesDeParoco().stream()
+        if (ProvisaoEncargoPolicy.exigeTitularUnico(funcao)) {
+            boolean outroTitular = ProvisaoEncargoPolicy.funcoesDeParoco().stream()
                     .flatMap(f -> encargos.findByFuncaoAndAtualTrue(f).stream())
                     .anyMatch(e -> !clerigoId.equals(e.getClerigoId()));
             if (outroTitular) {

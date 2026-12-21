@@ -14,8 +14,8 @@ import br.com.nsfatima.gestao.dizimo.domain.model.DadosCadastroDizimista;
 import br.com.nsfatima.gestao.dizimo.domain.model.DevolucaoDizimo;
 import br.com.nsfatima.gestao.dizimo.domain.model.Dizimista;
 import br.com.nsfatima.gestao.dizimo.domain.model.DizimistaId;
-import br.com.nsfatima.gestao.dizimo.domain.policy.PoliticaAssiduidadeDizimista;
-import br.com.nsfatima.gestao.dizimo.domain.policy.PoliticaAssiduidadeDizimista.ResultadoAssiduidade;
+import br.com.nsfatima.gestao.dizimo.domain.policy.AssiduidadeDizimistaPolicy;
+import br.com.nsfatima.gestao.dizimo.domain.policy.AssiduidadeDizimistaPolicy.ResultadoAssiduidade;
 import br.com.nsfatima.gestao.dizimo.domain.port.DevolucaoDizimoRepository;
 import br.com.nsfatima.gestao.dizimo.domain.port.DizimistaRepository;
 import br.com.nsfatima.gestao.dizimo.domain.type.StatusDizimista;
@@ -47,7 +47,7 @@ public class GerenciarDizimistaUseCase {
     private final ResolvedorAcessoDizimoService acessoService;
     private final AuditoriaPort auditoria;
     private final Clock clock;
-    private final PoliticaAssiduidadeDizimista politicaAssiduidade = new PoliticaAssiduidadeDizimista();
+    private final AssiduidadeDizimistaPolicy politicaAssiduidade = new AssiduidadeDizimistaPolicy();
 
     @Autowired
     public GerenciarDizimistaUseCase(

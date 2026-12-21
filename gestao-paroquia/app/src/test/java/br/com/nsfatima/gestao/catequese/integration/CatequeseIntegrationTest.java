@@ -259,6 +259,60 @@ class CatequeseIntegrationTest {
                 .andReturn();
         String inscricaoId = objectMapper.readTree(insRes.getResponse().getContentAsString()).get("id").asString();
 
+        // 7b. Fiel que já fez a 1ª Eucaristia (declarado) não pode se inscrever na catequese de 1ª Eucaristia
+        mockMvc.perform(post(BASE + "/inscricoes")
+                        .with(user(paroco))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "catequizandoFielId": "%s",
+                                  "modalidade": "INFANTIL_EUCARISTIA",
+                                  "unidadeTerritorialId": "%s",
+                                  "dataInscricao": "2026-04-15",
+                                  "jaBatizado": true,
+                                  "jaFezPrimeiraEucaristia": true,
+                                  "jaCrismado": false,
+                                  "condicaoCatecumenal": "BATIZADO_EM_INICIACAO",
+                                  "responsavelNome": "Responsável Legal IT",
+                                  "responsavelCpf": "52998224725",
+                                  "parentescoResponsavel": "MAE",
+                                  "consentimentoLgpdAceito": true
+                                }
+                                """.formatted(criarFielComNascimento(LocalDate.of(2016, 4, 10)), unidadeId)))
+                .andExpect(status().is4xxClientError());
+
+        // 7c. Sacramento declarado e não comprovado gera pendência no fiel e na inscrição; 1ª Eucaristia só confirma manualmente
+        UUID fielAdulto = criarFielComNascimento(LocalDate.of(1990, 1, 1));
+        mockMvc.perform(post(BASE + "/inscricoes")
+                        .with(user(paroco))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "catequizandoFielId": "%s",
+                                  "modalidade": "PERSEVERANCA",
+                                  "unidadeTerritorialId": "%s",
+                                  "dataInscricao": "2026-04-15",
+                                  "jaBatizado": true,
+                                  "jaFezPrimeiraEucaristia": true,
+                                  "jaCrismado": false,
+                                  "condicaoCatecumenal": "BATIZADO_EM_INICIACAO",
+                                  "consentimentoLgpdAceito": true
+                                }
+                                """.formatted(fielAdulto, unidadeId)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.pendenciasSacramentais[0]").value("BATISMO"))
+                .andExpect(jsonPath("$.pendenciasSacramentais[1]").value("PRIMEIRA_EUCARISTIA"));
+        UsuarioDetails secretariaFiel = criarUsuario("ROLE_SECRETARIA_PAROQUIAL", fielAdulto, unidadeId);
+        mockMvc.perform(get("/api/v1/fieis/pendencias-sacramentais").with(user(secretariaFiel)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$['%s'].length()".formatted(fielAdulto)).value(2));
+        mockMvc.perform(post("/api/v1/fieis/" + fielAdulto + "/pendencias-sacramentais/primeira-eucaristia/confirmacao")
+                        .with(user(secretariaFiel)))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get("/api/v1/fieis/pendencias-sacramentais").with(user(secretariaFiel)))
+                .andExpect(jsonPath("$['%s'].length()".formatted(fielAdulto)).value(1))
+                .andExpect(jsonPath("$['%s'][0]".formatted(fielAdulto)).value("BATISMO"));
+
         mockMvc.perform(post(BASE + "/inscricoes/" + inscricaoId + "/discernimento-admissao-tardia")
                         .with(user(paroco))
                         .contentType(MediaType.APPLICATION_JSON)
@@ -327,7 +381,8 @@ class CatequeseIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.totalTurmas").value(1))
                 .andExpect(jsonPath("$.turmasSemItinerario").value(1))
-                .andExpect(jsonPath("$.totalInscritosAtivos").value(1))
+                // inscrição da turma (7) + inscrição em fila de espera da pendência sacramental (7c)
+                .andExpect(jsonPath("$.totalInscritosAtivos").value(2))
                 .andExpect(jsonPath("$.totalCelebracoes").value(1));
 
         mockMvc.perform(get(BASE + "/relatorios/gerencial")

@@ -5,7 +5,7 @@ import br.com.nsfatima.gestao.catequese.domain.model.AgendamentoCelebracaoCatequ
 import br.com.nsfatima.gestao.catequese.domain.model.DiarioBordoCatequese.ConteudoTrabalhado;
 import br.com.nsfatima.gestao.catequese.domain.model.ItinerarioCatequetico.EtapaItinerario;
 import br.com.nsfatima.gestao.catequese.domain.model.ItinerarioCatequetico.MaterialDidaticoItinerario;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaAcompanhamentoFrequencia.ResumoFrequencia;
+import br.com.nsfatima.gestao.catequese.domain.policy.AcompanhamentoFrequenciaPolicy.ResumoFrequencia;
 import br.com.nsfatima.gestao.catequese.domain.type.CondicaoCatecumenal;
 import br.com.nsfatima.gestao.catequese.domain.type.ModalidadeCatequese;
 import br.com.nsfatima.gestao.catequese.domain.type.ModeloItinerario;
@@ -269,7 +269,8 @@ public interface CatequeseModelos {
             String discernimentoDecididoPor,
             Instant discernimentoDecididoEmUtc,
             StatusInscricaoCatequese status,
-            ResumoFrequencia frequencia) {
+            ResumoFrequencia frequencia,
+            List<String> pendenciasSacramentais) {
     }
 
     public record ParticipanteCelebracaoInput(

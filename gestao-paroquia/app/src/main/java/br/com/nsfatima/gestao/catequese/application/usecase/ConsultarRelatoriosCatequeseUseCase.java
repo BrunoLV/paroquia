@@ -16,8 +16,8 @@ import br.com.nsfatima.gestao.catequese.domain.model.DiarioBordoCatequese;
 import br.com.nsfatima.gestao.catequese.domain.model.DiarioBordoCatequese.PresencaEncontro;
 import br.com.nsfatima.gestao.catequese.domain.model.InscricaoCatequese;
 import br.com.nsfatima.gestao.catequese.domain.model.TurmaCatequese;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaAcompanhamentoFrequencia;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaAcompanhamentoFrequencia.ResumoFrequencia;
+import br.com.nsfatima.gestao.catequese.domain.policy.AcompanhamentoFrequenciaPolicy;
+import br.com.nsfatima.gestao.catequese.domain.policy.AcompanhamentoFrequenciaPolicy.ResumoFrequencia;
 import br.com.nsfatima.gestao.catequese.domain.port.CelebracaoCatequeseRepository;
 import br.com.nsfatima.gestao.catequese.domain.port.DiarioBordoCatequeseRepository;
 import br.com.nsfatima.gestao.catequese.domain.port.EncontroTurmaRepository;
@@ -62,7 +62,7 @@ public class ConsultarRelatoriosCatequeseUseCase {
     private final CelebracaoCatequeseRepository celebracaoRepository;
     private final ConsultaFielResumoPort consultaFiel;
     private final ResolvedorAcessoCatequeseService acessoService;
-    private final PoliticaAcompanhamentoFrequencia politicaFrequencia = new PoliticaAcompanhamentoFrequencia();
+    private final AcompanhamentoFrequenciaPolicy politicaFrequencia = new AcompanhamentoFrequenciaPolicy();
 
     public ConsultarRelatoriosCatequeseUseCase(
             TurmaCatequeseRepository turmaRepository,

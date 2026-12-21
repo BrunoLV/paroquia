@@ -4,7 +4,7 @@ import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielJpa
 import br.com.nsfatima.gestao.membro.api.v1.dto.MembroRequest;
 import br.com.nsfatima.gestao.membro.api.v1.dto.MembroResponse;
 import br.com.nsfatima.gestao.membro.domain.model.MembroGrupo;
-import br.com.nsfatima.gestao.membro.domain.policy.PoliticaPapelMembroComum;
+import br.com.nsfatima.gestao.membro.domain.policy.PapelMembroComumPolicy;
 import br.com.nsfatima.gestao.membro.infrastructure.observability.MembroAuditPublisher;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.entity.MembroGrupoEntity;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.mapper.MembroGrupoMapper;
@@ -82,7 +82,7 @@ public class AtualizarMembroUseCase {
                 && request.organizacaoId().equals(entity.getOrganizacaoId());
         boolean reativando = Boolean.TRUE.equals(request.ativo()) && !entity.isAtivo();
         if (!mantemPapelEOrganizacao || reativando) {
-            PoliticaPapelMembroComum.exigirComum(papel);
+            PapelMembroComumPolicy.exigirComum(papel);
         }
 
         repository.findByFielIdAndOrganizacaoIdAndAtivoTrue(request.fielId(), request.organizacaoId())
@@ -128,7 +128,7 @@ public class AtualizarMembroUseCase {
                 .orElseThrow(() -> new IllegalArgumentException("Membro não encontrado: " + id));
         MembroGrupo membro = membroGrupoMapper.toDomain(entity);
         if (ativo && !entity.isAtivo()) {
-            PoliticaPapelMembroComum.exigirComum(PapelOrganizacional.fromStoredValue(entity.getPapel()));
+            PapelMembroComumPolicy.exigirComum(PapelOrganizacional.fromStoredValue(entity.getPapel()));
         }
         if (ativo) {
             membro.ativar();

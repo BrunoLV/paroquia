@@ -1,6 +1,6 @@
 package br.com.nsfatima.gestao.fiel.infrastructure.persistence.adapter;
 
-import br.com.nsfatima.gestao.fiel.domain.policy.PoliticaSalvaguardaMenor;
+import br.com.nsfatima.gestao.fiel.domain.policy.SalvaguardaMenorPolicy;
 import br.com.nsfatima.gestao.fiel.domain.port.FielConsentimentoSecretariaPort;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.entity.FielEntity;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielJpaRepository;
@@ -32,7 +32,7 @@ public class FielConsentimentoSecretariaAdapter implements FielConsentimentoSecr
     public void aplicarERegistrar(ComandoConsentimentoSecretaria cmd) {
         FielEntity fiel = fielRepository.findById(cmd.fielId())
                 .orElseThrow(() -> new EntityNotFoundException("Fiel não encontrado."));
-        boolean menor = PoliticaSalvaguardaMenor.ehMenor(fiel.getDataNascimento());
+        boolean menor = SalvaguardaMenorPolicy.ehMenor(fiel.getDataNascimento());
         if (cmd.termoAceito()) {
             fiel.setResponsavelMenorNome(menor && cmd.responsavelMenorNome() != null
                     ? cmd.responsavelMenorNome().trim() : null);

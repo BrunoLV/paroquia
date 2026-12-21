@@ -8,12 +8,12 @@ O módulo de Sacramentos escritura os assentos de Batismo, Confirmação, Matrim
 Manter o livro de assentos da paróquia com natureza jurídica e probatória, separando a escrituração preparatória (Secretaria) da fé pública (Pároco). O Assento de Batismo é o registro-mestre da pessoa na Igreja (Cân. 535 §2): eventos que alteram o estado canônico entram como averbações marginais.
 
 - **Penitência jamais é registrada** (Cân. 983): não existe tipo, tabela nem endpoint.
-- **Primeira Comunhão** é matéria pastoral (catequese) e não gera assento canônico neste módulo.
+- **Primeira Eucaristia** não consta entre os livros obrigatórios do Cân. 535 §1, mas este módulo admite o seu **livro facultativo** (`PRIMEIRA_EUCARISTIA`, papel `COMUNGANTE`), previsto como "outros livros" conforme a Conferência Episcopal ou o Bispo diocesano. Os requisitos são mínimos (um comungante e ministro celebrante Bispo, Presbítero ou Diácono, Cân. 910): sem referência de batismo nem padrinhos. A ausência do assento nunca bloqueia a catequese, que dispõe de confirmação manual no cadastro do fiel.
 
 ---
 
 ## 2. Agregados, Entidades e Value Objects Principais
-- **`AssentoSacramental` (Raiz de Agregado):** identificado por `AssentoSacramentalId`. Contém `TipoSacramento` (`BATISMO`, `CONFIRMACAO`, `MATRIMONIO`, `ORDEM`), `StatusAssento` (`DRAFT`, `SEALED`, `CANCELADO`), `Visibilidade` (`COMUM`, `RESERVADO`), data de lavratura, `TeorAssento`, ressalvas, averbações e notificações canônicas.
+- **`AssentoSacramental` (Raiz de Agregado):** identificado por `AssentoSacramentalId`. Contém `TipoSacramento` (`BATISMO`, `CONFIRMACAO`, `PRIMEIRA_EUCARISTIA`, `MATRIMONIO`, `ORDEM`), `StatusAssento` (`DRAFT`, `SEALED`, `CANCELADO`), `Visibilidade` (`COMUM`, `RESERVADO`), data de lavratura, `TeorAssento`, ressalvas, averbações e notificações canônicas.
 - **`TeorAssento`:** conteúdo documental somente-leitura após selar: `ReferenciaLivro` (livro, folha, termo), paróquia custodiante, data/hora e local da celebração, participantes, dados específicos do sacramento e marca de dado sensível.
 - **`Participante`:** snapshot textual da pessoa no dia da celebração (`nomeHistorico`, documento cifrado em repouso, local de nascimento, condição canônica) mais ponteiros opcionais `fielId` / `clerigoId`.
 - **`Averbacao`:** nota marginal append-only do Batismo (`PENDENTE_HOMOLOGACAO` → `HOMOLOGADA`).
@@ -43,13 +43,14 @@ O ator competente só sela o termo quando a policy do sacramento não aponta pen
 - **Batismo (Cânn. 861 §2, 873–874, 877–878 e Legislação Complementar da CNBB):** exatamente um batizando com local de nascimento; certidão de nascimento civil opcional; ministro celebrante (`BISPO`, `PRESBITERO`, `DIACONO` ou `MINISTRO_EXTRAORDINARIO`, em emergência/impedimento); filiação conforme `estadoFiliacao` — `MATRIMONIAL` (pai e mãe, salvo `filiacaoJustificativa`), `NAO_CASADOS` (mãe obrigatória; pai somente com documento autêntico ou declaração perante o pároco, Cân. 877 §2) ou `ADOTIVA` (adotantes obrigatórios, admitindo pais naturais opcionais conforme registro civil); no máximo um padrinho e uma madrinha.
 - **Padrinhos (Cân. 874):** católico, crismado e com ao menos 16 anos. Cristão não católico consta apenas como testemunha.
 - **Confirmação (Cânn. 882–884, 893, 895–896):** exatamente um crismando; nome de ao menos um dos pais (Cân. 895); referência completa ao assento de batismo (paróquia, diocese, livro, folha, termo); no máximo um padrinho; ministro da crisma exclusivamente `BISPO` ou `PRESBITERO` (diácono não administra a Confirmação).
+- **Primeira Eucaristia (livro facultativo, Cân. 535 §1 e 910):** exatamente um comungante e ministro celebrante (`BISPO`, `PRESBITERO` ou `DIACONO`); sem referência de batismo, padrinhos nem campos específicos.
 - **Matrimônio (Cânn. 1112, 1121–1123):** dois cônjuges; ao menos duas testemunhas; ministro assistente (`BISPO`, `PRESBITERO`, `DIACONO` ou `LEIGO_DELEGADO`); número do processo de habilitação; campos opcionais de delegação e dispensas canônicas.
 - **Ordem (Cânn. 1053–1054):** um ordenado; bispo ordenante; grau (`DIACONATO_PERMANENTE`, `DIACONATO_TRANSITORIO` ou `PRESBITERADO`); diocese ou congregação de incardinação. O livro de ordenações pertence à Cúria Diocesana (competência exclusiva do `BISPO_DIOCESANO`); à paróquia de batismo cabe averbar a notificação recebida.
 
 ### RN-SAC-04: Alçadas (Cânn. 535, 397, 1053 §1 e 1133)
 | Operação | Secretaria | Pároco | Bispo Diocesano | Admin |
 | :--- | :---: | :---: | :---: | :---: |
-| Ler / listar livros paroquiais comuns (`BATISMO`, `CONFIRMACAO`, `MATRIMONIO`) | sim | sim | sim | não |
+| Ler / listar livros paroquiais comuns (`BATISMO`, `CONFIRMACAO`, `PRIMEIRA_EUCARISTIA`, `MATRIMONIO`) | sim | sim | sim | não |
 | Lavrar e editar rascunho, digitar averbação, registrar notificação, emitir certidão (comum) | sim | sim | não | não |
 | Vincular a fiel/clérigo (comum) | propõe (pendente) | sim (direto) | não | não |
 | Aprovar ou rejeitar vínculo proposto, desvincular (comum) | não | sim | não | não |

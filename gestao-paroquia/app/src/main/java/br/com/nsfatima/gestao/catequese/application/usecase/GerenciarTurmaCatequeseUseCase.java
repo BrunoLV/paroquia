@@ -14,9 +14,9 @@ import br.com.nsfatima.gestao.catequese.domain.model.ItinerarioCatequetico;
 import br.com.nsfatima.gestao.catequese.domain.model.MinistroCatequista;
 import br.com.nsfatima.gestao.catequese.domain.model.TurmaCatequese;
 import br.com.nsfatima.gestao.catequese.domain.model.TurmaCatequese.CatequistaAlocado;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaQualificacaoCatequista;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaQualificacaoCatequista.EntradaQualificacao;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaQualificacaoCatequista.ResultadoQualificacao;
+import br.com.nsfatima.gestao.catequese.domain.policy.QualificacaoCatequistaPolicy;
+import br.com.nsfatima.gestao.catequese.domain.policy.QualificacaoCatequistaPolicy.EntradaQualificacao;
+import br.com.nsfatima.gestao.catequese.domain.policy.QualificacaoCatequistaPolicy.ResultadoQualificacao;
 import br.com.nsfatima.gestao.catequese.domain.port.InscricaoCatequeseRepository;
 import br.com.nsfatima.gestao.catequese.domain.port.ItinerarioCatequeticoRepository;
 import br.com.nsfatima.gestao.catequese.domain.port.MinistroCatequistaRepository;
@@ -48,7 +48,7 @@ public class GerenciarTurmaCatequeseUseCase {
     private final ConsultaIdoneidadeCatequistaPort consultaIdoneidade;
     private final ConsultaFielResumoPort consultaFiel;
     private final ResolvedorAcessoCatequeseService acessoService;
-    private final PoliticaQualificacaoCatequista politicaQualificacao = new PoliticaQualificacaoCatequista();
+    private final QualificacaoCatequistaPolicy politicaQualificacao = new QualificacaoCatequistaPolicy();
 
     public GerenciarTurmaCatequeseUseCase(
             TurmaCatequeseRepository turmaRepository,

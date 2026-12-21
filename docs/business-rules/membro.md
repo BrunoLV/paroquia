@@ -37,7 +37,7 @@ Permitir a gestão da participação dos leigos nas diversas frentes evangelizad
 - Ao ser promovido a `COORDENADOR` pelo Pároco, caso o Fiel ainda não possua usuário de sistema (`Usuario`), o login é provisionado automaticamente com credenciais iniciais para acesso às rotas de coordenação.
 
 ### RN-MEM-04: Idoneidade e Envio dos Agentes
-- O vínculo a uma função exige discernimento pastoral. A `PoliticaIdoneidadeFuncao` define as pendências:
+- O vínculo a uma função exige discernimento pastoral. A `IdoneidadeFuncaoPolicy` define as pendências:
   - **Coordenação (coordenador ou vice):** formação doutrinária básica, vivência sacramental atestada, termo de proteção de menores e vulneráveis vigente e envio (missão) conferido pelo Pároco.
   - **Organismos do múnus de ensinar (catequese e formação):** vivência sacramental atestada e termo de proteção de menores vigente.
   - **Organismos do múnus de santificar (liturgia, coroinhas e acólitos):** vivência sacramental atestada e termo de proteção de menores e vulneráveis vigente (*Vos estis lux mundi* / CNBB).

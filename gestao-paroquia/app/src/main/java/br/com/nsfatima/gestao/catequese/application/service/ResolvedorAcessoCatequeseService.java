@@ -2,9 +2,9 @@ package br.com.nsfatima.gestao.catequese.application.service;
 
 import br.com.nsfatima.gestao.catequese.application.dto.CatequeseModelos.ContextoAcessoResumo;
 import br.com.nsfatima.gestao.catequese.domain.exception.AcessoCatequeseNegadoException;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaAcessoCatequese;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaAcessoCatequese.DecisaoAcesso;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaAcessoCatequese.EntradaAcesso;
+import br.com.nsfatima.gestao.catequese.domain.policy.AcessoCatequesePolicy;
+import br.com.nsfatima.gestao.catequese.domain.policy.AcessoCatequesePolicy.DecisaoAcesso;
+import br.com.nsfatima.gestao.catequese.domain.policy.AcessoCatequesePolicy.EntradaAcesso;
 import br.com.nsfatima.gestao.catequese.domain.port.TurmaCatequeseRepository;
 import br.com.nsfatima.gestao.iam.domain.repository.ConsultaFielDoUsuarioPort;
 import br.com.nsfatima.gestao.membro.domain.repository.ConsultaVinculoMembroPort;
@@ -34,7 +34,7 @@ public class ResolvedorAcessoCatequeseService {
     private final OrganizacaoRepository organizacaoRepository;
     private final UnidadeTerritorialOperacoesPort unidadeTerritorialPort;
     private final TurmaCatequeseRepository turmaRepository;
-    private final PoliticaAcessoCatequese politica = new PoliticaAcessoCatequese();
+    private final AcessoCatequesePolicy politica = new AcessoCatequesePolicy();
 
     public ResolvedorAcessoCatequeseService(
             ResolvedorAtorPort resolvedorAtor,

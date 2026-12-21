@@ -228,3 +228,6 @@ export interface UpdateFielPayload {
 
 export type TipoDocumentoEstrangeiro = "RNE_RNM" | "PASSAPORTE";
 
+
+/** Sacramento declarado em inscrição de catequese e ainda não comprovado no cadastro do fiel. */
+export type SacramentoDeclarado = 'BATISMO' | 'PRIMEIRA_EUCARISTIA' | 'CONFIRMACAO';

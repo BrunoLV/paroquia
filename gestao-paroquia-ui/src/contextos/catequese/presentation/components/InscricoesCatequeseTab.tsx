@@ -10,6 +10,7 @@ import SearchField from '@/shared/presentation/components/SearchField';
 import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
 import TableActionMenu, { type TableAction } from '@/shared/presentation/components/TableActionMenu';
 import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
+import { SACRAMENTO_DECLARADO_LABELS } from '@/shared/utils/statusMeta/sacramentos';
 import { CONDICAO_CATECUMENAL_LABELS, MODALIDADE_LABELS, STATUS_INSCRICAO_META } from '@/shared/utils/statusMeta/catequeseStatus';
 import type { InscricaoCatequese, StatusInscricaoCatequese } from '@/contextos/catequese/domain/catequese';
 
@@ -101,6 +102,18 @@ export const InscricoesCatequeseTab = ({ inscricoes, canManage, canDecidirTardia
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>{i.catequizandoNome}</Typography>
                     {i.responsavelNome && (
                       <Typography variant="caption" color="text.secondary">Resp.: {i.responsavelNome} {i.responsavelCpfMascarado ?? ''}</Typography>
+                    )}
+                    {i.pendenciasSacramentais.length > 0 && (
+                      <Tooltip title="Sacramento declarado na inscrição e ainda não comprovado no cadastro do fiel. A Secretaria deve ajustar o cadastro.">
+                        <Chip
+                          size="small"
+                          color="warning"
+                          variant="outlined"
+                          icon={<WarningAmberIcon />}
+                          label={`Pendência: ${i.pendenciasSacramentais.map((s) => SACRAMENTO_DECLARADO_LABELS[s]).join(', ')}`}
+                          sx={{ display: 'flex', mt: 0.5, width: 'fit-content' }}
+                        />
+                      </Tooltip>
                     )}
                   </TableCell>
                   <TableCell>

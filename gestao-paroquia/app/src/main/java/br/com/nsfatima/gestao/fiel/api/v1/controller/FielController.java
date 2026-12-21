@@ -1,7 +1,7 @@
 package br.com.nsfatima.gestao.fiel.api.v1.controller;
 
-import br.com.nsfatima.gestao.fiel.domain.policy.PoliticaSalvaguardaMenor;
-import br.com.nsfatima.gestao.fiel.domain.policy.PoliticaVisaoFiel;
+import br.com.nsfatima.gestao.fiel.domain.policy.SalvaguardaMenorPolicy;
+import br.com.nsfatima.gestao.fiel.domain.policy.VisaoFielPolicy;
 import br.com.nsfatima.gestao.fiel.domain.port.FielConsentimentoSecretariaPort;
 import br.com.nsfatima.gestao.fiel.domain.port.FielConsentimentoSecretariaPort.ComandoConsentimentoSecretaria;
 import br.com.nsfatima.gestao.fiel.domain.service.ValidacaoDocumentoCivil;
@@ -94,7 +94,7 @@ public class FielController {
     public List<? extends FielConsultaResponse> listar() {
         var context = actorContextResolver.resolverObrigatorio();
         UUID grupo = context.organizationId();
-        return switch (PoliticaVisaoFiel.para(context.role())) {
+        return switch (VisaoFielPolicy.para(context.role())) {
             case COMPLETA -> listFieisUseCase.execute();
             case CONTATO -> grupo == null ? List.of() : listFieisUseCase.executeContatoNoGrupo(grupo);
             case NOME -> grupo == null ? listFieisUseCase.executeNomes() : listFieisUseCase.executeNomesNoGrupo(grupo);
@@ -114,8 +114,8 @@ public class FielController {
     public FielConsultaResponse obter(
             @Parameter(description = "Identificador único do fiel") @PathVariable UUID id) {
         var context = actorContextResolver.resolverObrigatorio();
-        var visao = PoliticaVisaoFiel.para(context.role());
-        if (visao != PoliticaVisaoFiel.Visao.COMPLETA && !podeConsultar(visao, id, context.organizationId())) {
+        var visao = VisaoFielPolicy.para(context.role());
+        if (visao != VisaoFielPolicy.Visao.COMPLETA && !podeConsultar(visao, id, context.organizationId())) {
             throw new AccessDeniedException("Só é possível consultar fiéis vinculados à sua organização");
         }
         return switch (visao) {
@@ -141,7 +141,7 @@ public class FielController {
             @RequestBody @Valid CriarFielRequest request,
             HttpServletRequest httpRequest) {
         var context = actorContextResolver.resolverObrigatorio();
-        PoliticaSalvaguardaMenor.validar(
+        SalvaguardaMenorPolicy.validar(
                 request.dataNascimento(), request.termoConsentimentoAceito(),
                 request.responsavelMenorNome(), request.responsavelMenorCpf(), validacaoDocumento);
         FielResponse response = createFielUseCase.execute(request, context.actor());
@@ -227,9 +227,9 @@ public class FielController {
         cicloVidaFielUseCase.desativar(id, context.actor());
     }
 
-    private boolean podeConsultar(PoliticaVisaoFiel.Visao visao, UUID fielId, UUID organizacaoId) {
+    private boolean podeConsultar(VisaoFielPolicy.Visao visao, UUID fielId, UUID organizacaoId) {
         if (organizacaoId == null) {
-            return visao != PoliticaVisaoFiel.Visao.CONTATO;
+            return visao != VisaoFielPolicy.Visao.CONTATO;
         }
         return consultaVinculoMembro.pertenceAoGrupoAtivo(fielId, organizacaoId);
     }
@@ -249,7 +249,7 @@ public class FielController {
                 ? request.responsavelMenorCpf()
                 : (cAtual == null ? null : cAtual.responsavelMenorCpf());
         if (Boolean.TRUE.equals(request.termoConsentimentoAceito())) {
-            PoliticaSalvaguardaMenor.validar(nascimento, true, respNome, respCpf, validacaoDocumento);
+            SalvaguardaMenorPolicy.validar(nascimento, true, respNome, respCpf, validacaoDocumento);
         }
         FielResponse response = updateFielUseCase.execute(id, request, context.actor());
         if (request.termoConsentimentoAceito() != null) {

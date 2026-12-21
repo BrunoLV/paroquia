@@ -90,10 +90,19 @@ public class SeedDataSqlIntegrityTest {
 
     @Test
     void seedDataSqlShouldExecuteWithoutErrorsAndPopulateTables() throws Exception {
-        assertEquals(44, flyway.info().applied().length,
-                "O esquema deve conter as 44 migrações Flyway versionadas (incluindo V046 módulo Catequese)");
+        assertEquals(46, flyway.info().applied().length,
+                "O esquema deve conter as 46 migrações Flyway (até V048 livro de Primeira Eucaristia)");
         assertThat(contar("SELECT COUNT(*) FROM calendario.ropa_operacoes")).isGreaterThanOrEqualTo(9);
         assertThat(contar("SELECT COUNT(*) FROM calendario.ripd_avaliacoes")).isGreaterThanOrEqualTo(3);
+        // V048: livro facultativo de Primeira Eucaristia cabe na coluna e é aceito pela restrição de tipo
+        assertThat(jdbcTemplate.queryForObject(
+                "SELECT character_maximum_length FROM information_schema.columns "
+                        + "WHERE table_schema = 'calendario' AND table_name = 'assentos_sacramentais' "
+                        + "AND column_name = 'tipo'", Integer.class))
+                .isGreaterThanOrEqualTo("PRIMEIRA_EUCARISTIA".length());
+        assertThat(jdbcTemplate.queryForObject(
+                "SELECT pg_get_constraintdef(oid) FROM pg_constraint WHERE conname = 'assentos_sacramentais_tipo_ck'",
+                String.class)).contains("PRIMEIRA_EUCARISTIA");
 
         Path seedFilePath = Path.of("../docker/seed-data.sql");
         assertTrue(Files.exists(seedFilePath), "seed-data.sql file must exist in docker directory");

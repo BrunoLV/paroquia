@@ -46,10 +46,12 @@ import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
 import WcIcon from '@mui/icons-material/Wc';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import StatusIcon from '@/shared/presentation/components/StatusIcon';
 import { getSituacaoAtivoMeta } from '@/shared/utils/statusMeta/situacaoStatus';
-import { Fiel } from '@/shared/domain/types/types';
+import { Fiel, SacramentoDeclarado } from '@/shared/domain/types/types';
+import { SACRAMENTO_DECLARADO_LABELS } from '@/shared/utils/statusMeta/sacramentos';
 import { RelacionamentoFamiliar } from '@/contextos/fiel/infrastructure/http/familiares';
 import { AjusteCadastral } from '@/contextos/governanca/infrastructure/http/ajustesCadastrais';
 import {
@@ -76,6 +78,9 @@ interface FielViewModalProps {
   familiares: RelacionamentoFamiliar[];
   ajustesPendentes: AjusteCadastral[];
   podeGerirCadastro: boolean;
+  /** Sacramentos declarados na catequese e ainda não comprovados neste cadastro. */
+  pendenciasSacramentais?: SacramentoDeclarado[];
+  onConfirmarPrimeiraEucaristia?: (fielId: string) => void;
   onClose: () => void;
   onEdit: (fiel: Fiel) => void;
   onInativar: (fiel: Fiel) => void;
@@ -92,6 +97,8 @@ export const FielViewModal: React.FC<FielViewModalProps> = ({
   familiares,
   ajustesPendentes,
   podeGerirCadastro,
+  pendenciasSacramentais = [],
+  onConfirmarPrimeiraEucaristia,
   onClose,
   onEdit,
   onInativar,
@@ -176,6 +183,29 @@ export const FielViewModal: React.FC<FielViewModalProps> = ({
               </Stack>
             </Box>
           </Paper>
+
+          {podeGerirCadastro && pendenciasSacramentais.length > 0 && (
+            <Alert
+              severity="warning"
+              action={
+                pendenciasSacramentais.includes('PRIMEIRA_EUCARISTIA') && onConfirmarPrimeiraEucaristia && fielId ? (
+                  <ActionButton
+                    title="Confirmar manualmente a Primeira Eucaristia declarada"
+                    label="Confirmar 1ª Eucaristia"
+                    size="small"
+                    variant="outlined"
+                    color="warning"
+                    icon={<CheckCircleIcon />}
+                    onClick={() => onConfirmarPrimeiraEucaristia(fielId)}
+                  />
+                ) : undefined
+              }
+            >
+              Pendência sacramental: {pendenciasSacramentais.map((s) => SACRAMENTO_DECLARADO_LABELS[s]).join(', ')}{' '}
+              declarado(s) na catequese e ainda não comprovado(s). Batismo e Crisma se resolvem pelo assento selado em
+              Sacramentos; a 1ª Eucaristia, pelo livro facultativo selado ou por confirmação manual.
+            </Alert>
+          )}
 
           {podeGerirCadastro &&
             ajustesPendentes.map((ajuste) => (

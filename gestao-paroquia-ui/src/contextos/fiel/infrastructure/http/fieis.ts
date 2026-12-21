@@ -1,5 +1,5 @@
 import apiClient from '@/shared/infrastructure/http/client';
-import { CreateFielPayload, Fiel, UpdateFielPayload } from '@/shared/domain/types/types';
+import { CreateFielPayload, Fiel, SacramentoDeclarado, UpdateFielPayload } from '@/shared/domain/types/types';
 
 
 /**
@@ -37,4 +37,19 @@ export const updateFiel = async (id: string, payload: UpdateFielPayload): Promis
 /** Altera o ciclo de vida do cadastro. A API também suspende/restaura a conta vinculada. */
 export const alterarStatusFiel = async (id: string, ativo: boolean): Promise<void> => {
   await apiClient.patch(`/fieis/${id}/status`, { ativo });
+};
+
+/**
+ * Sacramentos declarados na catequese e ainda não comprovados, por fiel (pendência de informação).
+ */
+export const getPendenciasSacramentais = async (): Promise<Record<string, SacramentoDeclarado[]>> => {
+  const response = await apiClient.get<Record<string, SacramentoDeclarado[]>>('/fieis/pendencias-sacramentais');
+  return response.data;
+};
+
+/**
+ * Confirma manualmente a Primeira Eucaristia, que não gera assento sacramental.
+ */
+export const confirmarPrimeiraEucaristia = async (fielId: string): Promise<void> => {
+  await apiClient.post(`/fieis/${fielId}/pendencias-sacramentais/primeira-eucaristia/confirmacao`);
 };

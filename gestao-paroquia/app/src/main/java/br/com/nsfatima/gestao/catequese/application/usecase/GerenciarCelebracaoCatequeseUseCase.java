@@ -18,7 +18,7 @@ import br.com.nsfatima.gestao.catequese.domain.model.AgendamentoCelebracaoCatequ
 import br.com.nsfatima.gestao.catequese.domain.model.AgendamentoCelebracaoCatequese.ParticipanteCelebracao;
 import br.com.nsfatima.gestao.catequese.domain.model.InscricaoCatequese;
 import br.com.nsfatima.gestao.catequese.domain.model.TurmaCatequese;
-import br.com.nsfatima.gestao.catequese.domain.policy.PoliticaElegibilidadeCelebracaoCatequese;
+import br.com.nsfatima.gestao.catequese.domain.policy.ElegibilidadeCelebracaoCatequesePolicy;
 import br.com.nsfatima.gestao.catequese.domain.port.CelebracaoCatequeseRepository;
 import br.com.nsfatima.gestao.catequese.domain.port.InscricaoCatequeseRepository;
 import br.com.nsfatima.gestao.catequese.domain.port.TurmaCatequeseRepository;
@@ -56,7 +56,7 @@ public class GerenciarCelebracaoCatequeseUseCase {
     private final AgendamentoEventoPastoralPort agendamentoCalendario;
     private final CriacaoRascunhoAssentoPort criacaoRascunhoAssento;
     private final ResolvedorAcessoCatequeseService acessoService;
-    private final PoliticaElegibilidadeCelebracaoCatequese politica = new PoliticaElegibilidadeCelebracaoCatequese();
+    private final ElegibilidadeCelebracaoCatequesePolicy politica = new ElegibilidadeCelebracaoCatequesePolicy();
 
     public GerenciarCelebracaoCatequeseUseCase(
             CelebracaoCatequeseRepository celebracaoRepository,
