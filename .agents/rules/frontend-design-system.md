@@ -56,6 +56,8 @@ Todo componente de modal/diálogo (`*Modal.tsx`, `*Dialog.tsx`) DEVE seguir estr
 6. **PROIBIDO controle de fechar duplicado:** Não adicione "X" no cabeçalho se já existir o botão canônico "Cancelar" no `DialogActions`.
 7. **PROIBIDO overrides arbitrários de padding em `<DialogActions>`:** Use `<DialogActions>` limpo com espaçamento padrão do tema.
 8. **PROIBIDO `<Button>` ou `<IconButton>` crus:** Use exclusivamente `<ActionButton>` e `<IconActionButton>`.
+9. **PROIBIDO `window.confirm` / `window.alert` em telas:** Use `ConfirmDialog` (`src/shared/presentation/components/ConfirmDialog.tsx`). Use `EmptyState` para listas vazias e `InfoField` de `@/shared/presentation/components/InfoField` para fichas de detalhe.
+10. **Guardrail automatizado:** Executar `dialogArchitecture.test.ts` (valida AST de `<DialogTitle>`, `dividers`, `DIALOG_CONTENT_SCROLL_SX`, `noValidate`, `size="small"`, `<Button>`/`<IconButton>` crus e `window.confirm`/`window.alert`).
 
 ### 1.2. Padronização Obrigatória de Ícones e Cores em Botões (`ActionButton` / `IconActionButton`)
 Todos os botões devem aderir estritamente à semântica de cores e catálogo de ícones de `DESIGN_SYSTEM.md`:
@@ -108,6 +110,7 @@ Todos os botões devem aderir estritamente à semântica de cores e catálogo de
    * CEP: `formatCep`
    * UF: Sempre 2 caracteres e convertido para maiúsculas (`.toUpperCase()`).
 3. **Confirmação de Descarte:** Modais de edição/criação devem chamar `confirmDiscard(isDirty, onClose)` ao fechar.
+4. **Autofill & Teclado Mobile:** Campos pessoais/endereço usam `autoComplete` semântico (`email`, `tel`, `postal-code`, `street-address`, `username`, `current-password`) e `inputMode` adequado (`numeric`, `tel`).
 
 ---
 

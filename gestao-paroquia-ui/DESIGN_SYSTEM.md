@@ -31,7 +31,8 @@ Componente único: `src/shared/presentation/components/SearchField.tsx`. Nunca r
 <SearchField value={busca} onChange={setBusca} placeholder="Pesquisar por nome ou CPF..." />
 ```
 
-- Props: `value`, `onChange(value: string)`, `placeholder?`, `sx?`.
+- Props: `value`, `onChange(value: string)`, `placeholder?`, `ariaLabel?`, `sx?`, `debounceMs?`.
+- Envolto em landmark `role="search"`, usa `type="search"`, nome acessível (`aria-label`) e botão imediato de limpar (`✕`) quando preenchido.
 - Internamente já aplica `Box maxWidth:400` + `TextField fullWidth size="small"` + `InputAdornment` com `SearchIcon`.
 - Filtros adicionais (`SearchableSelect`, Switch) ficam fora do `SearchField`, lado a lado, em `Stack`/`Paper` bespoke por tela — não existe (nem deve ser criado) um `FilterBar` genérico.
 
@@ -117,9 +118,9 @@ Estrutura obrigatória:
                 Nome da Seção
               </Typography>
             </Stack>
-            <Grid2 container spacing={2}>
+            <Grid container spacing={2}>
               {/* campos */}
-            </Grid2>
+            </Grid>
           </CardContent>
         </Card>
       </Stack>
@@ -145,20 +146,22 @@ Regras:
 - **`<DialogTitle>` simples:** Sempre string pura diretamente no nó (`<DialogTitle>Título do Modal</DialogTitle>`). É **expressamente proibido** aninhar `<Typography>` dentro de `<DialogTitle>`.
 - **`size="small"` mandatório em todos os inputs:** Todo `<TextField>`, autocomplete e `<FormControl>` dentro de diálogos DEVE usar `size="small"` (40px). Proibido input medium (56px).
 - **`noValidate` na tag `<form>`:** Obrigatório para desabilitar balões nativos do browser e delegar erros ao Zod + React Hook Form.
+- **Confirmações acessíveis (`ConfirmDialog`):** Proibido `window.confirm`/`window.alert` em telas. Use `src/shared/presentation/components/ConfirmDialog.tsx` (`title`, `description`, `confirmLabel`, `confirmColor`, `isPending`, `onConfirm`, `onClose`).
+- **Guardrail automatizado:** `src/shared/presentation/components/dialogArchitecture.test.ts` valida via AST `<DialogTitle>` sem `<Typography>`, `<DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>`, `<form noValidate>`, `<TextField size="small">`, ausência de `<Button>`/`<IconButton>` crus e ausência de `window.confirm`/`window.alert`.
 
 ## 4.1. Espaçamento de Campos
 
 Mecanismo e valor são fixos, não "ao gosto da tela":
 
 - Agrupamento de seções dentro de `DialogContent` (o wrapper que envolve os `Card`s, ou os campos quando não há Card — wizards/telas de confirmação): sempre `<Stack spacing={2.5}>`.
-- Campos dentro de um `Card`/seção: sempre `<Grid container spacing={2}>` (ou `Grid2`).
+- Campos dentro de um `Card`/seção: sempre `<Grid container spacing={2}>` (MUI 9; `Grid2` foi removido).
 - **Proibido** `<Box sx={{ display: 'flex', flexDirection: 'column', gap: N }}>` como substituto do `Stack` acima — é o mesmo papel, mas com valor de espaçamento à mercê de quem escreveu a tela. Se já existe um `Box`+`gap` assim em código legado, ao tocar o arquivo migre para `Stack spacing={2.5}`.
 - Exceção: containers de resumo/dashboard (cards de métricas, listas de widgets fora de Dialog) não seguem esta regra — ela vale para telas com campos de formulário/detalhe.
 
 ## 5. Tríade de Estados Assíncronos
 
 - **Loading:** `<Skeleton>` com dimensões próximas ao conteúdo real. Nunca tela em branco.
-- **Empty:** `<EmptyState icon={...} title="..." description="..." action={<ActionButton .../>} />`.
+- **Empty:** `<EmptyState icon={...} title="..." description="..." action={<ActionButton .../>} />` (`src/shared/presentation/components/EmptyState.tsx`).
 - **Error:** alerta contextual com ação de `refetch()`.
 
 ## 6. Indicadores Categóricos — `StatusIcon`
@@ -168,14 +171,14 @@ Mecanismo e valor são fixos, não "ao gosto da tela":
 
 ## 6.1. Telas de Visualização/Detalhe — `InfoField`
 
-Toda tela somente-leitura que mostra a ficha completa de uma entidade (`*ViewModal.tsx`, `*DetalhesDrawer.tsx`) usa o componente compartilhado `InfoField` — `export const InfoField` em `src/contextos/fiel/presentation/components/fieis/fielConstants.tsx` — e não uma reimplementação local nem pares soltos de `Typography` caption+valor.
+Toda tela somente-leitura que mostra a ficha completa de uma entidade (`*ViewModal.tsx`, `*DetalhesDrawer.tsx`) usa o componente compartilhado `InfoField` (`src/shared/presentation/components/InfoField.tsx`) — nunca uma reimplementação local nem pares soltos de `Typography` caption+valor.
 
 ```tsx
 <InfoField label="E-mail" icon={<EmailIcon fontSize="inherit" />} value={dados.email} />
 ```
 
 - **Todo campo tem `icon`**, semanticamente condizente com o dado (e-mail → `EmailIcon`, telefone → `PhoneIcon`/`WhatsAppIcon`, data → `EventIcon`/`CakeIcon`/`ScheduleIcon`, endereço → `LocationOnIcon`, documento/identificação → `BadgeIcon`, categoria/tipo → `CategoryIcon`, descrição → `DescriptionIcon`). Nenhum `InfoField` sem `icon`.
-- Import de outro módulo (ex. `AtivoViewModal.tsx` usando o `InfoField` de `fieis/fielConstants.tsx`) é o padrão esperado — não duplicar o componente localmente.
+- Importar sempre de `@/shared/presentation/components/InfoField` — não duplicar localmente.
 - Não é uma regra "por módulo de negócio": aplica-se a qualquer tela nova de detalhe, independente da entidade.
 
 ## 6.2. Iconografia Canônica para Tipo, Encargo e Grau
@@ -239,10 +242,11 @@ A representação de atributos estruturais e eclesiásticos deve respeitar estri
 
 - Só tokens semânticos do tema (`primary.main`, `error.main`, `divider`, `theme.custom.*`). Proibido hex cru no JSX.
 - `shape.borderRadius: 12` do tema nunca sobrescrito para 0.
+- **Contraste WCAG 2.2 AA:** Botões `contained` sobre `secondary` (`#C59B27`) usam texto escuro (`#172033`, contraste > 7.5:1); `outlined` em `secondary` no modo claro usa `#8A6A10` (≥ 4.8:1).
 
-## 9. Modo Escuro
+## 9. Modo Escuro, Sem FOUC e Preferências do SO
 
-O sistema tem tema claro/escuro (`createAppTheme(mode)` em `src/shared/presentation/theme/theme.ts`, alternado via `ThemeModeProvider`/`useThemeMode()` em `src/shared/presentation/context/ThemeModeContext.tsx`). Regra única e não-negociável:
+O sistema suporta preferência `light | dark | system` (`createAppTheme(mode)` em `src/shared/presentation/theme/theme.ts`, gerenciado por `ThemeModeProvider`/`useThemeMode()` em `src/shared/presentation/context/ThemeModeContext.tsx`), com `<meta name="color-scheme" content="light dark">` em `index.html`, variáveis CSS em `index.css` para prevenir FOUC, `scrollbar-color` com fallback WebKit, `@media (prefers-reduced-motion: reduce)` e `@media (forced-colors: active)`. Regra única e não-negociável:
 
 - **Dentro de um componente, cor de tema sempre via `useTheme()` do MUI** (`const theme = useTheme()`), nunca `import theme from '.../theme'` (essa é a instância clara estática, fixa, que não reage ao modo ativo). O import estático só é aceitável em código que não é componente React (ex.: uma constante de módulo calculada uma vez fora de qualquer render) — e mesmo assim, prefira passar a cor como parâmetro vindo de quem chama (que tem o hook).
 - Ao ler `theme.custom.*` num componente, use encadeamento opcional com fallback (`theme.custom?.subtlePanelBg ?? '#F8F9FA'`) — o `useTheme()` de um componente renderizado fora do `ThemeModeProvider` (comum em teste unitário isolado) devolve o tema default do MUI, que não tem `custom`.
@@ -279,9 +283,10 @@ A configuração única reside em `src/shared/presentation/components/navigation
 | `IconActionButton` | `src/shared/presentation/components/IconActionButton.tsx` |
 | `SearchField` | `src/shared/presentation/components/SearchField.tsx` |
 | `SearchableAutocomplete`, `SearchableSelect`, `SearchableTablePagination` | `src/shared/presentation/components/` |
+| `EmptyState`, `ConfirmDialog`, `InfoField` | `src/shared/presentation/components/` |
+| `dialogArchitecture.test.ts` | `src/shared/presentation/components/dialogArchitecture.test.ts` |
 | `DIALOG_CONTENT_SCROLL_SX` | `src/shared/presentation/theme/dialogStyles.ts` |
 | `StatusIcon` | `src/shared/presentation/components/StatusIcon.tsx` |
-| `InfoField` | `src/contextos/fiel/presentation/components/fieis/fielConstants.tsx` |
 | `createAppTheme`, `customTokensByMode` | `src/shared/presentation/theme/theme.ts` |
 | `ThemeModeProvider`, `useThemeMode` | `src/shared/presentation/context/ThemeModeContext.tsx` |
 
