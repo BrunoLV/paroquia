@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { ThemeProvider } from '@mui/material/styles';
 import type { PaletteMode } from '@mui/material';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -6,41 +6,80 @@ import { createAppTheme } from '@/shared/presentation/theme/theme';
 
 const STORAGE_KEY = 'paroquia-theme-mode';
 
+export type ThemePreference = PaletteMode | 'system';
+
 interface ThemeModeContextValue {
   mode: PaletteMode;
+  preference: ThemePreference;
   toggleMode: () => void;
+  setPreference: (next: ThemePreference) => void;
 }
 
 const ThemeModeContext = createContext<ThemeModeContextValue | undefined>(undefined);
 
-const getInitialMode = (): PaletteMode => {
+const getSystemMode = (): PaletteMode =>
+  window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+
+const getInitialPreference = (): ThemePreference => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') return stored;
+    if (stored === 'light' || stored === 'dark' || stored === 'system') return stored;
   } catch {
-    // localStorage indisponível (ex.: navegação privada) — usa preferência do sistema.
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'system';
   }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'system';
 };
 
-/** Provider único de tema light/dark — persiste a escolha do usuário e substitui o ThemeProvider estático. */
+/**
+ * Provider único de tema claro/escuro/sistema: persiste a preferência do usuário,
+ * acompanha alterações do sistema operacional quando em modo `system` e sincroniza
+ * `color-scheme` e `data-theme` no elemento raiz para evitar FOUC.
+ */
 export const ThemeModeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [mode, setMode] = useState<PaletteMode>(getInitialMode);
+  const [preference, setPreferenceState] = useState<ThemePreference>(getInitialPreference);
+  const [systemMode, setSystemMode] = useState<PaletteMode>(getSystemMode);
+
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
+    if (!mq) return;
+    const handleChange = (event: MediaQueryListEvent) => {
+      setSystemMode(event.matches ? 'dark' : 'light');
+    };
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, []);
+
+  const mode: PaletteMode = preference === 'system' ? systemMode : preference;
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = mode;
+    document.documentElement.style.colorScheme = mode;
+  }, [mode]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, mode);
+      localStorage.setItem(STORAGE_KEY, preference);
     } catch {
-      // Falha de persistência não impede o uso do tema na sessão atual.
       return;
     }
-  }, [mode]);
+  }, [preference]);
 
-  const toggleMode = () => setMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const setPreference = useCallback((next: ThemePreference) => {
+    setPreferenceState(next);
+  }, []);
+
+  const toggleMode = useCallback(() => {
+    setPreferenceState((prev) => {
+      const current = prev === 'system' ? getSystemMode() : prev;
+      return current === 'dark' ? 'light' : 'dark';
+    });
+  }, []);
 
   const theme = useMemo(() => createAppTheme(mode), [mode]);
-  const value = useMemo(() => ({ mode, toggleMode }), [mode]);
+  const value = useMemo(
+    () => ({ mode, preference, toggleMode, setPreference }),
+    [mode, preference, toggleMode, setPreference],
+  );
 
   return (
     <ThemeModeContext.Provider value={value}>
@@ -52,7 +91,12 @@ export const ThemeModeProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   );
 };
 
-const noopContext: ThemeModeContextValue = { mode: 'light', toggleMode: () => {} };
+const noopContext: ThemeModeContextValue = {
+  mode: 'light',
+  preference: 'system',
+  toggleMode: () => {},
+  setPreference: () => {},
+};
 
 /** Fora de um ThemeModeProvider (ex.: componente montado isolado em teste), cai em light/no-op. */
 export const useThemeMode = (): ThemeModeContextValue => useContext(ThemeModeContext) ?? noopContext;

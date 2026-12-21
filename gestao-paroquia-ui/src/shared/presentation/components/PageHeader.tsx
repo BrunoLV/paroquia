@@ -18,7 +18,7 @@ export default function PageHeader({icon, title, subtitle, actions}: PageHeaderP
           {icon}
         </Box>
         <Box>
-          <Typography variant="h4" sx={{ fontWeight: 700, color: 'primary.main', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
+          <Typography variant="h4" component="h1" sx={{ fontWeight: 700, color: 'primary.main', letterSpacing: '-0.02em', lineHeight: 1.2 }}>
             {title}
           </Typography>
           {subtitle && (

@@ -69,3 +69,10 @@ const sections: readonly NavigationSection[] = [
 export const getNavigationSections = (user: User | null): readonly NavigationSection[] => sections
   .map(section => ({ ...section, items: section.items.filter(item => !item.visible || item.visible(user)) }))
   .filter(section => section.items.length > 0);
+
+const routeTitleMap = new Map<string, string>(
+  sections.flatMap(section => section.items.map(item => [item.path, item.label] as const))
+);
+
+/** Resolve o título semântico da rota ativa para atualização de `document.title` (WCAG 2.4.2). */
+export const getRouteTitle = (pathname: string): string | undefined => routeTitleMap.get(pathname);

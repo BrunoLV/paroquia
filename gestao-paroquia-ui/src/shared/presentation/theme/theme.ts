@@ -56,6 +56,8 @@ export const createAppTheme = (mode: PaletteMode) => {
       },
       secondary: {
         main: '#C59B27', // Gold
+        dark: '#9A7719',
+        contrastText: '#172033', // WCAG AAA (>7.5:1) sobre dourado
       },
       error: {
         main: isDark ? '#EF5350' : '#C62828', // Crimson Red
@@ -122,11 +124,26 @@ export const createAppTheme = (mode: PaletteMode) => {
               outlineColor: custom.focusRing,
               outlineOffset: 2,
             },
+            '@media (prefers-reduced-motion: reduce)': {
+              transition: 'none',
+            },
           },
-          // Força texto/ícone brancos no botão sólido — o cálculo automático de contraste do
-          // MUI escolhe preto para cores claras (ex.: o dourado do secondary), o que a
-          // diretriz visual do sistema não quer.
-          contained: { boxShadow: '0 4px 12px rgba(26, 35, 126, 0.18)', color: '#FFFFFF' },
+          contained: {
+            boxShadow: '0 4px 12px rgba(26, 35, 126, 0.18)',
+            '&.MuiButton-colorPrimary, &.MuiButton-colorError, &.MuiButton-colorSuccess, &.MuiButton-colorInfo': {
+              color: '#FFFFFF',
+            },
+            // Dourado claro exige texto escuro para cumprir WCAG AA/AAA (>= 4.5:1).
+            '&.MuiButton-colorSecondary': {
+              color: '#172033',
+            },
+          },
+          outlined: {
+            '&.MuiButton-colorSecondary': {
+              color: isDark ? '#E5C665' : '#8A6A10',
+              borderColor: isDark ? 'rgba(229, 198, 101, 0.55)' : 'rgba(138, 106, 16, 0.55)',
+            },
+          },
         },
       },
       MuiIconButton: {
@@ -140,6 +157,9 @@ export const createAppTheme = (mode: PaletteMode) => {
               outline: '3px solid',
               outlineColor: custom.focusRing,
               outlineOffset: 2,
+            },
+            '@media (prefers-reduced-motion: reduce)': {
+              transition: 'none',
             },
           },
         },

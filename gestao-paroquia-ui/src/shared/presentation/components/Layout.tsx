@@ -22,12 +22,25 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import { isUnlinkedUser } from '@/contextos/iam/presentation/auth/permissions';
 import SidebarNavigation from './navigation/SidebarNavigation';
+import { getRouteTitle } from './navigation/navigation';
 import { useThemeMode } from '@/shared/presentation/context/ThemeModeContext';
 import { useConfiguracaoParoquia } from '@/contextos/governanca/presentation/hooks/useConfiguracaoParoquia';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import IconActionButton from './IconActionButton';
 import DpoPublicoDialog from '@/shared/presentation/components/DpoPublicoDialog';
 import MeuPerfilPrivacidadeModal from '@/contextos/iam/presentation/components/MeuPerfilPrivacidadeModal';
+
+const SIDEBAR_STORAGE_KEY = 'paroquia-sidebar-expanded';
+
+const getInitialSidebarExpanded = (): boolean => {
+  try {
+    const stored = localStorage.getItem(SIDEBAR_STORAGE_KEY);
+    if (stored === 'false') return false;
+    return true;
+  } catch {
+    return true;
+  }
+};
 
 /** Shell responsivo; agrupamento e visibilidade dos links pertencem à navegação compartilhada. */
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -39,7 +52,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const theme = useTheme();
   const isMdUp = useMediaQuery(theme.breakpoints.up('md'));
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const [drawerOpen, setDrawerOpen] = React.useState(true);
+  const [drawerOpen, setDrawerOpen] = React.useState(getInitialSidebarExpanded);
   const [dpoOpen, setDpoOpen] = React.useState(false);
   const [perfilOpen, setPerfilOpen] = React.useState(false);
 
@@ -50,6 +63,19 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const fallbackLogo = isDark ? '/logo-paroquia-escuro.png' : '/logo-paroquia-claro.png';
   const paroquiaNome = configuracao?.nome || 'N. S. de Fátima';
   const paroquiaDiocese = configuracao?.diocese || 'Gestão Paroquial';
+
+  React.useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_STORAGE_KEY, String(drawerOpen));
+    } catch {
+      return;
+    }
+  }, [drawerOpen]);
+
+  React.useEffect(() => {
+    const routeTitle = getRouteTitle(location.pathname);
+    document.title = routeTitle ? `${routeTitle} | ${paroquiaNome}` : `${paroquiaNome} - Gestão`;
+  }, [location.pathname, paroquiaNome]);
 
   const handleMobileDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
@@ -191,7 +217,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       {/* Main Content Area */}
       <Box sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-        <AppBar position="static" color="primary" elevation={0} sx={{ mb: 4, borderBottom: '1px solid', borderColor: 'rgba(255, 255, 255, 0.16)' }}>
+        <AppBar position="sticky" color="primary" elevation={0} sx={{ mb: 4, borderBottom: '1px solid', borderColor: 'rgba(255, 255, 255, 0.16)' }}>
           <Toolbar sx={{ minHeight: { xs: 60, sm: 68 } }}>
             {!isMdUp && (
               <IconActionButton
@@ -205,7 +231,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             )}
             
             <Typography variant="h6" component="div" sx={{ flexGrow: 1, fontWeight: 700, letterSpacing: '0.01em' }}>
-              Nossa Senhora de Fátima
+              {paroquiaNome}
             </Typography>
 
             <IconActionButton
