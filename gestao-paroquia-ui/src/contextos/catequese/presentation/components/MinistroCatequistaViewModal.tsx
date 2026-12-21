@@ -28,7 +28,7 @@ export const MinistroCatequistaViewModal = ({ ministro, onClose, onEditar }: Pro
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Stack spacing={2.5}>
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 2, flexWrap: 'wrap', gap: 1 }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                   <VerifiedUserIcon color="primary" fontSize="small" />
@@ -73,10 +73,10 @@ export const MinistroCatequistaViewModal = ({ ministro, onClose, onEditar }: Pro
         </Stack>
       </DialogContent>
       <DialogActions>
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
         {onEditar && (
           <ActionButton title="Editar ministro" label="Editar" variant="outlined" color="primary" icon={<EditIcon />} onClick={() => { onClose(); onEditar(ministro); }} />
         )}
-        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

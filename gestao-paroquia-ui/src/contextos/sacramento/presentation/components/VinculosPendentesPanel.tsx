@@ -126,7 +126,7 @@ export const VinculosPendentesPanel: React.FC = () => {
           <Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
               <Typography variant="h6" sx={{ fontWeight: 700 }}>Detalhes do Vínculo Sacramental</Typography>
-              <ActionButton title="Fechar" icon={<CloseIcon />} onClick={() => setSelecionado(null)} />
+              <ActionButton title="Fechar" icon={<CloseIcon />} color="secondary" onClick={() => setSelecionado(null)} />
             </Box>
             <Grid container spacing={2}>
               <Grid size={{ xs: 12, sm: 6 }}><InfoField label="Sacramento" icon={<MenuBookIcon fontSize="inherit" />} value={<StatusIcon {...getTipoSacramentoMeta(selecionado.tipoSacramento)} />} /></Grid>

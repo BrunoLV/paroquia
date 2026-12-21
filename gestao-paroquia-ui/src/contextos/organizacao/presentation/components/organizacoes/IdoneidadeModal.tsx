@@ -79,7 +79,7 @@ export const IdoneidadeModal: React.FC<IdoneidadeModalProps> = ({ open, onClose,
         {isLoading ? (
           <Skeleton variant="rectangular" height={160} />
         ) : (
-          <Stack spacing={2}>
+          <Stack spacing={2.5}>
             {data && (
               <Alert severity={data.apto ? 'success' : 'warning'}>
                 {data.apto

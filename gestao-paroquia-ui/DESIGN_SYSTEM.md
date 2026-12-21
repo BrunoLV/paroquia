@@ -142,6 +142,7 @@ Regras:
 - Exceções documentadas ao padrão de Card (não recriar Card para estes casos):
   - Wizards/Steppers (`ImportModal.tsx`): cada step é `Stack spacing={2.5}` flat, sem Card.
   - Modais de tabela/gestão de lista (`OrganizacaoMembrosModal.tsx`): tabela + toolbar inline, sem Card/Grid.
+- **Ordem dos botões em `DialogActions`:** `Cancelar`/`Fechar` (sempre `color="secondary"`) é **sempre o primeiro**; ações intermediárias e a ação principal (`Salvar`, `Editar`, `Confirmar`) vêm depois, com a principal por último — também nos modais de visualização (ex.: `Fechar`, `Editar`). Guardrail: `dialogLayoutArchitecture.test.ts` (ordem, `color="secondary"`, `CardContent` com `sx={{ p: 2, '&:last-child': { pb: 2 } }}` e `Grid container spacing={2}` em arquivos `*Modal.tsx`/`*Dialog.tsx`).
 - **Um único controle de fechar por Dialog/Drawer.** O botão canônico é o `ActionButton` "Cancelar"/"Fechar" no `DialogActions`/rodapé. Proibido adicionar também um "X" no cabeçalho/título chamando o mesmo `onClose` — isso duplica a mesma ação. Se o cabeçalho precisar de um controle de fechar (ex.: `Drawer` sem `DialogActions`), esse É o único controle: não replicar embaixo.
 - **`<DialogTitle>` simples:** Sempre string pura diretamente no nó (`<DialogTitle>Título do Modal</DialogTitle>`). É **expressamente proibido** aninhar `<Typography>` dentro de `<DialogTitle>`.
 - **`size="small"` mandatório em todos os inputs:** Todo `<TextField>`, autocomplete e `<FormControl>` dentro de diálogos DEVE usar `size="small"` (40px). Proibido input medium (56px).

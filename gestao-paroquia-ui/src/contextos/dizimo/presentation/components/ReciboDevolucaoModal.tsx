@@ -36,7 +36,7 @@ export const ReciboDevolucaoModal = ({ devolucao, onClose }: ReciboDevolucaoModa
     <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
       {devolucao && (
         <Card variant="outlined" sx={{ borderRadius: 2 }}>
-          <CardContent sx={{ p: 2.5, '&:last-child': { pb: 2.5 } }}>
+          <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
             <Stack spacing={2}>
               <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
                 <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'primary.main' }}>
@@ -73,8 +73,8 @@ export const ReciboDevolucaoModal = ({ devolucao, onClose }: ReciboDevolucaoModa
       )}
     </DialogContent>
     <DialogActions>
-      <ActionButton title="Imprimir" icon={<PrintIcon />} color="primary" variant="outlined" onClick={() => window.print()} />
       <ActionButton title="Fechar" icon={<CloseIcon />} color="secondary" onClick={onClose} />
+      <ActionButton title="Imprimir" icon={<PrintIcon />} color="primary" variant="outlined" onClick={() => window.print()} />
     </DialogActions>
   </Dialog>
 );

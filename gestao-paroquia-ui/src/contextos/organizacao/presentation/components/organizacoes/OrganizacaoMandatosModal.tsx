@@ -242,10 +242,12 @@ export const OrganizacaoMandatosModal: React.FC<OrganizacaoMandatosModalProps> =
       <Dialog open={!!vetando} onClose={() => setVetando(null)} fullWidth maxWidth="xs">
         <DialogTitle>Vetar mandato</DialogTitle>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <TextField
-            label="Motivo do veto" size="small" fullWidth required multiline minRows={2} value={motivo}
-            onChange={(e) => setMotivo(e.target.value)} sx={{ mt: 1 }}
-          />
+          <Stack spacing={2.5}>
+            <TextField
+              label="Motivo do veto" size="small" fullWidth required multiline minRows={2} value={motivo}
+              onChange={(e) => setMotivo(e.target.value)} sx={{ mt: 1 }}
+            />
+          </Stack>
         </DialogContent>
         <DialogActions>
           <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={() => setVetando(null)} />

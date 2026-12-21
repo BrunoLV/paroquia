@@ -42,7 +42,7 @@ export const InscricaoCatequeseViewModal = ({ inscricao, canDecidirTardia, onClo
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Stack spacing={2.5}>
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 2, flexWrap: 'wrap', gap: 1 }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                   <PersonIcon color="primary" fontSize="small" />
@@ -67,7 +67,7 @@ export const InscricaoCatequeseViewModal = ({ inscricao, canDecidirTardia, onClo
           </Card>
 
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                 <WaterDropIcon color="primary" fontSize="small" />
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Situação Sacramental Prévia</Typography>
@@ -85,7 +85,7 @@ export const InscricaoCatequeseViewModal = ({ inscricao, canDecidirTardia, onClo
           </Card>
 
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                 <ShieldIcon color="primary" fontSize="small" />
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>LGPD, Responsável Legal e Acompanhamento</Typography>
@@ -105,7 +105,7 @@ export const InscricaoCatequeseViewModal = ({ inscricao, canDecidirTardia, onClo
 
           {inscricao.admissaoTardia && (
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                   <GavelIcon color="primary" fontSize="small" />
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Admissão Tardia & Discernimento Colegiado</Typography>
@@ -123,7 +123,7 @@ export const InscricaoCatequeseViewModal = ({ inscricao, canDecidirTardia, onClo
           )}
 
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                 <EventAvailableIcon color="primary" fontSize="small" />
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Frequência Pastoral (não punitiva)</Typography>
@@ -142,10 +142,10 @@ export const InscricaoCatequeseViewModal = ({ inscricao, canDecidirTardia, onClo
         </Stack>
       </DialogContent>
       <DialogActions>
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
         {canDecidirTardia && inscricao.status === 'EM_DISCERNIMENTO_ADMISSAO_TARDIA' && onDecidirTardia && (
           <ActionButton title="Registrar discernimento" color="primary" icon={<GavelIcon />} onClick={() => { onClose(); onDecidirTardia(inscricao); }} />
         )}
-        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

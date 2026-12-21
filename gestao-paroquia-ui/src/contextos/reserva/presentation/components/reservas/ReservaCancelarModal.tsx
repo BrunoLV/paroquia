@@ -7,8 +7,7 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-  TextField,
-} from '@mui/material';
+  TextField, Stack } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import BlockIcon from '@mui/icons-material/Block';
 import ActionButton from '@/shared/presentation/components/ActionButton';
@@ -61,21 +60,24 @@ export const ReservaCancelarModal: FC<ReservaCancelarModalProps> = ({
           {isPendente ? 'Rejeitar Solicitação de Reserva' : 'Cancelar Reserva'}
         </DialogTitle>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <DialogContentText sx={{ mb: 2 }}>
-            Tem certeza que deseja {isPendente ? 'rejeitar a solicitação' : 'cancelar a reserva'} para o recurso{' '}
-            <strong>{itemNome}</strong>? Esta operação liberará a agenda e registrará auditoria canônica.
-          </DialogContentText>
-          <TextField
-            {...register('motivo')}
-            fullWidth
-            size="small"
-            multiline
-            rows={3}
-            label="Justificativa da Ação"
-            placeholder="Informe o motivo formal do cancelamento/rejeição (mínimo de 5 caracteres)..."
-            error={Boolean(errors.motivo)}
-            helperText={errors.motivo?.message}
-          />
+          <Stack spacing={2.5}>
+            <DialogContentText>
+              Tem certeza que deseja {isPendente ? 'rejeitar a solicitação' : 'cancelar a reserva'} para o recurso{' '}
+              <strong>{itemNome}</strong>? Esta operação liberará a agenda e registrará auditoria canônica.
+            </DialogContentText>
+            <TextField
+              {...register('motivo')}
+              fullWidth
+              size="small"
+              multiline
+              rows={3}
+              label="Justificativa da Ação"
+              placeholder="Informe o motivo formal do cancelamento/rejeição (mínimo de 5 caracteres)..."
+              error={Boolean(errors.motivo)}
+              helperText={errors.motivo?.message}
+            />
+        
+          </Stack>
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
           <ActionButton title="Voltar" icon={<CloseIcon />} color="secondary" onClick={handleClose} disabled={isSubmitting} />

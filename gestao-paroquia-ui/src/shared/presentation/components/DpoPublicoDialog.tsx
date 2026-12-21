@@ -112,8 +112,8 @@ export const DpoPublicoDialog: React.FC<DpoPublicoDialogProps> = ({
 
             {/* Canal de Atendimento do DPO */}
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
                   <PersonIcon color="primary" fontSize="small" />
                   Canais de Atendimento do Encarregado (DPO)
                 </Typography>
@@ -169,8 +169,8 @@ export const DpoPublicoDialog: React.FC<DpoPublicoDialogProps> = ({
 
             {/* Uso Compartilhado Eclesial */}
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, display: 'flex', alignItems: 'center', gap: 1 }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
                   <ShareIcon color="primary" fontSize="small" />
                   Uso Compartilhado de Dados Eclesiais (Art. 18, VII, LGPD)
                 </Typography>
@@ -187,8 +187,8 @@ export const DpoPublicoDialog: React.FC<DpoPublicoDialogProps> = ({
 
             {/* Direitos do Titular */}
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', mb: 2 }}>
                   Seus Direitos como Titular (Art. 18, LGPD)
                 </Typography>
                 <Typography variant="body2" color="text.secondary" component="ul" sx={{ pl: 2, m: 0 }}>
@@ -216,8 +216,8 @@ export const DpoPublicoDialog: React.FC<DpoPublicoDialogProps> = ({
 
             {/* Salvaguarda Canônica */}
             <Card variant="outlined" sx={{ borderRadius: 2, bgcolor: 'background.default' }}>
-              <CardContent>
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, display: 'flex', alignItems: 'center', gap: 1 }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main', mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
                   <MenuBookIcon color="secondary" fontSize="small" />
                   Salvaguarda Canônica e Eclesiástica (Art. 16, I, LGPD)
                 </Typography>

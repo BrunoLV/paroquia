@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Card, CardContent, Checkbox, Dialog, DialogActions, DialogContent, DialogTitle, FormControlLabel, Grid, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import SaveIcon from '@mui/icons-material/Save';
+import VerifiedIcon from '@mui/icons-material/Verified';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
@@ -63,52 +64,57 @@ export const MinistroCatequistaModal = ({ open, editing, fieis, isPending, onClo
       <DialogTitle>{editing ? 'Editar Ministro Catequista' : 'Registrar Ministro Catequista'}</DialogTitle>
       <Box component="form" onSubmit={submit} noValidate>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
-              <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 700 }}>Instituição Ministerial (Antiquum Ministerium)</Typography>
-              <Stack spacing={2}>
-                <Controller
-                  name="fielId"
-                  control={control}
-                  render={({ field }) => (
-                    <SearchableSelect label="Fiel instituído *" value={field.value} onChange={field.onChange} disabled={Boolean(editing)} error={Boolean(errors.fielId)} helperText={errors.fielId?.message}>
-                      {fieis.map((f) => <MenuItem key={f.id} value={f.id}>{f.nome}</MenuItem>)}
-                    </SearchableSelect>
-                  )}
-                />
-                <Grid container spacing={2}>
-                  <Grid size={{ xs: 12, sm: 5 }}>
-                    <Controller name="dataInstituicao" control={control} render={({ field }) => (
-                      <TextField {...field} type="date" size="small" fullWidth required label="Data de instituição" slotProps={{ inputLabel: { shrink: true } }} error={Boolean(errors.dataInstituicao)} helperText={errors.dataInstituicao?.message} />
-                    )} />
+          <Stack spacing={2.5}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                  <VerifiedIcon color="primary" fontSize="small" />
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Instituição Ministerial (Antiquum Ministerium)</Typography>
+                </Stack>
+                <Stack spacing={2}>
+                  <Controller
+                    name="fielId"
+                    control={control}
+                    render={({ field }) => (
+                      <SearchableSelect label="Fiel instituído *" value={field.value} onChange={field.onChange} disabled={Boolean(editing)} error={Boolean(errors.fielId)} helperText={errors.fielId?.message}>
+                        {fieis.map((f) => <MenuItem key={f.id} value={f.id}>{f.nome}</MenuItem>)}
+                      </SearchableSelect>
+                    )}
+                  />
+                  <Grid container spacing={2}>
+                    <Grid size={{ xs: 12, sm: 5 }}>
+                      <Controller name="dataInstituicao" control={control} render={({ field }) => (
+                        <TextField {...field} type="date" size="small" fullWidth required label="Data de instituição" slotProps={{ inputLabel: { shrink: true } }} error={Boolean(errors.dataInstituicao)} helperText={errors.dataInstituicao?.message} />
+                      )} />
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 7 }}>
+                      <Controller name="dioceseInstituicao" control={control} render={({ field }) => (
+                        <TextField {...field} size="small" fullWidth required label="Diocese de instituição" error={Boolean(errors.dioceseInstituicao)} helperText={errors.dioceseInstituicao?.message} />
+                      )} />
+                    </Grid>
                   </Grid>
-                  <Grid size={{ xs: 12, sm: 7 }}>
-                    <Controller name="dioceseInstituicao" control={control} render={({ field }) => (
-                      <TextField {...field} size="small" fullWidth required label="Diocese de instituição" error={Boolean(errors.dioceseInstituicao)} helperText={errors.dioceseInstituicao?.message} />
-                    )} />
+                  <Controller name="referenciaDecreto" control={control} render={({ field }) => (
+                    <TextField {...field} size="small" fullWidth label="Referência do decreto / provisão" />
+                  )} />
+                  <Grid container spacing={2}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <Controller name="termoProtecaoMenoresEm" control={control} render={({ field }) => (
+                        <TextField {...field} type="date" size="small" fullWidth label="Termo proteção assinado em" slotProps={{ inputLabel: { shrink: true } }} />
+                      )} />
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <Controller name="termoProtecaoMenoresValidoAte" control={control} render={({ field }) => (
+                        <TextField {...field} type="date" size="small" fullWidth label="Validade do termo" slotProps={{ inputLabel: { shrink: true } }} />
+                      )} />
+                    </Grid>
                   </Grid>
-                </Grid>
-                <Controller name="referenciaDecreto" control={control} render={({ field }) => (
-                  <TextField {...field} size="small" fullWidth label="Referência do decreto / provisão" />
-                )} />
-                <Grid container spacing={2}>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <Controller name="termoProtecaoMenoresEm" control={control} render={({ field }) => (
-                      <TextField {...field} type="date" size="small" fullWidth label="Termo proteção assinado em" slotProps={{ inputLabel: { shrink: true } }} />
-                    )} />
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <Controller name="termoProtecaoMenoresValidoAte" control={control} render={({ field }) => (
-                      <TextField {...field} type="date" size="small" fullWidth label="Validade do termo" slotProps={{ inputLabel: { shrink: true } }} />
-                    )} />
-                  </Grid>
-                </Grid>
-                <Controller name="ativo" control={control} render={({ field }) => (
-                  <FormControlLabel control={<Checkbox checked={field.value} onChange={(_, v) => field.onChange(v)} />} label="Ministério ativo na paróquia" />
-                )} />
-              </Stack>
-            </CardContent>
-          </Card>
+                  <Controller name="ativo" control={control} render={({ field }) => (
+                    <FormControlLabel control={<Checkbox checked={field.value} onChange={(_, v) => field.onChange(v)} />} label="Ministério ativo na paróquia" />
+                  )} />
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
         </DialogContent>
         <DialogActions>
           <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={onClose} />

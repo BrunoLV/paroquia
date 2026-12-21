@@ -24,6 +24,7 @@ import {
   TableRow,
   TextField,
   Typography,
+  Stack,
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import AssessmentIcon from '@mui/icons-material/Assessment';
@@ -238,66 +239,68 @@ export const DpoRipdSection: React.FC = () => {
         <form onSubmit={handleSalvar} noValidate>
           <DialogTitle>{editId ? 'Editar RIPD' : 'Novo RIPD'}</DialogTitle>
           <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-            <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Grid container spacing={2}>
-                  <Grid size={{ xs: 12, sm: 4 }}>
-                    <TextField required fullWidth size="small" label="Código" value={form.codigo}
-                      onChange={(e) => setForm({ ...form, codigo: e.target.value })} />
+            <Stack spacing={2.5}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Grid container spacing={2}>
+                    <Grid size={{ xs: 12, sm: 4 }}>
+                      <TextField required fullWidth size="small" label="Código" value={form.codigo}
+                        onChange={(e) => setForm({ ...form, codigo: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 8 }}>
+                      <TextField required fullWidth size="small" label="Título" value={form.titulo}
+                        onChange={(e) => setForm({ ...form, titulo: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <TextField required fullWidth size="small" label="Processo Relacionado" value={form.processoRelacionado}
+                        onChange={(e) => setForm({ ...form, processoRelacionado: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 3 }}>
+                      <FormControl fullWidth size="small">
+                        <SearchableSelect labelId="ripd-risco" label="Nível de Risco" value={form.nivelRisco}
+                          onChange={(e) => setForm({ ...form, nivelRisco: e.target.value as NivelRiscoRipd })}>
+                          <MenuItem value="BAIXO">Baixo</MenuItem>
+                          <MenuItem value="MEDIO">Médio</MenuItem>
+                          <MenuItem value="ALTO">Alto</MenuItem>
+                        </SearchableSelect>
+                      </FormControl>
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 3 }}>
+                      <FormControl fullWidth size="small">
+                        <SearchableSelect labelId="ripd-status" label="Status" value={form.status}
+                          onChange={(e) => setForm({ ...form, status: e.target.value as StatusRipd })}>
+                          <MenuItem value="RASCUNHO">Rascunho</MenuItem>
+                          <MenuItem value="EM_REVISAO">Em Revisão</MenuItem>
+                          <MenuItem value="APROVADO">Aprovado</MenuItem>
+                        </SearchableSelect>
+                      </FormControl>
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <TextField required fullWidth size="small" label="Dados Sensíveis Envolvidos" value={form.dadosSensiveisEnvolvidos}
+                        onChange={(e) => setForm({ ...form, dadosSensiveisEnvolvidos: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <TextField required fullWidth multiline rows={2} size="small" label="Riscos Identificados" value={form.riscosIdentificados}
+                        onChange={(e) => setForm({ ...form, riscosIdentificados: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <TextField required fullWidth multiline rows={2} size="small" label="Medidas de Mitigação" value={form.medidasMitigacao}
+                        onChange={(e) => setForm({ ...form, medidasMitigacao: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <TextField fullWidth multiline rows={2} size="small" label="Parecer do DPO" value={form.parecerDpo ?? ''}
+                        onChange={(e) => setForm({ ...form, parecerDpo: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <FormControlLabel
+                        control={<Switch size="small" checked={form.envolveMenores} onChange={(e) => setForm({ ...form, envolveMenores: e.target.checked })} />}
+                        label="Envolve dados de crianças ou adolescentes (Art. 14 LGPD)"
+                      />
+                    </Grid>
                   </Grid>
-                  <Grid size={{ xs: 12, sm: 8 }}>
-                    <TextField required fullWidth size="small" label="Título" value={form.titulo}
-                      onChange={(e) => setForm({ ...form, titulo: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField required fullWidth size="small" label="Processo Relacionado" value={form.processoRelacionado}
-                      onChange={(e) => setForm({ ...form, processoRelacionado: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 3 }}>
-                    <FormControl fullWidth size="small">
-                      <SearchableSelect labelId="ripd-risco" label="Nível de Risco" value={form.nivelRisco}
-                        onChange={(e) => setForm({ ...form, nivelRisco: e.target.value as NivelRiscoRipd })}>
-                        <MenuItem value="BAIXO">Baixo</MenuItem>
-                        <MenuItem value="MEDIO">Médio</MenuItem>
-                        <MenuItem value="ALTO">Alto</MenuItem>
-                      </SearchableSelect>
-                    </FormControl>
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 3 }}>
-                    <FormControl fullWidth size="small">
-                      <SearchableSelect labelId="ripd-status" label="Status" value={form.status}
-                        onChange={(e) => setForm({ ...form, status: e.target.value as StatusRipd })}>
-                        <MenuItem value="RASCUNHO">Rascunho</MenuItem>
-                        <MenuItem value="EM_REVISAO">Em Revisão</MenuItem>
-                        <MenuItem value="APROVADO">Aprovado</MenuItem>
-                      </SearchableSelect>
-                    </FormControl>
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <TextField required fullWidth size="small" label="Dados Sensíveis Envolvidos" value={form.dadosSensiveisEnvolvidos}
-                      onChange={(e) => setForm({ ...form, dadosSensiveisEnvolvidos: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <TextField required fullWidth multiline rows={2} size="small" label="Riscos Identificados" value={form.riscosIdentificados}
-                      onChange={(e) => setForm({ ...form, riscosIdentificados: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <TextField required fullWidth multiline rows={2} size="small" label="Medidas de Mitigação" value={form.medidasMitigacao}
-                      onChange={(e) => setForm({ ...form, medidasMitigacao: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <TextField fullWidth multiline rows={2} size="small" label="Parecer do DPO" value={form.parecerDpo ?? ''}
-                      onChange={(e) => setForm({ ...form, parecerDpo: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <FormControlLabel
-                      control={<Switch size="small" checked={form.envolveMenores} onChange={(e) => setForm({ ...form, envolveMenores: e.target.checked })} />}
-                      label="Envolve dados de crianças ou adolescentes (Art. 14 LGPD)"
-                    />
-                  </Grid>
-                </Grid>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Stack>
           </DialogContent>
           <DialogActions sx={{ px: 3, py: 2 }}>
             <ActionButton title="Cancelar" icon={<CloseIcon />} onClick={() => setModalOpen(false)} color="secondary" />

@@ -111,146 +111,148 @@ export const DevolucaoFormModal = ({
       <DialogTitle>Registrar devolução de dízimo</DialogTitle>
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-              <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
-                <PaymentsIcon color="primary" fontSize="small" />
-                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
-                  Dados da Devolução
-                </Typography>
-              </Stack>
-              <Grid container spacing={2}>
-                <Grid size={{ xs: 12 }}>
-                  <Controller
-                    name="dizimistaId"
-                    control={control}
-                    render={({ field }) => (
-                      <SearchableAutocomplete
-                        options={dizimistas.filter((d) => d.status === 'ATIVO')}
-                        getOptionLabel={(d) => `${d.codigoDizimista} — ${d.nomeExibicao}`}
-                        value={dizimistas.find((d) => d.id === field.value) ?? null}
-                        onChange={(_, v) => field.onChange(v?.id ?? '')}
-                        isOptionEqualToValue={(a, b) => a.id === b.id}
-                        renderInput={(params) => (
-                          <TextField
-                            {...params}
-                            size="small"
-                            label="Dizimista"
-                            required
-                            error={Boolean(errors.dizimistaId)}
-                            helperText={errors.dizimistaId?.message}
-                          />
-                        )}
-                      />
-                    )}
-                  />
+          <Stack spacing={2.5}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                  <PaymentsIcon color="primary" fontSize="small" />
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
+                    Dados da Devolução
+                  </Typography>
+                </Stack>
+                <Grid container spacing={2}>
+                  <Grid size={{ xs: 12 }}>
+                    <Controller
+                      name="dizimistaId"
+                      control={control}
+                      render={({ field }) => (
+                        <SearchableAutocomplete
+                          options={dizimistas.filter((d) => d.status === 'ATIVO')}
+                          getOptionLabel={(d) => `${d.codigoDizimista} — ${d.nomeExibicao}`}
+                          value={dizimistas.find((d) => d.id === field.value) ?? null}
+                          onChange={(_, v) => field.onChange(v?.id ?? '')}
+                          isOptionEqualToValue={(a, b) => a.id === b.id}
+                          renderInput={(params) => (
+                            <TextField
+                              {...params}
+                              size="small"
+                              label="Dizimista"
+                              required
+                              error={Boolean(errors.dizimistaId)}
+                              helperText={errors.dizimistaId?.message}
+                            />
+                          )}
+                        />
+                      )}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      type="month"
+                      label="Competência"
+                      required
+                      slotProps={{ inputLabel: { shrink: true } }}
+                      error={Boolean(errors.competencia)}
+                      helperText={errors.competencia?.message}
+                      {...register('competencia')}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      type="date"
+                      label="Data da devolução"
+                      required
+                      slotProps={{ inputLabel: { shrink: true } }}
+                      error={Boolean(errors.dataDevolucao)}
+                      helperText={errors.dataDevolucao?.message}
+                      {...register('dataDevolucao')}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Controller
+                      name="tipoDevolucao"
+                      control={control}
+                      render={({ field }) => (
+                        <SearchableSelect
+                          label="Tipo"
+                          required
+                          value={field.value}
+                          onChange={(e) => field.onChange(e.target.value)}
+                        >
+                          {TIPOS.map((t) => (
+                            <MenuItem key={t.value} value={t.value}>{t.label}</MenuItem>
+                          ))}
+                        </SearchableSelect>
+                      )}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Controller
+                      name="meioPagamento"
+                      control={control}
+                      render={({ field }) => (
+                        <SearchableSelect
+                          label="Meio de pagamento"
+                          required
+                          value={field.value}
+                          onChange={(e) => field.onChange(e.target.value)}
+                        >
+                          {MEIOS.map((m) => (
+                            <MenuItem key={m.value} value={m.value}>{m.label}</MenuItem>
+                          ))}
+                        </SearchableSelect>
+                      )}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      label="Valor (R$)"
+                      required
+                      inputMode="decimal"
+                      error={Boolean(errors.valor)}
+                      helperText={errors.valor?.message}
+                      {...register('valor')}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <Controller
+                      name="unidadeTerritorialId"
+                      control={control}
+                      render={({ field }) => (
+                        <SearchableSelect
+                          label="Comunidade de acolhida"
+                          value={field.value ?? ''}
+                          onChange={(e) => field.onChange(e.target.value)}
+                        >
+                          {unidades.map((u) => (
+                            <MenuItem key={u.id} value={u.id}>{u.nome}</MenuItem>
+                          ))}
+                        </SearchableSelect>
+                      )}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12 }}>
+                    <TextField
+                      fullWidth
+                      size="small"
+                      multiline
+                      minRows={2}
+                      label="Observação interna (opcional)"
+                      error={Boolean(errors.observacaoInterna)}
+                      helperText={errors.observacaoInterna?.message}
+                      {...register('observacaoInterna')}
+                    />
+                  </Grid>
                 </Grid>
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    type="month"
-                    label="Competência"
-                    required
-                    slotProps={{ inputLabel: { shrink: true } }}
-                    error={Boolean(errors.competencia)}
-                    helperText={errors.competencia?.message}
-                    {...register('competencia')}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    type="date"
-                    label="Data da devolução"
-                    required
-                    slotProps={{ inputLabel: { shrink: true } }}
-                    error={Boolean(errors.dataDevolucao)}
-                    helperText={errors.dataDevolucao?.message}
-                    {...register('dataDevolucao')}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Controller
-                    name="tipoDevolucao"
-                    control={control}
-                    render={({ field }) => (
-                      <SearchableSelect
-                        label="Tipo"
-                        required
-                        value={field.value}
-                        onChange={(e) => field.onChange(e.target.value)}
-                      >
-                        {TIPOS.map((t) => (
-                          <MenuItem key={t.value} value={t.value}>{t.label}</MenuItem>
-                        ))}
-                      </SearchableSelect>
-                    )}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Controller
-                    name="meioPagamento"
-                    control={control}
-                    render={({ field }) => (
-                      <SearchableSelect
-                        label="Meio de pagamento"
-                        required
-                        value={field.value}
-                        onChange={(e) => field.onChange(e.target.value)}
-                      >
-                        {MEIOS.map((m) => (
-                          <MenuItem key={m.value} value={m.value}>{m.label}</MenuItem>
-                        ))}
-                      </SearchableSelect>
-                    )}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    label="Valor (R$)"
-                    required
-                    inputMode="decimal"
-                    error={Boolean(errors.valor)}
-                    helperText={errors.valor?.message}
-                    {...register('valor')}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12, sm: 6 }}>
-                  <Controller
-                    name="unidadeTerritorialId"
-                    control={control}
-                    render={({ field }) => (
-                      <SearchableSelect
-                        label="Comunidade de acolhida"
-                        value={field.value ?? ''}
-                        onChange={(e) => field.onChange(e.target.value)}
-                      >
-                        {unidades.map((u) => (
-                          <MenuItem key={u.id} value={u.id}>{u.nome}</MenuItem>
-                        ))}
-                      </SearchableSelect>
-                    )}
-                  />
-                </Grid>
-                <Grid size={{ xs: 12 }}>
-                  <TextField
-                    fullWidth
-                    size="small"
-                    multiline
-                    minRows={2}
-                    label="Observação interna (opcional)"
-                    error={Boolean(errors.observacaoInterna)}
-                    helperText={errors.observacaoInterna?.message}
-                    {...register('observacaoInterna')}
-                  />
-                </Grid>
-              </Grid>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </Stack>
         </DialogContent>
         <DialogActions>
           <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={onClose} />

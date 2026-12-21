@@ -65,94 +65,96 @@ export const LocalViewModal: React.FC<LocalViewModalProps> = ({
       <DialogTitle>{local.nome}</DialogTitle>
 
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-        <Grid container spacing={2}>
-          <Grid size={{ xs: 12 }}>
-            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              <MeetingRoomIcon color="primary" fontSize="small" />
-              <StatusIcon {...getLocalTipoMeta(local.tipo)} />
-              <StatusIcon {...getSituacaoAtivoMeta(local.ativo)} />
-            </Stack>
-          </Grid>
-          {/* Destaques principais */}
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Card variant="outlined" sx={{ height: '100%', backgroundColor: 'background.default' }}>
-              <CardContent>
-                <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-                  <GroupsIcon color="primary" sx={{ fontSize: 40 }} />
-                  <Stack spacing={0.5}>
-                    <Typography variant="caption" color="text.secondary">
-                      LOTAÇÃO MÁXIMA
-                    </Typography>
-                    <Typography variant="h5" sx={{ fontWeight: 700 }}>
-                      {capacidade > 0 ? `${capacidade} pessoas` : 'Não informada'}
-                    </Typography>
+        <Stack spacing={2.5}>
+          <Grid container spacing={2}>
+            <Grid size={{ xs: 12 }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                <MeetingRoomIcon color="primary" fontSize="small" />
+                <StatusIcon {...getLocalTipoMeta(local.tipo)} />
+                <StatusIcon {...getSituacaoAtivoMeta(local.ativo)} />
+              </Stack>
+            </Grid>
+            {/* Destaques principais */}
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <Card variant="outlined" sx={{ borderRadius: 2, height: '100%', backgroundColor: 'background.default' }}>
+                <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                  <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+                    <GroupsIcon color="primary" sx={{ fontSize: 40 }} />
+                    <Stack spacing={0.5}>
+                      <Typography variant="caption" color="text.secondary">
+                        LOTAÇÃO MÁXIMA
+                      </Typography>
+                      <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                        {capacidade > 0 ? `${capacidade} pessoas` : 'Não informada'}
+                      </Typography>
+                    </Stack>
                   </Stack>
-                </Stack>
-              </CardContent>
-            </Card>
-          </Grid>
+                </CardContent>
+              </Card>
+            </Grid>
 
-          <Grid size={{ xs: 12, sm: 6 }}>
-            <Card variant="outlined" sx={{ height: '100%', backgroundColor: 'background.default' }}>
-              <CardContent>
-                <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-                  <ChurchIcon color="primary" sx={{ fontSize: 40 }} />
-                  <Stack spacing={0.5}>
-                    <Typography variant="caption" color="text.secondary">
-                      IGREJA VINCULADA
-                    </Typography>
-                    <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                      {igrejaNome}
-                    </Typography>
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <Card variant="outlined" sx={{ borderRadius: 2, height: '100%', backgroundColor: 'background.default' }}>
+                <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                  <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+                    <ChurchIcon color="primary" sx={{ fontSize: 40 }} />
+                    <Stack spacing={0.5}>
+                      <Typography variant="caption" color="text.secondary">
+                        IGREJA VINCULADA
+                      </Typography>
+                      <Typography variant="h6" sx={{ fontWeight: 600 }}>
+                        {igrejaNome}
+                      </Typography>
+                    </Stack>
                   </Stack>
-                </Stack>
-              </CardContent>
-            </Card>
-          </Grid>
+                </CardContent>
+              </Card>
+            </Grid>
 
-          {/* Endereço Estruturado */}
-          <Grid size={{ xs: 12 }}>
-            <Card variant="outlined">
-              <CardContent>
-                <Stack spacing={1.5}>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                    <LocationOnIcon color="action" fontSize="small" />
-                    <Typography variant="subtitle2" color="text.secondary" sx={{ textTransform: 'uppercase' }}>
-                      Endereço Completo
+            {/* Endereço Estruturado */}
+            <Grid size={{ xs: 12 }}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                  <Stack spacing={1.5}>
+                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                      <LocationOnIcon color="action" fontSize="small" />
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ textTransform: 'uppercase' }}>
+                        Endereço Completo
+                      </Typography>
+                    </Stack>
+                    <Typography variant="body1" sx={{ fontWeight: 500 }}>
+                      {enderecoFormatado}
                     </Typography>
+                    {Boolean(local.cep) && (
+                      <Typography variant="body2" color="text.secondary">
+                        CEP: {local.cep}
+                      </Typography>
+                    )}
                   </Stack>
-                  <Typography variant="body1" sx={{ fontWeight: 500 }}>
-                    {enderecoFormatado}
-                  </Typography>
-                  {Boolean(local.cep) && (
-                    <Typography variant="body2" color="text.secondary">
-                      CEP: {local.cep}
-                    </Typography>
-                  )}
-                </Stack>
-              </CardContent>
-            </Card>
-          </Grid>
+                </CardContent>
+              </Card>
+            </Grid>
 
-          {/* Descrição e Equipamentos */}
-          <Grid size={{ xs: 12 }}>
-            <Card variant="outlined">
-              <CardContent>
-                <Stack spacing={1}>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                    <BuildIcon color="action" fontSize="small" />
-                    <Typography variant="subtitle2" color="text.secondary" sx={{ textTransform: 'uppercase' }}>
-                      Finalidades de Uso, Equipamentos e Restrições
+            {/* Descrição e Equipamentos */}
+            <Grid size={{ xs: 12 }}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                  <Stack spacing={1}>
+                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                      <BuildIcon color="action" fontSize="small" />
+                      <Typography variant="subtitle2" color="text.secondary" sx={{ textTransform: 'uppercase' }}>
+                        Finalidades de Uso, Equipamentos e Restrições
+                      </Typography>
+                    </Stack>
+                    <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', color: 'text.primary' }}>
+                      {descricao}
                     </Typography>
                   </Stack>
-                  <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', color: 'text.primary' }}>
-                    {descricao}
-                  </Typography>
-                </Stack>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Grid>
           </Grid>
-        </Grid>
+        </Stack>
       </DialogContent>
 
       <DialogActions sx={{ px: 3, py: 2 }}>
