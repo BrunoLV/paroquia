@@ -10,11 +10,11 @@ import {
   Typography,
   useTheme,
 } from '@mui/material';
-import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutlineOutlined';
+import AddCircleIcon from '@mui/icons-material/AddCircle';
 import CancelIcon from '@mui/icons-material/Cancel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CloseIcon from '@mui/icons-material/Close';
-import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlineOutlined';
+import ErrorIcon from '@mui/icons-material/Error';
 import ReplayIcon from '@mui/icons-material/Replay';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import ActionButton from '@/shared/presentation/components/ActionButton';
@@ -170,7 +170,7 @@ export const AprovacaoEventoDrawer: React.FC<AprovacaoEventoDrawerProps> = ({
             DETALHES DA PROPOSTA
           </Typography>
           <Box
-            sx={{ mb: 3, p: 2.5, borderRadius: 2, bgcolor: theme.custom?.subtlePanelBg ?? '#F8F9FA' }}
+            sx={{ mb: 3, p: 2.5, borderRadius: 2, bgcolor: theme.custom?.subtlePanelBg ?? 'action.hover' }}
           >
             {aprovacao.tipoSolicitacao === 'CANCELAMENTO' ? (
               <>
@@ -371,7 +371,7 @@ export const AprovacaoEventoDrawer: React.FC<AprovacaoEventoDrawerProps> = ({
                       : ''
                   }
                 >
-                  <span>
+                  <Box component="span">
                     <ActionButton
                       title={temConflitoRecurso ? 'Aprovação Bloqueada' : 'Aprovar solicitação'}
                       icon={<CheckCircleIcon />}
@@ -380,7 +380,7 @@ export const AprovacaoEventoDrawer: React.FC<AprovacaoEventoDrawerProps> = ({
                       disabled={isDecidindo || isDecidindoOcorrencia || temConflitoRecurso}
                       sx={{ border: '1px solid', borderColor: 'success.main' }}
                     />
-                  </span>
+                  </Box>
                 </Tooltip>
                 <ActionButton
                   title="Rejeitar solicitação"
@@ -414,7 +414,7 @@ export const AprovacaoEventoDrawer: React.FC<AprovacaoEventoDrawerProps> = ({
                 </Alert>
                 <ActionButton
                   title="Recadastrar com Dados Desta Proposta"
-                  icon={<AddCircleOutlineIcon />}
+                  icon={<AddCircleIcon />}
                   color="warning"
                   onClick={onRecadastrar}
                   sx={{ border: '1px solid', borderColor: 'warning.main' }}
@@ -426,7 +426,7 @@ export const AprovacaoEventoDrawer: React.FC<AprovacaoEventoDrawerProps> = ({
             aprovacao.tipoFalhaExecucao === 'SISTEMICA_APLICACAO' && (
               <Box sx={{ mt: 4 }}>
                 <Divider sx={{ mb: 3 }} />
-                <Alert severity="error" icon={<ErrorOutlineIcon />} sx={{ mb: 2 }}>
+                <Alert severity="error" icon={<ErrorIcon />} sx={{ mb: 2 }}>
                   <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
                     Falha Sistêmica / de Aplicação
                   </Typography>

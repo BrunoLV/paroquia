@@ -30,6 +30,7 @@ import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import { canManageAnoParoquial } from '@/contextos/iam/presentation/auth/permissions';
 import { AnoParoquialStatus } from '@/shared/domain/types/types';
 import ActionButton from '@/shared/presentation/components/ActionButton';
+import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
 import StatusIcon from '@/shared/presentation/components/StatusIcon';
 import TableActionMenu from '@/shared/presentation/components/TableActionMenu';
@@ -186,7 +187,7 @@ export const AnoParoquialTab: React.FC = () => {
 
       <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)}>
         <DialogTitle>Confirmar Conclusão do Ano Paroquial</DialogTitle>
-        <DialogContent>
+        <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
           <DialogContentText>
             Tem certeza de que deseja concluir o ano paroquial {selectedYear}? Esta ação fechará
             definitivamente o período.

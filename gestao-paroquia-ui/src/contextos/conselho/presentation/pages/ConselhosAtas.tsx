@@ -135,7 +135,7 @@ export const ConselhosAtas: React.FC = () => {
         )}
       />
 
-      <Card elevation={0} sx={{ p: 2, mb: 3, border: '1px solid', borderColor: 'divider', backgroundColor: theme.custom?.subtlePanelBg ?? '#F8F9FA' }}>
+      <Card elevation={0} sx={{ p: 2, mb: 3, border: '1px solid', borderColor: 'divider', backgroundColor: theme.custom?.subtlePanelBg ?? 'action.hover' }}>
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: 'center', flexWrap: 'wrap' }}>
           <FormControl size="small" sx={{ minWidth: 240 }}>
             <SearchableSelect labelId="filtro-orgao" label="Órgão" value={filtro.organizacaoId}

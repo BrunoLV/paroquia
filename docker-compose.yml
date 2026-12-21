@@ -116,6 +116,7 @@ services:
       - JAVA_TOOL_OPTIONS=-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0 -XX:+UseSerialGC -Djdk.virtualThreadScheduler.parallelism=2
       - APP_CRYPTO_KEY=${APP_CRYPTO_KEY:?defina APP_CRYPTO_KEY (>= 32 caracteres) no .env}
       - APP_CONSENT_SECRET=${APP_CONSENT_SECRET:?defina APP_CONSENT_SECRET (>= 32 caracteres) no .env}
+      - APP_CPF_PEPPER=${APP_CPF_PEPPER:?defina APP_CPF_PEPPER (>= 32 caracteres) no .env}
       - APP_METRICS_SCRAPE_TOKEN=${APP_METRICS_SCRAPE_TOKEN:?defina APP_METRICS_SCRAPE_TOKEN no .env}
       # Cookie Secure exige HTTPS; o compose local serve HTTP. Em producao (TLS no proxy) use true.
       - SESSION_COOKIE_SECURE=${SESSION_COOKIE_SECURE:-false}

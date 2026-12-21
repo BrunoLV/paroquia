@@ -27,6 +27,7 @@ import {getObservacaoTipoMeta} from '@/shared/utils/statusMeta/observacaoTipo';
 import {Observacao} from '@/shared/domain/types/types';
 import {createObservacao, deleteObservacao as deleteObsApi, getObservacoes, updateObservacao} from '@/contextos/calendario/infrastructure/http/observacoes';
 import ActionButton from '@/shared/presentation/components/ActionButton';
+import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 
 interface ObservacoesEventoProps {
   eventoId: string;
@@ -52,12 +53,19 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  const isPendingCreation = !eventoId || eventoId.startsWith('pending-creation-');
+
   const fetchObservations = useCallback(async () => {
+    if (isPendingCreation) {
+      setObservations([]);
+      setIsLoading(false);
+      return;
+    }
     setIsLoading(true);
     try {
       const data = await getObservacoes(eventoId);
       // Sort observations by creation date ascending
-      const sorted = [...data].sort(
+      const sorted = data.toSorted(
         (a, b) => new Date(a.criadoEmUtc).getTime() - new Date(b.criadoEmUtc).getTime()
       );
       setObservations(sorted);
@@ -66,13 +74,11 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
     } finally {
       setIsLoading(false);
     }
-  }, [eventoId]);
+  }, [eventoId, isPendingCreation]);
 
   useEffect(() => {
-    if (eventoId) {
-      fetchObservations();
-    }
-  }, [eventoId, fetchObservations]);
+    fetchObservations();
+  }, [fetchObservations]);
 
   const handleAddNote = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -280,7 +286,7 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
       {/* Delete confirmation dialog */}
       <Dialog open={!!deleteConfirmId} onClose={() => setDeleteConfirmId(null)}>
         <DialogTitle>Excluir Observação?</DialogTitle>
-        <DialogContent>
+        <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
           <DialogContentText>
             Tem certeza que deseja excluir permanentemente esta observação? Esta ação não pode ser desfeita.
           </DialogContentText>

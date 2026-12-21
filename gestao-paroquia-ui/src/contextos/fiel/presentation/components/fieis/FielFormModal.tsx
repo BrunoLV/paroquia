@@ -321,6 +321,7 @@ export const FielFormModal: React.FC<FielFormModalProps> = ({
                       size="small"
                       type="email"
                       label="E-mail"
+                      autoComplete="email"
                       error={Boolean(errors.email)}
                       helperText={errors.email?.message}
                       {...register('email')}
@@ -337,6 +338,8 @@ export const FielFormModal: React.FC<FielFormModalProps> = ({
                           size="small"
                           label="Celular"
                           placeholder="(00) 00000-0000"
+                          autoComplete="tel"
+                          slotProps={{ htmlInput: { inputMode: 'tel' } }}
                           error={Boolean(errors.celular)}
                           helperText={errors.celular?.message}
                           {...field}
@@ -355,6 +358,8 @@ export const FielFormModal: React.FC<FielFormModalProps> = ({
                           size="small"
                           label="Telefone fixo"
                           placeholder="(00) 0000-0000"
+                          autoComplete="tel"
+                          slotProps={{ htmlInput: { inputMode: 'tel' } }}
                           {...field}
                           onChange={(e) => field.onChange(formatPhone(e.target.value))}
                         />
@@ -392,6 +397,7 @@ export const FielFormModal: React.FC<FielFormModalProps> = ({
                           value={field.value ?? ''}
                           label="CEP"
                           placeholder="00000-000"
+                          autoComplete="postal-code"
                           fullWidth
                           size="small"
                           required
@@ -403,6 +409,7 @@ export const FielFormModal: React.FC<FielFormModalProps> = ({
                             handleCepLookup(formatted);
                           }}
                           slotProps={{
+                            htmlInput: { inputMode: 'numeric' },
                             inputLabel: { shrink: Boolean(field.value) || undefined },
                             input: {
                               endAdornment: loadingCep ? (
@@ -426,6 +433,7 @@ export const FielFormModal: React.FC<FielFormModalProps> = ({
                           value={field.value ?? ''}
                           label="Logradouro"
                           placeholder="Rua, Avenida, Praça..."
+                          autoComplete="street-address"
                           required
                           fullWidth
                           size="small"

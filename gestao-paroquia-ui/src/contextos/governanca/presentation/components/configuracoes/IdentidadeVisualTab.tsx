@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -10,10 +9,11 @@ import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import SaveIcon from '@mui/icons-material/Save';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import InfoIcon from '@mui/icons-material/Info';
 import PaletteIcon from '@mui/icons-material/Palette';
 
 import { useConfiguracaoParoquia } from '@/contextos/governanca/presentation/hooks/useConfiguracaoParoquia';
+import ActionButton from '@/shared/presentation/components/ActionButton';
 import { ColorPickerField } from './ColorPickerField';
 import { LogoUploadCard } from './LogoUploadCard';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
@@ -73,7 +73,7 @@ export const IdentidadeVisualTab: React.FC = () => {
         <CardContent>
           <Stack spacing={2}>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              <InfoOutlinedIcon color="primary" />
+              <InfoIcon color="primary" />
               <Typography variant="h6" sx={{ fontWeight: 600 }}>
                 Dados Cadastrais da Paróquia
               </Typography>
@@ -169,15 +169,15 @@ export const IdentidadeVisualTab: React.FC = () => {
             </Grid>
 
             <Box sx={{ display: 'flex', justifyContent: 'flex-start', pt: 1 }}>
-              <Button
+              <ActionButton
+                title="Salvar Cores"
                 variant="contained"
                 size="small"
-                startIcon={atualizarCores.isPending ? <CircularProgress size={16} color="inherit" /> : <SaveIcon />}
+                color="primary"
+                icon={atualizarCores.isPending ? <CircularProgress size={16} color="inherit" /> : <SaveIcon />}
                 onClick={handleSalvarCores}
                 disabled={atualizarCores.isPending}
-              >
-                Salvar Cores
-              </Button>
+              />
             </Box>
           </Stack>
         </CardContent>

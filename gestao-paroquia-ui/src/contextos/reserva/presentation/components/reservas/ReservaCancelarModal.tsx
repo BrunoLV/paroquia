@@ -56,7 +56,7 @@ export const ReservaCancelarModal: FC<ReservaCancelarModalProps> = ({
 
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogTitle sx={{ fontWeight: 700 }}>
           {isPendente ? 'Rejeitar Solicitação de Reserva' : 'Cancelar Reserva'}
         </DialogTitle>

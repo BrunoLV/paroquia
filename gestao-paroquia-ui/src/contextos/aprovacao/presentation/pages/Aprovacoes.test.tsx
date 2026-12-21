@@ -359,7 +359,7 @@ describe('Aprovacoes page', () => {
     fireEvent.click(screen.getByRole('tab', { name: /Solicitações de Projetos/i }));
 
     await waitFor(() => {
-      expect(screen.getByTestId('AddCircleOutlineOutlinedIcon')).toBeInTheDocument();
+      expect(screen.getByTestId('AddCircleIcon')).toBeInTheDocument();
       expect(screen.getByText('Evangelização das Famílias')).toBeInTheDocument();
     });
   });

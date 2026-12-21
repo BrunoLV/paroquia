@@ -13,6 +13,7 @@ import {
   Typography,
 } from '@mui/material';
 import ActionButton from '@/shared/presentation/components/ActionButton';
+import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 
 interface ProjetoTransicaoDialogProps {
   open: boolean;
@@ -45,7 +46,7 @@ export const ProjetoTransicaoDialog = ({
       {transitionType === 'CONCLUIR' && 'Concluir Projeto'}
       {transitionType === 'CANCELAR' && 'Cancelar Projeto'}
     </DialogTitle>
-    <DialogContent>
+    <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
       <Typography variant="body2" sx={{ mb: transitionType === 'CANCELAR' ? 2 : 0 }}>
         {transitionType === 'INICIAR' &&
           'Tem certeza de que deseja iniciar este projeto? O status passará para Em Andamento.'}

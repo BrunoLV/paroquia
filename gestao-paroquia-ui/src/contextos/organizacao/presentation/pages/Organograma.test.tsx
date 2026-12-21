@@ -2,6 +2,7 @@ import {vi} from "vitest";
 import React from 'react';
 import {act, fireEvent, render, screen} from '@testing-library/react';
 import Organograma from './Organograma';
+import {resolveOrganizationChartComponent} from '@/contextos/organizacao/presentation/components/organograma/organogramaHelpers';
 import {ThemeProvider} from '@mui/material/styles';
 import theme from '@/shared/presentation/theme/theme';
 import {MemoryRouter} from 'react-router-dom';
@@ -220,5 +221,15 @@ describe('Organograma Page', () => {
     expect(screen.getByText('Matriz São José')).toBeInTheDocument();
     expect(screen.getByText('Conselho Pastoral Matriz')).toBeInTheDocument();
     expect(screen.getByText('Ministério de Música')).toBeInTheDocument();
+  });
+
+  test('resolveOrganizationChartComponent preserves forwardRef and unwraps CJS/ESM namespace default', () => {
+    const ForwardRefChart = React.forwardRef<HTMLDivElement, { label?: string }>((props, ref) => (
+      <div ref={ref}>{props.label}</div>
+    ));
+    const wrappedNamespace = { __esModule: true, default: ForwardRefChart } as unknown as typeof ForwardRefChart;
+
+    expect(resolveOrganizationChartComponent(ForwardRefChart)).toBe(ForwardRefChart);
+    expect(resolveOrganizationChartComponent(wrappedNamespace)).toBe(ForwardRefChart);
   });
 });

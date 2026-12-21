@@ -19,7 +19,7 @@ const AtivosAlocadosSection: React.FC<AtivosAlocadosSectionProps> = ({ eventoId 
   const { data: reservas = [], isLoading } = useQuery({
     queryKey: ['reservas', 'evento-ativos', eventoId],
     queryFn: () => listarReservas({ eventoId, tipoItem: 'ATIVO' }),
-    enabled: Boolean(eventoId),
+    enabled: Boolean(eventoId) && !eventoId.startsWith('pending-creation-'),
   });
 
   return (

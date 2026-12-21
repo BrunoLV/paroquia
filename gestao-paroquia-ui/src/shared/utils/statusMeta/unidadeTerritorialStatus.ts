@@ -1,13 +1,13 @@
 import React from 'react';
 import ChurchIcon from '@mui/icons-material/Church';
 import PlaceIcon from '@mui/icons-material/Place';
-import FlareIcon from '@mui/icons-material/Flare';
 import WaterDropIcon from '@mui/icons-material/WaterDrop';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import ErrorIcon from '@mui/icons-material/Error';
-import HelpOutlineIcon from '@mui/icons-material/HelpOutlineOutlined';
+import HelpIcon from '@mui/icons-material/Help';
 import ShieldIcon from '@mui/icons-material/Shield';
+import HostiaIcon from '@/shared/presentation/components/icons/HostiaIcon';
 import type { ChipProps, SvgIconProps } from '@mui/material';
 import { formatDateBr } from '@/shared/utils/masks';
 
@@ -54,7 +54,7 @@ export const getUnidadeTerritorialTipoMeta = (tipo?: string | null): UnidadeStat
 export const getSacrarioMeta = (_possui: boolean = true): UnidadeStatusMeta => ({
   label: 'Sacrário',
   color: 'primary',
-  icon: React.createElement(FlareIcon),
+  icon: React.createElement(HostiaIcon),
   tooltip: 'Possui Sacrário consagrado',
 });
 
@@ -79,7 +79,7 @@ export const getAvcbStatusMeta = (
     return {
       label: 'Não informado',
       color: 'default',
-      icon: React.createElement(HelpOutlineIcon),
+      icon: React.createElement(HelpIcon),
       tooltip: 'AVCB não cadastrado',
     };
   }

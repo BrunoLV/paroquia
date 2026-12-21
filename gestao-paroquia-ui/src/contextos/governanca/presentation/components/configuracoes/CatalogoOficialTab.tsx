@@ -26,6 +26,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import GroupAddIcon from '@mui/icons-material/GroupAdd';
+import GroupsIcon from '@mui/icons-material/Groups';
 import SaveIcon from '@mui/icons-material/Save';
 import {
   createPastoralOficial,
@@ -39,6 +40,8 @@ import {
   PastoralMovimentoOficial,
 } from '@/shared/domain/types/types';
 import ActionButton from '@/shared/presentation/components/ActionButton';
+import ConfirmDialog from '@/shared/presentation/components/ConfirmDialog';
+import EmptyState from '@/shared/presentation/components/EmptyState';
 import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
 import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
 import TableActionMenu from '@/shared/presentation/components/TableActionMenu';
@@ -62,6 +65,7 @@ export const CatalogoOficialTab: React.FC = () => {
   const [poEstatutoData, setPoEstatutoData] = useState('');
   const [poEstatutoReferencia, setPoEstatutoReferencia] = useState('');
   const [poErrors, setPoErrors] = useState<{ nome?: string; estatuto?: string }>({});
+  const [pendingDeletePO, setPendingDeletePO] = useState<PastoralMovimentoOficial | null>(null);
 
   const { data: pastoraisOficiais = [], isLoading, isError } = useQuery({
     queryKey: ['pastoraisOficiais'],
@@ -93,6 +97,7 @@ export const CatalogoOficialTab: React.FC = () => {
     mutationFn: deletePastoralOficial,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['pastoraisOficiais'] });
+      setPendingDeletePO(null);
       showSuccess('Tipo oficial excluído com sucesso!');
     },
     onError: (err) => showError(extractErrorMessage(err, 'Erro ao excluir tipo oficial.')),
@@ -215,13 +220,7 @@ export const CatalogoOficialTab: React.FC = () => {
                           {
                             label: 'Excluir',
                             icon: <DeleteIcon fontSize="small" color="error" />,
-                            onClick: () => {
-                              if (
-                                window.confirm('Tem certeza de que deseja excluir este tipo oficial?')
-                              ) {
-                                deletePOMutation.mutate(po.id);
-                              }
-                            },
+                            onClick: () => setPendingDeletePO(po),
                             disabled: deletePOMutation.isPending,
                           },
                         ]}
@@ -231,8 +230,12 @@ export const CatalogoOficialTab: React.FC = () => {
                 ))}
               {pastoraisOficiais.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={4} align="center" sx={{ py: 3, color: 'text.secondary' }}>
-                    Nenhum tipo cadastrado.
+                  <TableCell colSpan={4} align="center" sx={{ py: 0 }}>
+                    <EmptyState
+                      icon={<GroupsIcon />}
+                      title="Nenhum tipo cadastrado."
+                      description="Cadastre pastorais orgânicas ou movimentos apostólicos oficiais."
+                    />
                   </TableCell>
                 </TableRow>
               )}
@@ -355,6 +358,18 @@ export const CatalogoOficialTab: React.FC = () => {
           />
         </DialogActions>
       </Dialog>
+
+      <ConfirmDialog
+        open={Boolean(pendingDeletePO)}
+        title="Excluir tipo oficial"
+        description={`Tem certeza de que deseja excluir "${pendingDeletePO?.nome ?? ''}"?`}
+        confirmLabel="Excluir"
+        isPending={deletePOMutation.isPending}
+        onClose={() => setPendingDeletePO(null)}
+        onConfirm={() => {
+          if (pendingDeletePO) deletePOMutation.mutate(pendingDeletePO.id);
+        }}
+      />
     </>
   );
 };

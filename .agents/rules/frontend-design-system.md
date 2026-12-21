@@ -56,6 +56,8 @@ Todo componente de modal/diálogo (`*Modal.tsx`, `*Dialog.tsx`) DEVE seguir estr
 6. **PROIBIDO controle de fechar duplicado:** Não adicione "X" no cabeçalho se já existir o botão canônico "Cancelar" no `DialogActions`.
 7. **PROIBIDO overrides arbitrários de padding em `<DialogActions>`:** Use `<DialogActions>` limpo com espaçamento padrão do tema.
 8. **PROIBIDO `<Button>` ou `<IconButton>` crus:** Use exclusivamente `<ActionButton>` e `<IconActionButton>`.
+9. **PROIBIDO `window.confirm` / `window.alert` em telas:** Use `ConfirmDialog` (`src/shared/presentation/components/ConfirmDialog.tsx`). Use `EmptyState` para listas vazias e `InfoField` de `@/shared/presentation/components/InfoField` para fichas de detalhe.
+10. **Guardrail automatizado:** Executar `dialogArchitecture.test.ts` (valida AST de `<DialogTitle>`, `dividers`, `DIALOG_CONTENT_SCROLL_SX`, `noValidate`, `size="small"`, `<Button>`/`<IconButton>` crus e `window.confirm`/`window.alert`).
 
 ### 1.2. Padronização Obrigatória de Ícones e Cores em Botões (`ActionButton` / `IconActionButton`)
 Todos os botões devem aderir estritamente à semântica de cores e catálogo de ícones de `DESIGN_SYSTEM.md`:
@@ -73,25 +75,28 @@ Todos os botões devem aderir estritamente à semântica de cores e catálogo de
 5. **Ações Destrutivas e Restritivas (`color="error"`):** `DeleteIcon` (excluir), `BlockIcon`/`CancelIcon` (vetar/rejeitar), `ToggleOffIcon`/`PersonOffIcon` (inativar/desativar).
 6. **Ações Neutras e Utilitárias (`color="primary"` ou default):** `VisibilityIcon` (detalhes/visualizar), `EditIcon`/`EditNoteIcon` (editar/ressalva), `LinkIcon` (vincular), `DownloadIcon` (exportar), `RefreshIcon` (atualizar).
 
-### 1.3. Padronização Obrigatória de Ícones para Tipo, Encargo e Grau
+### 1.3. Padronização Obrigatória de Ícones para Tipo, Encargo e Grau (100% MUI Filled)
+- Usar **exclusivamente a família MUI Filled** (proibidos `Outlined`, `Rounded`, `Sharp` e `TwoTone` — enforçado por `dialogArchitecture.test.ts`), manter **paridade Sidebar × `PageHeader`** e usar `resolveParishLogo` / `applyLogoFallback` para logos institucionais.
+- Mini-set SVG eclesial em `src/shared/presentation/components/icons/`: `HostiaIcon` (Filled), `AliancasIcon`, `CruzPastoralIcon` e `EstolaDiaconalIcon`.
 1. **Tipo (Categoria e Classificação):**
-   - Campo geral e casos não classificados (`OUTRO`): `CategoryIcon`. Proibido `HelpOutlineIcon` ("?").
-   - Tipo de Sacramento: `MenuBookIcon` (Sagrados Livros de Assentos).
+   - Campo geral e casos não classificados (`OUTRO`): `CategoryIcon`.
+   - Tipo de Sacramento: `MenuBookIcon`; Sacramentos individuais: `WaterDropIcon` (Batismo), `HostiaIcon` (Eucaristia/Sacrário), `LocalFireDepartmentIcon` (Crisma), `AliancasIcon` (Matrimônio), `CruzPastoralIcon` (Ordem).
    - Tipo de Unidade Territorial: `ChurchIcon` (Matriz) e `PlaceIcon` (Comunidade).
    - Tipo de Local Físico: `ChurchIcon` (Igreja), `MeetingRoomIcon` (Salão), `DoorFrontIcon` (Sala).
+   - Patrimônio: `Inventory2Icon` (Sidebar e `PageHeader`); Serviço Paroquial / Assistencial: `HandshakeIcon`.
    - Tipo de Aquisição de Solo: `ReceiptLongIcon`.
 2. **Encargo (Ofício e Função Eclesiástica):**
    - Campo geral: `AssignmentIndIcon`.
    - Pároco: `ChurchIcon` (pastor titular e autoridade paroquial). Proibido `AdminPanelSettingsIcon` (TI).
    - Administrador Paroquial: `AssignmentIndIcon` (provisão administrativa temporária). Proibido `ManageAccountsIcon` (TI).
    - Vigário Paroquial: `SupervisorAccountIcon` (cooperador pastoral).
-   - Diácono Auxiliar: `CoPresentIcon` (assistência ao Altar e ministério da Palavra).
+   - Diácono Auxiliar: `EstolaDiaconalIcon` (assistência ao Altar e ministério da Palavra; proibido `CoPresentIcon`).
    - Bispo / Emérito: `WorkspacePremiumIcon` (ordem episcopal e mérito canônico).
 3. **Grau (Sacramento da Ordem):**
    - Campo geral: `WorkspacePremiumIcon` (grau ministerial da Ordem).
-   - Diaconato (Transitório / Permanente): `CoPresentIcon` (1º grau da Ordem). Proibido `VolunteerActivismIcon` (pastorais).
-   - Presbiterado Diocesano: `BadgeIcon` (2º grau da Ordem incardinado).
-   - Presbiterado Religioso: `ShieldIcon` (2º grau da Ordem regular).
+   - Diaconato (Transitório / Permanente): `EstolaDiaconalIcon` (1º grau da Ordem; proibido `VolunteerActivismIcon`/`CoPresentIcon`).
+   - Presbiterado Diocesano / Clero: `CruzPastoralIcon` (2º grau da Ordem incardinado; proibido `BadgeIcon`).
+   - Presbiterado Religioso / Religioso(a): `AutoStoriesIcon` (`ShieldIcon` reservado a AVCB).
    - Episcopado: `WorkspacePremiumIcon` (3º grau e plenitude da Ordem).
 
 ---
@@ -108,6 +113,7 @@ Todos os botões devem aderir estritamente à semântica de cores e catálogo de
    * CEP: `formatCep`
    * UF: Sempre 2 caracteres e convertido para maiúsculas (`.toUpperCase()`).
 3. **Confirmação de Descarte:** Modais de edição/criação devem chamar `confirmDiscard(isDirty, onClose)` ao fechar.
+4. **Autofill & Teclado Mobile:** Campos pessoais/endereço usam `autoComplete` semântico (`email`, `tel`, `postal-code`, `street-address`, `username`, `current-password`) e `inputMode` adequado (`numeric`, `tel`).
 
 ---
 

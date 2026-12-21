@@ -3,6 +3,7 @@ import { Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@
 import BlockIcon from '@mui/icons-material/Block';
 import CloseIcon from '@mui/icons-material/Close';
 import ActionButton from '@/shared/presentation/components/ActionButton';
+import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import type { Clerigo, ClerigoInstitucional } from '@/shared/domain/types/types';
 
 interface ClerigoInativarDialogProps {
@@ -26,7 +27,7 @@ export const ClerigoInativarDialog: React.FC<ClerigoInativarDialogProps> = ({
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
       <DialogTitle>Inativar clérigo</DialogTitle>
-      <DialogContent>
+      <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Typography sx={{ pt: 1 }}>
           Tem certeza que deseja inativar o clérigo{' '}
           <strong>{clerigo?.nomeEclesiastico}</strong>?

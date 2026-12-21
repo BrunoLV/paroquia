@@ -6,9 +6,9 @@ import LockIcon from '@mui/icons-material/Lock';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
 import HourglassEmptyIcon from '@mui/icons-material/HourglassEmpty';
 import WaterDropIcon from '@mui/icons-material/WaterDrop';
-import WhatshotIcon from '@mui/icons-material/Whatshot';
-import Diversity1Icon from '@mui/icons-material/Diversity1';
-import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
+import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartment';
+import AliancasIcon from '@/shared/presentation/components/icons/AliancasIcon';
+import CruzPastoralIcon from '@/shared/presentation/components/icons/CruzPastoralIcon';
 import type { ChipProps, SvgIconProps } from '@mui/material';
 import {
   StatusAssento,
@@ -43,9 +43,9 @@ const AVERBACAO: Record<StatusAverbacao, Meta> = {
 
 const TIPO_ICON: Record<TipoSacramento, React.ReactElement<SvgIconProps>> = {
   BATISMO: React.createElement(WaterDropIcon),
-  CONFIRMACAO: React.createElement(WhatshotIcon),
-  MATRIMONIO: React.createElement(Diversity1Icon),
-  ORDEM: React.createElement(WorkspacePremiumIcon),
+  CONFIRMACAO: React.createElement(LocalFireDepartmentIcon),
+  MATRIMONIO: React.createElement(AliancasIcon),
+  ORDEM: React.createElement(CruzPastoralIcon),
 };
 
 export const getStatusAssentoMeta = (s: StatusAssento): Meta => STATUS[s];

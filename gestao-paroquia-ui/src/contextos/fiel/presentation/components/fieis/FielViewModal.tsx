@@ -112,14 +112,7 @@ export const FielViewModal: React.FC<FielViewModalProps> = ({
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle>
-        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-          <Typography variant="h6" component="div">
-            Ficha do fiel
-          </Typography>
-          <StatusIcon {...getSituacaoAtivoMeta(isAtivo)} />
-        </Stack>
-      </DialogTitle>
+      <DialogTitle>Ficha do fiel</DialogTitle>
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Stack spacing={2.5}>
           {/* Header com Avatar e Nome */}
@@ -151,6 +144,9 @@ export const FielViewModal: React.FC<FielViewModalProps> = ({
               <Typography variant="h6" sx={{ fontWeight: 700, color: 'primary.main', lineHeight: 1.2 }}>
                 {dados.nome}
               </Typography>
+              <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
+                <StatusIcon {...getSituacaoAtivoMeta(isAtivo)} />
+              </Stack>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
                 {formatCpf(dados.dadosIdentificacao?.cpfFormatado ?? dados.cpf) ||
                   formatDocumentoEstrangeiro(
@@ -509,7 +505,7 @@ export const FielViewModal: React.FC<FielViewModalProps> = ({
                             </TableCell>
                             <TableCell sx={{ fontSize: '0.75rem', fontFamily: 'monospace' }}>
                               <Tooltip title={h.termoHash} arrow>
-                                <span>{h.termoHash.substring(0, 10)}...</span>
+                                <Box component="span">{h.termoHash.substring(0, 10)}...</Box>
                               </Tooltip>
                             </TableCell>
                             <TableCell sx={{ fontSize: '0.75rem' }}>{h.ipOrigem || '-'}</TableCell>

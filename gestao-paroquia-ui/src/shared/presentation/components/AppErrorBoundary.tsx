@@ -6,6 +6,8 @@ import logger from '@/shared/infrastructure/logging/logger';
 
 interface Props {
   children: ReactNode;
+  /** Chave de ciclo (ex.: `location.pathname`) que limpa o estado de erro ao navegar para outra rota. */
+  resetKey?: string;
 }
 
 interface State {
@@ -17,6 +19,12 @@ class AppErrorBoundary extends Component<Props, State> {
 
   public static getDerivedStateFromError(): State {
     return {hasError: true};
+  }
+
+  public componentDidUpdate(prevProps: Props): void {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({hasError: false});
+    }
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo): void {

@@ -132,4 +132,18 @@ describe('ObservacoesEvento Component', () => {
     expect(cancelButton.querySelector('[data-testid="CloseIcon"]')).toBeInTheDocument();
     expect(confirmDeleteButton.querySelector('[data-testid="DeleteIcon"]')).toBeInTheDocument();
   });
+
+  test('does not fetch observacoes and exits loading state for pending-creation events', async () => {
+    await act(async () => {
+      render(
+        <ThemeProvider theme={theme}>
+          <ObservacoesEvento eventoId="pending-creation-60000000-0000-0000-0000-000000000030" />
+        </ThemeProvider>
+      );
+    });
+
+    expect(getObservacoes).not.toHaveBeenCalled();
+    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
+    expect(screen.getByText('Nenhuma observação registrada para este evento.')).toBeInTheDocument();
+  });
 });

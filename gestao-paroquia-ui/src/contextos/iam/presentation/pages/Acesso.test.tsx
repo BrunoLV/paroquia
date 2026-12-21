@@ -75,7 +75,7 @@ test('renders login form', async () => {
   });
 
   expect(screen.getByLabelText(/Nome de Usuário/i)).toBeInTheDocument();
-  expect(screen.getByLabelText(/Senha/i)).toBeInTheDocument();
+  expect(screen.getByLabelText(/^Senha/i)).toBeInTheDocument();
   expect(screen.getByRole('button', { name: /Entrar/i })).toBeInTheDocument();
 });
 
@@ -99,7 +99,7 @@ test('submits login form', async () => {
   });
 
   fireEvent.change(screen.getByLabelText(/Nome de Usuário/i), { target: { value: 'testuser' } });
-  fireEvent.change(screen.getByLabelText(/Senha/i), { target: { value: 'password123' } });
+  fireEvent.change(screen.getByLabelText(/^Senha/i), { target: { value: 'password123' } });
 
   const submitButton = screen.getByRole('button', { name: /Entrar/i });
 
@@ -130,7 +130,7 @@ test('shows error toast on login failure', async () => {
   });
 
   fireEvent.change(screen.getByLabelText(/Nome de Usuário/i), { target: { value: 'wronguser' } });
-  fireEvent.change(screen.getByLabelText(/Senha/i), { target: { value: 'wrongpassword' } });
+  fireEvent.change(screen.getByLabelText(/^Senha/i), { target: { value: 'wrongpassword' } });
 
   const submitButton = screen.getByRole('button', { name: /Entrar/i });
 
@@ -238,7 +238,9 @@ test('exibe o logotipo de fundo escuro quando a aplicação estiver no modo escu
   const useThemeModeModule = await import('@/shared/presentation/context/ThemeModeContext');
   const spy = vi.spyOn(useThemeModeModule, 'useThemeMode').mockReturnValue({
     mode: 'dark',
+    preference: 'dark',
     toggleMode: vi.fn(),
+    setPreference: vi.fn(),
   });
 
   await act(async () => {
@@ -265,7 +267,9 @@ test('exibe o logotipo de fundo claro quando a aplicação estiver no modo claro
   const useThemeModeModule = await import('@/shared/presentation/context/ThemeModeContext');
   const spy = vi.spyOn(useThemeModeModule, 'useThemeMode').mockReturnValue({
     mode: 'light',
+    preference: 'light',
     toggleMode: vi.fn(),
+    setPreference: vi.fn(),
   });
 
   await act(async () => {

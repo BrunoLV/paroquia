@@ -8,6 +8,7 @@ import {
   DialogContent,
   DialogTitle,
   Divider,
+  InputAdornment,
   Paper,
   TextField,
   Typography,
@@ -17,6 +18,8 @@ import LockResetIcon from '@mui/icons-material/LockReset';
 import LoginIcon from '@mui/icons-material/Login';
 import ShieldIcon from '@mui/icons-material/Shield';
 import PolicyIcon from '@mui/icons-material/Policy';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
@@ -25,6 +28,7 @@ import ActionButton from '@/shared/presentation/components/ActionButton';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import { solicitarResetSenha } from '@/contextos/iam/infrastructure/http/auth';
 import { useConfiguracaoParoquia } from '@/contextos/governanca/presentation/hooks/useConfiguracaoParoquia';
+import { applyLogoFallback, resolveParishLogo } from '@/shared/presentation/utils/parishLogo';
 import { useThemeMode } from '@/shared/presentation/context/ThemeModeContext';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
@@ -50,9 +54,11 @@ const rotasRetomaveis = new Set([
   '/aprovacoes',
   '/projetos',
   '/reservas',
+  '/sacramentos',
   '/ativos',
   '/locais',
   '/organizacoes',
+  '/governo-territorio',
   '/cadastros',
   '/cadastros/fieis',
   '/cadastros/locais',
@@ -71,6 +77,8 @@ export const obterDestinoPosAutenticacao = (state: unknown): string => {
 const Acesso = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<{ username?: string; password?: string }>({});
   const [isLoading, setIsLoading] = useState(false);
 
   // Reset password states
@@ -86,10 +94,7 @@ const Acesso = () => {
   const location = useLocation();
 
   const isDark = mode === 'dark';
-  const logoSrc = isDark
-    ? (configuracao?.temLogoFundoEscuro ? '/api/v1/configuracao-paroquia/logo/escuro' : '/logo-paroquia-escuro.png')
-    : (configuracao?.temLogoFundoClaro ? '/api/v1/configuracao-paroquia/logo/claro' : '/logo-paroquia-claro.png');
-  const fallbackLogo = isDark ? '/logo-paroquia-escuro.png' : '/logo-paroquia-claro.png';
+  const { src: logoSrc, fallback: fallbackLogo } = resolveParishLogo(isDark, configuracao);
   const paroquiaNome = configuracao?.nome || 'Nossa Senhora de Fátima';
   const paroquiaSubtitulo = configuracao?.diocese || 'Gestão Paroquial';
 
@@ -99,13 +104,16 @@ const Acesso = () => {
     e.preventDefault();
 
     if (!username.trim()) {
+      setFieldErrors({ username: 'O nome de usuário é obrigatório.' });
       showError('O nome de usuário é obrigatório.');
       return;
     }
     if (!password) {
+      setFieldErrors({ password: 'A senha é obrigatória.' });
       showError('A senha é obrigatória.');
       return;
     }
+    setFieldErrors({});
 
     setIsLoading(true);
 
@@ -179,12 +187,10 @@ const Acesso = () => {
               <img
                 src={logoSrc}
                 alt={paroquiaNome}
-                onError={(e) => {
-                  const target = e.currentTarget;
-                  if (target.src !== fallbackLogo) {
-                    target.src = fallbackLogo;
-                  }
-                }}
+                width={112}
+                height={112}
+                decoding="async"
+                onError={(e) => applyLogoFallback(e, fallbackLogo)}
                 style={{ width: '112px', height: '112px', objectFit: 'contain' }}
               />
             </Box>
@@ -200,24 +206,61 @@ const Acesso = () => {
                 margin="normal"
                 required
                 fullWidth
+                size="small"
                 id="username"
                 label="Nome de Usuário"
                 name="username"
                 autoComplete="username"
-                    value={username}
-                onChange={(e) => setUsername(e.target.value)}
+                value={username}
+                error={Boolean(fieldErrors.username)}
+                helperText={fieldErrors.username}
+                slotProps={{
+                  htmlInput: {
+                    autoCorrect: 'off',
+                    autoCapitalize: 'none',
+                    spellCheck: false,
+                  },
+                }}
+                onChange={(e) => {
+                  setUsername(e.target.value);
+                  if (fieldErrors.username) setFieldErrors((prev) => ({ ...prev, username: undefined }));
+                }}
               />
               <TextField
                 margin="normal"
                 required
                 fullWidth
+                size="small"
                 name="password"
                 label="Senha"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 id="password"
                 autoComplete="current-password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                error={Boolean(fieldErrors.password)}
+                helperText={fieldErrors.password}
+                slotProps={{
+                  input: {
+                    endAdornment: (
+                      <InputAdornment position="end">
+                        <IconActionButton
+                          title={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                          ariaLabel={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+                          aria-pressed={showPassword}
+                          icon={showPassword ? <VisibilityOffIcon fontSize="small" /> : <VisibilityIcon fontSize="small" />}
+                          size="small"
+                          color="inherit"
+                          onClick={() => setShowPassword((prev) => !prev)}
+                          sx={{ border: 0, p: 0.25 }}
+                        />
+                      </InputAdornment>
+                    ),
+                  },
+                }}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (fieldErrors.password) setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                }}
               />
               <ActionButton
                 title="Entrar no sistema"

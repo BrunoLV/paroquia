@@ -88,7 +88,7 @@ export const AprovacaoProjetoDrawer: React.FC<AprovacaoProjetoDrawerProps> = ({
           <Typography variant="subtitle2" color="textSecondary" gutterBottom sx={{ mt: 2 }}>
             DETALHES DA PROPOSTA
           </Typography>
-          <Box sx={{ mb: 3, p: 2, bgcolor: theme.custom?.subtlePanelBg ?? '#F8F9FA' }}>
+          <Box sx={{ mb: 3, p: 2, bgcolor: theme.custom?.subtlePanelBg ?? 'action.hover' }}>
             {aprovacao.tipoSolicitacao === 'CANCELAMENTO' ? (
               <>
                 <Typography variant="body2" color="error" sx={{ fontWeight: 600, mb: 1 }}>

@@ -280,7 +280,7 @@ export const DpoIncidentesSection: React.FC = () => {
       </Card>
 
       <Dialog open={openModalNovo} onClose={() => setOpenModalNovo(false)} maxWidth="sm" fullWidth>
-        <form onSubmit={handleCriarIncidente}>
+        <form onSubmit={handleCriarIncidente} noValidate>
           <DialogTitle>Registrar Ocorrência de Incidente de Segurança</DialogTitle>
           <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
             <Stack spacing={2.5}>
@@ -390,7 +390,7 @@ export const DpoIncidentesSection: React.FC = () => {
           maxWidth="md"
           fullWidth
         >
-          <form onSubmit={handleSalvarDespacho}>
+          <form onSubmit={handleSalvarDespacho} noValidate>
             <DialogTitle>Despacho do Incidente: {incidenteSelecionado.titulo}</DialogTitle>
             <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
               <Stack spacing={2.5}>

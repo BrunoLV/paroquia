@@ -16,36 +16,10 @@ import {
 } from '@/contextos/governanca/infrastructure/http/ajustesCadastrais';
 import PageHeader from '@/shared/presentation/components/PageHeader';
 import ActionButton from '@/shared/presentation/components/ActionButton';
+import InfoField from '@/shared/presentation/components/InfoField';
+import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
 import { formatDateBr, formatPhone } from '@/shared/utils/masks';
-
-const InfoField = ({
-  label,
-  value,
-}: {
-  label: string;
-  value?: React.ReactNode;
-}) => (
-  <Paper
-    variant="outlined"
-    sx={{
-      p: 1.5,
-      borderRadius: 1.5,
-      bgcolor: 'background.paper',
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
-    }}
-  >
-    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, mb: 0.5 }}>
-      {label}
-    </Typography>
-    <Typography variant="body2" sx={{ fontWeight: 500, color: 'text.primary' }}>
-      {value || '-'}
-    </Typography>
-  </Paper>
-);
 
 const AjustesCadastrais = () => {
   const client = useQueryClient();
@@ -198,7 +172,7 @@ const AjustesCadastrais = () => {
         fullWidth
       >
         <DialogTitle>Analisar ajuste cadastral</DialogTitle>
-        <DialogContent dividers>
+        <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
           <Stack spacing={2.5}>
             {selecionado && (
               <Card variant="outlined" sx={{ borderRadius: 2 }}>

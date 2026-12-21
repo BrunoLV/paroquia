@@ -1,7 +1,13 @@
-import React, { createContext, ReactNode, useCallback, useContext, useMemo, useState } from 'react';
-import {Alert, Snackbar} from '@mui/material';
+import React, { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Alert, Snackbar } from '@mui/material';
 
 type NotificationSeverity = 'success' | 'error' | 'warning' | 'info';
+
+interface QueuedNotification {
+  key: number;
+  message: string;
+  severity: NotificationSeverity;
+}
 
 interface NotificationContextType {
   showNotification: (message: string, severity?: NotificationSeverity) => void;
@@ -21,15 +27,29 @@ export const useNotification = () => {
   return context;
 };
 
+/**
+ * Fila centralizada de notificações (toast): preserva mensagens consecutivas sem sobrescrita
+ * e oferece tempo estendido de leitura (7s) para erros críticos.
+ */
 export const NotificationProvider = ({ children }: { children: ReactNode }) => {
+  const [queue, setQueue] = useState<QueuedNotification[]>([]);
+  const [current, setCurrent] = useState<QueuedNotification | undefined>(undefined);
   const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState('');
-  const [severity, setSeverity] = useState<NotificationSeverity>('info');
+  const nextKeyRef = useRef(1);
+
+  useEffect(() => {
+    if (queue.length > 0 && !current) {
+      setCurrent(queue[0]);
+      setQueue((prev) => prev.slice(1));
+      setOpen(true);
+    } else if (queue.length > 0 && current && open) {
+      setOpen(false);
+    }
+  }, [queue, current, open]);
 
   const showNotification = useCallback((msg: string, sev: NotificationSeverity = 'info') => {
-    setMessage(msg);
-    setSeverity(sev);
-    setOpen(true);
+    const key = nextKeyRef.current++;
+    setQueue((prev) => [...prev, { key, message: msg, severity: sev }]);
   }, []);
 
   const showSuccess = useCallback((msg: string) => showNotification(msg, 'success'), [showNotification]);
@@ -44,22 +64,35 @@ export const NotificationProvider = ({ children }: { children: ReactNode }) => {
     setOpen(false);
   }, []);
 
+  const handleExited = useCallback(() => {
+    setCurrent(undefined);
+  }, []);
+
   const contextValue = useMemo(
     () => ({ showNotification, showSuccess, showError, showWarning, showInfo }),
     [showNotification, showSuccess, showError, showWarning, showInfo],
   );
 
+  const duration = current?.severity === 'error' ? 7000 : 5000;
+
   return (
     <NotificationContext.Provider value={contextValue}>
       {children}
       <Snackbar
+        key={current?.key}
         open={open}
-        autoHideDuration={5000}
+        autoHideDuration={duration}
         onClose={handleClose}
+        slotProps={{ transition: { onExited: handleExited } }}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
       >
-        <Alert onClose={handleClose} severity={severity} sx={{ width: '100%', whiteSpace: 'pre-line' }} variant="filled">
-          {message}
+        <Alert
+          onClose={handleClose}
+          severity={current?.severity ?? 'info'}
+          sx={{ width: '100%', whiteSpace: 'pre-line' }}
+          variant="filled"
+        >
+          {current?.message ?? ''}
         </Alert>
       </Snackbar>
     </NotificationContext.Provider>

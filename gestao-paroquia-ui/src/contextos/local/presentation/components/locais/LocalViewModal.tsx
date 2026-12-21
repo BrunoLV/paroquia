@@ -62,23 +62,17 @@ export const LocalViewModal: React.FC<LocalViewModalProps> = ({
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle>
-        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-            <MeetingRoomIcon color="primary" sx={{ fontSize: 28 }} />
-            <Typography variant="h6" component="div">
-              {local.nome}
-            </Typography>
-          </Stack>
-          <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-            <StatusIcon {...getLocalTipoMeta(local.tipo)} />
-            <StatusIcon {...getSituacaoAtivoMeta(local.ativo)} />
-          </Stack>
-        </Stack>
-      </DialogTitle>
+      <DialogTitle>{local.nome}</DialogTitle>
 
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Grid container spacing={2}>
+          <Grid size={{ xs: 12 }}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+              <MeetingRoomIcon color="primary" fontSize="small" />
+              <StatusIcon {...getLocalTipoMeta(local.tipo)} />
+              <StatusIcon {...getSituacaoAtivoMeta(local.ativo)} />
+            </Stack>
+          </Grid>
           {/* Destaques principais */}
           <Grid size={{ xs: 12, sm: 6 }}>
             <Card variant="outlined" sx={{ height: '100%', backgroundColor: 'background.default' }}>

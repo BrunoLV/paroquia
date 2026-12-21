@@ -1,7 +1,7 @@
 import {Card, CardContent, Grid, Stack, Typography} from '@mui/material';
 import ProjetoIcon from '@mui/icons-material/Assignment';
 import EventoIcon from '@mui/icons-material/CalendarMonth';
-import FielIcon from '@mui/icons-material/PersonOutlined';
+import FielIcon from '@mui/icons-material/Person';
 import AprovacaoIcon from '@mui/icons-material/PendingActions';
 import type {GeneralSummary} from '@/shared/domain/types/types';
 

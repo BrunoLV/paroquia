@@ -84,23 +84,14 @@ export const UnidadeTerritorialViewModal: React.FC<UnidadeTerritorialViewModalPr
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-            <ChurchIcon color="primary" sx={{ fontSize: 28 }} />
-            <Typography variant="h6" component="div" sx={{ fontWeight: 700 }}>
-              {unidade.nome}
-            </Typography>
-          </Stack>
+      <DialogTitle>{unidade.nome}</DialogTitle>
+
+      <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
+        <Stack spacing={2.5}>
           <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
             <StatusIcon {...getUnidadeTerritorialTipoMeta(unidade.tipo)} />
             <StatusIcon {...getSituacaoAtivoMeta(unidade.ativo)} />
           </Stack>
-        </Stack>
-      </DialogTitle>
-
-      <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-        <Stack spacing={2.5}>
           {/* Seção 1: Canônica e Litúrgica */}
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
             <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>

@@ -68,7 +68,7 @@ Descreva sucintamente o problema resolvido, o objetivo de negócio ou a motivaç
 - [ ] **Changelog & Versão:** Registrado no `CHANGELOG.md` (sob `[Unreleased]` ou nova versão).
 - [ ] **LGPD & Segurança:** Zero PII exposta em logs; endpoints com `@PreAuthorize`.
 - [ ] **DRY, KISS, YAGNI, SOLID, Clean Code & Clean/Hexagonal:** Aderência a `.agents/rules/qualidade-arquitetura.md` (sem interfaces fantasma `Padrao*`/`*Impl`, sem duplicação criar/editar ou parsing de segurança fora de `support/`, `support/` sem dependência de bounded contexts, colaboração inter-contextos via portas/adapters, funções enxutas com aninhamento ≤ 3 e ≤ 5 params, zero `catch` vazio, zero `@SuppressWarnings("null")`/`eslint-disable`, sem `*Utils`/barris > 400 linhas, ArchUnit estrito com catraca de contextos saneados, PMD Clean Code, SpotBugs `0` dívida real e ESLint `0` erros/`0` warnings incluindo `axios`/`apiClient` restritos a `infrastructure/`).
-- [ ] **Design System (se houver UI):** Aderência estrita ao `gestao-paroquia-ui/DESIGN_SYSTEM.md` (inputs `size="small"`, `<DialogTitle>` limpo, sem tags HTML cruas para layout).
+- [ ] **Design System (se houver UI):** Aderência estrita ao `gestao-paroquia-ui/DESIGN_SYSTEM.md` (inputs `size="small"`, `<DialogTitle>` limpo, `<DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>`, `<form noValidate>`, `EmptyState`, `ConfirmDialog`, `InfoField` compartilhado, contraste WCAG AA e `dialogArchitecture.test.ts` passando).
 
 ## 📸 Evidências / Screenshots (Obrigatório para Frontend)
 - [ ] **Listas pesquisáveis:** Campos, filtros, seleção múltipla e Linhas por página seguem a seção 2.1 do Design System; suíte estrutural do frontend passando.

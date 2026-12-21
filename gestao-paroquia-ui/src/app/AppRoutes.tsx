@@ -1,6 +1,6 @@
 import {lazy, type ReactNode, Suspense} from 'react';
 import {Box, Skeleton} from '@mui/material';
-import {Navigate, Route, Routes} from 'react-router-dom';
+import {Navigate, Route, Routes, useLocation} from 'react-router-dom';
 import ProtectedRoute from '@/contextos/iam/presentation/auth/ProtectedRoute';
 import Layout from '@/shared/presentation/components/Layout';
 import AppErrorBoundary from '@/shared/presentation/components/AppErrorBoundary';
@@ -36,11 +36,14 @@ const RouteFallback = () => (
   </Box>
 );
 
-const RouteContent = ({children}: {children: ReactNode}) => (
-  <AppErrorBoundary>
-    <Suspense fallback={<RouteFallback />}>{children}</Suspense>
-  </AppErrorBoundary>
-);
+const RouteContent = ({children}: {children: ReactNode}) => {
+  const {pathname} = useLocation();
+  return (
+    <AppErrorBoundary resetKey={pathname}>
+      <Suspense fallback={<RouteFallback />}>{children}</Suspense>
+    </AppErrorBoundary>
+  );
+};
 
 const AprovacoesRoute = ({ children }: { children: ReactNode }) => {
   const { user } = useAuth();

@@ -1,5 +1,5 @@
 import React from 'react';
-import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutlineOutlined';
+import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import AutorenewIcon from '@mui/icons-material/Autorenew';
 import CancelIcon from '@mui/icons-material/Cancel';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -16,7 +16,7 @@ interface ProjetoStatusMeta {
 }
 
 const PROJETO_STATUS_META: Record<ProjetoStatus, ProjetoStatusMeta> = {
-  ABERTO: { label: 'Aberto', color: 'info', icon: React.createElement(PlayCircleOutlineIcon), tooltip: 'Projeto aberto, ainda não iniciado' },
+  ABERTO: { label: 'Aberto', color: 'info', icon: React.createElement(PlayCircleIcon), tooltip: 'Projeto aberto, ainda não iniciado' },
   EM_ANDAMENTO: { label: 'Em Andamento', color: 'success', icon: React.createElement(AutorenewIcon), tooltip: 'Projeto em execução' },
   CANCELADO: { label: 'Cancelado', color: 'error', icon: React.createElement(CancelIcon), tooltip: 'Projeto cancelado' },
   CONCLUIDO: { label: 'Concluído', color: 'default', icon: React.createElement(CheckCircleIcon), tooltip: 'Projeto concluído' },

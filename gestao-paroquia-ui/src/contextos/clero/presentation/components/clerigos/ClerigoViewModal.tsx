@@ -88,16 +88,7 @@ export const ClerigoViewModal: React.FC<ClerigoViewModalProps> = ({
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle>
-        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-          <Typography variant="h6" component="div">
-            Ficha do clérigo
-          </Typography>
-          {'isAtivo' in clerigo && (
-            <StatusIcon {...getSituacaoAtivoMeta((clerigo as Clerigo).isAtivo)} />
-          )}
-        </Stack>
-      </DialogTitle>
+      <DialogTitle>Ficha do clérigo</DialogTitle>
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Stack spacing={2.5}>
           {/* Header com Avatar e Nome */}
@@ -140,6 +131,9 @@ export const ClerigoViewModal: React.FC<ClerigoViewModalProps> = ({
                 </Typography>
               )}
               <Stack direction="row" spacing={1} sx={{ mt: 1.5, flexWrap: 'wrap', gap: 1 }}>
+                {'isAtivo' in clerigo && (
+                  <StatusIcon {...getSituacaoAtivoMeta((clerigo as Clerigo).isAtivo)} />
+                )}
                 <StatusIcon {...getGrauOrdemMeta(clerigo.grauOrdem)} />
                 <StatusIcon {...getFuncaoEclesiasticaMeta(clerigo.funcaoAtual)} />
               </Stack>
@@ -436,7 +430,7 @@ export const ClerigoViewModal: React.FC<ClerigoViewModalProps> = ({
                             </TableCell>
                             <TableCell sx={{ fontSize: '0.75rem', fontFamily: 'monospace' }}>
                               <Tooltip title={h.termoHash} arrow>
-                                <span>{h.termoHash.substring(0, 10)}...</span>
+                                <Box component="span">{h.termoHash.substring(0, 10)}...</Box>
                               </Tooltip>
                             </TableCell>
                             <TableCell sx={{ fontSize: '0.75rem' }}>{h.ipOrigem || '-'}</TableCell>

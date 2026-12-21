@@ -1,10 +1,73 @@
 @import '@fontsource-variable/ibm-plex-sans';
 
+:root {
+  color-scheme: light dark;
+  --paroquia-bg-light: #FFFDF4;
+  --paroquia-fg-light: #172033;
+  --paroquia-bg-dark: #16161F;
+  --paroquia-fg-dark: #E4E4EC;
+  --paroquia-bg: var(--paroquia-bg-light);
+  --paroquia-fg: var(--paroquia-fg-light);
+  --paroquia-scrollbar-track: #ECEEF2;
+  --paroquia-scrollbar-thumb: #6B7280;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paroquia-bg: var(--paroquia-bg-dark);
+    --paroquia-fg: var(--paroquia-fg-dark);
+    --paroquia-scrollbar-track: #1E1E29;
+    --paroquia-scrollbar-thumb: #8A8F9E;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paroquia-bg: var(--paroquia-bg-dark);
+  --paroquia-fg: var(--paroquia-fg-dark);
+  --paroquia-scrollbar-track: #1E1E29;
+  --paroquia-scrollbar-thumb: #8A8F9E;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --paroquia-bg: var(--paroquia-bg-light);
+  --paroquia-fg: var(--paroquia-fg-light);
+  --paroquia-scrollbar-track: #ECEEF2;
+  --paroquia-scrollbar-thumb: #6B7280;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --paroquia-scrollbar-track: light-dark(#ECEEF2, #1E1E29);
+    --paroquia-scrollbar-thumb: light-dark(#6B7280, #8A8F9E);
+  }
+}
+
+:root {
+  scrollbar-color: var(--paroquia-scrollbar-thumb) var(--paroquia-scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  :root::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  :root::-webkit-scrollbar-track {
+    background: var(--paroquia-scrollbar-track);
+  }
+
+  :root::-webkit-scrollbar-thumb {
+    background: var(--paroquia-scrollbar-thumb);
+  }
+}
+
 body {
   margin: 0;
   font-family: 'IBM Plex Sans Variable', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: #FFFDF4;
-  color: #172033;
+  background: var(--paroquia-bg);
+  color: var(--paroquia-fg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -21,6 +84,24 @@ body {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px !important;
+  }
 }
 
 /* @dabeng/react-orgchart ships a red dotted-grid background and a dashed

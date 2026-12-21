@@ -1,7 +1,7 @@
 import React from 'react';
 import { IconButton, Tooltip, type IconButtonProps, type SxProps, type Theme } from '@mui/material';
 
-interface IconActionButtonProps extends Pick<IconButtonProps, 'id' | 'aria-controls' | 'aria-expanded' | 'aria-haspopup' | 'onKeyDown'> {
+interface IconActionButtonProps extends Pick<IconButtonProps, 'id' | 'aria-controls' | 'aria-expanded' | 'aria-haspopup' | 'aria-pressed' | 'onKeyDown'> {
   title: string;
   ariaLabel?: string;
   icon: React.ReactElement;

@@ -3,6 +3,7 @@ import { Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ActionButton from '@/shared/presentation/components/ActionButton';
+import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import { AtivoPatrimonial } from '@/shared/domain/types/types';
 
 interface AtivoExcluirConfirmDialogProps {
@@ -23,7 +24,7 @@ export const AtivoExcluirConfirmDialog: React.FC<AtivoExcluirConfirmDialogProps>
 }) => (
   <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
     <DialogTitle>Excluir Ativo</DialogTitle>
-    <DialogContent>
+    <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
       <Typography sx={{ pt: 1 }}>
         Tem certeza que deseja excluir o ativo <strong>{ativo?.nome}</strong>?
       </Typography>

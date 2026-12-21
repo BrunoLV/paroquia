@@ -129,7 +129,7 @@ export const ReservaFormDrawer: React.FC<ReservaFormDrawerProps> = ({
             Aloque espaços físicos ou ativos patrimoniais para suas atividades pastorais ou eventos.
           </Typography>
 
-          <form id="reserva-form" onSubmit={handleSubmit(onSubmit)}>
+          <form id="reserva-form" onSubmit={handleSubmit(onSubmit)} noValidate>
             <Stack spacing={2.5}>
               <Controller
                 name="tipoItem"

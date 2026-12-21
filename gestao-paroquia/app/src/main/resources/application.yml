@@ -50,6 +50,7 @@ app:
     # Obrigatórios e sem default: ausência derruba o boot (CryptoInitializer / TokenConsentimentoService).
     crypto-key: ${APP_CRYPTO_KEY:}
     consent-secret: ${APP_CONSENT_SECRET:}
+    cpf-pepper: ${APP_CPF_PEPPER:}
     # Token Bearer opcional que autoriza apenas GET /actuator/prometheus (scrape do Prometheus).
     metrics-scrape-token: ${APP_METRICS_SCRAPE_TOKEN:}
     rate-limit:

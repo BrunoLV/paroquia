@@ -63,6 +63,7 @@ const CancelarEventoDialog: React.FC<CancelarEventoDialogProps> = ({
             </DialogContentText>
             <TextField
               label="Justificativa de Cancelamento"
+              size="small"
               multiline
               rows={3}
               fullWidth

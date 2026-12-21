@@ -353,6 +353,7 @@ export const ClerigoFormModal: React.FC<ClerigoFormModalProps> = ({
                       size="small"
                       label="E-mail"
                       type="email"
+                      autoComplete="email"
                       required
                       error={Boolean(errors.email)}
                       helperText={errors.email?.message}
@@ -369,6 +370,8 @@ export const ClerigoFormModal: React.FC<ClerigoFormModalProps> = ({
                           size="small"
                           label="Celular"
                           placeholder="(00) 00000-0000"
+                          autoComplete="tel"
+                          slotProps={{ htmlInput: { inputMode: 'tel' } }}
                           required
                           error={Boolean(errors.celular)}
                           helperText={errors.celular?.message}
@@ -388,6 +391,8 @@ export const ClerigoFormModal: React.FC<ClerigoFormModalProps> = ({
                           size="small"
                           label="Telefone fixo"
                           placeholder="(00) 0000-0000"
+                          autoComplete="tel"
+                          slotProps={{ htmlInput: { inputMode: 'tel' } }}
                           {...field}
                           value={field.value ?? ''}
                           onChange={(e) => field.onChange(formatPhone(e.target.value))}
@@ -425,6 +430,7 @@ export const ClerigoFormModal: React.FC<ClerigoFormModalProps> = ({
                           value={field.value ?? ''}
                           label="CEP"
                           placeholder="00000-000"
+                          autoComplete="postal-code"
                           fullWidth
                           size="small"
                           error={Boolean(errors.endereco?.cep)}
@@ -435,6 +441,7 @@ export const ClerigoFormModal: React.FC<ClerigoFormModalProps> = ({
                             handleCepLookup(formatted);
                           }}
                           slotProps={{
+                            htmlInput: { inputMode: 'numeric' },
                             inputLabel: { shrink: Boolean(field.value) || undefined },
                             input: {
                               endAdornment: loadingCep ? (
@@ -458,6 +465,7 @@ export const ClerigoFormModal: React.FC<ClerigoFormModalProps> = ({
                           value={field.value ?? ''}
                           label="Logradouro"
                           placeholder="Rua, Avenida, Praça..."
+                          autoComplete="street-address"
                           fullWidth
                           size="small"
                           error={Boolean(errors.endereco?.logradouro)}

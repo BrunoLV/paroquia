@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   Alert,
   Avatar,
@@ -30,6 +29,7 @@ import RepeatIcon from '@mui/icons-material/Repeat';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import StatusIcon from '@/shared/presentation/components/StatusIcon';
+import { InfoField } from '@/shared/presentation/components/InfoField';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import ObservacoesEvento from '@/contextos/calendario/presentation/components/ObservacoesEvento';
 import AtivosAlocadosSection from '@/contextos/patrimonio/presentation/components/AtivosAlocadosSection';
@@ -54,36 +54,6 @@ const SETOR_PASTORAL_LABELS: Record<SetorPastoral, string> = {
   FORMACAO_ENSINAR: 'Formação / Ensino',
   SOCIAL_CARIDADE: 'Social / Caridade',
 };
-
-/**
- * Campo de exibição rotulado usado na ficha de detalhes do evento — mesmo padrão visual
- * de `InfoField` em `fieis/fielConstants.tsx` (label + ícone + valor em Paper outlined),
- * seguindo o conceito visual de referência da página Fiéis.
- */
-const InfoField = ({ label, value, icon }: { label: string; value?: React.ReactNode; icon?: React.ReactNode }) => (
-  <Paper
-    variant="outlined"
-    sx={{
-      p: 2,
-      borderRadius: 2,
-      bgcolor: 'background.paper',
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
-    }}
-  >
-    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 0.75 }}>
-      {icon && <Box sx={{ color: 'primary.main', display: 'flex', fontSize: 18 }}>{icon}</Box>}
-      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-        {label}
-      </Typography>
-    </Stack>
-    <Typography variant="body2" sx={{ fontWeight: 600, lineHeight: 1.4 }}>
-      {value ?? '-'}
-    </Typography>
-  </Paper>
-);
 
 export interface DialogDetalhesEventoProps {
   open: boolean;
@@ -116,18 +86,16 @@ const DialogDetalhesEvento = ({
   onCancel,
   getOrgName,
   getLocalName,
-}: EventoDetailsDialogProps) => (
+}: EventoDetailsDialogProps) => {
+  const isPendingCreation = Boolean(
+    event && (event.status === 'PENDENTE_CRIACAO' || event.id.startsWith('pending-creation-'))
+  );
+
+  return (
   <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
     {event && (
       <>
-        <DialogTitle sx={{ py: 2.5, px: { xs: 2.5, sm: 3.5 }, fontWeight: 700 }}>
-          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-            <Typography variant="h6" component="div" sx={{ fontWeight: 700 }}>
-              Detalhes do evento
-            </Typography>
-            <StatusIcon {...getEventoStatusMeta(event.status)} />
-          </Stack>
-        </DialogTitle>
+        <DialogTitle>Detalhes do evento</DialogTitle>
         <DialogContent dividers sx={{ ...DIALOG_CONTENT_SCROLL_SX, p: { xs: 2.5, sm: 3.5 } }}>
           <Stack spacing={3.5}>
             {/* Quando este evento tem uma solicitação de aprovação em aberto
@@ -174,6 +142,7 @@ const DialogDetalhesEvento = ({
                   {getOrgName(event.organizacaoResponsavelId, event.igrejaVinculoId)}
                 </Typography>
                 <Stack direction="row" spacing={1.5} sx={{ mt: 1, flexWrap: 'wrap', gap: 0.5 }}>
+                  <StatusIcon {...getEventoStatusMeta(event.status)} />
                   <StatusIcon
                     label={getFormatoEventoLabel(event.formato)}
                     color="default"
@@ -279,9 +248,11 @@ const DialogDetalhesEvento = ({
                       )}
                     </Paper>
                   </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <AtivosAlocadosSection eventoId={event.id} />
-                  </Grid>
+                  {!isPendingCreation && (
+                    <Grid size={{ xs: 12 }}>
+                      <AtivosAlocadosSection eventoId={event.id} />
+                    </Grid>
+                  )}
                 </Grid>
               </CardContent>
             </Card>
@@ -358,7 +329,13 @@ const DialogDetalhesEvento = ({
             </Card>
 
             {/* Event Observations */}
-            <ObservacoesEvento eventoId={event.id} />
+            {isPendingCreation ? (
+              <Alert severity="info">
+                Observações e reservas de ativos ficam disponíveis após a aprovação e criação definitiva do evento.
+              </Alert>
+            ) : (
+              <ObservacoesEvento eventoId={event.id} />
+            )}
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: { xs: 2.5, sm: 3.5 }, py: 2, flexWrap: 'wrap', gap: 1.25 }}>
@@ -373,7 +350,8 @@ const DialogDetalhesEvento = ({
       </>
     )}
   </Dialog>
-);
+  );
+};
 
 export const EventoDetailsDialog = DialogDetalhesEvento;
 export default DialogDetalhesEvento;

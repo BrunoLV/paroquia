@@ -2,7 +2,7 @@ import SearchableSelect from '@/shared/presentation/components/SearchableSelect'
 import React from 'react';
 import { Control, Controller, FieldErrors } from 'react-hook-form';
 import { Card, CardContent, CardHeader, FormControl, FormControlLabel, FormHelperText, Grid, MenuItem, Switch, TextField } from '@mui/material';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import InfoIcon from '@mui/icons-material/Info';
 import { LocalFormInput } from '@/contextos/local/presentation/schemas/localSchema';
 import { Organizacao } from '@/shared/domain/types/types';
 
@@ -20,7 +20,7 @@ export const LocalInformacoesGeraisCard: React.FC<LocalInformacoesGeraisCardProp
   return (
     <Card variant="outlined">
       <CardHeader
-        avatar={<InfoOutlinedIcon color="primary" />}
+        avatar={<InfoIcon color="primary" />}
         title="Informações Gerais"
         titleTypographyProps={{ variant: 'subtitle1', fontWeight: 600 }}
       />
