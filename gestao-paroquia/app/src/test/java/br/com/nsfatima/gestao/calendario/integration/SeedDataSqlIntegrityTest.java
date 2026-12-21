@@ -88,8 +88,8 @@ public class SeedDataSqlIntegrityTest {
 
     @Test
     void seedDataSqlShouldExecuteWithoutErrorsAndPopulateTables() throws Exception {
-        assertEquals(41, flyway.info().applied().length,
-                "O esquema deve conter as 41 migrações Flyway versionadas (incluindo V043 canônica/litúrgica)");
+        assertEquals(42, flyway.info().applied().length,
+                "O esquema deve conter as 42 migrações Flyway versionadas (incluindo V044 módulo Dízimo)");
 
         Path seedFilePath = Path.of("../docker/seed-data.sql");
         assertTrue(Files.exists(seedFilePath), "seed-data.sql file must exist in docker directory");
@@ -236,6 +236,12 @@ public class SeedDataSqlIntegrityTest {
                 "Seed deve incluir eventos no formato HIBRIDO");
 
         verificarCenariosDeSacramentos();
+        assertTrue(contar("SELECT COUNT(*) FROM calendario.dizimistas") >= 10,
+                "Seed deve incluir dizimistas cobrindo assíduos, pausados e atenção pastoral");
+        assertTrue(contar("SELECT COUNT(*) FROM calendario.devolucoes_dizimo") >= 30,
+                "Seed deve incluir devoluções mensais históricas de dízimo");
+        assertTrue(contar("SELECT COUNT(*) FROM calendario.sorteios_dizimo") >= 1,
+                "Seed deve incluir ao menos um sorteio mensal de dízimo");
     }
 
     /**

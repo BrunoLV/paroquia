@@ -14,6 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -82,14 +84,18 @@ public class GerenciarCicloVidaFielUseCase {
     }
 
     @Transactional
-    public void anonimizarCadastrosVencidos() {
+    public List<UUID> anonimizarCadastrosVencidos() {
         Instant limite = Instant.now(clock).atZone(ZoneOffset.UTC).minusYears(5).toInstant();
+        List<UUID> anonimizados = new ArrayList<>();
         for (FielEntity fiel : fielRepository
                 .findByAtivoFalseAndDadosCadastraisEliminadosFalseAndDesativadoEmUtcBefore(limite)) {
             fiel.anonimizar(Instant.now(clock), ATOR_SISTEMA);
-            eliminarRastros(fiel.getId());
+            UUID fielId = fiel.getId();
+            eliminarRastros(fielId);
             fielRepository.save(fiel);
+            anonimizados.add(fielId);
         }
+        return anonimizados;
     }
 
     private void eliminarRastros(UUID fielId) {

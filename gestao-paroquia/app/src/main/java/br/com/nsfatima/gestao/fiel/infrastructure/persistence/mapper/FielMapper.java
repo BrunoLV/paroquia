@@ -22,7 +22,9 @@ public class FielMapper {
     }
 
     public FielResponse toResponse(FielEntity fiel) {
-        var unidade = unidadeRepository.findById(fiel.getUnidadeTerritorialId()).orElse(null);
+        var unidade = fiel.getUnidadeTerritorialId() == null
+                ? null
+                : unidadeRepository.findById(fiel.getUnidadeTerritorialId()).orElse(null);
         return new FielResponse(
                 fiel.getId(),
                 fiel.getNome(),
