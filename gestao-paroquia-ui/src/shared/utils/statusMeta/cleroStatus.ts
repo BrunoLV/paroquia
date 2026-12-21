@@ -1,12 +1,12 @@
 import React from 'react';
 import ChurchIcon from '@mui/icons-material/Church';
-import BadgeIcon from '@mui/icons-material/Badge';
-import CoPresentIcon from '@mui/icons-material/CoPresent';
-import ShieldIcon from '@mui/icons-material/Shield';
+import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import AssignmentIndIcon from '@mui/icons-material/AssignmentInd';
 import SupervisorAccountIcon from '@mui/icons-material/SupervisorAccount';
 import PersonIcon from '@mui/icons-material/Person';
+import CruzPastoralIcon from '@/shared/presentation/components/icons/CruzPastoralIcon';
+import EstolaDiaconalIcon from '@/shared/presentation/components/icons/EstolaDiaconalIcon';
 import type { ChipProps, SvgIconProps } from '@mui/material';
 import type { FuncaoEclesiastica, GrauOrdem } from '@/shared/domain/types/types';
 
@@ -21,25 +21,25 @@ const GRAU_ORDEM_META: Record<GrauOrdem, CleroMeta> = {
   DIACONO_TRANSITORIO: {
     label: 'Diácono Transitório',
     color: 'info',
-    icon: React.createElement(CoPresentIcon),
+    icon: React.createElement(EstolaDiaconalIcon),
     tooltip: 'Diácono Transitório (1º grau da Ordem)',
   },
   DIACONO_PERMANENTE: {
     label: 'Diácono Permanente',
     color: 'info',
-    icon: React.createElement(CoPresentIcon),
+    icon: React.createElement(EstolaDiaconalIcon),
     tooltip: 'Diácono Permanente (1º grau da Ordem)',
   },
   PADRE_DIOCESANO: {
     label: 'Padre Diocesano',
     color: 'primary',
-    icon: React.createElement(BadgeIcon),
+    icon: React.createElement(CruzPastoralIcon),
     tooltip: 'Padre Diocesano (2º grau da Ordem / Presbítero)',
   },
   PADRE_RELIGIOSO: {
     label: 'Padre Religioso',
     color: 'secondary',
-    icon: React.createElement(ShieldIcon),
+    icon: React.createElement(AutoStoriesIcon),
     tooltip: 'Padre Religioso (2º grau da Ordem / Consagrado Regular)',
   },
   BISPO: {
@@ -78,7 +78,7 @@ const FUNCAO_ECLESIASTICA_META: Record<FuncaoEclesiastica, CleroMeta> = {
   DIACONO_AUXILIAR: {
     label: 'Diácono Auxiliar',
     color: 'default',
-    icon: React.createElement(CoPresentIcon),
+    icon: React.createElement(EstolaDiaconalIcon),
     tooltip: 'Diácono Auxiliar (Ministério da Palavra, Altar e Caridade)',
   },
   EMERITO: {

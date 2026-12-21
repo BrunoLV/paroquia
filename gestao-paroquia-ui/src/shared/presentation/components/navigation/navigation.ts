@@ -1,3 +1,5 @@
+import type { ElementType } from 'react';
+import type { SvgIconProps } from '@mui/material';
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import AssessmentIcon from '@mui/icons-material/Assessment';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
@@ -7,7 +9,7 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import ReservasIcon from '@mui/icons-material/EventAvailable';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
 import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
-import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
+import Inventory2Icon from '@mui/icons-material/Inventory2';
 import LocationIcon from '@mui/icons-material/LocationOn';
 import HowToRegIcon from '@mui/icons-material/HowToReg';
 import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
@@ -15,13 +17,13 @@ import MenuBookIcon from '@mui/icons-material/MenuBook';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import PeopleIcon from '@mui/icons-material/People';
 import SettingsIcon from '@mui/icons-material/Settings';
-import BadgeIcon from '@mui/icons-material/Badge';
+import CruzPastoralIcon from '@/shared/presentation/components/icons/CruzPastoralIcon';
 import { canApprove, canManageAnoParoquial, canManageLocais, canManageOrganizacoes, canManageUnidadesTerritoriais, canViewSacramentos, type User } from '@/contextos/iam/presentation/auth/permissions';
 
 export interface NavigationItem {
   readonly label: string;
   readonly path: string;
-  readonly icon: typeof DashboardIcon;
+  readonly icon: ElementType<SvgIconProps>;
   readonly visible?: (user: User | null) => boolean;
 }
 
@@ -40,7 +42,7 @@ const sections: readonly NavigationSection[] = [
   ] },
   { id: 'pessoas-comunidades', title: 'Pessoas e comunidades', items: [
     { label: 'Fiéis', path: '/fieis', icon: PeopleIcon },
-    { label: 'Clero', path: '/clerigos', icon: BadgeIcon },
+    { label: 'Clero', path: '/clerigos', icon: CruzPastoralIcon },
     { label: 'Pastorais e Movimentos', path: '/organizacoes', icon: VolunteerActivismIcon, visible: canManageOrganizacoes },
   ] },
   { id: 'vida-pastoral', title: 'Vida pastoral', items: [
@@ -55,7 +57,7 @@ const sections: readonly NavigationSection[] = [
   ] },
   { id: 'espacos-recursos', title: 'Espaços e recursos', items: [
     { label: 'Locais', path: '/locais', icon: LocationIcon, visible: canManageLocais },
-    { label: 'Patrimônio', path: '/ativos', icon: AccountBalanceIcon },
+    { label: 'Patrimônio', path: '/ativos', icon: Inventory2Icon },
     { label: 'Reservas', path: '/reservas', icon: ReservasIcon },
   ] },
   { id: 'administracao', title: 'Administração', items: [

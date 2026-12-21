@@ -10,7 +10,7 @@ import {
   Typography,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import EventRepeatIcon from '@mui/icons-material/EventRepeat';
 import { getAprovacaoOcorrencias } from '@/contextos/aprovacao/infrastructure/http/aprovacoes';
@@ -108,7 +108,7 @@ const OcorrenciasRecorrenciaAprovacao: React.FC<OcorrenciasRecorrenciaAprovacaoP
                         size="small"
                         color="success"
                         disabled={disabled}
-                        icon={<CheckCircleOutlineIcon fontSize="small" />}
+                        icon={<CheckCircleIcon fontSize="small" />}
                         onClick={() => onDecidirOcorrencia(item.id, 'APROVADA')}
                       />
                       <IconActionButton

@@ -1,5 +1,5 @@
 import { Box, Paper, Stack, Typography, useTheme } from '@mui/material';
-import PieChartOutlineIcon from '@mui/icons-material/PieChartOutlineOutlined';
+import PieChartIcon from '@mui/icons-material/PieChart';
 import {Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip} from 'recharts';
 import {EventDistribution} from '@/shared/domain/types/types';
 
@@ -69,7 +69,7 @@ const EventDistributionPieChart: React.FC<EventDistributionPieChartProps> = ({ d
     >
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-          <PieChartOutlineIcon color="primary" fontSize="small" />
+          <PieChartIcon color="primary" fontSize="small" />
           <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'text.primary' }}>
             Distribuição de Eventos
           </Typography>
@@ -122,7 +122,7 @@ const EventDistributionPieChart: React.FC<EventDistributionPieChartProps> = ({ d
           </ResponsiveContainer>
         ) : (
           <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 1 }}>
-            <PieChartOutlineIcon sx={{ fontSize: 36, color: 'action.disabled' }} />
+            <PieChartIcon sx={{ fontSize: 36, color: 'action.disabled' }} />
             <Typography variant="body2" color="text.secondary">
               Sem dados de eventos para exibir
             </Typography>

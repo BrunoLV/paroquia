@@ -9,7 +9,7 @@ import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import SaveIcon from '@mui/icons-material/Save';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import InfoIcon from '@mui/icons-material/Info';
 import PaletteIcon from '@mui/icons-material/Palette';
 
 import { useConfiguracaoParoquia } from '@/contextos/governanca/presentation/hooks/useConfiguracaoParoquia';
@@ -73,7 +73,7 @@ export const IdentidadeVisualTab: React.FC = () => {
         <CardContent>
           <Stack spacing={2}>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              <InfoOutlinedIcon color="primary" />
+              <InfoIcon color="primary" />
               <Typography variant="h6" sx={{ fontWeight: 600 }}>
                 Dados Cadastrais da Paróquia
               </Typography>

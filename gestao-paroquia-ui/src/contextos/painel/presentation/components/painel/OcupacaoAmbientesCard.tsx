@@ -1,6 +1,6 @@
 import React from 'react';
 import {Box, LinearProgress, Paper, Stack, Tooltip, Typography} from '@mui/material';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import InfoIcon from '@mui/icons-material/Info';
 import {OcupacaoAmbientes} from '@/shared/domain/types/types';
 
 interface OcupacaoAmbientesCardProps {
@@ -22,7 +22,7 @@ const OcupacaoAmbientesCard: React.FC<OcupacaoAmbientesCardProps> = ({data}) => 
     <Stack direction="row" sx={{alignItems: 'center', gap: 0.5, mb: 2}}>
       <Typography variant="h6" sx={{fontWeight: 700}}>Ocupação dos Ambientes</Typography>
       <Tooltip title="Estimativa: considera só eventos com local vinculado e janela operacional de 14h/dia.">
-        <InfoOutlinedIcon fontSize="small" sx={{color: 'text.secondary'}} />
+        <InfoIcon fontSize="small" sx={{color: 'text.secondary'}} />
       </Tooltip>
     </Stack>
     <Stack spacing={2}>

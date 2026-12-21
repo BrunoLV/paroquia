@@ -8,7 +8,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import ReservarIcon from '@mui/icons-material/EventAvailable';
-import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
+import Inventory2Icon from '@mui/icons-material/Inventory2';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import { canExcluirAtivo, canManageAtivos, canManageManutencaoAtivo, isGlobalCreator } from '@/contextos/iam/presentation/auth/permissions';
@@ -213,7 +213,7 @@ const Ativos = () => {
   return (
     <Stack spacing={3}>
       <PageHeader
-        icon={<AccountBalanceIcon sx={{ fontSize: 32, color: 'primary.main' }} />}
+        icon={<Inventory2Icon sx={{ fontSize: 32, color: 'primary.main' }} />}
         title="Ativos Patrimoniais"
         subtitle="Cadastro, manutenção e ciclo de vida dos bens patrimoniais da paróquia."
         actions={

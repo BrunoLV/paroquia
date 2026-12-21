@@ -4,7 +4,7 @@ import { Box, Paper, Skeleton, Stack, Table, TableBody, TableCell, TableContaine
 import BlockIcon from '@mui/icons-material/Block';
 import EditIcon from '@mui/icons-material/Edit';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
-import BadgeIcon from '@mui/icons-material/Badge';
+import CruzPastoralIcon from '@/shared/presentation/components/icons/CruzPastoralIcon';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import PageHeader from '@/shared/presentation/components/PageHeader';
@@ -119,7 +119,7 @@ const Clerigos: React.FC = () => {
   return (
     <Stack spacing={3}>
       <PageHeader
-        icon={<BadgeIcon sx={{ fontSize: 32, color: 'primary.main' }} />}
+        icon={<CruzPastoralIcon sx={{ fontSize: 32, color: 'primary.main' }} />}
         title={podeGerenciarClero ? "Quadro do Clero" : "Diretório do Clero"}
         subtitle={
           podeGerenciarClero

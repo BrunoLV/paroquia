@@ -6,7 +6,7 @@ import BlockIcon from '@mui/icons-material/Block';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import EditIcon from '@mui/icons-material/Edit';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
-import PersonIcon from '@mui/icons-material/Person';
+import PeopleIcon from '@mui/icons-material/People';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import PageHeader from '@/shared/presentation/components/PageHeader';
@@ -182,7 +182,7 @@ const Fieis: React.FC = () => {
   return (
     <Stack spacing={3}>
       <PageHeader
-        icon={<PersonIcon sx={{ fontSize: 32, color: 'primary.main' }} />}
+        icon={<PeopleIcon sx={{ fontSize: 32, color: 'primary.main' }} />}
         title="Registro de Fiéis"
         subtitle="Gestão canônica e cadastral dos membros da comunidade paroquial"
         actions={

@@ -183,26 +183,34 @@ Toda tela somente-leitura que mostra a ficha completa de uma entidade (`*ViewMod
 
 ## 6.2. Iconografia Canônica para Tipo, Encargo e Grau
 
-A representação de atributos estruturais e eclesiásticos deve respeitar estritamente a dignidade canônica e a semântica do domínio:
+A representação de atributos estruturais e eclesiásticos deve respeitar estritamente a dignidade canônica e a semântica do domínio, usando **exclusivamente a família MUI Filled** (proibidos `Outlined`, `Rounded`, `Sharp` e `TwoTone` — validado por `dialogArchitecture.test.ts`), **paridade obrigatória Sidebar × `PageHeader`**, e o mini-set eclesial customizado em `src/shared/presentation/components/icons/` (`HostiaIcon`, `AliancasIcon`, `CruzPastoralIcon`, `EstolaDiaconalIcon`):
 
 | Conceito / Informação | Campo / Contexto | Ícone Canônico | Diretriz Específica |
 | :--- | :--- | :--- | :--- |
-| **Tipo (Genérico / Categoria)** | Rótulo geral ou `OUTRO` | `CategoryIcon` | Padrão geométrico; proibido usar `HelpOutlineIcon` ("?") para tipo ou categoria não classificada. |
+| **Tipo (Genérico / Categoria)** | Rótulo geral ou `OUTRO` | `CategoryIcon` / `HelpIcon` | Padrão geométrico; `HelpIcon` Filled apenas para status desconhecido. |
 | **Tipo de Sacramento** | Assentos e Vínculos | `MenuBookIcon` | Representa os Sagrados Livros Paroquiais e o sacramento registrado. |
+| **Sacramentos (Individuais)** | Fichas e Assentos | `WaterDropIcon` / `HostiaIcon` / `LocalFireDepartmentIcon` / `AliancasIcon` / `CruzPastoralIcon` | Batismo, Eucaristia (e Sacrário), Crisma, Matrimônio e Ordem. |
 | **Tipo de Unidade Territorial** | Matriz / Comunidade | `ChurchIcon` / `PlaceIcon` | `ChurchIcon` exclusivo da Matriz; `PlaceIcon` para comunidades/capelas. |
 | **Tipo de Local Físico** | Igreja / Salão / Sala | `ChurchIcon` / `MeetingRoomIcon` / `DoorFrontIcon` | Representação arquitetônica do espaço. |
 | **Tipo de Aquisição do Solo** | Unidades Territoriais | `ReceiptLongIcon` | Título imobiliário ou escritura de aquisição. |
+| **Patrimônio / Ativos** | Sidebar e `PageHeader` | `Inventory2Icon` | Representa inventário e bens móveis/patrimoniais (evita confusão bancária de `AccountBalanceIcon`). |
+| **Serviço Paroquial / Assistencial** | Organismos e Eventos | `HandshakeIcon` | Distingue serviço operacional/caritativo de `VolunteerActivismIcon` (Pastorais). |
 | **Encargo (Campo Geral)** | Ficha / Provisão | `AssignmentIndIcon` | Atribuição canônica/designação individual formal de ofício pastoral. |
 | **Encargo: Pároco** | Função Eclesiástica | `ChurchIcon` | Pastor próprio e autoridade titular da Paróquia. Proibido ícones de TI (`AdminPanelSettingsIcon`). |
 | **Encargo: Adm. Paroquial** | Função Eclesiástica | `AssignmentIndIcon` | Provisão administrativa temporária da paróquia. Proibido ícones de TI (`ManageAccountsIcon`). |
 | **Encargo: Vigário Paroquial** | Função Eclesiástica | `SupervisorAccountIcon` | Cooperador pastoral do pároco no atendimento paroquial. |
-| **Encargo: Diácono Auxiliar** | Função Eclesiástica | `CoPresentIcon` | Assistência litúrgica no Altar e ministério da Palavra. |
+| **Encargo: Diácono Auxiliar** | Função Eclesiástica | `EstolaDiaconalIcon` | Assistência litúrgica no Altar e ministério da Palavra (proibido `CoPresentIcon`). |
 | **Encargo: Bispo / Emérito** | Função Eclesiástica | `WorkspacePremiumIcon` | Dignidade episcopal e mérito canônico alcançado. |
 | **Grau da Ordem (Campo)** | Ficha do Clérigo | `WorkspacePremiumIcon` | Grau sacramental ministerial da Ordem sacerdotal. |
-| **Grau: Diaconato** | Diácono Transitório/Permanente | `CoPresentIcon` | Ministro ordenado assistente (1º grau). Proibido `VolunteerActivismIcon` (exclusivo de pastorais). |
-| **Grau: Presbiterado Diocesano**| Padre Diocesano | `BadgeIcon` | Ministro sagrado incardinado na diocese (2º grau da Ordem). |
-| **Grau: Presbiterado Religioso** | Padre Religioso | `ShieldIcon` | Ministro sagrado consagrado sob regra de vida/hábito regular. |
+| **Grau: Diaconato** | Diácono Transitório/Permanente | `EstolaDiaconalIcon` | Ministro ordenado assistente (1º grau). Proibido `VolunteerActivismIcon` / `CoPresentIcon`. |
+| **Grau: Presbiterado Diocesano** | Padre Diocesano / Clero | `CruzPastoralIcon` | Ministro sagrado incardinado na diocese (2º grau da Ordem; proibido `BadgeIcon`). |
+| **Grau: Presbiterado Religioso** | Padre Religioso / Religioso(a) | `AutoStoriesIcon` | Ministro sagrado/consagrado sob regra de vida (`ShieldIcon` reservado a AVCB). |
 | **Grau: Episcopado** | Bispo | `WorkspacePremiumIcon` | Plenitude e coroamento do Sacramento da Ordem (3º grau). |
+
+### 6.3. Logos, Favicon e Imagens Institucionais
+- Usar sempre `resolveParishLogo` e `applyLogoFallback` (`src/shared/presentation/utils/parishLogo.ts`) com `width`/`height` intrínsecos e `decoding="async"`.
+- Proibido manter resíduos de template (`logo192.png`/`logo512.png`/`favicon.ico` genéricos) ou duplicatas desnecessárias em `public/` e `resources/`.
+- Em `LogoUploadCard`, atualizar o timestamp de cache apenas após upload e revogar `ObjectURL` no cleanup de `useEffect`.
 
 ## 7. Tabelas
 

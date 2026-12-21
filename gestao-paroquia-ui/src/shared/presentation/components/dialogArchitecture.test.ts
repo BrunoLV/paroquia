@@ -143,4 +143,19 @@ describe('dialogArchitecture', () => {
       .flatMap(([file, code]) => checkFile(code, file));
     expect(issues).toEqual([]);
   });
+
+  it('usa exclusivamente a família MUI Filled (proibidos Outlined, Rounded, Sharp e TwoTone)', () => {
+    const files = import.meta.glob<string>('/src/**/*.{ts,tsx}', {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    });
+    const nonFilledPattern = /@mui\/icons-material\/[A-Za-z0-9]+(?:Outlined|Rounded|Sharp|TwoTone)['"]/g;
+    const violations = Object.entries(files)
+      .filter(([file]) => !file.includes('.test.'))
+      .flatMap(([file, code]) =>
+        [...code.matchAll(nonFilledPattern)].map((m) => `${file}: ${m[0]}`)
+      );
+    expect(violations).toEqual([]);
+  });
 });

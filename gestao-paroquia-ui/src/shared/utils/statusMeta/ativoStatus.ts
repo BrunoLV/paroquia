@@ -2,7 +2,7 @@ import React from 'react';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import BuildIcon from '@mui/icons-material/Build';
-import HelpOutlineIcon from '@mui/icons-material/HelpOutlineOutlined';
+import HelpIcon from '@mui/icons-material/Help';
 import type { ChipProps, SvgIconProps } from '@mui/material';
 import type { AtivoStatus } from '@/shared/domain/types/types';
 
@@ -39,7 +39,7 @@ const ATIVO_STATUS_META: Record<AtivoStatus, AtivoStatusMeta> = {
 const DEFAULT_META: AtivoStatusMeta = {
   label: 'Desconhecido',
   color: 'default',
-  icon: React.createElement(HelpOutlineIcon),
+  icon: React.createElement(HelpIcon),
   tooltip: 'Status não classificado',
 };
 

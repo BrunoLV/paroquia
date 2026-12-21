@@ -14,10 +14,11 @@ import {
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import ChurchIcon from '@mui/icons-material/Church';
 import GridViewIcon from '@mui/icons-material/GridView';
-import PeopleIcon from '@mui/icons-material/People';
-import SupervisorAccountIcon from '@mui/icons-material/SupervisorAccount';
+import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
+import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
 import ZoomInIcon from '@mui/icons-material/ZoomIn';
 import ZoomOutIcon from '@mui/icons-material/ZoomOut';
+import CruzPastoralIcon from '@/shared/presentation/components/icons/CruzPastoralIcon';
 import OrganizationChart from '@dabeng/react-orgchart';
 import '@dabeng/react-orgchart/dist/ChartContainer.css';
 import { getOrganograma } from '@/contextos/organizacao/infrastructure/http/organizacoes';
@@ -101,10 +102,10 @@ const Organograma: React.FC = () => {
   const cleroRootNode = organograma.subtype !== 'CLERO' && cleroOrgs.length > 0 ? cleroOrgs[0] : organograma;
 
   const gridSections = [
-    { title: 'Clero Paroquial', icon: <ChurchIcon />, nodes: cleroOrgs, mb: 6 },
+    { title: 'Clero Paroquial', icon: <CruzPastoralIcon />, nodes: cleroOrgs, mb: 6 },
     { title: 'Matriz e Comunidades', icon: <ChurchIcon />, nodes: matrizesOrgs, mb: 6 },
-    { title: 'Conselhos Paroquiais', icon: <SupervisorAccountIcon />, nodes: conselhoOrgs, mb: 6 },
-    { title: 'Pastorais e Movimentos', icon: <PeopleIcon />, nodes: pastoralOrgs, mb: 0 },
+    { title: 'Conselhos Paroquiais', icon: <HistoryEduIcon />, nodes: conselhoOrgs, mb: 6 },
+    { title: 'Pastorais e Movimentos', icon: <VolunteerActivismIcon />, nodes: pastoralOrgs, mb: 0 },
   ];
 
   return (
