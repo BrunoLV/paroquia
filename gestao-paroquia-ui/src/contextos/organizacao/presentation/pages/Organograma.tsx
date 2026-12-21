@@ -27,11 +27,14 @@ import { OrganogramaExportButton } from '@/contextos/organizacao/presentation/co
 import { OrganogramaNodeCard } from '@/contextos/organizacao/presentation/components/organograma/OrganogramaNodeCard';
 import {
   collectNodesBySubtypes,
+  resolveOrganizationChartComponent,
   transformToOrgchartData,
 } from '@/contextos/organizacao/presentation/components/organograma/organogramaHelpers';
 import PageHeader from '@/shared/presentation/components/PageHeader';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import IconActionButton from '@/shared/presentation/components/IconActionButton';
+
+const OrgChartComponent = resolveOrganizationChartComponent(OrganizationChart);
 
 const Organograma: React.FC = () => {
   const { data: organograma, isLoading, isError } = useQuery({
@@ -178,7 +181,7 @@ const Organograma: React.FC = () => {
 
             <Box sx={{ overflowX: 'auto', width: '100%', pb: 4 }}>
               <Box ref={chartRef} sx={{ width: 'max-content', minWidth: '100%', zoom, bgcolor: 'background.paper', p: 2 }}>
-                <OrganizationChart
+                <OrgChartComponent
                   datasource={transformToOrgchartData(cleroRootNode)}
                   NodeTemplate={OrgchartNodeTemplate}
                   pan={true}

@@ -125,3 +125,20 @@ export const collectNodesBySubtypes = (node: OrganogramaNode, subtypes: string[]
   }
   return results;
 };
+
+/**
+ * Desembrulha o namespace CJS/ESM gerado pelo Vite 8 / Rolldown para `@dabeng/react-orgchart`,
+ * preservando componentes `React.forwardRef` válidos (identificados por `$$typeof`).
+ */
+export const resolveOrganizationChartComponent = <T>(mod: T): T => {
+  if (
+    typeof mod === 'object' &&
+    mod !== null &&
+    !('$$typeof' in mod) &&
+    'default' in mod &&
+    (mod as { default?: unknown }).default != null
+  ) {
+    return (mod as { default: T }).default;
+  }
+  return mod;
+};

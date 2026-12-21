@@ -9,6 +9,7 @@ app:
     # Mantém a chave histórica de desenvolvimento para não orfanar dados cifrados em volumes locais existentes.
     crypto-key: default-dev-fallback-key-should-be-changed-in-prod
     consent-secret: dev-only-consent-secret-do-not-use-in-production-0000
+    cpf-pepper: dev-only-cpf-pepper-do-not-use-in-production-0000
 
 server:
   servlet:
