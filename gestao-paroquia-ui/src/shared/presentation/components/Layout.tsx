@@ -25,6 +25,7 @@ import SidebarNavigation from './navigation/SidebarNavigation';
 import { getRouteTitle } from './navigation/navigation';
 import { useThemeMode } from '@/shared/presentation/context/ThemeModeContext';
 import { useConfiguracaoParoquia } from '@/contextos/governanca/presentation/hooks/useConfiguracaoParoquia';
+import { applyLogoFallback, resolveParishLogo } from '@/shared/presentation/utils/parishLogo';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import IconActionButton from './IconActionButton';
 import DpoPublicoDialog from '@/shared/presentation/components/DpoPublicoDialog';
@@ -57,10 +58,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [perfilOpen, setPerfilOpen] = React.useState(false);
 
   const isDark = mode === 'dark';
-  const logoSrc = isDark
-    ? (configuracao?.temLogoFundoEscuro ? '/api/v1/configuracao-paroquia/logo/escuro' : '/logo-paroquia-escuro.png')
-    : (configuracao?.temLogoFundoClaro ? '/api/v1/configuracao-paroquia/logo/claro' : '/logo-paroquia-claro.png');
-  const fallbackLogo = isDark ? '/logo-paroquia-escuro.png' : '/logo-paroquia-claro.png';
+  const { src: logoSrc, fallback: fallbackLogo } = resolveParishLogo(isDark, configuracao);
   const paroquiaNome = configuracao?.nome || 'N. S. de Fátima';
   const paroquiaDiocese = configuracao?.diocese || 'Gestão Paroquial';
 
@@ -127,12 +125,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <img
                   src={logoSrc}
                   alt={paroquiaNome}
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    if (target.src !== fallbackLogo) {
-                      target.src = fallbackLogo;
-                    }
-                  }}
+                  width={32}
+                  height={32}
+                  decoding="async"
+                  onError={(e) => applyLogoFallback(e, fallbackLogo)}
                   style={{ width: '90%', height: '90%', objectFit: 'contain' }}
                 />
               </Box>

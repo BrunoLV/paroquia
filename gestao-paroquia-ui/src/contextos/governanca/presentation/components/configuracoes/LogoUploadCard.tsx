@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -34,9 +34,17 @@ export const LogoUploadCard: React.FC<LogoUploadCardProps> = ({
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [uploadSuccess, setUploadSuccess] = useState(false);
+  const [cacheVersion, setCacheVersion] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    if (!previewUrl) return undefined;
+    return () => {
+      URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   const isFundoEscuro = variante === 'escuro';
-  const displaySrc = previewUrl || (temLogo ? `${logoUrl}?t=${Date.now()}` : null);
+  const displaySrc = previewUrl || (temLogo ? `${logoUrl}?t=${cacheVersion}` : null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -52,6 +60,8 @@ export const LogoUploadCard: React.FC<LogoUploadCardProps> = ({
     try {
       await onUpload(selectedFile);
       setSelectedFile(null);
+      setPreviewUrl(null);
+      setCacheVersion(Date.now());
       setUploadSuccess(true);
       setTimeout(() => setUploadSuccess(false), 4000);
     } catch (err) {

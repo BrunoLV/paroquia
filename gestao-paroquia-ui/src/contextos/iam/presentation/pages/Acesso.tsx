@@ -28,6 +28,7 @@ import ActionButton from '@/shared/presentation/components/ActionButton';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import { solicitarResetSenha } from '@/contextos/iam/infrastructure/http/auth';
 import { useConfiguracaoParoquia } from '@/contextos/governanca/presentation/hooks/useConfiguracaoParoquia';
+import { applyLogoFallback, resolveParishLogo } from '@/shared/presentation/utils/parishLogo';
 import { useThemeMode } from '@/shared/presentation/context/ThemeModeContext';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import LightModeIcon from '@mui/icons-material/LightMode';
@@ -93,10 +94,7 @@ const Acesso = () => {
   const location = useLocation();
 
   const isDark = mode === 'dark';
-  const logoSrc = isDark
-    ? (configuracao?.temLogoFundoEscuro ? '/api/v1/configuracao-paroquia/logo/escuro' : '/logo-paroquia-escuro.png')
-    : (configuracao?.temLogoFundoClaro ? '/api/v1/configuracao-paroquia/logo/claro' : '/logo-paroquia-claro.png');
-  const fallbackLogo = isDark ? '/logo-paroquia-escuro.png' : '/logo-paroquia-claro.png';
+  const { src: logoSrc, fallback: fallbackLogo } = resolveParishLogo(isDark, configuracao);
   const paroquiaNome = configuracao?.nome || 'Nossa Senhora de Fátima';
   const paroquiaSubtitulo = configuracao?.diocese || 'Gestão Paroquial';
 
@@ -189,12 +187,10 @@ const Acesso = () => {
               <img
                 src={logoSrc}
                 alt={paroquiaNome}
-                onError={(e) => {
-                  const target = e.currentTarget;
-                  if (target.src !== fallbackLogo) {
-                    target.src = fallbackLogo;
-                  }
-                }}
+                width={112}
+                height={112}
+                decoding="async"
+                onError={(e) => applyLogoFallback(e, fallbackLogo)}
                 style={{ width: '112px', height: '112px', objectFit: 'contain' }}
               />
             </Box>
