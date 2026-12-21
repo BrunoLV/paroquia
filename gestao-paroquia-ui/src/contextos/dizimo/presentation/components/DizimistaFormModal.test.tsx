@@ -64,4 +64,42 @@ describe('DizimistaFormModal', () => {
     await userEvent.click(saveBtn);
     await waitFor(() => expect(baseProps.onUpdate).toHaveBeenCalledTimes(1));
   });
+
+  it('oferece cadastrar e editar o fiel a quem tem permissão, sem expor dados civis', async () => {
+    const user = userEvent.setup();
+    const onNovoFiel = vi.fn();
+    const onEditarFiel = vi.fn();
+    render(<DizimistaFormModal {...baseProps} canCadastrarFiel onNovoFiel={onNovoFiel} onEditarFiel={onEditarFiel} selecionarFielId="f1" />);
+
+    await user.click(screen.getByRole('button', { name: /cadastrar novo fiel/i }));
+    expect(onNovoFiel).toHaveBeenCalledTimes(1);
+    await user.click(await screen.findByRole('button', { name: /editar cadastro do fiel/i }));
+    expect(onEditarFiel).toHaveBeenCalledWith('f1');
+  });
+
+  it('sem permissão de cadastro orienta procurar a Secretaria', () => {
+    render(<DizimistaFormModal {...baseProps} />);
+    expect(screen.queryByRole('button', { name: /cadastrar novo fiel/i })).not.toBeInTheDocument();
+    expect(screen.getByText(/pela Secretaria Paroquial/i)).toBeInTheDocument();
+  });
+
+  it('seleciona o fiel recém-cadastrado sem apagar o que já foi preenchido', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<DizimistaFormModal {...baseProps} />);
+    await user.type(screen.getByLabelText(/nome para intenção/i), 'Casal José e Maria');
+    // a página recria `unidades` a cada render: isso não pode reiniciar o formulário
+    rerender(<DizimistaFormModal {...baseProps} unidades={[{ id: 'u1', nome: 'Igreja Matriz' }]} selecionarFielId="f1" />);
+    expect(await screen.findByDisplayValue('Maria Oliveira')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('Casal José e Maria')).toBeInTheDocument();
+  });
+
+  it('cancelar e reabrir começa limpo', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<DizimistaFormModal {...baseProps} selecionarFielId="f1" />);
+    await user.type(screen.getByLabelText(/nome para intenção/i), 'Casal José e Maria');
+    rerender(<DizimistaFormModal {...baseProps} open={false} selecionarFielId={null} />);
+    rerender(<DizimistaFormModal {...baseProps} open selecionarFielId={null} />);
+    expect(screen.queryByDisplayValue('Casal José e Maria')).not.toBeInTheDocument();
+    expect(screen.queryByDisplayValue('Maria Oliveira')).not.toBeInTheDocument();
+  });
 });

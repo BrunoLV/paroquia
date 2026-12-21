@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -20,6 +20,8 @@ import {
 import CloseIcon from '@mui/icons-material/Close';
 import SaveIcon from '@mui/icons-material/Save';
 import PersonIcon from '@mui/icons-material/Person';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
+import EditIcon from '@mui/icons-material/Edit';
 import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
 import PrivacyTipIcon from '@mui/icons-material/PrivacyTip';
 import ActionButton from '@/shared/presentation/components/ActionButton';
@@ -56,6 +58,12 @@ interface DizimistaFormModalProps {
   isPending: boolean;
   onCreate: (payload: CadastrarDizimistaPayload) => Promise<void>;
   onUpdate: (id: string, payload: AtualizarDizimistaPayload) => Promise<void>;
+  /** Quem pode cadastrar fiéis (módulo `fiel`); sem isso o modal só orienta procurar a Secretaria. */
+  canCadastrarFiel?: boolean;
+  onNovoFiel?: () => void;
+  onEditarFiel?: (fielId: string) => void;
+  /** Fiel recém-cadastrado/editado no módulo `fiel`, a selecionar no formulário. */
+  selecionarFielId?: string | null;
 }
 
 const MEIOS = (Object.entries(MEIO_DEVOLUCAO_LABELS) as [MeioDevolucao, string][]).map(([value, label]) => ({
@@ -89,6 +97,10 @@ export const DizimistaFormModal = ({
   isPending,
   onCreate,
   onUpdate,
+  canCadastrarFiel = false,
+  onNovoFiel,
+  onEditarFiel,
+  selecionarFielId,
 }: DizimistaFormModalProps) => {
   const isEditing = Boolean(editing);
   const {
@@ -97,15 +109,25 @@ export const DizimistaFormModal = ({
     handleSubmit,
     reset,
     watch,
+    setValue,
+    getValues,
     formState: { errors, isDirty },
   } = useForm<DizimistaFormValues>({
     resolver: zodResolver(dizimistaFormSchema),
     defaultValues: EMPTY,
   });
 
+  // Reinicia ao abrir, ao fechar e ao trocar o dizimista editado: cancelar nunca deixa rastro na próxima adesão.
   const editingId = editing?.id ?? '';
+  const sessao = open ? `aberto:${editingId}` : 'fechado';
+  const sessaoRef = useRef('fechado');
   useEffect(() => {
-    if (!open) return;
+    if (sessaoRef.current === sessao) return;
+    sessaoRef.current = sessao;
+    if (!open) {
+      reset({ ...EMPTY, dataAdesao: new Date().toISOString().slice(0, 10) });
+      return;
+    }
     if (editing) {
       reset({
         fielId: editing.fielId,
@@ -127,7 +149,18 @@ export const DizimistaFormModal = ({
         unidadeTerritorialId: unidades[0]?.id ?? '',
       });
     }
-  }, [open, editingId, editing, reset, unidades]);
+  }, [sessao, open, editing, reset, unidades]);
+
+  // As comunidades podem chegar depois da abertura: preenche o padrão sem apagar o que já foi digitado.
+  useEffect(() => {
+    if (open && !editing && !getValues('unidadeTerritorialId') && unidades[0]) {
+      setValue('unidadeTerritorialId', unidades[0].id);
+    }
+  }, [open, editing, unidades, getValues, setValue]);
+
+  useEffect(() => {
+    if (open && !editing && selecionarFielId) setValue('fielId', selecionarFielId, { shouldValidate: true, shouldDirty: true });
+  }, [open, editing, selecionarFielId, setValue]);
 
   const selectedFielId = watch('fielId');
   const selectedFiel = fieis.find((f) => f.id === selectedFielId);
@@ -203,6 +236,20 @@ export const DizimistaFormModal = ({
                         )}
                       />
                     )}
+                    {!isEditing && (
+                      canCadastrarFiel ? (
+                        <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap' }}>
+                          <ActionButton title="Cadastrar novo fiel" icon={<PersonAddIcon />} color="secondary" onClick={() => onNovoFiel?.()} />
+                          {selectedFiel && (
+                            <ActionButton title="Editar cadastro do fiel" icon={<EditIcon />} color="secondary" onClick={() => onEditarFiel?.(selectedFiel.id)} />
+                          )}
+                        </Stack>
+                      ) : (
+                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+                          Fiel não encontrado? O cadastro civil é feito pela Secretaria Paroquial, no módulo Fiéis.
+                        </Typography>
+                      )
+                    )}
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <Controller
@@ -248,7 +295,7 @@ export const DizimistaFormModal = ({
                   {!isEditing && selectedFiel && !selectedFiel.dataNascimento && (
                     <Grid size={{ xs: 12 }}>
                       <Alert severity="info">
-                        Este fiel não possui data de nascimento cadastrada. Para aparecer nas intenções de aniversariantes natalícios, atualize o cadastro em Fiéis.
+                        Este fiel não possui data de nascimento cadastrada. Para aparecer nas intenções de aniversariantes natalícios, atualize o cadastro do fiel (botão acima ou módulo Fiéis).
                       </Alert>
                     </Grid>
                   )}
