@@ -14,6 +14,7 @@ const Aprovacoes = lazy(() => import('@/contextos/aprovacao/presentation/pages/A
 const Projetos = lazy(() => import('@/contextos/projeto/presentation/pages/Projetos'));
 const Sacramentos = lazy(() => import('@/contextos/sacramento/presentation/pages/Sacramentos'));
 const Dizimo = lazy(() => import('@/contextos/dizimo/presentation/pages/Dizimo'));
+const Catequese = lazy(() => import('@/contextos/catequese/presentation/pages/Catequese'));
 const Ativos = lazy(() => import('@/contextos/patrimonio/presentation/pages/Ativos'));
 const Configuracoes = lazy(() => import('@/contextos/governanca/presentation/pages/Configuracoes'));
 const Organograma = lazy(() => import('@/contextos/organizacao/presentation/pages/Organograma'));
@@ -110,6 +111,7 @@ const AppRoutes = () => {
                 <Route path="reservas" element={<Reservas />} />
                 <Route path="sacramentos" element={<Sacramentos />} />
                 <Route path="dizimo" element={<Dizimo />} />
+                <Route path="catequese" element={<Catequese />} />
                 <Route path="ativos" element={<Ativos />} />
                 <Route path="locais" element={<CadastroRoute tipo="locais"><Locais /></CadastroRoute>} />
                 <Route path="organizacoes" element={<CadastroRoute tipo="organizacoes"><Organizacoes /></CadastroRoute>} />

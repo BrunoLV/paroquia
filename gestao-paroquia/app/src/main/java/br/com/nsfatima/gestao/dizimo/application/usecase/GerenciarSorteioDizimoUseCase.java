@@ -13,8 +13,8 @@ import br.com.nsfatima.gestao.dizimo.domain.model.Dizimista;
 import br.com.nsfatima.gestao.dizimo.domain.model.DizimistaId;
 import br.com.nsfatima.gestao.dizimo.domain.model.SorteioDizimo;
 import br.com.nsfatima.gestao.dizimo.domain.model.SorteioDizimoId;
-import br.com.nsfatima.gestao.dizimo.domain.policy.PoliticaElegibilidadeSorteio;
-import br.com.nsfatima.gestao.dizimo.domain.policy.PoliticaElegibilidadeSorteio.FiltroElegibilidade;
+import br.com.nsfatima.gestao.dizimo.domain.policy.ElegibilidadeSorteioPolicy;
+import br.com.nsfatima.gestao.dizimo.domain.policy.ElegibilidadeSorteioPolicy.FiltroElegibilidade;
 import br.com.nsfatima.gestao.dizimo.domain.port.DevolucaoDizimoRepository;
 import br.com.nsfatima.gestao.dizimo.domain.port.DizimistaRepository;
 import br.com.nsfatima.gestao.dizimo.domain.port.SorteioDizimoRepository;
@@ -55,7 +55,7 @@ public class GerenciarSorteioDizimoUseCase {
     private final AuditoriaPort auditoria;
     private final Clock clock;
     private final SecureRandom secureRandom = new SecureRandom();
-    private final PoliticaElegibilidadeSorteio politicaElegibilidade = new PoliticaElegibilidadeSorteio();
+    private final ElegibilidadeSorteioPolicy politicaElegibilidade = new ElegibilidadeSorteioPolicy();
 
     @Autowired
     public GerenciarSorteioDizimoUseCase(

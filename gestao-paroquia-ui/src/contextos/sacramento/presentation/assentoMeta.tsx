@@ -7,6 +7,7 @@ import MenuBookIcon from '@mui/icons-material/MenuBook';
 import HourglassEmptyIcon from '@mui/icons-material/HourglassEmpty';
 import WaterDropIcon from '@mui/icons-material/WaterDrop';
 import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartment';
+import HostiaIcon from '@/shared/presentation/components/icons/HostiaIcon';
 import AliancasIcon from '@/shared/presentation/components/icons/AliancasIcon';
 import CruzPastoralIcon from '@/shared/presentation/components/icons/CruzPastoralIcon';
 import type { ChipProps, SvgIconProps } from '@mui/material';
@@ -44,6 +45,7 @@ const AVERBACAO: Record<StatusAverbacao, Meta> = {
 const TIPO_ICON: Record<TipoSacramento, React.ReactElement<SvgIconProps>> = {
   BATISMO: React.createElement(WaterDropIcon),
   CONFIRMACAO: React.createElement(LocalFireDepartmentIcon),
+  PRIMEIRA_EUCARISTIA: React.createElement(HostiaIcon),
   MATRIMONIO: React.createElement(AliancasIcon),
   ORDEM: React.createElement(CruzPastoralIcon),
 };

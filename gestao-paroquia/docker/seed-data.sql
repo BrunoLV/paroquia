@@ -1690,3 +1690,365 @@ VALUES (
     'seed'
 )
 ON CONFLICT (id) DO NOTHING;
+
+-- ============================================================================
+-- MÓDULO CATEQUESE (SEED IDEMPOTENTE — TODOS OS CENÁRIOS)
+-- ============================================================================
+
+-- Fiéis menores e jovens para cenários de Infantil, Perseverança e Crisma (LGPD Art. 14)
+INSERT INTO calendario.fieis (
+    id, nome, data_nascimento, vocacao, ativo,
+    termo_consentimento_aceito, data_hora_consentimento_utc, versao_termo_consentimento,
+    uso_imagem_autorizado, permitir_divulgacao_aniversario,
+    criado_em_utc, atualizado_em_utc, criado_por, atualizado_por, version
+) VALUES
+    ('1f000000-0000-0000-0000-000000000101', 'Miguel Andrade (Catequizando)', '2017-04-12', 'LEIGO', TRUE, TRUE, CURRENT_TIMESTAMP, 'v1.1', FALSE, FALSE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed', 0),
+    ('1f000000-0000-0000-0000-000000000102', 'Sofia Ribeiro (Catequizanda)', '2016-09-03', 'LEIGO', TRUE, TRUE, CURRENT_TIMESTAMP, 'v1.1', FALSE, FALSE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed', 0),
+    ('1f000000-0000-0000-0000-000000000103', 'Arthur Lima (Catequizando)', '2015-02-20', 'CATECUMENO', TRUE, TRUE, CURRENT_TIMESTAMP, 'v1.1', FALSE, FALSE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed', 0),
+    ('1f000000-0000-0000-0000-000000000104', 'Helena Martins (Perseverança)', '2013-07-15', 'LEIGO', TRUE, TRUE, CURRENT_TIMESTAMP, 'v1.1', FALSE, FALSE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed', 0),
+    ('1f000000-0000-0000-0000-000000000105', 'Gabriel Souza (Crismando)', '2011-01-28', 'LEIGO', TRUE, TRUE, CURRENT_TIMESTAMP, 'v1.1', FALSE, FALSE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed', 0),
+    ('1f000000-0000-0000-0000-000000000106', 'Valentina Costa (Crismanda)', '2010-11-09', 'LEIGO', TRUE, TRUE, CURRENT_TIMESTAMP, 'v1.1', FALSE, FALSE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed', 0)
+ON CONFLICT (id) DO NOTHING;
+
+-- Vínculos adicionais na Pastoral da Catequese (um com Termo vigente, outro sem Termo para testes de bloqueio/alerta)
+INSERT INTO calendario.membro_grupo (
+    id, fiel_id, organizacao_id, tipo_organizacao, papel, igreja_vinculo_id, data_entrada, ativo,
+    formacao_concluida_em, termo_protecao_menores_em, termo_protecao_menores_valido_ate,
+    criado_em_utc, atualizado_em_utc, criado_por, atualizado_por
+) VALUES
+    ('c0500000-0000-0000-0000-000000000001', '1f000000-0000-0000-0000-000000000020', '00000000-0000-0000-0000-0000000000ee', 'PASTORAL', 'voluntario', '00000000-0000-0000-0000-000000000100', '2024-02-01', TRUE, '2024-06-15', '2026-01-10', '2028-06-30', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed'),
+    ('c0500000-0000-0000-0000-000000000002', '1f000000-0000-0000-0000-000000000021', '00000000-0000-0000-0000-0000000000ee', 'PASTORAL', 'voluntario', '00000000-0000-0000-0000-000000000200', '2025-03-01', TRUE, '2025-08-10', NULL, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Planos de Catequese (VIGENTE, RASCUNHO e ENCERRADO)
+INSERT INTO calendario.planos_catequese (
+    id, ano_referencia, unidade_territorial_id, titulo, diretriz_diocesana, objetivos_pastorais,
+    plano_formacao_catequistas, plano_encontros_familias,
+    idade_minima_infantil, idade_minima_crisma, idade_minima_adultos,
+    status, homologado_por, homologado_em_utc, criado_por, atualizado_por
+) VALUES
+(
+    'c1000000-0000-0000-0000-000000000001',
+    2026,
+    NULL,
+    'Plano Paroquial de Catequese 2026',
+    'Diretório Nacional de Catequese (CNBB Doc. 107) e Diretório para a Catequese (Vaticano 2020).',
+    'Fortalecer a iniciação à vida cristã com acompanhamento próximo às famílias e integração litúrgica.',
+    'Encontros mensais de espiritualidade, estudo bíblico e formação sobre proteção de menores (Cân. 780).',
+    'Três encontros anuais com pais e responsáveis integrados ao ano litúrgico.',
+    7, 14, 18,
+    'VIGENTE',
+    'padre.pedro',
+    '2026-01-20T14:00:00Z',
+    'seed', 'seed'
+),
+(
+    'c1000000-0000-0000-0000-000000000002',
+    2026,
+    '00000000-0000-0000-0000-000000000200',
+    'Plano Comunitário São José Allamano 2026',
+    'Orientações da Região Episcopal e CNBB Doc. 107.',
+    'Expandir a catequese infantil e a perseverança na comunidade com foco missionário.',
+    'Formação bimestral em conjunto com a Matriz.',
+    'Encontros trimestrais com as famílias após a Missa dominical.',
+    7, 14, 18,
+    'RASCUNHO',
+    NULL,
+    NULL,
+    'seed', 'seed'
+),
+(
+    'c1000000-0000-0000-0000-000000000003',
+    2025,
+    NULL,
+    'Plano Paroquial de Catequese 2025',
+    'Diretório Diocesano de Iniciação Cristã.',
+    'Consolidar a transição para o itinerário de inspiração catecumenal.',
+    'Ciclo de formação litúrgica e querigmática.',
+    'Reuniões semestrais com pais e padrinhos.',
+    7, 14, 18,
+    'ENCERRADO',
+    'padre.pedro',
+    '2025-01-18T15:00:00Z',
+    'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+-- Itinerários Catequéticos (todas as 4 modalidades e ambos os modelos)
+INSERT INTO calendario.itinerarios_catequeticos (
+    id, codigo, nome, modalidade, modelo_itinerario, descricao, ativo, criado_por, atualizado_por
+) VALUES
+(
+    'c2000000-0000-0000-0000-000000000001',
+    'ITIN-INF-IVC-01',
+    'Iniciação à Vida Cristã — Crianças (IVC/RICA)',
+    'INFANTIL_EUCARISTIA',
+    'IVC_RICA',
+    'Itinerário de inspiração catecumenal para preparação à Primeira Eucaristia.',
+    TRUE, 'seed', 'seed'
+),
+(
+    'c2000000-0000-0000-0000-000000000002',
+    'ITIN-ADU-PROPRIO-01',
+    'Catequese de Adultos — Planejamento Paroquial',
+    'ADULTOS_IVC',
+    'PLANEJAMENTO_PROPRIO',
+    'Percurso temático próprio para adultos em preparação aos sacramentos da iniciação.',
+    TRUE, 'seed', 'seed'
+),
+(
+    'c2000000-0000-0000-0000-000000000003',
+    'ITIN-CRI-IVC-01',
+    'Crisma de Jovens — Confirmados na Fé (IVC)',
+    'CRISMA_JOVENS',
+    'IVC_RICA',
+    'Caminhada juvenil de amadurecimento na fé, oração, liturgia e missão comunitária.',
+    TRUE, 'seed', 'seed'
+),
+(
+    'c2000000-0000-0000-0000-000000000004',
+    'ITIN-PER-PROPRIO-01',
+    'Perseverança — Discípulos em Missão',
+    'PERSEVERANCA',
+    'PLANEJAMENTO_PROPRIO',
+    'Planejamento próprio pós-Primeira Eucaristia para adolescentes até a preparação à Crisma.',
+    TRUE, 'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+-- Etapas dos Itinerários (6 etapas)
+INSERT INTO calendario.etapas_itinerario (
+    id, itinerario_id, ordem, nome, tempo_catecumenal, sacramentos_alvo, descricao, criado_por, atualizado_por
+) VALUES
+(
+    'c2100000-0000-0000-0000-000000000001',
+    'c2000000-0000-0000-0000-000000000001',
+    1, 'Tempo do Catecumenato — Etapa 1', 'CATECUMENATO', 'PRIMEIRA_EUCARISTIA',
+    'Aprofundamento bíblico, oração e vida comunitária.', 'seed', 'seed'
+),
+(
+    'c2100000-0000-0000-0000-000000000002',
+    'c2000000-0000-0000-0000-000000000002',
+    1, 'Módulo Único — Fundamentos da Fé', NULL, 'BATISMO,PRIMEIRA_EUCARISTIA,CONFIRMACAO',
+    'Planejamento próprio paroquial com base no Catecismo e na Sagrada Escritura.', 'seed', 'seed'
+),
+(
+    'c2100000-0000-0000-0000-000000000003',
+    'c2000000-0000-0000-0000-000000000001',
+    2, 'Preparação Próxima à Eucaristia — Etapa 2', 'PURIFICACAO_ILUMINACAO', 'PRIMEIRA_EUCARISTIA',
+    'Compreensão do mistério eucarístico, reconciliação e celebração comunitária.', 'seed', 'seed'
+),
+(
+    'c2100000-0000-0000-0000-000000000004',
+    'c2000000-0000-0000-0000-000000000003',
+    1, 'Anúncio Querigmático e Vida de Oração', 'PRE_CATECUMENATO', 'CONFIRMACAO',
+    'Encontro pessoal com Jesus Cristo e descoberta do Espírito Santo na vida jovem.', 'seed', 'seed'
+),
+(
+    'c2100000-0000-0000-0000-000000000005',
+    'c2000000-0000-0000-0000-000000000003',
+    2, 'Dons do Espírito e Compromisso Missionário', 'CATECUMENATO', 'CONFIRMACAO',
+    'Vivência sacramental, serviço comunitário e testemunho cristão.', 'seed', 'seed'
+),
+(
+    'c2100000-0000-0000-0000-000000000006',
+    'c2000000-0000-0000-0000-000000000004',
+    1, 'Ciclo Anual — Amizade com Cristo', NULL, NULL,
+    'Encontros bíblicos, dinâmicas e serviço litúrgico/caritativo.', 'seed', 'seed'
+)
+ON CONFLICT (id) DO NOTHING;
+
+-- Conteúdos Planejados (12 encontros — enums válidos de TarefaCatequese)
+INSERT INTO calendario.encontros_conteudo (
+    id, etapa_id, ordem, tema, tempo_catecumenal, tarefa_catequese,
+    referencia_biblica, objetivo_pastoral, atividade_familia, rito_sugerido, criado_por, atualizado_por
+) VALUES
+('c2200000-0000-0000-0000-000000000001', 'c2100000-0000-0000-0000-000000000001', 1, 'Acolhida: Jesus nos chama pelo nome', 'PRE_CATECUMENATO', 'CONHECIMENTO_FE', 'Jo 10, 14-16', 'Despertar o senso de pertença à comunidade e à amizade com Cristo.', 'Ler em família o Evangelho de João 10 e conversar sobre o batismo.', 'RITO_ADMISSAO', 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000002', 'c2100000-0000-0000-0000-000000000001', 2, 'O Pai-Nosso: oração dos filhos de Deus', 'CATECUMENATO', 'ENSINAR_ORAR', 'Mt 6, 9-13', 'Introduzir a oração dominical na vida cotidiana da criança.', 'Rezar juntos o Pai-Nosso antes da refeição.', 'ENTREGA_PAI_NOSSO', 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000003', 'c2100000-0000-0000-0000-000000000002', 1, 'Creio em Deus Pai, Filho e Espírito Santo', NULL, 'CONHECIMENTO_FE', 'CIC 185-197', 'Apresentar a profissão de fé cristã de forma acessível e vivencial.', 'Partilhar o testemunho pessoal de fé.', NULL, 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000004', 'c2100000-0000-0000-0000-000000000001', 3, 'A Bíblia: carta de amor de Deus', 'CATECUMENATO', 'CONHECIMENTO_FE', 'Sl 119, 105', 'Ensinar o manuseio básico e a escuta orante da Palavra.', 'Separar um salmo para ler em família durante a semana.', NULL, 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000005', 'c2100000-0000-0000-0000-000000000003', 1, 'A Ceia do Senhor: pão da vida', 'PURIFICACAO_ILUMINACAO', 'EDUCACAO_LITURGICA', 'Lc 22, 14-20', 'Conhecer as partes da Santa Missa e o valor da comunhão.', 'Participar da Missa dominical observando o ofertório e a consagração.', NULL, 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000006', 'c2100000-0000-0000-0000-000000000003', 2, 'Perdão e misericórdia do Pai', 'PURIFICACAO_ILUMINACAO', 'FORMACAO_MORAL', 'Lc 15, 11-32', 'Compreender a conversão e preparar o coração para a celebração penitencial comunitária.', 'Conversar sobre gestos concretos de reconciliação em casa.', 'CELEBRACAO_PENITENCIA_COMUNITARIA', 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000007', 'c2100000-0000-0000-0000-000000000002', 2, 'Os Sacramentos da Iniciação Cristã', NULL, 'EDUCACAO_LITURGICA', 'CIC 1212', 'Integrar Batismo, Confirmação e Eucaristia na caminhada adulta.', 'Trazer lembrança ou dados do próprio Batismo (se houver).', NULL, 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000008', 'c2100000-0000-0000-0000-000000000004', 1, 'Quem é Jesus para mim hoje?', 'PRE_CATECUMENATO', 'CONHECIMENTO_FE', 'Mc 8, 27-29', 'Provocar adesão pessoal e consciente a Cristo na juventude.', 'Escrever em diário pessoal o que Jesus significa na própria história.', NULL, 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000009', 'c2100000-0000-0000-0000-000000000004', 2, 'O Espírito Santo em Pentecostes', 'PRE_CATECUMENATO', 'EDUCACAO_LITURGICA', 'At 2, 1-13', 'Descobrir a ação do Espírito na Igreja nascente e hoje.', 'Rezar o Veni Creator Spiritus durante a semana.', NULL, 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000010', 'c2100000-0000-0000-0000-000000000005', 1, 'Os sete dons do Espírito Santo', 'CATECUMENATO', 'FORMACAO_MORAL', 'Is 11, 2-3', 'Discernir escolhas éticas e vocacionais à luz dos dons.', 'Partilhar com o padrinho um dom que deseja cultivar.', 'ENTREGA_CREDO', 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000011', 'c2100000-0000-0000-0000-000000000005', 2, 'Igreja em saída: missão e caridade', 'CATECUMENATO', 'INICIACAO_MISSAO', 'Mt 25, 31-40', 'Engajar os jovens em ações concretas junto aos mais necessitados.', 'Participar de uma ação solidária paroquial.', 'ENVIO_MISTAGOGICO', 'seed', 'seed'),
+('c2200000-0000-0000-0000-000000000012', 'c2100000-0000-0000-0000-000000000006', 1, 'Servir na comunidade: dons e talentos', NULL, 'EDUCACAO_VIDA_COMUNITARIA', '1Cor 12, 4-11', 'Valorizar a participação contínua em pastorais e movimentos juvenis.', 'Conhecer uma pastoral da paróquia com a família.', NULL, 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Materiais Impressos e Subsídios (6 itens)
+INSERT INTO calendario.itinerario_materiais_didaticos (
+    id, itinerario_id, etapa_id, titulo, editora, autor_organizador,
+    edicao_isbn, tipo_material, observacao, criado_por, atualizado_por
+) VALUES
+('c2300000-0000-0000-0000-000000000001', 'c2000000-0000-0000-0000-000000000001', 'c2100000-0000-0000-0000-000000000001', 'Crescer em Comunhão — Etapa 1', 'Editora Vozes', 'Comissão Episcopal para a Animação Bíblico-Catequética', 'Edição Revisada', 'LIVRO_CATEQUIZANDO', 'Exemplar sugerido; paróquia assegura gratuidade aos que necessitarem (Cân. 848).', 'seed', 'seed'),
+('c2300000-0000-0000-0000-000000000002', 'c2000000-0000-0000-0000-000000000002', 'c2100000-0000-0000-0000-000000000002', 'Confirmados na Fé', 'Editora Paulus', 'Equipe Catequética', 'Edição Pastoral', 'LIVRO_CATEQUIZANDO', 'Material impresso de apoio para os encontros de adultos.', 'seed', 'seed'),
+('c2300000-0000-0000-0000-000000000003', 'c2000000-0000-0000-0000-000000000001', 'c2100000-0000-0000-0000-000000000001', 'Crescer em Comunhão — Livro do Catequista', 'Editora Vozes', 'Comissão Bíblico-Catequética', 'Ed. 2025', 'MANUAL_CATEQUISTA', 'Guia pedagógico para preparação dos encontros.', 'seed', 'seed'),
+('c2300000-0000-0000-0000-000000000004', 'c2000000-0000-0000-0000-000000000003', 'c2100000-0000-0000-0000-000000000004', 'Confirmados na Fé — Crisma Jovem', 'Editora Paulus', 'Equipe Pastoral Juvenil', 'ISBN 978-85-349-0000-1', 'LIVRO_CATEQUIZANDO', 'Subsídio adotado para as turmas de Crisma.', 'seed', 'seed'),
+('c2300000-0000-0000-0000-000000000005', 'c2000000-0000-0000-0000-000000000003', NULL, 'Bíblia Sagrada — Edição Pastoral', 'Editora Paulus', 'Equipe de Tradutores Paulus', 'Edição Bolso', 'BIBLIA_CATECISMO', 'Referência obrigatória nos encontros e celebrações.', 'seed', 'seed'),
+('c2300000-0000-0000-0000-000000000006', 'c2000000-0000-0000-0000-000000000004', 'c2100000-0000-0000-0000-000000000006', 'Caminhando com Jesus — Apostila da Perseverança', 'Paróquia N. Sra. de Fátima', 'Pastoral da Catequese', '2026.1', 'APOSTILA_PAROQUIAL', 'Material gratuito preparado pela equipe paroquial.', 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Ministros Catequistas Instituídos (2 com Termo vigente + 1 sem Termo para teste de bloqueio/alerta)
+INSERT INTO calendario.ministros_catequistas (
+    id, fiel_id, data_instituicao, diocese_instituicao, referencia_decreto,
+    termo_protecao_menores_em, termo_protecao_menores_valido_ate, ativo, criado_por, atualizado_por
+) VALUES
+('c3000000-0000-0000-0000-000000000001', '1f000000-0000-0000-0000-000000000002', '2025-05-10', 'Diocese de São Paulo', 'Decreto nº 042/2025', '2026-01-15', '2028-01-15', TRUE, 'seed', 'seed'),
+('c3000000-0000-0000-0000-000000000002', '1f000000-0000-0000-0000-000000000009', '2024-11-24', 'Diocese de São Paulo', 'Decreto nº 118/2024', '2026-02-01', '2028-02-01', TRUE, 'seed', 'seed'),
+('c3000000-0000-0000-0000-000000000003', '1f000000-0000-0000-0000-000000000015', '2025-08-17', 'Diocese de São Paulo', 'Decreto nº 089/2025', NULL, NULL, TRUE, 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Turmas de Catequese (6 turmas: todas as 4 modalidades, 2 sem itinerário vinculado, vários status)
+INSERT INTO calendario.turmas_catequese (
+    id, plano_catequese_id, itinerario_id, etapa_itinerario_id,
+    unidade_territorial_id, organizacao_id, local_id, codigo, nome,
+    modalidade, modelo_itinerario, dia_semana, horario_inicio, horario_fim,
+    data_inicio, data_fim_prevista, capacidade_vagas, status, criado_por, atualizado_por
+) VALUES
+('c4000000-0000-0000-0000-000000000001', 'c1000000-0000-0000-0000-000000000001', 'c2000000-0000-0000-0000-000000000001', 'c2100000-0000-0000-0000-000000000001', '00000000-0000-0000-0000-000000000100', '00000000-0000-0000-0000-0000000000ee', '00000000-0000-0000-0000-000000000003', 'CAT-INF-2026-A', 'Infantil Etapa 1 — Sábado Manhã', 'INFANTIL_EUCARISTIA', 'IVC_RICA', 'SABADO', '09:00:00', '10:30:00', '2026-03-07', '2026-11-28', 25, 'EM_ANDAMENTO', 'seed', 'seed'),
+('c4000000-0000-0000-0000-000000000002', 'c1000000-0000-0000-0000-000000000001', NULL, NULL, '00000000-0000-0000-0000-000000000100', '00000000-0000-0000-0000-0000000000ee', '00000000-0000-0000-0000-000000000003', 'CAT-ADU-2026-B', 'Adultos — Turma Noturna', 'ADULTOS_IVC', 'PLANEJAMENTO_PROPRIO', 'TERCA', '19:30:00', '21:00:00', '2026-04-07', '2026-12-08', 20, 'INSCRICOES_ABERTAS', 'seed', 'seed'),
+('c4000000-0000-0000-0000-000000000003', 'c1000000-0000-0000-0000-000000000001', 'c2000000-0000-0000-0000-000000000003', 'c2100000-0000-0000-0000-000000000005', '00000000-0000-0000-0000-000000000100', '00000000-0000-0000-0000-0000000000ee', '00000000-0000-0000-0000-000000000002', 'CAT-CRI-2026-A', 'Crisma de Jovens — Sábado Tarde', 'CRISMA_JOVENS', 'IVC_RICA', 'SABADO', '15:00:00', '16:30:00', '2026-03-14', '2026-11-14', 30, 'EM_ANDAMENTO', 'seed', 'seed'),
+('c4000000-0000-0000-0000-000000000004', 'c1000000-0000-0000-0000-000000000001', 'c2000000-0000-0000-0000-000000000004', 'c2100000-0000-0000-0000-000000000006', '00000000-0000-0000-0000-000000000200', '00000000-0000-0000-0000-0000000000ee', '00000000-0000-0000-0000-000000000005', 'CAT-PER-2026-A', 'Perseverança — São José Allamano', 'PERSEVERANCA', 'PLANEJAMENTO_PROPRIO', 'DOMINGO', '10:00:00', '11:30:00', '2026-04-12', '2026-11-29', 20, 'EM_ANDAMENTO', 'seed', 'seed'),
+('c4000000-0000-0000-0000-000000000005', 'c1000000-0000-0000-0000-000000000002', NULL, NULL, '00000000-0000-0000-0000-000000000300', '00000000-0000-0000-0000-0000000000ee', '00000000-0000-0000-0000-000000000006', 'CAT-INF-2026-C', 'Infantil — Comunidade Santo Agostinho', 'INFANTIL_EUCARISTIA', 'IVC_RICA', 'SABADO', '14:00:00', '15:30:00', '2026-08-01', '2027-06-26', 18, 'PLANEJADA', 'seed', 'seed'),
+('c4000000-0000-0000-0000-000000000006', 'c1000000-0000-0000-0000-000000000003', 'c2000000-0000-0000-0000-000000000002', 'c2100000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000100', '00000000-0000-0000-0000-0000000000ee', '00000000-0000-0000-0000-000000000003', 'CAT-ADU-2025-A', 'Adultos — Turma 2025 (Concluída)', 'ADULTOS_IVC', 'PLANEJAMENTO_PROPRIO', 'QUINTA', '19:30:00', '21:00:00', '2025-03-06', '2025-11-27', 22, 'CONCLUIDA', 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Catequistas Alocados (Ministros e Membros da Pastoral)
+INSERT INTO calendario.turma_catequistas (
+    id, turma_id, fiel_id, qualificacao, papel_na_turma, criado_por, atualizado_por
+) VALUES
+('c4100000-0000-0000-0000-000000000001', 'c4000000-0000-0000-0000-000000000001', '1f000000-0000-0000-0000-000000000002', 'MINISTRO_CATEQUISTA', 'CATEQUISTA', 'seed', 'seed'),
+('c4100000-0000-0000-0000-000000000002', 'c4000000-0000-0000-0000-000000000001', '1f000000-0000-0000-0000-000000000020', 'MEMBRO_PASTORAL_CATEQUESE', 'AUXILIAR', 'seed', 'seed'),
+('c4100000-0000-0000-0000-000000000003', 'c4000000-0000-0000-0000-000000000003', '1f000000-0000-0000-0000-000000000009', 'MINISTRO_CATEQUISTA', 'CATEQUISTA', 'seed', 'seed'),
+('c4100000-0000-0000-0000-000000000004', 'c4000000-0000-0000-0000-000000000004', '1f000000-0000-0000-0000-000000000002', 'MINISTRO_CATEQUISTA', 'CATEQUISTA', 'seed', 'seed'),
+('c4100000-0000-0000-0000-000000000005', 'c4000000-0000-0000-0000-000000000002', '1f000000-0000-0000-0000-000000000010', 'MEMBRO_PASTORAL_CATEQUESE', 'CATEQUISTA', 'seed', 'seed'),
+('c4100000-0000-0000-0000-000000000006', 'c4000000-0000-0000-0000-000000000006', '1f000000-0000-0000-0000-000000000009', 'MINISTRO_CATEQUISTA', 'CATEQUISTA', 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Inscrições (12 inscrições cobrindo todos os fluxos: Art. 14, admissão tardia, discernimento, catecúmeno, fila de espera, atenção pastoral)
+INSERT INTO calendario.inscricoes_catequese (
+    id, turma_id, catequizando_fiel_id, modalidade, unidade_territorial_id, data_inscricao,
+    ja_batizado, ja_fez_primeira_eucaristia, ja_crismado, condicao_catecumenal,
+    paroquia_batismo, diocese_batismo, livro_batismo, folha_batismo, termo_batismo,
+    responsavel_nome, responsavel_cpf, parentesco_responsavel,
+    consentimento_lgpd_aceito, consentimento_data_hora_utc,
+    necessidade_adaptacao_pedagogica, observacao_acompanhamento,
+    admissao_tardia, motivo_admissao_tardia, parecer_discernimento,
+    discernimento_decidido_por, discernimento_decidido_em_utc,
+    status, criado_por, atualizado_por
+) VALUES
+-- Adultos Turma Noturna (fiel 0010 vinculado a carlos.catequese p/ Minha Catequese)
+('c5000000-0000-0000-0000-000000000001', 'c4000000-0000-0000-0000-000000000002', '1f000000-0000-0000-0000-000000000010', 'ADULTOS_IVC', '00000000-0000-0000-0000-000000000100', '2026-03-20', TRUE, FALSE, FALSE, 'BATIZADO_EM_INICIACAO', 'Paróquia Santa Cecília', 'Arquidiocese de São Paulo', '12', '44', '109', NULL, NULL, NULL, TRUE, CURRENT_TIMESTAMP, NULL, 'Participação acolhedora e comprometida.', FALSE, NULL, NULL, NULL, NULL, 'INSCRITA', 'seed', 'seed'),
+-- Infantil A (EM_ANDAMENTO): 3 crianças regulares + 1 em discernimento tardio + 1 admissão tardia já acolhida
+('c5000000-0000-0000-0000-000000000002', 'c4000000-0000-0000-0000-000000000001', '1f000000-0000-0000-0000-000000000101', 'INFANTIL_EUCARISTIA', '00000000-0000-0000-0000-000000000100', '2026-02-15', TRUE, FALSE, FALSE, 'BATIZADO_EM_INICIACAO', 'Matriz N. Sra. de Fátima', 'Diocese de São Paulo', '45', '18', '201', 'Mariana Andrade', '52998224725', 'MAE', TRUE, CURRENT_TIMESTAMP, NULL, 'Frequência excelente.', FALSE, NULL, NULL, NULL, NULL, 'EM_CAMINHADA', 'seed', 'seed'),
+('c5000000-0000-0000-0000-000000000003', 'c4000000-0000-0000-0000-000000000001', '1f000000-0000-0000-0000-000000000102', 'INFANTIL_EUCARISTIA', '00000000-0000-0000-0000-000000000100', '2026-02-16', TRUE, FALSE, FALSE, 'BATIZADO_EM_INICIACAO', 'Matriz N. Sra. de Fátima', 'Diocese de São Paulo', '46', '07', '114', 'Roberto Ribeiro', '11144477735', 'PAI', TRUE, CURRENT_TIMESTAMP, 'Preferência por material com fonte ampliada e leitura guiada.', 'Acompanhamento pedagógico positivo com a família.', FALSE, NULL, NULL, NULL, NULL, 'PRONTO_CELEBRACAO', 'seed', 'seed'),
+('c5000000-0000-0000-0000-000000000004', 'c4000000-0000-0000-0000-000000000001', '1f000000-0000-0000-0000-000000000103', 'INFANTIL_EUCARISTIA', '00000000-0000-0000-0000-000000000100', '2026-04-20', FALSE, FALSE, FALSE, 'CATECUMENO', NULL, NULL, NULL, NULL, NULL, 'Camila Lima', '52998224725', 'MAE', TRUE, CURRENT_TIMESTAMP, NULL, 'Aguardando conversa sobre batismo catecumenal antes da 1ª Eucaristia.', TRUE, 'Família mudou-se para o bairro em abril.', NULL, NULL, NULL, 'EM_DISCERNIMENTO_ADMISSAO_TARDIA', 'seed', 'seed'),
+-- Admissão tardia já acolhida em Crisma
+('c5000000-0000-0000-0000-000000000005', 'c4000000-0000-0000-0000-000000000003', '1f000000-0000-0000-0000-000000000105', 'CRISMA_JOVENS', '00000000-0000-0000-0000-000000000100', '2026-04-18', TRUE, TRUE, FALSE, 'BATIZADO_EM_INICIACAO', 'Paróquia São Pedro', 'Diocese de Santo Amaro', '30', '88', '402', 'Sônia Souza', '11144477735', 'MAE', TRUE, CURRENT_TIMESTAMP, NULL, 'Acolhido após encontro com catequistas e Pároco.', TRUE, 'Retorno à caminhada paroquial após mudança escolar.', 'Acolhido em consenso entre catequistas, coordenação, Pároco e família.', 'padre.pedro', '2026-04-22T18:00:00Z', 'EM_CAMINHADA', 'seed', 'seed'),
+-- Crismanda pronta para celebração
+('c5000000-0000-0000-0000-000000000006', 'c4000000-0000-0000-0000-000000000003', '1f000000-0000-0000-0000-000000000106', 'CRISMA_JOVENS', '00000000-0000-0000-0000-000000000100', '2026-02-20', TRUE, TRUE, FALSE, 'BATIZADO_EM_INICIACAO', 'Matriz N. Sra. de Fátima', 'Diocese de São Paulo', '22', '15', '088', 'Fernanda Costa', '52998224725', 'MAE', TRUE, CURRENT_TIMESTAMP, NULL, 'Engajada no grupo de jovens e liturgia.', FALSE, NULL, NULL, NULL, NULL, 'PRONTO_CELEBRACAO', 'seed', 'seed'),
+-- Perseverança (PRORROGAR_CAMINHADA e EM_CAMINHADA)
+('c5000000-0000-0000-0000-000000000007', 'c4000000-0000-0000-0000-000000000004', '1f000000-0000-0000-0000-000000000104', 'PERSEVERANCA', '00000000-0000-0000-0000-000000000200', '2026-03-10', TRUE, TRUE, FALSE, 'BATIZADO_EM_INICIACAO', 'Comunidade São José Allamano', 'Diocese de São Paulo', '18', '55', '310', 'Paulo Martins', '11144477735', 'PAI', TRUE, CURRENT_TIMESTAMP, NULL, 'Família solicitou acompanhar com diálogo próximo devido às faltas recentes.', FALSE, NULL, NULL, NULL, NULL, 'PRORROGAR_CAMINHADA', 'seed', 'seed'),
+-- Segundo caso de EM_DISCERNIMENTO_ADMISSAO_TARDIA (Adultos/Crisma em turma iniciada)
+('c5000000-0000-0000-0000-000000000008', 'c4000000-0000-0000-0000-000000000003', '1f000000-0000-0000-0000-000000000024', 'CRISMA_JOVENS', '00000000-0000-0000-0000-000000000200', '2026-05-05', TRUE, TRUE, FALSE, 'BATIZADO_EM_INICIACAO', 'Comunidade São José Allamano', 'Diocese de São Paulo', '11', '03', '027', NULL, NULL, NULL, TRUE, CURRENT_TIMESTAMP, NULL, NULL, TRUE, 'Horário de estágio liberou apenas em maio.', NULL, NULL, NULL, 'EM_DISCERNIMENTO_ADMISSAO_TARDIA', 'seed', 'seed'),
+-- Fila de espera sem turma
+('c5000000-0000-0000-0000-000000000009', NULL, '1f000000-0000-0000-0000-000000000025', 'ADULTOS_IVC', '00000000-0000-0000-0000-000000000300', '2026-05-12', FALSE, FALSE, FALSE, 'CATECUMENO', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, CURRENT_TIMESTAMP, NULL, 'Aguardando abertura de turma noturna em Santo Agostinho.', FALSE, NULL, NULL, NULL, NULL, 'FILA_ESPERA', 'seed', 'seed'),
+-- Adultos Turma Noturna (segunda inscrição — catecúmeno adulto)
+('c5000000-0000-0000-0000-000000000010', 'c4000000-0000-0000-0000-000000000002', '1f000000-0000-0000-0000-000000000019', 'ADULTOS_IVC', '00000000-0000-0000-0000-000000000100', '2026-03-28', FALSE, FALSE, FALSE, 'CATECUMENO', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, CURRENT_TIMESTAMP, NULL, 'Catecúmeno adulto interessado na iniciação completa.', FALSE, NULL, NULL, NULL, NULL, 'INSCRITA', 'seed', 'seed'),
+-- Adultos Turma 2025 (CONCLUIDA)
+('c5000000-0000-0000-0000-000000000011', 'c4000000-0000-0000-0000-000000000006', '1f000000-0000-0000-0000-000000000011', 'ADULTOS_IVC', '00000000-0000-0000-0000-000000000100', '2025-02-10', TRUE, TRUE, TRUE, 'BATIZADO_EM_INICIACAO', 'Matriz N. Sra. de Fátima', 'Diocese de São Paulo', '08', '21', '066', NULL, NULL, NULL, TRUE, CURRENT_TIMESTAMP, NULL, 'Concluiu com excelente participação.', FALSE, NULL, NULL, NULL, NULL, 'CONCLUIDA', 'seed', 'seed'),
+-- Infantil em turma planejada Santo Agostinho
+('c5000000-0000-0000-0000-000000000012', 'c4000000-0000-0000-0000-000000000005', '1f000000-0000-0000-0000-000000000023', 'ADULTOS_IVC', '00000000-0000-0000-0000-000000000300', '2026-06-01', TRUE, TRUE, FALSE, 'BATIZADO_EM_INICIACAO', 'Comunidade Santo Agostinho', 'Diocese de São Paulo', '14', '33', '092', NULL, NULL, NULL, TRUE, CURRENT_TIMESTAMP, NULL, NULL, FALSE, NULL, NULL, NULL, NULL, 'INSCRITA', 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Eventos correspondentes no Calendário oficial (para encontros e celebrações vinculadas)
+INSERT INTO calendario.eventos (
+    id, titulo, descricao, organizacao_responsavel_id, inicio_utc, fim_utc, status,
+    categoria, local_id, nivel_prioridade, autorizado_pelo_cpp, ano_liturgico_ref, igreja_vinculo_id,
+    tipo_horario, formato, criado_por, atualizado_por, version
+) VALUES
+('c4400000-0000-0000-0000-000000000001', 'Encontro 1 — Acolhida (CAT-INF-2026-A)', 'Abertura da caminhada com crianças e pais.', '00000000-0000-0000-0000-0000000000ee', '2026-03-07T12:00:00Z', '2026-03-07T13:30:00Z', 'CONFIRMADO', 'FORMATIVO', '00000000-0000-0000-0000-000000000003', 3, TRUE, 2026, '00000000-0000-0000-0000-000000000100', 'PERSONALIZADO', 'PRESENCIAL', 'seed', 'seed', 0),
+('c4400000-0000-0000-0000-000000000002', 'Encontro 2 — O Pai-Nosso (CAT-INF-2026-A)', 'Oração dominical e vivência familiar.', '00000000-0000-0000-0000-0000000000ee', '2026-03-14T12:00:00Z', '2026-03-14T13:30:00Z', 'CONFIRMADO', 'FORMATIVO', '00000000-0000-0000-0000-000000000003', 3, TRUE, 2026, '00000000-0000-0000-0000-000000000100', 'PERSONALIZADO', 'PRESENCIAL', 'seed', 'seed', 0),
+('c4400000-0000-0000-0000-000000000003', 'Encontro 3 — A Bíblia (CAT-INF-2026-A)', 'Escuta orante da Palavra de Deus.', '00000000-0000-0000-0000-0000000000ee', '2026-03-21T12:00:00Z', '2026-03-21T13:30:00Z', 'CONFIRMADO', 'FORMATIVO', '00000000-0000-0000-0000-000000000003', 3, TRUE, 2026, '00000000-0000-0000-0000-000000000100', 'PERSONALIZADO', 'PRESENCIAL', 'seed', 'seed', 0),
+('c4400000-0000-0000-0000-000000000004', 'Encontro com Famílias — Catequese Infantil', 'Integração trimestral com pais e responsáveis.', '00000000-0000-0000-0000-0000000000ee', '2026-07-11T12:00:00Z', '2026-07-11T14:00:00Z', 'CONFIRMADO', 'FORMATIVO', '00000000-0000-0000-0000-000000000002', 3, TRUE, 2026, '00000000-0000-0000-0000-000000000100', 'PERSONALIZADO', 'PRESENCIAL', 'seed', 'seed', 0),
+('c4400000-0000-0000-0000-000000000005', 'Retiro Juvenil da Crisma 2026', 'Dia de espiritualidade e preparação próxima à Crisma.', '00000000-0000-0000-0000-0000000000ee', '2026-08-22T11:30:00Z', '2026-08-22T20:00:00Z', 'CONFIRMADO', 'FORMATIVO', '00000000-0000-0000-0000-000000000002', 3, TRUE, 2026, '00000000-0000-0000-0000-000000000100', 'DIA_INTEIRO', 'PRESENCIAL', 'seed', 'seed', 0),
+('c4400000-0000-0000-0000-000000000006', 'Celebração de 1ª Eucaristia — Turma A', 'Missa solene com crianças e famílias.', '00000000-0000-0000-0000-0000000000ee', '2026-10-18T13:00:00Z', '2026-10-18T14:45:00Z', 'CONFIRMADO', 'SACRAMENTAL', '00000000-0000-0000-0000-000000000001', 2, TRUE, 2026, '00000000-0000-0000-0000-000000000100', 'PERSONALIZADO', 'PRESENCIAL', 'seed', 'seed', 0),
+('c4400000-0000-0000-0000-000000000007', 'Batismo Catecumenal — Iniciação Cristã', 'Celebração batismal dos catecúmenos preparados.', '00000000-0000-0000-0000-0000000000ee', '2026-09-12T13:00:00Z', '2026-09-12T14:30:00Z', 'CONFIRMADO', 'SACRAMENTAL', '00000000-0000-0000-0000-000000000001', 2, TRUE, 2026, '00000000-0000-0000-0000-000000000100', 'PERSONALIZADO', 'PRESENCIAL', 'seed', 'seed', 0),
+('c4400000-0000-0000-0000-000000000008', 'Missa de Confirmação (Crisma) 2026', 'Celebração diocesana da Crisma na Matriz.', '00000000-0000-0000-0000-0000000000ee', '2026-11-15T22:00:00Z', '2026-11-15T23:45:00Z', 'CONFIRMADO', 'SACRAMENTAL', '00000000-0000-0000-0000-000000000001', 2, TRUE, 2026, '00000000-0000-0000-0000-000000000100', 'PERSONALIZADO', 'PRESENCIAL', 'seed', 'seed', 0),
+('c4400000-0000-0000-0000-000000000009', 'Rito de Entrega do Credo — Crisma', 'Rito catecumenal celebrado durante a Missa juvenil.', '00000000-0000-0000-0000-0000000000ee', '2026-05-16T22:00:00Z', '2026-05-16T23:15:00Z', 'CONFIRMADO', 'SACRAMENTAL', '00000000-0000-0000-0000-000000000001', 2, TRUE, 2026, '00000000-0000-0000-0000-000000000100', 'PERSONALIZADO', 'PRESENCIAL', 'seed', 'seed', 0)
+ON CONFLICT (id) DO NOTHING;
+
+-- Agenda Vinculada das Turmas (8 itens cobrindo tipos e status)
+INSERT INTO calendario.encontros_turma (
+    id, turma_id, tipo_evento_turma, titulo, descricao,
+    data_hora_inicio_utc, data_hora_fim_utc, local_id, ativo_ids_json,
+    evento_calendario_id, encontro_conteudo_id, status, criado_por, atualizado_por
+) VALUES
+('c4200000-0000-0000-0000-000000000001', 'c4000000-0000-0000-0000-000000000001', 'ENCONTRO_REGULAR', 'Encontro 1 — Acolhida', 'Abertura da caminhada com crianças e pais.', '2026-03-07T12:00:00Z', '2026-03-07T13:30:00Z', '00000000-0000-0000-0000-000000000003', NULL, 'c4400000-0000-0000-0000-000000000001', 'c2200000-0000-0000-0000-000000000001', 'REALIZADO', 'seed', 'seed'),
+('c4200000-0000-0000-0000-000000000002', 'c4000000-0000-0000-0000-000000000001', 'ENCONTRO_REGULAR', 'Encontro 2 — O Pai-Nosso', 'Vivência da oração dominical.', '2026-03-14T12:00:00Z', '2026-03-14T13:30:00Z', '00000000-0000-0000-0000-000000000003', NULL, 'c4400000-0000-0000-0000-000000000002', 'c2200000-0000-0000-0000-000000000002', 'REALIZADO', 'seed', 'seed'),
+('c4200000-0000-0000-0000-000000000003', 'c4000000-0000-0000-0000-000000000001', 'ENCONTRO_REGULAR', 'Encontro 3 — A Bíblia', 'Introdução à leitura orante.', '2026-03-21T12:00:00Z', '2026-03-21T13:30:00Z', '00000000-0000-0000-0000-000000000003', NULL, 'c4400000-0000-0000-0000-000000000003', 'c2200000-0000-0000-0000-000000000004', 'REALIZADO', 'seed', 'seed'),
+('c4200000-0000-0000-0000-000000000004', 'c4000000-0000-0000-0000-000000000001', 'ENCONTRO_FAMILIAS', 'Encontro com Famílias — 2º Trimestre', 'Partilha e oração com pais e responsáveis.', '2026-07-11T12:00:00Z', '2026-07-11T14:00:00Z', '00000000-0000-0000-0000-000000000002', '["80000000-0000-0000-0000-000000000001"]', 'c4400000-0000-0000-0000-000000000004', NULL, 'AGENDADO', 'seed', 'seed'),
+('c4200000-0000-0000-0000-000000000005', 'c4000000-0000-0000-0000-000000000003', 'RETIRO', 'Retiro Juvenil da Crisma', 'Retiro anual com projetor e som.', '2026-08-22T11:30:00Z', '2026-08-22T20:00:00Z', '00000000-0000-0000-0000-000000000002', '["80000000-0000-0000-0000-000000000001","80000000-0000-0000-0000-000000000002"]', 'c4400000-0000-0000-0000-000000000005', 'c2200000-0000-0000-0000-000000000011', 'AGENDADO', 'seed', 'seed'),
+('c4200000-0000-0000-0000-000000000006', 'c4000000-0000-0000-0000-000000000003', 'EVENTO_EXTRA', 'Tarde de Ação Solidária (Cancelada)', 'Adiada devido ao feriado municipal.', '2026-04-25T17:00:00Z', '2026-04-25T19:30:00Z', '00000000-0000-0000-0000-000000000002', NULL, NULL, NULL, 'CANCELADO', 'seed', 'seed'),
+('c4200000-0000-0000-0000-000000000007', 'c4000000-0000-0000-0000-000000000002', 'ENCONTRO_REGULAR', 'Encontro Inicial — Adultos Turma Noturna', 'Acolhida e apresentação do percurso próprio.', '2026-07-07T22:30:00Z', '2026-07-08T00:00:00Z', '00000000-0000-0000-0000-000000000003', NULL, NULL, NULL, 'AGENDADO', 'seed', 'seed'),
+('c4200000-0000-0000-0000-000000000008', 'c4000000-0000-0000-0000-000000000004', 'ENCONTRO_REGULAR', 'Encontro 1 — Servir na Comunidade', 'Partilha de dons e talentos.', '2026-04-12T13:00:00Z', '2026-04-12T14:30:00Z', '00000000-0000-0000-0000-000000000005', NULL, NULL, 'c2200000-0000-0000-0000-000000000012', 'REALIZADO', 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Diário de Bordo (6 entradas usando statusCobertura correto: TRABALHADO/ADAPTADO/DISPENSADO)
+INSERT INTO calendario.diario_bordo_catequese (
+    id, turma_id, encontro_turma_id, data_atividade, titulo_atividade,
+    resumo_atividades, materiais_utilizados, encaminhamentos_proximo_encontro,
+    observacoes_pastorais, conteudos_trabalhados_json, criado_por, atualizado_por
+) VALUES
+('c4300000-0000-0000-0000-000000000001', 'c4000000-0000-0000-0000-000000000001', 'c4200000-0000-0000-0000-000000000001', '2026-03-07', 'Acolhida e apresentação da turma', 'Dinâmica de nomes, oração inicial e apresentação do percurso do ano.', 'Crescer em Comunhão — Etapa 1 (Editora Vozes)', 'Trazer a Bíblia e conversar em família sobre o dia do batismo.', 'Turma muito acolhedora e participativa.', '[{"encontroConteudoId":"c2200000-0000-0000-0000-000000000001","statusCobertura":"TRABALHADO"}]', 'seed', 'seed'),
+('c4300000-0000-0000-0000-000000000002', 'c4000000-0000-0000-0000-000000000001', 'c4200000-0000-0000-0000-000000000002', '2026-03-14', 'O Pai-Nosso com gestos e música', 'Adaptação lúdica da oração dominical e momento de silêncio orante.', 'Crescer em Comunhão — Etapa 1 + violão', 'Rezar o Pai-Nosso em casa durante a semana.', NULL, '[{"encontroConteudoId":"c2200000-0000-0000-0000-000000000002","statusCobertura":"ADAPTADO","nota":"Adaptado com teatro infantil"}]', 'seed', 'seed'),
+('c4300000-0000-0000-0000-000000000003', 'c4000000-0000-0000-0000-000000000001', 'c4200000-0000-0000-0000-000000000003', '2026-03-21', 'Conhecendo a Bíblia Sagrada', 'Oficina prática de localização de livros, capítulos e versículos.', 'Bíblia Pastoral (Editora Paulus)', 'Ler Salmo 23 em família.', NULL, '[{"encontroConteudoId":"c2200000-0000-0000-0000-000000000004","statusCobertura":"TRABALHADO"}]', 'seed', 'seed'),
+('c4300000-0000-0000-0000-000000000004', 'c4000000-0000-0000-0000-000000000004', 'c4200000-0000-0000-0000-000000000008', '2026-04-12', 'Encontro 1 — Dons e Serviço', 'Dinâmica de integração comunitária e visita guiada ao altar.', 'Caminhando com Jesus — Apostila da Perseverança', 'Conversar em casa sobre dons e serviço.', NULL, '[{"encontroConteudoId":"c2200000-0000-0000-0000-000000000012","statusCobertura":"TRABALHADO"}]', 'seed', 'seed'),
+('c4300000-0000-0000-0000-000000000005', 'c4000000-0000-0000-0000-000000000004', NULL, '2026-04-19', 'Atividade avulsa — Preparação de cantos', 'Ensaio de cantos litúrgicos para a Missa da comunidade.', 'Folheto de cantos', NULL, NULL, NULL, 'seed', 'seed'),
+('c4300000-0000-0000-0000-000000000006', 'c4000000-0000-0000-0000-000000000004', NULL, '2026-04-26', 'Partilha do Evangelho do Bom Pastor', 'Leitura orante e desenho coletivo sobre cuidado com o próximo.', 'Caminhando com Jesus — Apostila da Perseverança', NULL, 'Acompanhar com carinho a família da Helena devido às ausências consecutivas.', NULL, 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Chamadas de Presença (gera 100%, falta justificada e alerta de 3 ausências seguidas na Perseverança)
+INSERT INTO calendario.presencas_encontro (
+    id, diario_bordo_id, inscricao_id, status_presenca, criado_por, atualizado_por
+) VALUES
+-- Infantil A: Miguel (100%: 3P) e Sofia (100% efetivo: 2P + 1J)
+('c4500000-0000-0000-0000-000000000001', 'c4300000-0000-0000-0000-000000000001', 'c5000000-0000-0000-0000-000000000002', 'PRESENTE', 'seed', 'seed'),
+('c4500000-0000-0000-0000-000000000002', 'c4300000-0000-0000-0000-000000000002', 'c5000000-0000-0000-0000-000000000002', 'PRESENTE', 'seed', 'seed'),
+('c4500000-0000-0000-0000-000000000003', 'c4300000-0000-0000-0000-000000000003', 'c5000000-0000-0000-0000-000000000002', 'PRESENTE', 'seed', 'seed'),
+('c4500000-0000-0000-0000-000000000004', 'c4300000-0000-0000-0000-000000000001', 'c5000000-0000-0000-0000-000000000003', 'PRESENTE', 'seed', 'seed'),
+('c4500000-0000-0000-0000-000000000005', 'c4300000-0000-0000-0000-000000000002', 'c5000000-0000-0000-0000-000000000003', 'JUSTIFICADA', 'seed', 'seed'),
+('c4500000-0000-0000-0000-000000000006', 'c4300000-0000-0000-0000-000000000003', 'c5000000-0000-0000-0000-000000000003', 'PRESENTE', 'seed', 'seed'),
+-- Perseverança: Helena com 3 ausências consecutivas (dispara indicador não-punitivo de Atenção pastoral)
+('c4500000-0000-0000-0000-000000000007', 'c4300000-0000-0000-0000-000000000004', 'c5000000-0000-0000-0000-000000000007', 'AUSENTE', 'seed', 'seed'),
+('c4500000-0000-0000-0000-000000000008', 'c4300000-0000-0000-0000-000000000005', 'c5000000-0000-0000-0000-000000000007', 'AUSENTE', 'seed', 'seed'),
+('c4500000-0000-0000-0000-000000000009', 'c4300000-0000-0000-0000-000000000006', 'c5000000-0000-0000-0000-000000000007', 'AUSENTE', 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Celebrações e Ritos Catecumenais (4 agendamentos com eventos no Calendário)
+INSERT INTO calendario.agendamentos_celebracao_catequese (
+    id, turma_id, tipo_celebracao, titulo, data_hora_inicio_utc, data_hora_fim_utc,
+    unidade_territorial_id, local_id, ativo_ids_json, ministro_clerigo_id,
+    evento_calendario_id, observacoes_liturgicas, status, criado_por, atualizado_por
+) VALUES
+('c6000000-0000-0000-0000-000000000001', 'c4000000-0000-0000-0000-000000000001', 'PRIMEIRA_EUCARISTIA', 'Celebração de 1ª Eucaristia — Turma A', '2026-10-18T13:00:00Z', '2026-10-18T14:45:00Z', '00000000-0000-0000-0000-000000000100', '00000000-0000-0000-0000-000000000001', NULL, '1c000000-0000-0000-0000-000000000001', 'c4400000-0000-0000-0000-000000000006', 'Ensaio com as crianças e pais na véspera às 15h.', 'CONFIRMADA', 'seed', 'seed'),
+('c6000000-0000-0000-0000-000000000002', 'c4000000-0000-0000-0000-000000000001', 'BATISMO', 'Batismo Catecumenal — Iniciação Cristã', '2026-09-12T13:00:00Z', '2026-09-12T14:30:00Z', '00000000-0000-0000-0000-000000000100', '00000000-0000-0000-0000-000000000001', NULL, '1c000000-0000-0000-0000-000000000001', 'c4400000-0000-0000-0000-000000000007', 'Elegível para geração assistida de rascunhos (DRAFT) no livro de Batismo.', 'PLANEJADA', 'seed', 'seed'),
+('c6000000-0000-0000-0000-000000000003', 'c4000000-0000-0000-0000-000000000003', 'CONFIRMACAO', 'Missa de Confirmação (Crisma) 2026', '2026-11-15T22:00:00Z', '2026-11-15T23:45:00Z', '00000000-0000-0000-0000-000000000100', '00000000-0000-0000-0000-000000000001', '["80000000-0000-0000-0000-000000000002"]', '1c000000-0000-0000-0000-000000000001', 'c4400000-0000-0000-0000-000000000008', 'Elegível para geração assistida de rascunhos (DRAFT) no livro de Confirmação.', 'CONFIRMADA', 'seed', 'seed'),
+('c6000000-0000-0000-0000-000000000004', 'c4000000-0000-0000-0000-000000000003', 'ENTREGA_CREDO', 'Rito de Entrega do Credo — Crisma', '2026-05-16T22:00:00Z', '2026-05-16T23:15:00Z', '00000000-0000-0000-0000-000000000100', '00000000-0000-0000-0000-000000000001', NULL, '1c000000-0000-0000-0000-000000000006', 'c4400000-0000-0000-0000-000000000009', 'Rito celebrado com grande participação dos padrinhos.', 'REALIZADA', 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Participantes das Celebrações
+INSERT INTO calendario.participantes_celebracao_catequese (
+    id, agendamento_id, inscricao_id, padrinho_nome, padrinho_confirmado,
+    presente_na_celebracao, assento_sacramental_id, criado_por, atualizado_por
+) VALUES
+('c6100000-0000-0000-0000-000000000001', 'c6000000-0000-0000-0000-000000000001', 'c5000000-0000-0000-0000-000000000002', NULL, FALSE, FALSE, NULL, 'seed', 'seed'),
+('c6100000-0000-0000-0000-000000000002', 'c6000000-0000-0000-0000-000000000001', 'c5000000-0000-0000-0000-000000000003', NULL, FALSE, FALSE, NULL, 'seed', 'seed'),
+('c6100000-0000-0000-0000-000000000003', 'c6000000-0000-0000-0000-000000000002', 'c5000000-0000-0000-0000-000000000004', 'Eduardo Santos', TRUE, FALSE, NULL, 'seed', 'seed'),
+('c6100000-0000-0000-0000-000000000004', 'c6000000-0000-0000-0000-000000000002', 'c5000000-0000-0000-0000-000000000010', 'Beatriz Ferreira', TRUE, FALSE, NULL, 'seed', 'seed'),
+('c6100000-0000-0000-0000-000000000005', 'c6000000-0000-0000-0000-000000000003', 'c5000000-0000-0000-0000-000000000005', 'Marcos Almeida', TRUE, FALSE, NULL, 'seed', 'seed'),
+('c6100000-0000-0000-0000-000000000006', 'c6000000-0000-0000-0000-000000000003', 'c5000000-0000-0000-0000-000000000006', 'Patrícia Gomes', TRUE, FALSE, NULL, 'seed', 'seed'),
+('c6100000-0000-0000-0000-000000000007', 'c6000000-0000-0000-0000-000000000004', 'c5000000-0000-0000-0000-000000000006', 'Patrícia Gomes', TRUE, TRUE, NULL, 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;

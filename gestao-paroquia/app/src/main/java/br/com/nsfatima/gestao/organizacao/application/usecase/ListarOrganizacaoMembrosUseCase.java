@@ -3,7 +3,7 @@ package br.com.nsfatima.gestao.organizacao.application.usecase;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.entity.FielEntity;
 import br.com.nsfatima.gestao.fiel.infrastructure.persistence.repository.FielJpaRepository;
 import br.com.nsfatima.gestao.membro.domain.model.IdoneidadeAgente;
-import br.com.nsfatima.gestao.membro.domain.policy.PoliticaIdoneidadeFuncao;
+import br.com.nsfatima.gestao.membro.domain.policy.IdoneidadeFuncaoPolicy;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.entity.MembroGrupoEntity;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.repository.MembroGrupoJpaRepository;
 import br.com.nsfatima.gestao.organizacao.api.v1.dto.OrganizacaoMembroResponse;
@@ -70,7 +70,7 @@ public class ListarOrganizacaoMembrosUseCase {
         var idoneidade = new IdoneidadeAgente(m.getFormacaoConcluidaEm(), m.getVivenciaSacramentalAtestadaEm(),
                 m.getTermoProtecaoMenoresEm(), m.getTermoProtecaoMenoresValidoAte(), m.getEnviadoEm(),
                 m.getEnviadoPor());
-        var pendencias = PoliticaIdoneidadeFuncao.pendencias(
+        var pendencias = IdoneidadeFuncaoPolicy.pendencias(
                 papel != null && papel.isCoordenacao(), setor, idoneidade, LocalDate.now());
         return new OrganizacaoMembroResponse(m.getId(), m.getFielId(), resolveNome(m.getFielId()), m.getPapel(),
                 m.isAtivo(), pendencias.isEmpty(), pendencias);

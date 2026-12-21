@@ -3,6 +3,7 @@ import type { SvgIconProps } from '@mui/material';
 import AccountTreeIcon from '@mui/icons-material/AccountTree';
 import AssessmentIcon from '@mui/icons-material/Assessment';
 import AssignmentTurnedInIcon from '@mui/icons-material/AssignmentTurnedIn';
+import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import CalendarIcon from '@mui/icons-material/CalendarMonth';
 import ChurchIcon from '@mui/icons-material/Church';
 import DashboardIcon from '@mui/icons-material/Dashboard';
@@ -19,7 +20,7 @@ import PeopleIcon from '@mui/icons-material/People';
 import SavingsIcon from '@mui/icons-material/Savings';
 import SettingsIcon from '@mui/icons-material/Settings';
 import CruzPastoralIcon from '@/shared/presentation/components/icons/CruzPastoralIcon';
-import { canApprove, canManageAnoParoquial, canManageLocais, canManageOrganizacoes, canManageUnidadesTerritoriais, canViewDizimo, canViewSacramentos, type User } from '@/contextos/iam/presentation/auth/permissions';
+import { canApprove, canManageAnoParoquial, canManageLocais, canManageOrganizacoes, canManageUnidadesTerritoriais, canViewCatequese, canViewDizimo, canViewSacramentos, type User } from '@/contextos/iam/presentation/auth/permissions';
 
 export interface NavigationItem {
   readonly label: string;
@@ -51,6 +52,7 @@ const sections: readonly NavigationSection[] = [
     { label: 'Projetos', path: '/projetos', icon: AssignmentTurnedInIcon },
     { label: 'Sacramentos', path: '/sacramentos', icon: MenuBookIcon, visible: canViewSacramentos },
     { label: 'Dízimo', path: '/dizimo', icon: SavingsIcon, visible: canViewDizimo },
+    { label: 'Catequese', path: '/catequese', icon: AutoStoriesIcon, visible: canViewCatequese },
   ] },
   { id: 'governo-paroquial', title: 'Governo paroquial', items: [
     { label: 'Governo & Território', path: '/governo-territorio', icon: ChurchIcon, visible: canManageUnidadesTerritoriais },

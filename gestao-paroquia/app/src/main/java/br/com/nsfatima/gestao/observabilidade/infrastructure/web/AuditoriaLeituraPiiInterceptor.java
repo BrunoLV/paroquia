@@ -23,6 +23,7 @@ public class AuditoriaLeituraPiiInterceptor implements HandlerInterceptor {
             "/api/v1/governanca/dpo/solicitacoes",
             "/api/v1/consentimentos/",
             "/api/v1/dizimo/dizimistas",
+            "/api/v1/catequese",
             "/api/v1/meu-perfil/portabilidade",
             "/api/v1/clerigos/meu-perfil/portabilidade");
 

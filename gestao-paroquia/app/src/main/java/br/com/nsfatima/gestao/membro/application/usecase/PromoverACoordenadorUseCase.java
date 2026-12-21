@@ -7,7 +7,7 @@ import br.com.nsfatima.gestao.iam.infrastructure.persistence.repository.UsuarioJ
 import br.com.nsfatima.gestao.membro.api.v1.dto.PromoverACoordenadorRequest;
 import br.com.nsfatima.gestao.membro.api.v1.dto.PromoverACoordenadorResponse;
 import br.com.nsfatima.gestao.membro.domain.model.MembroGrupo;
-import br.com.nsfatima.gestao.membro.domain.policy.PoliticaIdoneidadeFuncao;
+import br.com.nsfatima.gestao.membro.domain.policy.IdoneidadeFuncaoPolicy;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.entity.MembroGrupoEntity;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.mapper.MembroGrupoMapper;
 import br.com.nsfatima.gestao.membro.infrastructure.persistence.repository.MembroGrupoJpaRepository;
@@ -94,7 +94,7 @@ public class PromoverACoordenadorUseCase {
         }
 
         MembroGrupo membroAgregado = membroGrupoMapper.toDomain(membro);
-        List<String> pendencias = PoliticaIdoneidadeFuncao.pendencias(papel.exigeIdoneidadeDeCoordenacao(),
+        List<String> pendencias = IdoneidadeFuncaoPolicy.pendencias(papel.exigeIdoneidadeDeCoordenacao(),
                 organizacao.getSetorPastoral(), membroAgregado.getIdoneidade(), LocalDate.now());
         if (!pendencias.isEmpty()) {
             throw new IllegalArgumentException("Agente sem idoneidade para a função: " + String.join(" ", pendencias));

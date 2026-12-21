@@ -9,7 +9,7 @@ const user = { id: 'teste', username: 'teste', name: 'Pessoa de teste', roles: [
 const groups = [
   ['Visão geral', ['Painel', 'Notificações', 'Relatórios']],
   ['Pessoas e comunidades', ['Fiéis', 'Clero', 'Pastorais e Movimentos']],
-  ['Vida pastoral', ['Calendário', 'Projetos', 'Sacramentos', 'Dízimo']],
+  ['Vida pastoral', ['Calendário', 'Projetos', 'Sacramentos', 'Dízimo', 'Catequese']],
   ['Governo paroquial', ['Governo & Território', 'Organograma', 'Conselhos & Atas']],
   ['Espaços e recursos', ['Locais', 'Patrimônio', 'Reservas']],
   ['Administração', ['Aprovações', 'Ajustes cadastrais', 'Configurações']],
@@ -30,7 +30,7 @@ describe('menu lateral por finalidade', () => {
       const group = screen.getByRole('group', { name: title });
       expect(within(group).getAllByRole('link').map(link => link.textContent)).toEqual(labels);
     }
-    expect(screen.getAllByRole('link')).toHaveLength(19);
+    expect(screen.getAllByRole('link')).toHaveLength(20);
   });
 
   it('recolhe a seção ativa por teclado e reabre ao navegar para outra rota nela', async () => {

@@ -32,6 +32,7 @@ Este diretório centraliza a documentação viva (*Living Documentation*) das re
 | :--- | :--- | :--- |
 | **Aprovação** | [`aprovacao.md`](./aprovacao.md) | Esteira de aprovação de eventos, alterações e cancelamentos, decidida pelo Pároco, com execução e reexecução da ação aprovada. |
 | **Calendário** | [`calendario.md`](./calendario.md) | Agendamento paroquial, integração litúrgica (Meeus/Jones/Butcher), precedência e choque de agenda e recorrência. |
+| **Catequese** | [`catequese.md`](./catequese.md) | Planos (Cân. 776), itinerários flexíveis e materiais impressos, turmas (IVC/RICA ou planejamento próprio), agenda vinculada, diário de bordo, inscrições (LGPD Art. 14), admissão tardia por discernimento e celebrações/ritos. |
 | **Clero** | [`clero.md`](./clero.md) | Cadastro do clero, encargos, governo eclesiástico, diocese e paridade LGPD. |
 | **Conselho** | [`conselho.md`](./conselho.md) | Atas de reunião por tipo (CPP, CPC, CAEP, assembleias e demais), deliberações, quórum, homologação do Pároco, ata retificadora, exportação em Word e PDF e trilha de auditoria. |
 | **Dízimo** | [`dizimo.md`](./dizimo.md) | Cadastro pastoral de dizimistas (opt-in LGPD), devoluções imutáveis com estorno auditado, assiduidade não punitiva (CNBB Doc. 106), aniversariantes, sorteio mensal (`SecureRandom`) e relatórios sintético e gerencial. |

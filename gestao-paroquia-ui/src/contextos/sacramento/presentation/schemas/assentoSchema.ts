@@ -10,7 +10,7 @@ import {
 } from '@/contextos/sacramento/domain/sacramento';
 
 const PAPEIS = [
-  'BATIZANDO', 'CRISMANDO', 'CONJUGE', 'ORDENADO', 'PAI', 'MAE', 'ADOTANTE', 'PADRINHO', 'MADRINHA',
+  'BATIZANDO', 'CRISMANDO', 'COMUNGANTE', 'CONJUGE', 'ORDENADO', 'PAI', 'MAE', 'ADOTANTE', 'PADRINHO', 'MADRINHA',
   'TESTEMUNHA', 'MINISTRO_CELEBRANTE', 'MINISTRO_ASSISTENTE', 'BISPO_ORDENANTE',
 ] as const satisfies readonly PapelParticipante[];
 

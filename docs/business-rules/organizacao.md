@@ -53,7 +53,7 @@ O módulo gerencia a comunhão pastoral, a legitimidade canônica e a administra
 ### RN-ORG-05: Mandato de Coordenação como Encargo Temporário (Cân. 519 e 317)
 - Nenhuma liderança laical tem mandato legítimo sem a **confirmação do Pároco**. A coordenação é um encargo eclesial temporário, e não uma eleição civil autônoma.
 - O mandato é **proposto** (Pároco, Bispo ou mesa do CPP), e somente o Pároco o **homologa**, **veta** (com motivo obrigatório) ou **encerra** — o Bispo Diocesano propõe, mas não homologa, veta nem encerra (o sistema aplica essa alçada). O papel `ADMIN` não homologa.
-- A duração máxima é de **3 anos** (`PoliticaDuracaoMandato`); a renovação é um novo mandato, sempre homologado.
+- A duração máxima é de **3 anos** (`DuracaoMandatoPolicy`); a renovação é um novo mandato, sempre homologado.
 - Não pode haver dois mandatos proposto/homologado concomitantes para a mesma função e período na mesma organização.
 - Só um **membro ativo** da organização pode ser proposto.
 - Ao homologar, o vínculo do fiel assume o papel da função (`COORDENADOR` ou `SECRETARIO_GRUPO` para vice) e a organização passa a exibir o nome dele como coordenador ou vice. Ao encerrar (por decisão ou pelo job diário de mandatos vencidos), o vínculo volta ao papel de membro comum do tipo (`MEMBRO_ATIVO`; no conselho, membro do conselho pastoral ou econômico conforme o subtipo) e a organização deixa de exibi-lo na coordenação.
@@ -88,4 +88,4 @@ O módulo gerencia a comunhão pastoral, a legitimidade canônica e a administra
 - **`iam`:** o acesso é provisionado ao Fiel pelo fluxo de promoção; a pessoa do domínio é sempre o `Fiel`, nunca o `Usuario`.
 
 ## 6. Controle de Acesso a Membros (Anti-IDOR — LGPD Art. 6º, III e Art. 46)
-- `GET /api/v1/organizacoes/{id}/membros` aplica `PoliticaAcessoMembrosOrganizacao`: acesso global para clero, secretaria e conselhos; acesso restrito à própria organização para `COORDENADOR`, `SECRETARIO_GRUPO`, `MEMBRO_ATIVO` e `VOLUNTARIO` (ocultando `pendenciasIdoneidade` para não-gestores); negado (403) para `ADMIN` técnico e `FIEL` sem vínculo.
+- `GET /api/v1/organizacoes/{id}/membros` aplica `AcessoMembrosOrganizacaoPolicy`: acesso global para clero, secretaria e conselhos; acesso restrito à própria organização para `COORDENADOR`, `SECRETARIO_GRUPO`, `MEMBRO_ATIVO` e `VOLUNTARIO` (ocultando `pendenciasIdoneidade` para não-gestores); negado (403) para `ADMIN` técnico e `FIEL` sem vínculo.

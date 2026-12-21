@@ -71,7 +71,8 @@ public class HexagonalArchitectureTest {
                     .that().resideInAnyPackage(
                             "br.com.nsfatima.gestao.observabilidade.application..",
                             "br.com.nsfatima.gestao.reserva.application..",
-                            "br.com.nsfatima.gestao.dizimo.application..")
+                            "br.com.nsfatima.gestao.dizimo.application..",
+                            "br.com.nsfatima.gestao.catequese.application..")
                     .should().dependOnClassesThat()
                     .resideInAnyPackage("..api..", "..infrastructure.persistence..")
                     .as("application de contextos saneados nao deve depender de api nem de persistencia concreta");

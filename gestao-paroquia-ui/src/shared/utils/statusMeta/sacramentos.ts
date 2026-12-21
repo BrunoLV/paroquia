@@ -4,7 +4,7 @@ import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartment';
 import type { SvgIconProps } from '@mui/material';
 import AliancasIcon from '@/shared/presentation/components/icons/AliancasIcon';
 import HostiaIcon from '@/shared/presentation/components/icons/HostiaIcon';
-import type { VidaSacramental } from '@/shared/domain/types/types';
+import type { SacramentoDeclarado, VidaSacramental } from '@/shared/domain/types/types';
 
 interface SacramentoMeta {
   icon: React.ReactElement<SvgIconProps>;
@@ -151,3 +151,9 @@ export function hasSacramentoPendencia(fiel?: {
   const sacramentos = getSacramentosFiel(fiel);
   return sacramentos.some((s) => !s.possuiDetalhes);
 }
+
+export const SACRAMENTO_DECLARADO_LABELS: Record<SacramentoDeclarado, string> = {
+  BATISMO: 'Batismo',
+  PRIMEIRA_EUCARISTIA: '1ª Eucaristia',
+  CONFIRMACAO: 'Crisma',
+};

@@ -1,9 +1,10 @@
 import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Box, Paper, Skeleton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
+import { Box, Chip, Paper, Skeleton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
 import BlockIcon from '@mui/icons-material/Block';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import EditIcon from '@mui/icons-material/Edit';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import PeopleIcon from '@mui/icons-material/People';
@@ -15,9 +16,11 @@ import StatusIcon from '@/shared/presentation/components/StatusIcon';
 import TableActionMenu from '@/shared/presentation/components/TableActionMenu';
 import {
   alterarStatusFiel,
+  confirmarPrimeiraEucaristia,
   createFiel,
   getFiel,
   getFieis,
+  getPendenciasSacramentais,
   updateFiel,
 } from '@/contextos/fiel/infrastructure/http/fieis';
 import {
@@ -67,6 +70,12 @@ const Fieis: React.FC = () => {
   const podeGerirCadastro = canManageCadastroFieis(user);
 
   const fieis = useQuery({ queryKey: ['fieis'], queryFn: getFieis });
+  // Marcas de pendência sacramental (declaradas na catequese e não comprovadas) só aparecem a quem gere o cadastro.
+  const pendenciasSacramentais = useQuery({
+    queryKey: ['fieis-pendencias-sacramentais'],
+    queryFn: getPendenciasSacramentais,
+    enabled: podeGerirCadastro,
+  });
   const unidades = useQuery({
     queryKey: ['unidadesTerritoriais'],
     queryFn: getUnidadesTerritoriais,
@@ -114,6 +123,16 @@ const Fieis: React.FC = () => {
       showSuccess('Cadastro atualizado com sucesso!');
     },
     onError: (err: Error) => showError(err.message || 'Erro ao salvar alterações.'),
+  });
+
+  const confirmarEucaristia = useMutation({
+    mutationFn: (fielId: string) => confirmarPrimeiraEucaristia(fielId),
+    onSuccess: () => {
+      cliente.invalidateQueries({ queryKey: ['fieis-pendencias-sacramentais'] });
+      cliente.invalidateQueries({ queryKey: ['catequese', 'inscricoes'] });
+      showSuccess('Primeira Eucaristia confirmada.');
+    },
+    onError: (err: Error) => showError(err.message || 'Erro ao confirmar a Primeira Eucaristia.'),
   });
 
   const status = useMutation({
@@ -270,6 +289,16 @@ const Fieis: React.FC = () => {
                         </TableCell>
                         <TableCell>
                           <StatusIcon {...getSituacaoAtivoMeta(isAtivo)} />
+                          {(pendenciasSacramentais.data?.[fiel.fielId ?? fiel.id] ?? []).length > 0 && (
+                            <Chip
+                              size="small"
+                              color="warning"
+                              variant="outlined"
+                              icon={<WarningAmberIcon />}
+                              label="Pendência sacramental"
+                              sx={{ display: 'flex', mt: 0.5, width: 'fit-content' }}
+                            />
+                          )}
                         </TableCell>
                         <TableCell align="right" onClick={(e) => e.stopPropagation()}>
                           <TableActionMenu
@@ -345,6 +374,8 @@ const Fieis: React.FC = () => {
         detalheFiel={detalhe.data}
         familiares={familiares.data ?? []}
         ajustesPendentes={ajustesPendentes.data ?? []}
+        pendenciasSacramentais={pendenciasSacramentais.data?.[idAtivo ?? ''] ?? []}
+        onConfirmarPrimeiraEucaristia={(id) => confirmarEucaristia.mutate(id)}
         podeGerirCadastro={podeGerirCadastro}
         onClose={() => setVisualizando(null)}
         onEdit={(f) => {

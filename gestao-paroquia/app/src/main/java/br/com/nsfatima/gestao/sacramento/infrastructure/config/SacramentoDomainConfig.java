@@ -5,6 +5,7 @@ import br.com.nsfatima.gestao.sacramento.domain.policy.BatismoRequisitosPolicy;
 import br.com.nsfatima.gestao.sacramento.domain.policy.ConfirmacaoRequisitosPolicy;
 import br.com.nsfatima.gestao.sacramento.domain.policy.MatrimonioRequisitosPolicy;
 import br.com.nsfatima.gestao.sacramento.domain.policy.OrdemRequisitosPolicy;
+import br.com.nsfatima.gestao.sacramento.domain.policy.PrimeiraEucaristiaRequisitosPolicy;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -25,6 +26,11 @@ public class SacramentoDomainConfig {
     @Bean
     public ConfirmacaoRequisitosPolicy confirmacaoRequisitosPolicy() {
         return new ConfirmacaoRequisitosPolicy();
+    }
+
+    @Bean
+    public PrimeiraEucaristiaRequisitosPolicy primeiraEucaristiaRequisitosPolicy() {
+        return new PrimeiraEucaristiaRequisitosPolicy();
     }
 
     @Bean
