@@ -1,9 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Dizimo from './Dizimo';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import { NotificationProvider } from '@/shared/presentation/context/NotificationContext';
+import * as fieisHttp from '@/contextos/fiel/infrastructure/http/fieis';
 import * as dizimoHttp from '@/contextos/dizimo/infrastructure/http/dizimo';
 import * as unidadesHttp from '@/contextos/organizacao/infrastructure/http/unidadesTerritoriais';
 
@@ -11,6 +13,11 @@ vi.mock('@/contextos/iam/presentation/auth/AuthContext', () => ({
   useAuth: vi.fn(),
 }));
 vi.mock('@/contextos/dizimo/infrastructure/http/dizimo');
+vi.mock('@/contextos/fiel/infrastructure/http/fieis');
+vi.mock('@/contextos/fiel/presentation/components/fieis/FielCadastroDialog', () => ({
+  FielCadastroDialog: ({ open, fielId, onSaved }: { open: boolean; fielId: string | null; onSaved: (id: string) => void }) =>
+    open ? <button onClick={() => onSaved(fielId ?? 'f-novo')}>salvar-fiel-mock</button> : null,
+}));
 vi.mock('@/contextos/organizacao/infrastructure/http/unidadesTerritoriais');
 
 const renderDizimo = () => {
@@ -120,5 +127,22 @@ describe('Dizimo page', () => {
     renderDizimo();
     expect(await screen.findByText(/meu dízimo/i)).toBeInTheDocument();
     expect(await screen.findByText(/ainda não possui cadastro como dizimista/i)).toBeInTheDocument();
+  });
+
+  it('cadastra o fiel pelo módulo fiel e o seleciona na adesão do dizimista', async () => {
+    const user = userEvent.setup();
+    vi.mocked(useAuth).mockReturnValue({
+      user: { id: '2', username: 'padre', name: 'Pe. Pedro', roles: ['PAROCO'], organizations: [] },
+      isLoading: false,
+      login: vi.fn(),
+      logout: vi.fn(),
+    });
+    vi.mocked(fieisHttp.getFieis).mockResolvedValue([{ id: 'f-novo', nome: 'Nova Pessoa' }] as never);
+    renderDizimo();
+    await user.click(await screen.findByRole('tab', { name: /dizimistas/i }));
+    await user.click(await screen.findByRole('button', { name: /^novo/i }));
+    await user.click(await screen.findByRole('button', { name: /cadastrar novo fiel/i }));
+    await user.click(await screen.findByRole('button', { name: 'salvar-fiel-mock', hidden: true }));
+    expect(await screen.findByDisplayValue('Nova Pessoa')).toBeInTheDocument();
   });
 });

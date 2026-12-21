@@ -6,12 +6,14 @@ import PageHeader from '@/shared/presentation/components/PageHeader';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
 import {
   canExecuteSorteioDizimo,
+  canManageCadastroFieis,
   canManageDizimo,
   canViewDizimo,
   canViewDizimoAniversariantes,
   canViewDizimoGerencial,
   isDizimoOnlyFiel,
 } from '@/contextos/iam/presentation/auth/permissions';
+import { FielCadastroDialog } from '@/contextos/fiel/presentation/components/fieis/FielCadastroDialog';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
 import { extractErrorMessage } from '@/shared/utils/errorUtils';
 import { getFieis } from '@/contextos/fiel/infrastructure/http/fieis';
@@ -51,11 +53,14 @@ const Dizimo = () => {
   const canAniv = canViewDizimoAniversariantes(user);
   const canSortear = canExecuteSorteioDizimo(user);
   const canListarGestao = canManage || canGerencial;
+  const canCadastrarFiel = canManageCadastroFieis(user);
 
   const [aba, setAba] = useState<AbaDizimo>(canListarGestao ? 'ASSIDUIDADE' : canAniv ? 'ANIVERSARIANTES' : 'RELATORIOS');
   const [competencia, setCompetencia] = useState(() => new Date().toISOString().slice(0, 7));
 
   const [formOpen, setFormOpen] = useState(false);
+  const [fielDialog, setFielDialog] = useState<{ open: boolean; fielId: string | null }>({ open: false, fielId: null });
+  const [fielSelecionadoId, setFielSelecionadoId] = useState<string | null>(null);
   const [editing, setEditing] = useState<DizimistaResumo | null>(null);
   const [viewId, setViewId] = useState<string | null>(null);
   const [statusAlvo, setStatusAlvo] = useState<{ dizimista: DizimistaResumo; novoStatus: StatusDizimista } | null>(null);
@@ -106,6 +111,7 @@ const Dizimo = () => {
       await mutations.cadastrar.mutateAsync(payload);
       showSuccess('Dizimista cadastrado com sucesso.');
       setFormOpen(false);
+      setFielSelecionadoId(null);
     } catch (err: unknown) {
       showError(extractErrorMessage(err, 'Erro ao cadastrar dizimista.'));
     }
@@ -222,14 +228,26 @@ const Dizimo = () => {
 
       <DizimistaFormModal
         open={formOpen}
-        onClose={() => { setFormOpen(false); setEditing(null); }}
+        onClose={() => { setFormOpen(false); setEditing(null); setFielSelecionadoId(null); }}
         editing={editing}
         fieis={fieis}
         unidades={unidades}
         isPending={mutations.cadastrar.isPending || mutations.atualizar.isPending}
         onCreate={handleCreate}
         onUpdate={handleUpdate}
+        canCadastrarFiel={canCadastrarFiel}
+        onNovoFiel={() => setFielDialog({ open: true, fielId: null })}
+        onEditarFiel={(id) => setFielDialog({ open: true, fielId: id })}
+        selecionarFielId={fielSelecionadoId}
       />
+      {canCadastrarFiel && (
+        <FielCadastroDialog
+          open={fielDialog.open}
+          fielId={fielDialog.fielId}
+          onClose={() => setFielDialog({ open: false, fielId: null })}
+          onSaved={(id) => { setFielSelecionadoId(id); setFielDialog({ open: false, fielId: null }); }}
+        />
+      )}
       <DizimistaViewModal
         dizimistaId={viewId}
         onClose={() => setViewId(null)}

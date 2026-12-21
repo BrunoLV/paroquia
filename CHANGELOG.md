@@ -8,6 +8,12 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-21
+
+### Adicionado
+- **Cadastro Integrado de Fiel na Adesão de Dizimista (`feat/dizimo-cadastro-fiel-integrado`):** o `DizimistaFormModal` passa a oferecer **Cadastrar novo fiel** e **Editar cadastro do fiel** (via `FielCadastroDialog` do módulo `fiel`) a quem possui `canManageCadastroFieis`, selecionando o fiel salvo no formulário sem sair da tela; o módulo `dizimo` recebe apenas o `fielId` e nenhum dado civil. Perfis sem essa permissão veem orientação para procurar a Secretaria Paroquial (LGPD).
+- O formulário do dizimista reinicia somente ao abrir, fechar ou trocar o dizimista editado (antes reiniciava a cada novo array de comunidades), e cancelar nunca deixa rastro na adesão seguinte.
+
 ## [0.15.0] - 2026-12-21
 
 ### Adicionado

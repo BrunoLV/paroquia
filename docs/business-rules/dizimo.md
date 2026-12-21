@@ -78,7 +78,7 @@ Organizar a partilha sistemática e voluntária dos bens em espírito de gratid�
 ---
 
 ## 4. Fluxos Operacionais e Casos de Uso
-1. **Cadastro e Ciclo de Vida:** adesão vinculada a um `Fiel` existente mediante consentimento LGPD; pausa, reativação ou encerramento registram motivo opcional e auditoria.
+1. **Cadastro e Ciclo de Vida:** adesão vinculada a um `Fiel` existente mediante consentimento LGPD; quando a pessoa ainda não é fiel cadastrada, quem tem permissão de cadastro de fiéis a cadastra ou corrige no próprio fluxo, pelo módulo `fiel` (o `dizimo` guarda apenas o `fielId`; os demais perfis são orientados a procurar a Secretaria Paroquial); pausa, reativação ou encerramento registram motivo opcional e auditoria.
 2. **Registro e Estorno de Devolução:** lançamento gera recibo anual sequencial (`DZ-AAAA-NNNNNN`); eventual estorno preserva o registro original marcado como `ESTORNADA`.
 3. **Acompanhamento de Assiduidade:** consulta por competência e comunidade destaca quantos e quais dizimistas ainda não registraram devolução no mês, permitindo lançamento rápido.
 4. **Aniversariantes e Sorteio Mensal:** extração litúrgica exportável (CSV/PDF/DOCX), pré-visualização da urna de elegíveis, execução aleatória criptográfica e confirmação de entrega da lembrança.
