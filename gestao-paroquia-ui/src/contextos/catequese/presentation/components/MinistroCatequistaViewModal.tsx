@@ -76,7 +76,7 @@ export const MinistroCatequistaViewModal = ({ ministro, onClose, onEditar }: Pro
         {onEditar && (
           <ActionButton title="Editar ministro" label="Editar" variant="outlined" color="primary" icon={<EditIcon />} onClick={() => { onClose(); onEditar(ministro); }} />
         )}
-        <ActionButton title="Fechar" label="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

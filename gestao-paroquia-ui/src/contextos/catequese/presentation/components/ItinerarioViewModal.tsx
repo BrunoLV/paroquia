@@ -130,7 +130,7 @@ export const ItinerarioViewModal = ({ itinerario, onClose, onEditar }: Props) =>
         {onEditar && (
           <ActionButton title="Editar itinerário" label="Editar" variant="outlined" color="primary" icon={<EditIcon />} onClick={() => { onClose(); onEditar(itinerario); }} />
         )}
-        <ActionButton title="Fechar" label="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

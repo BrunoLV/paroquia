@@ -56,7 +56,7 @@ export const InscricoesCatequeseTab = ({ inscricoes, canManage, canDecidirTardia
             </SearchableSelect>
           </Grid>
           <Grid size={{ xs: 12, sm: 3 }} sx={{ display: 'flex', justifyContent: { sm: 'flex-end' } }}>
-            {canManage && <ActionButton title="Nova Inscrição" label="Nova Inscrição" variant="contained" icon={<AddIcon />} onClick={onNova} />}
+            {canManage && <ActionButton title="Nova Inscrição" icon={<AddIcon />} onClick={onNova} />}
           </Grid>
         </Grid>
       </Paper>

@@ -93,7 +93,7 @@ export const PlanoCatequeseViewModal = ({ plano, onClose, onEditar }: Props) => 
         {onEditar && (
           <ActionButton title="Editar plano" label="Editar" variant="outlined" color="primary" icon={<EditIcon />} onClick={() => { onClose(); onEditar(plano); }} />
         )}
-        <ActionButton title="Fechar" label="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

@@ -137,12 +137,32 @@ describe('Dizimo page', () => {
       login: vi.fn(),
       logout: vi.fn(),
     });
-    vi.mocked(fieisHttp.getFieis).mockResolvedValue([{ id: 'f-novo', nome: 'Nova Pessoa' }] as never);
+    vi.mocked(fieisHttp.getFieis).mockResolvedValue([{ fielId: 'f-novo', nome: 'Nova Pessoa' }] as never);
     renderDizimo();
     await user.click(await screen.findByRole('tab', { name: /dizimistas/i }));
     await user.click(await screen.findByRole('button', { name: /^novo/i }));
     await user.click(await screen.findByRole('button', { name: /cadastrar novo fiel/i }));
     await user.click(await screen.findByRole('button', { name: 'salvar-fiel-mock', hidden: true }));
     expect(await screen.findByDisplayValue('Nova Pessoa')).toBeInTheDocument();
+  });
+
+  it('mantém o fiel selecionado na adesão após escolher no autocomplete', async () => {
+    const user = userEvent.setup();
+    vi.mocked(useAuth).mockReturnValue({
+      user: { id: '2', username: 'padre', name: 'Pe. Pedro', roles: ['PAROCO'], organizations: [] },
+      isLoading: false,
+      login: vi.fn(),
+      logout: vi.fn(),
+    });
+    vi.mocked(unidadesHttp.getUnidadesTerritoriais).mockResolvedValue([{ id: 'u1', nome: 'Matriz' }] as never);
+    vi.mocked(fieisHttp.getFieis).mockResolvedValue([{ fielId: 'f1', nome: 'Ana Souza' }, { fielId: 'f2', nome: 'Bia Lima' }] as never);
+    renderDizimo();
+    await user.click(await screen.findByRole('tab', { name: /dizimistas/i }));
+    await user.click(await screen.findByRole('button', { name: /^novo/i }));
+    const campo = await screen.findByRole('combobox', { name: /fiel/i });
+    await user.click(campo);
+    await user.click(await screen.findByRole('option', { name: 'Bia Lima' }));
+    await new Promise((r) => setTimeout(r, 300));
+    expect(screen.getByRole('combobox', { name: /fiel/i })).toHaveValue('Bia Lima');
   });
 });

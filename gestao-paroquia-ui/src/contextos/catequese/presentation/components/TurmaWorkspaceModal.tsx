@@ -284,7 +284,7 @@ export const TurmaWorkspaceModal = ({
                       </SearchableSelect>
                     </Grid>
                     <Grid size={{ xs: 12, sm: 3 }} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
-                      <ActionButton title="Agendar" label="Agendar" variant="contained" icon={<AddIcon />} onClick={handleAgendar} disabled={mutations.agendarEncontro.isPending} />
+                      <ActionButton title="Agendar" icon={<AddIcon />} onClick={handleAgendar} disabled={mutations.agendarEncontro.isPending} />
                     </Grid>
                   </Grid>
                 </CardContent>
@@ -329,7 +329,7 @@ export const TurmaWorkspaceModal = ({
                       <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Novo Registro no Diário de Bordo</Typography>
                     </Stack>
                     {diario.length > 0 && (
-                      <ActionButton title="Exportar CSV" label="Exportar CSV" size="small" variant="outlined" icon={<DownloadIcon />}
+                      <ActionButton title="Exportar CSV" size="small" variant="outlined" icon={<DownloadIcon />}
                         onClick={() => exportarDiarioBordoCsv(turma, diario)} />
                     )}
                   </Stack>
@@ -415,7 +415,7 @@ export const TurmaWorkspaceModal = ({
 
                   <Divider sx={{ my: 2 }} />
                   <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-                    <ActionButton title="Salvar no Diário" label="Salvar no Diário" variant="contained" icon={<SaveIcon />}
+                    <ActionButton title="Salvar no Diário" icon={<SaveIcon />}
                       onClick={handleRegistrarDiario} disabled={mutations.registrarDiario.isPending} />
                   </Box>
                 </CardContent>
@@ -457,7 +457,7 @@ export const TurmaWorkspaceModal = ({
                         <TextField size="small" fullWidth label="Papel na turma" value={papelNaTurma} onChange={(e) => setPapelNaTurma(e.target.value)} />
                       </Grid>
                       <Grid size={{ xs: 12, sm: 3 }}>
-                        <ActionButton title="Alocar" label="Alocar" variant="contained" icon={<AddIcon />} onClick={handleAlocarCatequista} disabled={!catequistaFielId} />
+                        <ActionButton title="Alocar" icon={<AddIcon />} onClick={handleAlocarCatequista} disabled={!catequistaFielId} />
                       </Grid>
                     </Grid>
                   </CardContent>
@@ -472,7 +472,7 @@ export const TurmaWorkspaceModal = ({
                         <Typography variant="caption" color="text.secondary">{QUALIFICACAO_CATEQUISTA_LABELS[c.qualificacao]} · {c.papelNaTurma}</Typography>
                       </Box>
                       {canManageTurma && (
-                        <ActionButton title="Remover" label="Remover" size="small" color="error" variant="outlined" icon={<DeleteIcon fontSize="small" />}
+                        <ActionButton title="Remover" size="small" color="error" variant="outlined" icon={<DeleteIcon fontSize="small" />}
                           onClick={() => mutations.removerCatequista.mutate({ turmaId: turma.id, fielId: c.fielId })} />
                       )}
                     </Stack>
@@ -488,7 +488,7 @@ export const TurmaWorkspaceModal = ({
         {canManageTurma && onEditar && (
           <ActionButton title="Editar turma" label="Editar" variant="outlined" color="primary" icon={<EditIcon />} onClick={() => { onClose(); onEditar(turma); }} />
         )}
-        <ActionButton title="Fechar" label="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

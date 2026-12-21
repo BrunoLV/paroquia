@@ -207,8 +207,6 @@ export const InscricaoCatequeseFormModal = ({
                       <Stack direction="row" spacing={1} sx={{ mt: 1 }}>
                         <ActionButton
                           title="Cadastrar novo fiel"
-                          label="Cadastrar novo fiel"
-                          variant="outlined"
                           color="primary"
                           size="small"
                           icon={<PersonAddIcon />}
@@ -217,7 +215,6 @@ export const InscricaoCatequeseFormModal = ({
                         {fielId && onEditarFiel && (
                           <ActionButton
                             title="Editar cadastro do fiel"
-                            label="Editar cadastro do fiel"
                             variant="outlined"
                             color="primary"
                             size="small"
@@ -369,7 +366,7 @@ export const InscricaoCatequeseFormModal = ({
         </DialogContent>
         <DialogActions>
           <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={onClose} />
-          <ActionButton title="Salvar inscrição" label="Inscrever" type="submit" variant="contained" icon={<SaveIcon />} disabled={isPending || Boolean(motivoInelegivel)} />
+          <ActionButton title="Salvar inscrição" label="Inscrever" type="submit" icon={<SaveIcon />} disabled={isPending || Boolean(motivoInelegivel)} />
         </DialogActions>
       </Box>
     </Dialog>

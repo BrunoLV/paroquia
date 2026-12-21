@@ -155,7 +155,7 @@ export const CelebracaoCatequeseFormModal = ({ open, turmas, inscricoes, unidade
         </DialogContent>
         <DialogActions>
           <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={onClose} />
-          <ActionButton title="Agendar celebração" label="Agendar" type="submit" variant="contained" icon={<SaveIcon />} disabled={isPending} />
+          <ActionButton title="Agendar celebração" label="Agendar" type="submit" icon={<SaveIcon />} disabled={isPending} />
         </DialogActions>
       </Box>
     </Dialog>

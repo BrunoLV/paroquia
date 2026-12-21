@@ -59,7 +59,7 @@ export const PlanosCatequeseTab = ({
           <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ justifyContent: 'space-between', alignItems: { sm: 'center' }, gap: 2, mb: 2 }}>
             <Typography variant="h6" sx={{ fontWeight: 700 }}>Planos de Catequese</Typography>
             {canManagePlanos && (
-              <ActionButton title="Novo Plano" label="Novo Plano" variant="contained" icon={<AddIcon />} onClick={onNovoPlano} />
+              <ActionButton title="Novo Plano" icon={<AddIcon />} onClick={onNovoPlano} />
             )}
           </Stack>
           <TableContainer component={Paper} variant="outlined">
@@ -133,7 +133,7 @@ export const PlanosCatequeseTab = ({
               <Typography variant="h6" sx={{ fontWeight: 700 }}>Ministros Catequistas Instituídos (Cân. 230 §1)</Typography>
             </Stack>
             {canManageMinistros && (
-              <ActionButton title="Registrar Ministro" label="Registrar Ministro" variant="contained" icon={<AddIcon />} onClick={onNovoMinistro} />
+              <ActionButton title="Registrar Ministro" icon={<AddIcon />} onClick={onNovoMinistro} />
             )}
           </Stack>
           <TableContainer component={Paper} variant="outlined">

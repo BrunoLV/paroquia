@@ -143,9 +143,9 @@ export const InscricaoCatequeseViewModal = ({ inscricao, canDecidirTardia, onClo
       </DialogContent>
       <DialogActions>
         {canDecidirTardia && inscricao.status === 'EM_DISCERNIMENTO_ADMISSAO_TARDIA' && onDecidirTardia && (
-          <ActionButton title="Registrar discernimento" label="Registrar discernimento" variant="contained" color="primary" icon={<GavelIcon />} onClick={() => { onClose(); onDecidirTardia(inscricao); }} />
+          <ActionButton title="Registrar discernimento" color="primary" icon={<GavelIcon />} onClick={() => { onClose(); onDecidirTardia(inscricao); }} />
         )}
-        <ActionButton title="Fechar" label="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );
