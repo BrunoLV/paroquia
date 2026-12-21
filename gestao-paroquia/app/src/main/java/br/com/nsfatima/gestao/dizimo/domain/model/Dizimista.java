@@ -96,6 +96,24 @@ public final class Dizimista {
         aplicarDados(dados);
     }
 
+    /** Revoga opt-ins opcionais quando o titular retira o consentimento geral (LGPD Art. 8º, § 5º). */
+    public void revogarOptInsSecundarios() {
+        this.autorizarIntencaoAniversario = false;
+        this.autorizarParticipacaoSorteio = false;
+    }
+
+    /** Atualiza preferências de privacidade diretamente pelo próprio fiel titular (LGPD Art. 8º, § 5º). */
+    public void atualizarPreferenciasTitular(
+            boolean autorizarIntencaoAniversario,
+            boolean autorizarParticipacaoSorteio,
+            String nomeParaIntencao) {
+        this.autorizarIntencaoAniversario = autorizarIntencaoAniversario;
+        this.autorizarParticipacaoSorteio = autorizarParticipacaoSorteio;
+        if (nomeParaIntencao != null) {
+            this.nomeParaIntencao = limparLimite(nomeParaIntencao, TAMANHO_MAX_NOME_INTENCAO);
+        }
+    }
+
     public void pausar(String motivo) {
         if (this.status == StatusDizimista.ENCERRADO) {
             throw new DizimoDomainException("Não é possível pausar um cadastro de dizimista encerrado.");

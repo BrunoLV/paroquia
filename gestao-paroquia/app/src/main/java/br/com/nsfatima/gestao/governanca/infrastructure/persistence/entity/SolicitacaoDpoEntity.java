@@ -42,6 +42,7 @@ public class SolicitacaoDpoEntity extends BaseAuditableEntity {
     @Column(name = "tipo_solicitacao", nullable = false, length = 50)
     private String tipoSolicitacao;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(nullable = false, columnDefinition = "TEXT")
     private String mensagem;
 
@@ -49,6 +50,7 @@ public class SolicitacaoDpoEntity extends BaseAuditableEntity {
     @Column(nullable = false, length = 30)
     private StatusSolicitacaoDpo status = StatusSolicitacaoDpo.RECEBIDA;
 
+    @Convert(converter = EncryptedStringConverter.class)
     @Column(columnDefinition = "TEXT")
     private String resposta;
 

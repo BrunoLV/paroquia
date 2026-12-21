@@ -110,7 +110,8 @@ public class FielEntity extends BaseAuditableEntity {
     @Column(name = "data_hora_consentimento_utc")
     private Instant dataHoraConsentimentoUtc;
 
-    @Column(name = "ip_consentimento")
+    @Convert(converter = EncryptedStringConverter.class)
+    @Column(name = "ip_consentimento", length = 512)
     private String ipConsentimento;
 
     @Column(name = "versao_termo_consentimento", length = 20)
@@ -127,7 +128,7 @@ public class FielEntity extends BaseAuditableEntity {
     private String responsavelMenorNome;
 
     @Convert(converter = EncryptedStringConverter.class)
-    @Column(name = "responsavel_menor_cpf", length = 14)
+    @Column(name = "responsavel_menor_cpf", length = 512)
     private String responsavelMenorCpf;
 
     @Column(name = "uso_imagem_autorizado", nullable = false)

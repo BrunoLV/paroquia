@@ -78,4 +78,13 @@ class IncidenteSegurancaTest {
                 StatusIncidente.CONTIDO, null, null, null, null, null, null, Instant.now()))
                 .isInstanceOf(IllegalStateException.class);
     }
+
+    @Test
+    @DisplayName("prazo complementar ANPD soma 20 dias uteis pulando fins de semana e feriados")
+    void prazoComplementarVinteDiasUteis() {
+        IncidenteSeguranca incidente = detectadoEm("2026-06-01T08:00:00Z");
+
+        assertThat(incidente.prazoComplementarAnpd()).isAfter(incidente.prazoComunicacao());
+        assertThat(incidente.prazoComplementarAnpd()).isEqualTo(Instant.parse("2026-06-29T08:00:00Z"));
+    }
 }

@@ -6,6 +6,7 @@ import br.com.nsfatima.gestao.dizimo.application.dto.DizimoModelos.MeuDizimoDTO;
 import br.com.nsfatima.gestao.dizimo.application.dto.DizimoModelos.RelatorioSinteticoDTO;
 import br.com.nsfatima.gestao.dizimo.application.service.ResolvedorAcessoDizimoService;
 import br.com.nsfatima.gestao.dizimo.application.service.ResolvedorAcessoDizimoService.ContextoAcessoDizimo;
+import br.com.nsfatima.gestao.dizimo.domain.exception.DizimistaNaoEncontradoException;
 import br.com.nsfatima.gestao.dizimo.domain.model.DevolucaoDizimo;
 import br.com.nsfatima.gestao.dizimo.domain.model.Dizimista;
 import br.com.nsfatima.gestao.dizimo.domain.policy.PoliticaAssiduidadeDizimista;
@@ -107,5 +108,22 @@ public class ConsultarMeuDizimoUseCase {
                         d.getMotivoEstorno(), d.getEstornadoEmUtc(), d.getEstornadoPor(), false))
                 .toList();
         return new MeuDizimoDTO(true, resumoTitular, assid.historico12Meses(), devDtos, sintetico);
+    }
+
+    /** Permite ao próprio fiel titular ligar/desligar opt-ins de aniversário e sorteio (LGPD Art. 8º, § 5º). */
+    @Transactional
+    public void atualizarPreferencias(
+            boolean autorizarIntencaoAniversario,
+            boolean autorizarParticipacaoSorteio,
+            String nomeParaIntencao) {
+        ContextoAcessoDizimo ctx = acessoService.resolverObrigatorio();
+        if (ctx.fielId() == null) {
+            throw new DizimistaNaoEncontradoException("Nenhum fiel vinculado ao usuário autenticado.");
+        }
+        Dizimista dizimista = dizimistaRepository.buscarPorFielId(ctx.fielId())
+                .orElseThrow(() -> new DizimistaNaoEncontradoException("Você não possui cadastro de dizimista."));
+        dizimista.atualizarPreferenciasTitular(
+                autorizarIntencaoAniversario, autorizarParticipacaoSorteio, nomeParaIntencao);
+        dizimistaRepository.salvar(dizimista);
     }
 }

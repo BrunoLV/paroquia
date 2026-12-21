@@ -1,6 +1,7 @@
 package br.com.nsfatima.gestao.fiel.api.v1.controller;
 
 import br.com.nsfatima.gestao.support.domain.security.AtorContexto;
+import br.com.nsfatima.gestao.fiel.domain.port.FielConsentimentoSecretariaPort;
 import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.FielNomeResponse;
 import br.com.nsfatima.gestao.fiel.application.usecase.AtualizarFielUseCase;
@@ -38,7 +39,7 @@ class FielControllerVisaoTest {
         resolver = mock(ResolvedorAtorPort.class);
         controller = new FielController(mock(CriarFielUseCase.class), obter, listar,
                 mock(AtualizarFielUseCase.class), mock(GerenciarCicloVidaFielUseCase.class), resolver,
-                mock(ConsultaVinculoMembroPort.class));
+                mock(ConsultaVinculoMembroPort.class), mock(FielConsentimentoSecretariaPort.class));
     }
 
     private void ator(String papel, UUID organizacaoId) {

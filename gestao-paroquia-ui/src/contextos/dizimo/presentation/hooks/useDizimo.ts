@@ -2,7 +2,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   alterarStatusDizimista,
   atualizarDizimista,
+  atualizarPreferenciasMeuDizimo,
   cadastrarDizimista,
+  type PreferenciasMeuDizimoPayload,
   confirmarEntregaSorteio,
   consultarAssiduidade,
   detalharDizimista,
@@ -170,6 +172,10 @@ export const useDizimoMutations = () => {
     confirmarEntrega: useMutation({
       mutationFn: ({ id, dataEntrega, observacao }: { id: string; dataEntrega?: string; observacao?: string }) =>
         confirmarEntregaSorteio(id, { dataEntrega, observacao }),
+      onSuccess: invalidar,
+    }),
+    atualizarPreferenciasMeuDizimo: useMutation({
+      mutationFn: (payload: PreferenciasMeuDizimoPayload) => atualizarPreferenciasMeuDizimo(payload),
       onSuccess: invalidar,
     }),
   };

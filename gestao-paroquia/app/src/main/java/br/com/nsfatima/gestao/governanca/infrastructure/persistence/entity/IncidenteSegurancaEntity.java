@@ -64,6 +64,15 @@ public class IncidenteSegurancaEntity extends BaseAuditableEntity {
     @Column(nullable = false, length = 30)
     private StatusIncidente status = StatusIncidente.EM_ANALISE;
 
+    @Column(name = "prazo_complementar_anpd_utc")
+    private Instant prazoComplementarAnpdUtc;
+
+    @Column(name = "comunicacao_complementar_em_utc")
+    private Instant comunicacaoComplementarEmUtc;
+
+    @Column(name = "risco_relevante_avaliado", nullable = false)
+    private boolean riscoRelevanteAvaliado = true;
+
     public UUID getId() {
         return id;
     }
@@ -174,5 +183,29 @@ public class IncidenteSegurancaEntity extends BaseAuditableEntity {
 
     public void setStatus(StatusIncidente status) {
         this.status = status;
+    }
+
+    public Instant getPrazoComplementarAnpdUtc() {
+        return prazoComplementarAnpdUtc;
+    }
+
+    public void setPrazoComplementarAnpdUtc(Instant prazoComplementarAnpdUtc) {
+        this.prazoComplementarAnpdUtc = prazoComplementarAnpdUtc;
+    }
+
+    public Instant getComunicacaoComplementarEmUtc() {
+        return comunicacaoComplementarEmUtc;
+    }
+
+    public void setComunicacaoComplementarEmUtc(Instant comunicacaoComplementarEmUtc) {
+        this.comunicacaoComplementarEmUtc = comunicacaoComplementarEmUtc;
+    }
+
+    public boolean isRiscoRelevanteAvaliado() {
+        return riscoRelevanteAvaliado;
+    }
+
+    public void setRiscoRelevanteAvaliado(boolean riscoRelevanteAvaliado) {
+        this.riscoRelevanteAvaliado = riscoRelevanteAvaliado;
     }
 }

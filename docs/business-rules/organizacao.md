@@ -86,3 +86,6 @@ O módulo gerencia a comunhão pastoral, a legitimidade canônica e a administra
 - **`patrimonio`:** a organização pode ser responsável por ativos, mas nunca titular patrimonial próprio (RN-ORG-04).
 - **`clero`:** vínculo de padres assessores ou diáconos acompanhantes.
 - **`iam`:** o acesso é provisionado ao Fiel pelo fluxo de promoção; a pessoa do domínio é sempre o `Fiel`, nunca o `Usuario`.
+
+## 6. Controle de Acesso a Membros (Anti-IDOR — LGPD Art. 6º, III e Art. 46)
+- `GET /api/v1/organizacoes/{id}/membros` aplica `PoliticaAcessoMembrosOrganizacao`: acesso global para clero, secretaria e conselhos; acesso restrito à própria organização para `COORDENADOR`, `SECRETARIO_GRUPO`, `MEMBRO_ATIVO` e `VOLUNTARIO` (ocultando `pendenciasIdoneidade` para não-gestores); negado (403) para `ADMIN` técnico e `FIEL` sem vínculo.

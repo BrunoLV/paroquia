@@ -61,7 +61,7 @@ export const canManageCadastroFieis = (user: User | null): boolean => {
  */
 export const canManageClero = (user: User | null): boolean => {
   if (!user) return false;
-  return hasRole(user, 'ADMIN', 'PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL');
+  return hasRole(user, 'PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL');
 };
 
 /** Pároco (ou Administrador Paroquial) e Bispo Diocesano: autoridade executiva e homologação final (Cân. 515 §1, 536 §2) */

@@ -8,6 +8,18 @@ public record ConsentimentoLgpdDto(
         String ipConsentimento,
         String versaoTermoConsentimento,
         Boolean usoImagemAutorizado,
-        Boolean permitirDivulgacaoAniversario
+        Boolean permitirDivulgacaoAniversario,
+        String responsavelMenorNome,
+        String responsavelMenorCpf
 ) {
+    public ConsentimentoLgpdDto(
+            Boolean termoConsentimentoAceito,
+            Instant dataHoraConsentimentoUtc,
+            String ipConsentimento,
+            String versaoTermoConsentimento,
+            Boolean usoImagemAutorizado,
+            Boolean permitirDivulgacaoAniversario) {
+        this(termoConsentimentoAceito, dataHoraConsentimentoUtc, ipConsentimento,
+                versaoTermoConsentimento, usoImagemAutorizado, permitirDivulgacaoAniversario, null, null);
+    }
 }

@@ -114,10 +114,14 @@ class LgpdConsentimentoIntegrationTest {
         String nome = jdbc.queryForObject(
                 "SELECT titular_nome FROM calendario.solicitacoes_dpo WHERE protocolo = ?", String.class,
                 aberta.protocolo());
+        String mensagem = jdbc.queryForObject(
+                "SELECT mensagem FROM calendario.solicitacoes_dpo WHERE protocolo = ?", String.class,
+                aberta.protocolo());
 
         assertThat(cpf).startsWith("v1:").doesNotContain(CPF_DPO);
         assertThat(email).startsWith("v1:");
         assertThat(nome).startsWith("v1:");
+        assertThat(mensagem).startsWith("v1:").doesNotContain("Quero acessar");
         SolicitacaoDpoResponse publica = dpoUseCase.obterPorProtocolo(aberta.protocolo());
         assertThat(publica.titularCpf()).isEqualTo("***.***.***-25");
         assertThat(publica.titularEmail()).isEqualTo("m***a@exemplo.com");

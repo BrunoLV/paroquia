@@ -3,7 +3,10 @@ package br.com.nsfatima.gestao.governanca.api.v1.controller;
 import br.com.nsfatima.gestao.governanca.api.v1.dto.AtualizarStatusIncidenteRequest;
 import br.com.nsfatima.gestao.governanca.api.v1.dto.IncidenteSegurancaResponse;
 import br.com.nsfatima.gestao.governanca.api.v1.dto.RegistrarIncidenteRequest;
+import br.com.nsfatima.gestao.governanca.application.usecase.DespacharIncidenteSegurancaUseCase;
+import br.com.nsfatima.gestao.governanca.application.usecase.DespacharIncidenteSegurancaUseCase.DespacharIncidenteComando;
 import br.com.nsfatima.gestao.governanca.application.usecase.GerenciarIncidenteSegurancaUseCase;
+import java.time.Instant;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -29,7 +32,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Endpoints restritos à administração eclesiástica para governança e resposta a incidentes de segurança (Art. 48 LGPD).
+ * Endpoints restritos à administração eclesiástica e resposta técnica a incidentes (Art. 48 LGPD / Res. ANPD 15/2024).
+ * {@code ADMIN} mantém acesso exclusivamente técnico porque o registro de incidentes não expõe PII de fiéis nem clérigos.
  */
 @RestController
 @RequestMapping("/api/v1/governanca/incidentes")
@@ -38,9 +42,13 @@ import java.util.UUID;
 public class IncidenteSegurancaController {
 
     private final GerenciarIncidenteSegurancaUseCase useCase;
+    private final DespacharIncidenteSegurancaUseCase despacharUseCase;
 
-    public IncidenteSegurancaController(GerenciarIncidenteSegurancaUseCase useCase) {
+    public IncidenteSegurancaController(
+            GerenciarIncidenteSegurancaUseCase useCase,
+            DespacharIncidenteSegurancaUseCase despacharUseCase) {
         this.useCase = useCase;
+        this.despacharUseCase = despacharUseCase;
     }
 
     @PostMapping
@@ -84,6 +92,17 @@ public class IncidenteSegurancaController {
     public ResponseEntity<IncidenteSegurancaResponse> atualizar(
             @Parameter(description = "Identificador único do incidente") @PathVariable UUID id,
             @Valid @RequestBody AtualizarStatusIncidenteRequest request) {
-        return ResponseEntity.ok(useCase.atualizarStatus(id, request));
+        Instant agora = Instant.now();
+        var salvo = despacharUseCase.despachar(id, new DespacharIncidenteComando(
+                request.status(),
+                request.notificadoAnpd(),
+                request.dataNotificacaoAnpd(),
+                request.protocoloAnpd(),
+                request.notificadoTitulares(),
+                request.dataNotificacaoTitulares(),
+                request.medidasMitigacao(),
+                request.comunicacaoComplementarEmUtc(),
+                request.riscoRelevanteAvaliado()), agora);
+        return ResponseEntity.ok(IncidenteSegurancaResponse.de(salvo.incidente(), salvo.criadoEmUtc(), agora));
     }
 }

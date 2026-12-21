@@ -55,3 +55,8 @@ Assegurar o registro formal do clero paroquial e diocesano, mantendo o históric
 - **`sacramento`:** o clérigo consta como ministro celebrante nos assentos sacramentais.
 - **`conselho`:** o diretório de clérigos ativos alimenta a presença nas atas.
 - **`organizacao`:** a unidade territorial a que o encargo se vincula.
+
+## 6. Paridade LGPD com Fiéis
+- `ADMIN` técnico não possui acesso de leitura ou escrita aos cadastros civis do clero (gestão exclusiva de `PAROCO`, `BISPO_DIOCESANO` e `SECRETARIA_PAROQUIAL`; inativação restrita a `PAROCO` e `BISPO_DIOCESANO`).
+- Clérigos dispõem de portabilidade (`/api/v1/clerigos/meu-perfil/portabilidade`) e autogestão de preferências de privacidade (`/api/v1/clerigos/meu-perfil/preferencias-privacidade`).
+- Anonimização (automática ou sob demanda) publica `ClerigoAnonimizadoEvent` e remove solicitações de ajuste clerical residuais.

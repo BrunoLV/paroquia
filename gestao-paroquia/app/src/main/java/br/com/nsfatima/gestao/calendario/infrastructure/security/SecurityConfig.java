@@ -116,7 +116,6 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/autenticacao/login").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/autenticacao/solicitar-reset-senha").permitAll()
                         .requestMatchers("/api/v1/publico/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/organizacoes").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/configuracao-paroquia").permitAll()
                         .requestMatchers(HttpMethod.HEAD, "/api/v1/configuracao-paroquia").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/configuracao-paroquia/logo/**").permitAll()
@@ -144,7 +143,7 @@ public class SecurityConfig {
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization",
                 "Content-Type", "X-Requested-With", "Accept", "Origin", "Access-Control-Request-Method",
-                "Access-Control-Request-Headers", "Idempotency-Key"));
+                "Access-Control-Request-Headers", "Idempotency-Key", "X-Consent-Token"));
 
         configuration.setExposedHeaders(Arrays.asList("Access-Control-Allow-Origin",
                 "Access-Control-Allow-Credentials", "Content-Disposition"));

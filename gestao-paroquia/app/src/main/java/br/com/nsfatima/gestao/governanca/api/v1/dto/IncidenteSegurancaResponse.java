@@ -60,7 +60,13 @@ public record IncidenteSegurancaResponse(
         @Schema(description = "Prazo de comunicação à ANPD e aos titulares: 3 dias úteis após a detecção")
         Instant prazoComunicacaoUtc,
         @Schema(description = "Verdadeiro se o prazo de comunicação venceu sem notificação à ANPD nem encerramento")
-        boolean prazoVencido
+        boolean prazoVencido,
+        @Schema(description = "Prazo complementar à ANPD: 20 dias úteis após a detecção (Res. ANPD 15/2024)")
+        Instant prazoComplementarAnpdUtc,
+        @Schema(description = "Data e hora UTC da comunicação complementar à ANPD")
+        Instant comunicacaoComplementarEmUtc,
+        @Schema(description = "Indica se houve avaliação formal de risco relevante")
+        boolean riscoRelevanteAvaliado
 ) {
     public static IncidenteSegurancaResponse de(IncidenteSeguranca incidente, Instant criadoEmUtc, Instant agora) {
         return new IncidenteSegurancaResponse(
@@ -80,7 +86,10 @@ public record IncidenteSegurancaResponse(
                 incidente.status(),
                 criadoEmUtc,
                 incidente.prazoComunicacao(),
-                incidente.prazoVencido(agora)
+                incidente.prazoVencido(agora),
+                incidente.prazoComplementarAnpd(),
+                incidente.comunicacaoComplementarEmUtc(),
+                incidente.riscoRelevanteAvaliado()
         );
     }
 }

@@ -62,7 +62,9 @@ public class FielMapper {
                         fiel.getIpConsentimento(),
                         fiel.getVersaoTermoConsentimento(),
                         fiel.isUsoImagemAutorizado(),
-                        fiel.isPermitirDivulgacaoAniversario()));
+                        fiel.isPermitirDivulgacaoAniversario(),
+                        fiel.getResponsavelMenorNome(),
+                        cpf(fiel.getResponsavelMenorCpf())));
     }
 
     public FielNomeResponse toNomeResponse(FielEntity fiel) {

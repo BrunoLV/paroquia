@@ -86,7 +86,7 @@ class ClerigoControllerTest {
     void deveCriarClerigo() throws Exception {
         UUID userId = UUID.randomUUID();
         when(actor.resolverObrigatorio()).thenReturn(
-                new AtorContexto("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
+                new AtorContexto("paroco", "ROLE_PAROCO", "PAROQUIA", null, userId, null));
 
         ClerigoRequest request = new ClerigoRequest(
                 "João da Silva",
@@ -119,12 +119,12 @@ class ClerigoControllerTest {
         UUID id = UUID.randomUUID();
         UUID userId = UUID.randomUUID();
         when(actor.resolverObrigatorio()).thenReturn(
-                new AtorContexto("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
+                new AtorContexto("paroco", "ROLE_PAROCO", "PAROQUIA", null, userId, null));
 
         mockMvc.perform(delete("/api/v1/clerigos/" + id))
                 .andExpect(status().isNoContent());
 
-        verify(useCase).inativar(id, "admin", userId);
+        verify(useCase).inativar(id, "paroco", userId);
     }
 
     @Test
@@ -163,7 +163,7 @@ class ClerigoControllerTest {
         UUID id = UUID.randomUUID();
         UUID userId = UUID.randomUUID();
         when(actor.resolverObrigatorio()).thenReturn(
-                new AtorContexto("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
+                new AtorContexto("paroco", "ROLE_PAROCO", "PAROQUIA", null, userId, null));
 
         ClerigoRequest request = new ClerigoRequest(
                 "João da Silva",
@@ -209,7 +209,7 @@ class ClerigoControllerTest {
         UUID id = UUID.randomUUID();
         UUID userId = UUID.randomUUID();
         when(actor.resolverObrigatorio()).thenReturn(
-                new AtorContexto("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
+                new AtorContexto("paroco", "ROLE_PAROCO", "PAROQUIA", null, userId, null));
 
         mockMvc.perform(post("/api/v1/clerigos/solicitacoes-ajuste/" + id + "/decisao")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -223,7 +223,7 @@ class ClerigoControllerTest {
         UUID relacaoId = UUID.randomUUID();
         UUID userId = UUID.randomUUID();
         when(actor.resolverObrigatorio()).thenReturn(
-                new AtorContexto("admin", "ROLE_ADMIN", "PAROQUIA", null, userId, null));
+                new AtorContexto("paroco", "ROLE_PAROCO", "PAROQUIA", null, userId, null));
 
         mockMvc.perform(get("/api/v1/clerigos/" + clerigoId + "/familiares"))
                 .andExpect(status().isOk());

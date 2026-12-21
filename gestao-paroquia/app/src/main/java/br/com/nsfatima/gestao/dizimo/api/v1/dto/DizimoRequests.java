@@ -82,4 +82,11 @@ public interface DizimoRequests {
             @Size(max = 300) String observacao
     ) {
     }
+
+    public record AtualizarPreferenciasMeuDizimoRequest(
+            boolean autorizarIntencaoAniversario,
+            boolean autorizarParticipacaoSorteio,
+            @Size(max = 150) String nomeParaIntencao
+    ) {
+    }
 }

@@ -10,9 +10,13 @@ import br.com.nsfatima.gestao.governanca.api.v1.dto.SolicitarCodigoConsentimento
 import br.com.nsfatima.gestao.governanca.api.v1.dto.SolicitarCodigoConsentimentoResponse;
 import br.com.nsfatima.gestao.governanca.api.v1.dto.ValidarCodigoConsentimentoRequest;
 import br.com.nsfatima.gestao.governanca.api.v1.dto.ValidarCodigoConsentimentoResponse;
+import br.com.nsfatima.gestao.governanca.application.service.TokenConsentimentoService;
 import br.com.nsfatima.gestao.governanca.application.usecase.GerenciarConsentimentoPublicoUseCase;
 import br.com.nsfatima.gestao.governanca.application.usecase.GerenciarSolicitacoesDpoUseCase;
 import br.com.nsfatima.gestao.governanca.domain.model.TipoTitularConsentimento;
+import br.com.nsfatima.gestao.support.domain.event.ConsentimentoRevogadoEvent;
+import br.com.nsfatima.gestao.support.domain.model.TipoTitularLgpd;
+import org.springframework.context.ApplicationEventPublisher;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -47,12 +51,18 @@ public class ConsentimentoPublicoController {
 
     private final GerenciarConsentimentoPublicoUseCase consentimentoUseCase;
     private final GerenciarSolicitacoesDpoUseCase dpoUseCase;
+    private final TokenConsentimentoService tokenService;
+    private final ApplicationEventPublisher eventPublisher;
 
     public ConsentimentoPublicoController(
             GerenciarConsentimentoPublicoUseCase consentimentoUseCase,
-            GerenciarSolicitacoesDpoUseCase dpoUseCase) {
+            GerenciarSolicitacoesDpoUseCase dpoUseCase,
+            TokenConsentimentoService tokenService,
+            ApplicationEventPublisher eventPublisher) {
         this.consentimentoUseCase = consentimentoUseCase;
         this.dpoUseCase = dpoUseCase;
+        this.tokenService = tokenService;
+        this.eventPublisher = eventPublisher;
     }
 
     @PostMapping("/publico/consentimento/solicitar-codigo")
@@ -95,7 +105,11 @@ public class ConsentimentoPublicoController {
             HttpServletRequest httpRequest) {
         String ip = extrairIp(httpRequest);
         String userAgent = httpRequest.getHeader("User-Agent");
-        return consentimentoUseCase.manifestar(token, request, ip, userAgent);
+        ComprovanteConsentimentoResponse response = consentimentoUseCase.manifestar(token, request, ip, userAgent);
+        if (!request.termoAceito()) {
+            publicarRevogacao(token);
+        }
+        return response;
     }
 
     @PostMapping("/publico/consentimento/revogar")
@@ -111,7 +125,9 @@ public class ConsentimentoPublicoController {
             HttpServletRequest httpRequest) {
         String ip = extrairIp(httpRequest);
         String userAgent = httpRequest.getHeader("User-Agent");
-        return consentimentoUseCase.revogar(token, ip, userAgent);
+        ComprovanteConsentimentoResponse response = consentimentoUseCase.revogar(token, ip, userAgent);
+        publicarRevogacao(token);
+        return response;
     }
 
     @PostMapping("/publico/dpo/solicitar")
@@ -141,7 +157,7 @@ public class ConsentimentoPublicoController {
     }
 
     @GetMapping("/consentimentos/{titularTipo}/{titularId}/historico")
-    @PreAuthorize("hasAnyRole('ADMIN', 'PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL')")
+    @PreAuthorize("hasAnyRole('PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL')")
     @Operation(summary = "Consulta a trilha imutável de auditoria de consentimento de um titular")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Trilha recuperada com sucesso",
@@ -156,7 +172,7 @@ public class ConsentimentoPublicoController {
     }
 
     @GetMapping("/governanca/dpo/solicitacoes")
-    @PreAuthorize("hasAnyRole('ADMIN', 'PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL')")
+    @PreAuthorize("hasAnyRole('PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL')")
     @Operation(summary = "Lista todas as solicitações de titulares endereçadas ao DPO")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Lista de solicitações recuperada com sucesso",
@@ -169,7 +185,7 @@ public class ConsentimentoPublicoController {
     }
 
     @PostMapping("/governanca/dpo/solicitacoes/{id}/responder")
-    @PreAuthorize("hasAnyRole('ADMIN', 'PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL')")
+    @PreAuthorize("hasAnyRole('PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL')")
     @Operation(summary = "Registra a resposta formal do DPO para a solicitação do titular")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Resposta registrada com sucesso",
@@ -190,5 +206,12 @@ public class ConsentimentoPublicoController {
      */
     private String extrairIp(HttpServletRequest request) {
         return request.getRemoteAddr();
+    }
+
+    private void publicarRevogacao(String token) {
+        var payload = tokenService.validarToken(token);
+        eventPublisher.publishEvent(new ConsentimentoRevogadoEvent(
+                TipoTitularLgpd.valueOf(payload.titularTipo().name()),
+                payload.titularId()));
     }
 }

@@ -14,7 +14,9 @@ BEGIN
               'flyway_schema_history',
               'anos_liturgicos',
               'tb_ciclo_liturgico',
-              'tb_solenidade_liturgica'
+              'tb_solenidade_liturgica',
+              'ropa_operacoes',
+              'ripd_avaliacoes'
           )
     ) LOOP
         EXECUTE 'TRUNCATE TABLE calendario.' || quote_ident(r.tablename) || ' RESTART IDENTITY CASCADE;';

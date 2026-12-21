@@ -59,3 +59,8 @@ Manter o livro de registro pastoral, sacramental e cadastral dos membros da comu
 - **`sacramento`:** os assentos sacramentais (livro paroquial com fé pública) pertencem ao módulo `sacramento`; o `Fiel` é apenas um ponteiro opcional e tardio dos participantes, sem sincronização com `VidaSacramental`.
 - **`conselho`:** a presença das atas identifica as pessoas pelo cadastro de fiéis, e a busca de fiéis para a presença devolve só identificador e nome.
 - **`painel`:** cálculo do indicador executivo "Fiéis ativos" e contagem de "novos fiéis no mês".
+
+## 6. Atualizações LGPD (Art. 6º, III, Art. 8º § 2º e Art. 14 § 1º)
+- Criação e edição cadastral de fiéis são exclusivas de `PAROCO`, `BISPO_DIOCESANO` e `SECRETARIA_PAROQUIAL` (`VIGARIO` removido da escrita).
+- Consentimento de menor de 18 anos exige nome e CPF estritamente válido do responsável legal; sem consentimento, opt-ins opcionais são zerados e o ato presencial é gravado em `historico_consentimentos` (`SECRETARIA`/`PRESENCIAL`).
+- Anonimização (automática ou sob demanda via DPO) remove também solicitações de ajuste cadastral residuais (`LimparAjustesAoAnonimizarFielListener`).

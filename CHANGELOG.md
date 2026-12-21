@@ -8,6 +8,23 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-21
+
+### Adicionado
+- **Banco (`V045__conformidade_lgpd_integral.sql`):** alargamento de colunas sensíveis para AES-256-GCM (`VARCHAR(512)`), criação e seed idempotente de `calendario.ropa_operacoes` (9 operações reais — Art. 37 LGPD) e `calendario.ripd_avaliacoes` (3 avaliações — Art. 38 LGPD), e expansão de `calendario.incidentes_seguranca` com `prazo_complementar_anpd_utc`, `comunicacao_complementar_em_utc` e `risco_relevante_avaliado` (Res. CD/ANPD nº 15/2024). Preservação de `ropa_operacoes` e `ripd_avaliacoes` em `gestao-paroquia/docker/seed-data.sql`.
+- **Portabilidade e Paridade Clérigo/Fiel (Arts. 8º § 5º e 18, V):** adapters `PortabilidadeFielRelacoesAdapter`, `PortabilidadeMembroAdapter`, `PortabilidadeConsentimentoAdapter` e `PortabilidadeSacramentoAdapter`; novos endpoints `/api/v1/clerigos/meu-perfil/portabilidade` e `GET`/`PATCH /api/v1/clerigos/meu-perfil/preferencias-privacidade` (`ClerigoPrivacidadeController` + `GerenciarPrivacidadeClerigoUseCase` desacoplado por portas puras); carregamento real e fallback transparente para clérigo em `MeuPerfilPrivacidadeModal.tsx`.
+- **Preferências no Dízimo e Sincronização de Revogação:** evento `ConsentimentoRevogadoEvent` (`TipoTitularLgpd` puro em `support.domain.model`) + `RevogarOptInDizimoAoRevogarConsentimentoListener`; novo endpoint `PATCH /api/v1/dizimo/meu-dizimo/preferencias` e painel de opt-ins em `MeuDizimoView.tsx`.
+- **Anonimização sob Demanda e Limpeza Integral (Art. 18, VI):** `POST /api/v1/governanca/dpo/titulares/{titularTipo}/{titularId}/anonimizar` via `AnonimizacaoTitularSobDemandaPort`, adapters em `fiel`/`clero` e listeners desacoplados em `iam` (`AnonimizarUsuarioAoAnonimizarTitularListener`), `fiel` (`LimparAjustesAoAnonimizarFielListener`, `LimparRelacoesFamiliaresAoAnonimizarClerigoListener`) e `clero` (`LimparAjustesAoAnonimizarClerigoListener`).
+- **Governança ROPA/RIPD e Incidentes 20 dias úteis:** `GovernancaLgpdController` (`/api/v1/governanca/ropa`, `/api/v1/governanca/ripd`), `DespacharIncidenteSegurancaUseCase`, UI `DpoRopaSection.tsx`, `DpoRipdSection.tsx` e exibição do prazo complementar (20 dias úteis) e avaliação de risco em `DpoIncidentesSection.tsx`.
+- **Auditoria de Leitura e Rate Limit Público:** `AuditoriaLeituraPiiInterceptor` (PII Zero em logs) e `FiltroRateLimitLgpdPublico` registrado via `FilterRegistrationBean` em `LimitadoresTentativasConfig`.
+- **Living Documentation:** atualização de `docs/business-rules/lgpd.md`, `dizimo.md`, `fiel.md`, `clero.md` e `organizacao.md`.
+
+### Corrigido
+- **Bases Legais e Transparência (`PoliticaPrivacidadePage.tsx` v1.1 e `GerenciarConsentimentoPublicoUseCase`):** remoção do legítimo interesse (`Art. 7º, IX`) no Dízimo (`→ Art. 11, I` + obrigação fiscal), remoção da citação incorreta a `Art. 11, § 4º`, ajuste da base de Sacramentos (`Art. 11, I`, `CF Art. 5º, VI`, `Art. 16, I`), inclusão de prazos de retenção, direitos Art. 18 I–IX e § 2º, Art. 20, consequências de não consentir e seção de cookies essenciais.
+- **Menores (Art. 14, § 1º) e Consentimento na Secretaria:** `PoliticaSalvaguardaMenor` e `FielConsentimentoSecretariaAdapter` validam nome e CPF estrito do responsável legal, zeram opt-ins sem aceite e registram evento presencial (`SECRETARIA`/`PRESENCIAL`) em `historico_consentimentos`.
+- **Segurança, RBAC/ABAC e Anti-IDOR:** remoção de `ADMIN` na gestão de clérigos (`ClerigoController` / `canManageClero`), solicitações DSAR e histórico de consentimento (`ConsentimentoPublicoController`); remoção de `VIGARIO` na escrita cadastral de fiéis (`FielController`); `PoliticaAcessoMembrosOrganizacao` em `GET /api/v1/organizacoes/{id}/membros` bloqueando `ADMIN` técnico e `FIEL` sem vínculo e ocultando `pendenciasIdoneidade` para não-gestores.
+- **Cifragem Complementar e Hardening HTTP:** AES-256-GCM em `ipConsentimento` (`FielEntity`/`ClerigoEntity`), `mensagem`/`resposta` (`SolicitacaoDpoEntity`), `nomeParaIntencao`/`dataAniversarioMatrimonio` (`DizimistaEntity`) e `nomeGanhadorExibicao` (`SorteioDizimoEntity`); remoção de `GET /api/v1/organizacoes` `permitAll()`, inclusão de `X-Consent-Token` no CORS (`SecurityConfig`) e `server.servlet.session.timeout: 30m` (`application.yml`).
+
 ## [0.14.0] - 2026-12-20
 
 ### Adicionado

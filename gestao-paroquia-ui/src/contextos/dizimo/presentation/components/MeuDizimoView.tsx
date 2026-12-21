@@ -1,28 +1,35 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Alert,
   Card,
   CardContent,
+  FormControlLabel,
   Grid,
   Paper,
   Skeleton,
   Stack,
+  Switch,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
   TableRow,
+  TextField,
   Typography,
 } from '@mui/material';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
+import SaveIcon from '@mui/icons-material/Save';
 import SavingsIcon from '@mui/icons-material/Savings';
+import SecurityIcon from '@mui/icons-material/Security';
+import ActionButton from '@/shared/presentation/components/ActionButton';
 import EmptyState from '@/shared/presentation/components/EmptyState';
 import { InfoField } from '@/shared/presentation/components/InfoField';
 import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
 import StatusIcon from '@/shared/presentation/components/StatusIcon';
 import TableActionMenu from '@/shared/presentation/components/TableActionMenu';
-import { useMeuDizimo } from '@/contextos/dizimo/presentation/hooks/useDizimo';
+import { useDizimoMutations, useMeuDizimo } from '@/contextos/dizimo/presentation/hooks/useDizimo';
+import { useNotification } from '@/shared/presentation/context/NotificationContext';
 import type { DevolucaoDizimo } from '@/contextos/dizimo/domain/dizimo';
 import { GradeAssiduidade12Meses } from './GradeAssiduidade12Meses';
 import { ReciboDevolucaoModal } from './ReciboDevolucaoModal';
@@ -38,9 +45,36 @@ import { formatarMoeda } from '@/contextos/dizimo/presentation/utils/dizimoExpor
 /** Autoatendimento privado do fiel titular ("Meu Dízimo" — LGPD Art. 18 e Cân. 1287 §2). */
 export const MeuDizimoView = () => {
   const { data, isLoading } = useMeuDizimo();
+  const { atualizarPreferenciasMeuDizimo } = useDizimoMutations();
+  const { showSuccess, showError } = useNotification();
   const [recibo, setRecibo] = useState<DevolucaoDizimo | null>(null);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
+  const dzAniv = Boolean(data?.dizimista?.autorizarIntencaoAniversario);
+  const dzSorteio = Boolean(data?.dizimista?.autorizarParticipacaoSorteio);
+  const dzNomeInt = data?.dizimista?.nomeParaIntencao ?? '';
+  const [autorizarAniversario, setAutorizarAniversario] = useState(dzAniv);
+  const [autorizarSorteio, setAutorizarSorteio] = useState(dzSorteio);
+  const [nomeIntencao, setNomeIntencao] = useState(dzNomeInt);
+
+  useEffect(() => {
+    setAutorizarAniversario(dzAniv);
+    setAutorizarSorteio(dzSorteio);
+    setNomeIntencao(dzNomeInt);
+  }, [dzAniv, dzSorteio, dzNomeInt]);
+
+  const salvarPreferencias = async () => {
+    try {
+      await atualizarPreferenciasMeuDizimo.mutateAsync({
+        autorizarIntencaoAniversario: autorizarAniversario,
+        autorizarParticipacaoSorteio: autorizarSorteio,
+        nomeParaIntencao: nomeIntencao.trim(),
+      });
+      showSuccess('Preferências de privacidade do dízimo atualizadas.');
+    } catch {
+      showError('Não foi possível atualizar suas preferências de privacidade.');
+    }
+  };
 
   if (isLoading) {
     return (
@@ -154,6 +188,56 @@ export const MeuDizimoView = () => {
           />
         </Table>
       </TableContainer>
+
+      <Card variant="outlined" sx={{ borderRadius: 2 }}>
+        <CardContent sx={{ p: 2.5, '&:last-child': { pb: 2.5 } }}>
+          <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1.5 }}>
+            <SecurityIcon color="primary" fontSize="small" />
+            <Typography variant="subtitle1" sx={{ fontWeight: 700, color: 'primary.main' }}>
+              Preferências de Privacidade no Dízimo (LGPD Art. 8º, § 5º)
+            </Typography>
+          </Stack>
+          <Stack spacing={1.5}>
+            <FormControlLabel
+              control={
+                <Switch
+                  size="small"
+                  checked={autorizarAniversario}
+                  onChange={(e) => setAutorizarAniversario(e.target.checked)}
+                />
+              }
+              label="Autorizo intenção comunitária no meu aniversário de nascimento ou matrimônio"
+            />
+            <FormControlLabel
+              control={
+                <Switch
+                  size="small"
+                  checked={autorizarSorteio}
+                  onChange={(e) => setAutorizarSorteio(e.target.checked)}
+                />
+              }
+              label="Autorizo participar dos sorteios mensais de lembranças comunitárias"
+            />
+            <TextField
+              size="small"
+              fullWidth
+              label="Nome de exibição para intenção (opcional)"
+              value={nomeIntencao}
+              onChange={(e) => setNomeIntencao(e.target.value)}
+            />
+            <Stack direction="row" sx={{ justifyContent: 'flex-end' }}>
+              <ActionButton
+                title="Salvar preferências"
+                label="Salvar preferências"
+                icon={<SaveIcon />}
+                color="primary"
+                disabled={atualizarPreferenciasMeuDizimo.isPending}
+                onClick={salvarPreferencias}
+              />
+            </Stack>
+          </Stack>
+        </CardContent>
+      </Card>
 
       <Alert severity="info">
         Prestação de contas paroquial ({data.resumoComunitario.ano}): {formatarMoeda(data.resumoComunitario.totalArrecadado)} arrecadados em {data.resumoComunitario.totalDevolucoesConfirmadas} devoluções anônimas (Cân. 1287 §2).
