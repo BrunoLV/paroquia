@@ -1,5 +1,4 @@
-import type { ReactNode } from 'react';
-import { Box, Paper, Stack, Typography } from '@mui/material';
+import { InfoField } from '@/shared/presentation/components/InfoField';
 import { CreateFielPayload, Endereco, Fiel, UpdateFielPayload } from '@/shared/domain/types/types';
 import { formatCep, formatCpf, formatDocumentoEstrangeiro, formatPhone, formatRg } from '@/shared/utils/masks';
 
@@ -145,35 +144,4 @@ export const paraCadastro = (fiel: Fiel): UpdateFielPayload => ({
   responsavelMenorCpf: formatCpf(fiel.consentimento?.responsavelMenorCpf ?? fiel.consentimentoLgpd?.responsavelMenorCpf ?? fiel.responsavelMenorCpf ?? ''),
 });
 
-export const InfoField = ({
-  label,
-  value,
-  icon,
-}: {
-  label: string;
-  value?: ReactNode;
-  icon?: ReactNode;
-}) => (
-  <Paper
-    variant="outlined"
-    sx={{
-      p: 1.5,
-      borderRadius: 1.5,
-      bgcolor: 'background.paper',
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
-    }}
-  >
-    <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', mb: 0.5 }}>
-      {icon && <Box sx={{ color: 'primary.main', display: 'flex', fontSize: 16 }}>{icon}</Box>}
-      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-        {label}
-      </Typography>
-    </Stack>
-    <Typography variant="body2" sx={{ fontWeight: 500 }}>
-      {value || '-'}
-    </Typography>
-  </Paper>
-);
+export { InfoField };

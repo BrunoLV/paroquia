@@ -1,5 +1,3 @@
-import React from 'react';
-import { Box, Paper, Stack, Typography } from '@mui/material';
 import type { Clerigo, ClerigoPayload, Endereco, FuncaoEclesiastica, GrauOrdem } from '@/shared/domain/types/types';
 import { formatCep, formatCpf, formatPhone, formatRg } from '@/shared/utils/masks';
 
@@ -105,35 +103,4 @@ export const clerigoParaPayload = (c: Clerigo): ClerigoPayload => ({
   dataOrdenacaoEpiscopal: c.dataOrdenacaoEpiscopal || '',
 });
 
-export const InfoField = ({
-  label,
-  value,
-  icon,
-}: {
-  label: string;
-  value?: React.ReactNode;
-  icon?: React.ReactNode;
-}) => (
-  <Paper
-    variant="outlined"
-    sx={{
-      p: 1.5,
-      borderRadius: 1.5,
-      bgcolor: 'background.paper',
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
-    }}
-  >
-    <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', mb: 0.5 }}>
-      {icon && <Box sx={{ color: 'primary.main', display: 'flex', fontSize: 16 }}>{icon}</Box>}
-      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-        {label}
-      </Typography>
-    </Stack>
-    <Typography variant="body2" sx={{ fontWeight: 500 }}>
-      {value || '-'}
-    </Typography>
-  </Paper>
-);
+export { InfoField } from '@/shared/presentation/components/InfoField';

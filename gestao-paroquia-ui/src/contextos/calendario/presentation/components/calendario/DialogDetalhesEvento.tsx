@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   Alert,
   Avatar,
@@ -55,35 +54,7 @@ const SETOR_PASTORAL_LABELS: Record<SetorPastoral, string> = {
   SOCIAL_CARIDADE: 'Social / Caridade',
 };
 
-/**
- * Campo de exibição rotulado usado na ficha de detalhes do evento — mesmo padrão visual
- * de `InfoField` em `fieis/fielConstants.tsx` (label + ícone + valor em Paper outlined),
- * seguindo o conceito visual de referência da página Fiéis.
- */
-const InfoField = ({ label, value, icon }: { label: string; value?: React.ReactNode; icon?: React.ReactNode }) => (
-  <Paper
-    variant="outlined"
-    sx={{
-      p: 2,
-      borderRadius: 2,
-      bgcolor: 'background.paper',
-      height: '100%',
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center',
-    }}
-  >
-    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 0.75 }}>
-      {icon && <Box sx={{ color: 'primary.main', display: 'flex', fontSize: 18 }}>{icon}</Box>}
-      <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-        {label}
-      </Typography>
-    </Stack>
-    <Typography variant="body2" sx={{ fontWeight: 600, lineHeight: 1.4 }}>
-      {value ?? '-'}
-    </Typography>
-  </Paper>
-);
+import { InfoField } from '@/shared/presentation/components/InfoField';
 
 export interface DialogDetalhesEventoProps {
   open: boolean;
