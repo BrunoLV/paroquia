@@ -33,6 +33,23 @@ public record AtualizarStatusIncidenteRequest(
         Instant dataNotificacaoTitulares,
 
         @Schema(description = "Atualização das medidas de mitigação e parecer do DPO")
-        String medidasMitigacao
+        String medidasMitigacao,
+
+        @Schema(description = "Data e hora UTC do envio da comunicação complementar à ANPD (Res. ANPD 15/2024)")
+        Instant comunicacaoComplementarEmUtc,
+
+        @Schema(description = "Indica se foi realizada avaliação formal de risco relevante")
+        Boolean riscoRelevanteAvaliado
 ) {
+    public AtualizarStatusIncidenteRequest(
+            StatusIncidente status,
+            Boolean notificadoAnpd,
+            Instant dataNotificacaoAnpd,
+            String protocoloAnpd,
+            Boolean notificadoTitulares,
+            Instant dataNotificacaoTitulares,
+            String medidasMitigacao) {
+        this(status, notificadoAnpd, dataNotificacaoAnpd, protocoloAnpd,
+                notificadoTitulares, dataNotificacaoTitulares, medidasMitigacao, null, null);
+    }
 }

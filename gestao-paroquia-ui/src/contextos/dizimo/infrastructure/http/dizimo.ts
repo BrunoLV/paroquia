@@ -102,3 +102,15 @@ export const obterRelatorioGerencial = async (
 
 export const obterMeuDizimo = async (): Promise<MeuDizimo> =>
   (await apiClient.get<MeuDizimo>(`${BASE}/meu-dizimo`)).data;
+
+export interface PreferenciasMeuDizimoPayload {
+  autorizarIntencaoAniversario: boolean;
+  autorizarParticipacaoSorteio: boolean;
+  nomeParaIntencao?: string;
+}
+
+export const atualizarPreferenciasMeuDizimo = async (
+  payload: PreferenciasMeuDizimoPayload,
+): Promise<void> => {
+  await apiClient.patch(`${BASE}/meu-dizimo/preferencias`, payload);
+};

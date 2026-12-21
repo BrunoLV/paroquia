@@ -178,13 +178,30 @@ class OrganizacaoApiIntegrationTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "PAROCO")
     void deveListarOrganizacaoMembros() throws Exception {
-        // Create a mock UUID
         UUID orgId = UUID.randomUUID();
         mockMvc.perform(get("/api/v1/organizacoes/" + orgId + "/membros")
                         .accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk());
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void deveNegarListarMembrosParaAdminTecnico() throws Exception {
+        UUID orgId = UUID.randomUUID();
+        mockMvc.perform(get("/api/v1/organizacoes/" + orgId + "/membros")
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(roles = "FIEL")
+    void deveNegarListarMembrosParaFielSemVinculo() throws Exception {
+        UUID orgId = UUID.randomUUID();
+        mockMvc.perform(get("/api/v1/organizacoes/" + orgId + "/membros")
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isForbidden());
     }
 
     @Test

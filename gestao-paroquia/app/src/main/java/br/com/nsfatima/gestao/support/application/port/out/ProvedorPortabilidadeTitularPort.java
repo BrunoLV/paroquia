@@ -13,4 +13,12 @@ public interface ProvedorPortabilidadeTitularPort {
 
     /** Exporta os dados pertencentes ao titular identificado por {@code fielId}, ou {@code null} se ausentes. */
     Object exportarParaFiel(UUID fielId);
+
+    /**
+     * Exporta os dados pertencentes ao clérigo identificado por {@code clerigoId} (paridade LGPD Art. 18, V),
+     * ou {@code null} quando este módulo não armazena dados de clérigos.
+     */
+    default Object exportarParaClerigo(UUID clerigoId) {
+        return null;
+    }
 }

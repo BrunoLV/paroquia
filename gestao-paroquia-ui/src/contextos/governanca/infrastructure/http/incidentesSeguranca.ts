@@ -19,6 +19,11 @@ export interface IncidenteSeguranca {
   dataNotificacaoTitulares?: string | null;
   status: StatusIncidente;
   criadoEmUtc: string;
+  prazoComunicacaoUtc?: string | null;
+  prazoVencido?: boolean;
+  prazoComplementarAnpdUtc?: string | null;
+  comunicacaoComplementarEmUtc?: string | null;
+  riscoRelevanteAvaliado?: boolean;
 }
 
 export interface RegistrarIncidentePayload {
@@ -39,6 +44,8 @@ export interface AtualizarStatusIncidentePayload {
   notificadoTitulares?: boolean;
   dataNotificacaoTitulares?: string;
   medidasMitigacao?: string;
+  comunicacaoComplementarEmUtc?: string;
+  riscoRelevanteAvaliado?: boolean;
 }
 
 export const listarIncidentesSeguranca = async (): Promise<IncidenteSeguranca[]> => {

@@ -8,6 +8,9 @@ import br.com.nsfatima.gestao.organizacao.application.usecase.ObterOrganogramaUs
 import br.com.nsfatima.gestao.organizacao.application.usecase.ListarOrganizacaoMembrosUseCase;
 import br.com.nsfatima.gestao.organizacao.domain.model.Organizacao;
 import br.com.nsfatima.gestao.organizacao.application.service.OrganizacaoService;
+import br.com.nsfatima.gestao.organizacao.domain.policy.PoliticaAcessoMembrosOrganizacao;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
+import org.springframework.security.access.AccessDeniedException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
@@ -48,14 +51,17 @@ public class OrganizacaoController {
     private final OrganizacaoService organizacaoService;
     private final ListarOrganizacaoMembrosUseCase listarOrganizacaoMembrosUseCase;
     private final ObterOrganogramaUseCase obterOrganogramaUseCase;
+    private final ResolvedorAtorPort resolvedorAtor;
 
     public OrganizacaoController(
             OrganizacaoService organizacaoService,
             ListarOrganizacaoMembrosUseCase listarOrganizacaoMembrosUseCase,
-            ObterOrganogramaUseCase obterOrganogramaUseCase) {
+            ObterOrganogramaUseCase obterOrganogramaUseCase,
+            ResolvedorAtorPort resolvedorAtor) {
         this.organizacaoService = organizacaoService;
         this.listarOrganizacaoMembrosUseCase = listarOrganizacaoMembrosUseCase;
         this.obterOrganogramaUseCase = obterOrganogramaUseCase;
+        this.resolvedorAtor = resolvedorAtor;
     }
 
     /**
@@ -220,7 +226,18 @@ public class OrganizacaoController {
     public List<OrganizacaoMembroResponse> listarMembros(
             @Parameter(description = "Identificador único da organização", required = true)
             @PathVariable UUID id) {
-        return listarOrganizacaoMembrosUseCase.execute(id);
+        var ator = resolvedorAtor.resolverObrigatorio();
+        if (!PoliticaAcessoMembrosOrganizacao.podeConsultar(ator, id)) {
+            throw new AccessDeniedException("Acesso negado à lista de membros desta organização.");
+        }
+        var membros = listarOrganizacaoMembrosUseCase.execute(id);
+        if (PoliticaAcessoMembrosOrganizacao.podeVerPendenciasIdoneidade(ator)) {
+            return membros;
+        }
+        return membros.stream()
+                .map(m -> new OrganizacaoMembroResponse(
+                        m.vinculoId(), m.fielId(), m.fielNome(), m.papel(), m.ativo(), m.apto(), List.of()))
+                .toList();
     }
 
     /**

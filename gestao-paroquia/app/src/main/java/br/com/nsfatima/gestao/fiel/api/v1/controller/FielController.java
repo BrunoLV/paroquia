@@ -1,7 +1,12 @@
 package br.com.nsfatima.gestao.fiel.api.v1.controller;
 
-import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
+import br.com.nsfatima.gestao.fiel.domain.policy.PoliticaSalvaguardaMenor;
 import br.com.nsfatima.gestao.fiel.domain.policy.PoliticaVisaoFiel;
+import br.com.nsfatima.gestao.fiel.domain.port.FielConsentimentoSecretariaPort;
+import br.com.nsfatima.gestao.fiel.domain.port.FielConsentimentoSecretariaPort.ComandoConsentimentoSecretaria;
+import br.com.nsfatima.gestao.fiel.domain.service.ValidacaoDocumentoCivil;
+import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
+import jakarta.servlet.http.HttpServletRequest;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.CriarFielRequest;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.FielResponse;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.FielConsultaResponse;
@@ -54,6 +59,8 @@ public class FielController {
     private final GerenciarCicloVidaFielUseCase cicloVidaFielUseCase;
     private final ResolvedorAtorPort actorContextResolver;
     private final ConsultaVinculoMembroPort consultaVinculoMembro;
+    private final FielConsentimentoSecretariaPort consentimentoSecretaria;
+    private final ValidacaoDocumentoCivil validacaoDocumento = new ValidacaoDocumentoCivil();
 
     public FielController(
             CriarFielUseCase createFielUseCase,
@@ -62,7 +69,8 @@ public class FielController {
             AtualizarFielUseCase updateFielUseCase,
             GerenciarCicloVidaFielUseCase cicloVidaFielUseCase,
             ResolvedorAtorPort actorContextResolver,
-            ConsultaVinculoMembroPort consultaVinculoMembro) {
+            ConsultaVinculoMembroPort consultaVinculoMembro,
+            FielConsentimentoSecretariaPort consentimentoSecretaria) {
         this.createFielUseCase = createFielUseCase;
         this.getFielUseCase = getFielUseCase;
         this.listFieisUseCase = listFieisUseCase;
@@ -70,6 +78,7 @@ public class FielController {
         this.cicloVidaFielUseCase = cicloVidaFielUseCase;
         this.actorContextResolver = actorContextResolver;
         this.consultaVinculoMembro = consultaVinculoMembro;
+        this.consentimentoSecretaria = consentimentoSecretaria;
     }
 
     @GetMapping
@@ -118,7 +127,7 @@ public class FielController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('PAROCO', 'BISPO_DIOCESANO', 'VIGARIO', 'SECRETARIA_PAROQUIAL')")
+    @PreAuthorize("hasAnyRole('PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL')")
     @Operation(summary = "Cadastra um novo Fiel")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "Fiel cadastrado com sucesso",
@@ -128,13 +137,24 @@ public class FielController {
             @ApiResponse(responseCode = "403", description = "Acesso negado"),
             @ApiResponse(responseCode = "409", description = "Conflito de CPF cadastrado")
     })
-    public FielResponse criar(@RequestBody @Valid CriarFielRequest request) {
+    public FielResponse criar(
+            @RequestBody @Valid CriarFielRequest request,
+            HttpServletRequest httpRequest) {
         var context = actorContextResolver.resolverObrigatorio();
-        return createFielUseCase.execute(request, context.actor());
+        PoliticaSalvaguardaMenor.validar(
+                request.dataNascimento(), request.termoConsentimentoAceito(),
+                request.responsavelMenorNome(), request.responsavelMenorCpf(), validacaoDocumento);
+        FielResponse response = createFielUseCase.execute(request, context.actor());
+        consentimentoSecretaria.aplicarERegistrar(new ComandoConsentimentoSecretaria(
+                response.fielId(), request.termoConsentimentoAceito(), request.usoImagemAutorizado(),
+                request.permitirDivulgacaoAniversario(), request.responsavelMenorNome(),
+                request.responsavelMenorCpf(), httpRequest.getRemoteAddr(),
+                httpRequest.getHeader("User-Agent"), context.actor()));
+        return getFielUseCase.execute(response.fielId());
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('PAROCO', 'BISPO_DIOCESANO', 'VIGARIO', 'SECRETARIA_PAROQUIAL')")
+    @PreAuthorize("hasAnyRole('PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL')")
     @Operation(summary = "Atualiza um Fiel (substituição)")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Fiel atualizado com sucesso",
@@ -146,13 +166,13 @@ public class FielController {
     })
     public FielResponse atualizar(
             @Parameter(description = "Identificador único do fiel") @PathVariable UUID id,
-            @RequestBody AtualizarFielRequest request) {
-        var context = actorContextResolver.resolverObrigatorio();
-        return updateFielUseCase.execute(id, request, context.actor());
+            @RequestBody AtualizarFielRequest request,
+            HttpServletRequest httpRequest) {
+        return executarAtualizacao(id, request, httpRequest);
     }
 
     @PatchMapping("/{id}")
-    @PreAuthorize("hasAnyRole('PAROCO', 'BISPO_DIOCESANO', 'VIGARIO', 'SECRETARIA_PAROQUIAL')")
+    @PreAuthorize("hasAnyRole('PAROCO', 'BISPO_DIOCESANO', 'SECRETARIA_PAROQUIAL')")
     @Operation(summary = "Atualiza um Fiel (parcial)")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Campos do fiel atualizados com sucesso",
@@ -164,9 +184,9 @@ public class FielController {
     })
     public FielResponse atualizarParcial(
             @Parameter(description = "Identificador único do fiel") @PathVariable UUID id,
-            @RequestBody AtualizarFielRequest request) {
-        var context = actorContextResolver.resolverObrigatorio();
-        return updateFielUseCase.execute(id, request, context.actor());
+            @RequestBody AtualizarFielRequest request,
+            HttpServletRequest httpRequest) {
+        return executarAtualizacao(id, request, httpRequest);
     }
 
     @PatchMapping("/{id}/status")
@@ -212,5 +232,37 @@ public class FielController {
             return visao != PoliticaVisaoFiel.Visao.CONTATO;
         }
         return consultaVinculoMembro.pertenceAoGrupoAtivo(fielId, organizacaoId);
+    }
+
+    private FielResponse executarAtualizacao(UUID id, AtualizarFielRequest request, HttpServletRequest httpRequest) {
+        var context = actorContextResolver.resolverObrigatorio();
+        var atual = getFielUseCase.execute(id);
+        var nascimento = request.dataNascimento() != null ? request.dataNascimento() : atual.dataNascimento();
+        var cAtual = atual.consentimento();
+        boolean aceite = request.termoConsentimentoAceito() != null
+                ? request.termoConsentimentoAceito()
+                : (cAtual != null && Boolean.TRUE.equals(cAtual.termoConsentimentoAceito()));
+        String respNome = request.responsavelMenorNome() != null
+                ? request.responsavelMenorNome()
+                : (cAtual == null ? null : cAtual.responsavelMenorNome());
+        String respCpf = request.responsavelMenorCpf() != null
+                ? request.responsavelMenorCpf()
+                : (cAtual == null ? null : cAtual.responsavelMenorCpf());
+        if (Boolean.TRUE.equals(request.termoConsentimentoAceito())) {
+            PoliticaSalvaguardaMenor.validar(nascimento, true, respNome, respCpf, validacaoDocumento);
+        }
+        FielResponse response = updateFielUseCase.execute(id, request, context.actor());
+        if (request.termoConsentimentoAceito() != null) {
+            consentimentoSecretaria.aplicarERegistrar(new ComandoConsentimentoSecretaria(
+                    id, aceite,
+                    Boolean.TRUE.equals(request.usoImagemAutorizado() != null
+                            ? request.usoImagemAutorizado() : response.consentimento().usoImagemAutorizado()),
+                    Boolean.TRUE.equals(request.permitirDivulgacaoAniversario() != null
+                            ? request.permitirDivulgacaoAniversario() : response.permitirDivulgacaoAniversario()),
+                    respNome, respCpf, httpRequest.getRemoteAddr(),
+                    httpRequest.getHeader("User-Agent"), context.actor()));
+            return getFielUseCase.execute(id);
+        }
+        return response;
     }
 }

@@ -1,6 +1,7 @@
 package br.com.nsfatima.gestao.dizimo.api.v1.controller;
 
 import br.com.nsfatima.gestao.dizimo.api.v1.dto.DizimoRequests.AlterarStatusDizimistaRequest;
+import br.com.nsfatima.gestao.dizimo.api.v1.dto.DizimoRequests.AtualizarPreferenciasMeuDizimoRequest;
 import br.com.nsfatima.gestao.dizimo.api.v1.dto.DizimoRequests.AtualizarDizimistaRequest;
 import br.com.nsfatima.gestao.dizimo.api.v1.dto.DizimoRequests.CadastrarDizimistaRequest;
 import br.com.nsfatima.gestao.dizimo.api.v1.dto.DizimoRequests.ConfirmarEntregaSorteioRequest;
@@ -240,6 +241,17 @@ public class DizimoController {
     @Operation(summary = "Autoatendimento exclusivo do fiel titular (LGPD Art. 18)")
     public MeuDizimoDTO meuDizimo() {
         return meuDizimoUseCase.consultar();
+    }
+
+    @PatchMapping("/meu-dizimo/preferencias")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Atualiza ou revoga opt-ins de aniversário e sorteio do titular (LGPD Art. 8º, § 5º)")
+    public void atualizarPreferenciasMeuDizimo(
+            @RequestBody @Valid AtualizarPreferenciasMeuDizimoRequest request) {
+        meuDizimoUseCase.atualizarPreferencias(
+                request.autorizarIntencaoAniversario(),
+                request.autorizarParticipacaoSorteio(),
+                request.nomeParaIntencao());
     }
 
     private YearMonth parseCompetencia(String valor) {

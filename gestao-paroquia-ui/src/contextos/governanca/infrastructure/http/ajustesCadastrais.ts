@@ -9,11 +9,71 @@ export interface PreferenciasPrivacidadePayload {
   permitirDivulgacaoAniversario?: boolean;
 }
 
-export const exportarMeusDados = async (): Promise<Record<string, unknown>> => {
-  const response = await apiClient.get<Record<string, unknown>>('/meu-perfil/portabilidade');
-  return response.data;
+export interface PreferenciasPrivacidadeAtuais {
+  tipoTitular: 'FIEL' | 'CLERIGO';
+  usoImagemAutorizado: boolean;
+  permitirDivulgacaoAniversario: boolean;
+}
+
+const isNotFound = (err: unknown): boolean =>
+  typeof err === 'object' && err !== null && 'response' in err
+  && (err as { response?: { status?: number } }).response?.status === 404;
+
+export const obterPreferenciasPrivacidade = async (): Promise<PreferenciasPrivacidadeAtuais | null> => {
+  try {
+    const fiel = (await apiClient.get<{
+      consentimento?: { usoImagemAutorizado?: boolean; permitirDivulgacaoAniversario?: boolean };
+      permitirDivulgacaoAniversario?: boolean;
+    }>('/meu-perfil')).data;
+    return {
+      tipoTitular: 'FIEL',
+      usoImagemAutorizado: Boolean(fiel.consentimento?.usoImagemAutorizado),
+      permitirDivulgacaoAniversario: Boolean(
+        fiel.consentimento?.permitirDivulgacaoAniversario ?? fiel.permitirDivulgacaoAniversario,
+      ),
+    };
+  } catch (err) {
+    if (!isNotFound(err)) throw err;
+  }
+  try {
+    const clerigo = (await apiClient.get<{
+      usoImagemAutorizado: boolean;
+      permitirDivulgacaoAniversario: boolean;
+    }>('/clerigos/meu-perfil/preferencias-privacidade')).data;
+    return {
+      tipoTitular: 'CLERIGO',
+      usoImagemAutorizado: Boolean(clerigo.usoImagemAutorizado),
+      permitirDivulgacaoAniversario: Boolean(clerigo.permitirDivulgacaoAniversario),
+    };
+  } catch (err) {
+    if (isNotFound(err)) return null;
+    throw err;
+  }
 };
 
-export const atualizarPreferenciasPrivacidade = async (payload: PreferenciasPrivacidadePayload): Promise<void> => {
-  await apiClient.patch('/meu-perfil/preferencias-privacidade', payload);
+export const exportarMeusDados = async (): Promise<Record<string, unknown>> => {
+  try {
+    const response = await apiClient.get<Record<string, unknown>>('/meu-perfil/portabilidade');
+    return response.data;
+  } catch (err) {
+    if (!isNotFound(err)) throw err;
+    const response = await apiClient.get<Record<string, unknown>>('/clerigos/meu-perfil/portabilidade');
+    return response.data;
+  }
+};
+
+export const atualizarPreferenciasPrivacidade = async (
+  payload: PreferenciasPrivacidadePayload,
+  tipoTitular?: 'FIEL' | 'CLERIGO',
+): Promise<void> => {
+  if (tipoTitular === 'CLERIGO') {
+    await apiClient.patch('/clerigos/meu-perfil/preferencias-privacidade', payload);
+    return;
+  }
+  try {
+    await apiClient.patch('/meu-perfil/preferencias-privacidade', payload);
+  } catch (err) {
+    if (!isNotFound(err)) throw err;
+    await apiClient.patch('/clerigos/meu-perfil/preferencias-privacidade', payload);
+  }
 };

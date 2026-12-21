@@ -54,14 +54,15 @@ public class GerenciarConsentimentoPublicoUseCase {
             Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 - LGPD)
             e com o Código de Direito Canônico (Cân. 535):
             1. FINALIDADE PASTORAL: Os dados coletados destinam-se exclusivamente às finalidades eclesiais,
-            sacramentais, catequéticas e de comunicação comunitária da Paróquia.
-            2. REGISTROS SACRAMENTAIS HISTÓRICOS: Conforme o Art. 16, I da LGPD e o Cân. 535, assentos de
-            sacramentos (Batismo, Crisma, Matrimônio, Ordem) possuem fé pública e valor histórico perpétuo,
-            permanecendo arquivados perenemente nos livros paroquiais.
-            3. DIREITO DE REVOGAÇÃO: O titular pode revogar a qualquer momento o consentimento para fins de
-            comunicação, divulgação comunitária de aniversário e veiculação de imagem/voz através deste portal.
-            4. VEDAÇÃO COMERCIAL: É terminantemente proibida a comercialização, cessão onerosa ou uso dos dados
-            para marketing econômico de terceiros (Art. 11, § 4º da LGPD).
+            sacramentais, catequéticas, do dízimo e de comunicação comunitária da Paróquia (Arts. 6º, I e III e 11, I).
+            2. REGISTROS E PRAZOS DE GUARDA (Art. 9º, II e Art. 16): Cadastros inativos são anonimizados em até
+            2 anos; registros financeiros e do dízimo são preservados por 5 anos; assentos sacramentais possuem fé
+            pública e valor histórico perpétuo nos livros paroquiais (Cân. 535 CIC).
+            3. CONSEQUÊNCIAS DE NÃO CONSENTIR (Art. 18, VIII) E REVOGAÇÃO: Não fornecer ou revogar o consentimento
+            impede apenas o cadastro administrativo, o registro nominal de dízimo ou a divulgação opcional de imagem
+            e aniversário, sem qualquer prejuízo à participação livre nas celebrações litúrgicas abertas.
+            4. VEDAÇÃO COMERCIAL: É proibida a comercialização, cessão onerosa ou uso dos dados para marketing
+            econômico de terceiros, por força dos princípios de finalidade, necessidade e sigilo pastoral.
             """;
 
     private static final int MAX_PEDIDOS_CODIGO = 3;

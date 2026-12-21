@@ -118,7 +118,8 @@ public class ClerigoEntity extends BaseAuditableEntity {
     @Column(name = "data_hora_consentimento_utc")
     private Instant dataHoraConsentimentoUtc;
 
-    @Column(name = "ip_consentimento")
+    @Convert(converter = EncryptedStringConverter.class)
+    @Column(name = "ip_consentimento", length = 512)
     private String ipConsentimento;
 
     @Column(name = "versao_termo_consentimento", length = 20)

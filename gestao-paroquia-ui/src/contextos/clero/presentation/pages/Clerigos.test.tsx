@@ -66,7 +66,7 @@ const renderPage = () =>
 
 describe('Clero', () => {
   beforeEach(() => {
-    useAuthMock.mockReturnValue({ user: { id: 'admin', roles: ['ADMIN'] } });
+    useAuthMock.mockReturnValue({ user: { id: 'paroco', roles: ['PAROCO'] } });
   });
 
   it('oferece cadastro e exibe o histórico canônico na ficha administrativa', async () => {

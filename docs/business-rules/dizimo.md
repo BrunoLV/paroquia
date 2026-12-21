@@ -82,7 +82,7 @@ Organizar a partilha sistemática e voluntária dos bens em espírito de gratid�
 2. **Registro e Estorno de Devolução:** lançamento gera recibo anual sequencial (`DZ-AAAA-NNNNNN`); eventual estorno preserva o registro original marcado como `ESTORNADA`.
 3. **Acompanhamento de Assiduidade:** consulta por competência e comunidade destaca quantos e quais dizimistas ainda não registraram devolução no mês, permitindo lançamento rápido.
 4. **Aniversariantes e Sorteio Mensal:** extração litúrgica exportável (CSV/PDF/DOCX), pré-visualização da urna de elegíveis, execução aleatória criptográfica e confirmação de entrega da lembrança.
-5. **Autoatendimento (`Meu Dízimo`):** o fiel autenticado consulta exclusivamente seu próprio cadastro, grade de 12 meses, comprovantes e o resumo sintético anônimo da paróquia.
+5. **Autoatendimento (`Meu Dízimo`):** o fiel autenticado consulta exclusivamente seu próprio cadastro, grade de 12 meses, comprovantes e o resumo sintético anônimo da paróquia, além de gerenciar/revogar seus próprios opt-ins de intenção de aniversário e sorteio (`PATCH /api/v1/dizimo/meu-dizimo/preferencias`). A revogação do consentimento geral no Portal desliga automaticamente esses opt-ins (`ConsentimentoRevogadoEvent`).
 
 ---
 

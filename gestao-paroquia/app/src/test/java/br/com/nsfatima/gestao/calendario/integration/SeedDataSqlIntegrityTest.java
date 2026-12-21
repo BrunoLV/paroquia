@@ -76,7 +76,9 @@ public class SeedDataSqlIntegrityTest {
                         'flyway_schema_history',
                         'anos_liturgicos',
                         'tb_ciclo_liturgico',
-                        'tb_solenidade_liturgica'
+                        'tb_solenidade_liturgica',
+                        'ropa_operacoes',
+                        'ripd_avaliacoes'
                     )
                     LOOP
                         EXECUTE 'TRUNCATE TABLE calendario.' || quote_ident(tabela.tablename)
@@ -88,8 +90,10 @@ public class SeedDataSqlIntegrityTest {
 
     @Test
     void seedDataSqlShouldExecuteWithoutErrorsAndPopulateTables() throws Exception {
-        assertEquals(42, flyway.info().applied().length,
-                "O esquema deve conter as 42 migrações Flyway versionadas (incluindo V044 módulo Dízimo)");
+        assertEquals(43, flyway.info().applied().length,
+                "O esquema deve conter as 43 migrações Flyway versionadas (incluindo V045 LGPD integral)");
+        assertThat(contar("SELECT COUNT(*) FROM calendario.ropa_operacoes")).isGreaterThanOrEqualTo(9);
+        assertThat(contar("SELECT COUNT(*) FROM calendario.ripd_avaliacoes")).isGreaterThanOrEqualTo(3);
 
         Path seedFilePath = Path.of("../docker/seed-data.sql");
         assertTrue(Files.exists(seedFilePath), "seed-data.sql file must exist in docker directory");

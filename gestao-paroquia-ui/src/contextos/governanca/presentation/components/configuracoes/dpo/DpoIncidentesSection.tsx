@@ -13,10 +13,12 @@ import {
   DialogTitle,
   Divider,
   FormControl,
+  FormControlLabel,
   Grid,
   MenuItem,
   Paper,
   Stack,
+  Switch,
   Table,
   TableBody,
   TableCell,
@@ -87,6 +89,8 @@ export const DpoIncidentesSection: React.FC = () => {
   const [editNotificadoAnpd, setEditNotificadoAnpd] = useState(false);
   const [editProtocoloAnpd, setEditProtocoloAnpd] = useState('');
   const [editNotificadoTitulares, setEditNotificadoTitulares] = useState(false);
+  const [editRiscoAvaliado, setEditRiscoAvaliado] = useState(true);
+  const [editComplementarEnviada, setEditComplementarEnviada] = useState(false);
   const [editMedidas, setEditMedidas] = useState('');
 
   const carregarIncidentes = async () => {
@@ -137,6 +141,8 @@ export const DpoIncidentesSection: React.FC = () => {
     setEditNotificadoAnpd(incidente.notificadoAnpd);
     setEditProtocoloAnpd(incidente.protocoloAnpd || '');
     setEditNotificadoTitulares(incidente.notificadoTitulares);
+    setEditRiscoAvaliado(incidente.riscoRelevanteAvaliado ?? true);
+    setEditComplementarEnviada(Boolean(incidente.comunicacaoComplementarEmUtc));
     setEditMedidas(incidente.medidasMitigacao || '');
     setOpenModalDetalhes(true);
   };
@@ -153,6 +159,10 @@ export const DpoIncidentesSection: React.FC = () => {
       medidasMitigacao: editMedidas.trim() || undefined,
       dataNotificacaoAnpd: editNotificadoAnpd ? new Date().toISOString() : undefined,
       dataNotificacaoTitulares: editNotificadoTitulares ? new Date().toISOString() : undefined,
+      riscoRelevanteAvaliado: editRiscoAvaliado,
+      comunicacaoComplementarEmUtc: editComplementarEnviada
+        ? (incidenteSelecionado.comunicacaoComplementarEmUtc || new Date().toISOString())
+        : undefined,
     };
 
     try {
@@ -405,6 +415,16 @@ export const DpoIncidentesSection: React.FC = () => {
                   />
                 </Box>
                 <Typography variant="body2">{incidenteSelecionado.descricao}</Typography>
+                <Alert severity={incidenteSelecionado.prazoVencido ? 'error' : 'info'} variant="outlined">
+                  <strong>Prazos Res. CD/ANPD nº 15/2024:</strong> Comunicação inicial (3 dias úteis):{' '}
+                  {incidenteSelecionado.prazoComunicacaoUtc
+                    ? formatDateBr(incidenteSelecionado.prazoComunicacaoUtc)
+                    : '—'}{' '}
+                  • Comunicação complementar (20 dias úteis):{' '}
+                  {incidenteSelecionado.prazoComplementarAnpdUtc
+                    ? formatDateBr(incidenteSelecionado.prazoComplementarAnpdUtc)
+                    : '—'}
+                </Alert>
                 <Divider />
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 4 }}>
@@ -443,6 +463,32 @@ export const DpoIncidentesSection: React.FC = () => {
                       disabled={!editNotificadoAnpd}
                       value={editProtocoloAnpd}
                       onChange={(e) => setEditProtocoloAnpd(e.target.value)}
+                    />
+                  </Grid>
+                </Grid>
+                <Grid container spacing={2}>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          size="small"
+                          checked={editRiscoAvaliado}
+                          onChange={(e) => setEditRiscoAvaliado(e.target.checked)}
+                        />
+                      }
+                      label="Avaliação de risco relevante concluída"
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          size="small"
+                          checked={editComplementarEnviada}
+                          onChange={(e) => setEditComplementarEnviada(e.target.checked)}
+                        />
+                      }
+                      label="Comunicação complementar enviada à ANPD (20 dias úteis)"
                     />
                   </Grid>
                 </Grid>

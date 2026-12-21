@@ -16,7 +16,8 @@ public class IncidenteSegurancaMapper {
                 e.getId(), e.getTitulo(), e.getDescricao(), e.getTipoDadoAfetado(), e.getCategoriaGravidade(),
                 e.getDataOcorrencia(), e.getDataDeteccao(), e.getMedidasMitigacao(), e.isNotificadoAnpd(),
                 e.getDataNotificacaoAnpd(), e.getProtocoloAnpd(), e.isNotificadoTitulares(),
-                e.getDataNotificacaoTitulares(), e.getStatus());
+                e.getDataNotificacaoTitulares(), e.getStatus(),
+                e.getComunicacaoComplementarEmUtc(), e.isRiscoRelevanteAvaliado());
     }
 
     public IncidenteSegurancaEntity toEntity(IncidenteSeguranca d) {
@@ -40,5 +41,8 @@ public class IncidenteSegurancaMapper {
         e.setNotificadoTitulares(d.notificadoTitulares());
         e.setDataNotificacaoTitulares(d.dataNotificacaoTitulares());
         e.setStatus(d.status());
+        e.setPrazoComplementarAnpdUtc(d.prazoComplementarAnpd());
+        e.setComunicacaoComplementarEmUtc(d.comunicacaoComplementarEmUtc());
+        e.setRiscoRelevanteAvaliado(d.riscoRelevanteAvaliado());
     }
 }

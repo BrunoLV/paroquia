@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Avatar,
   Box,
@@ -25,6 +25,7 @@ import { useNotification } from '@/shared/presentation/context/NotificationConte
 import {
   exportarMeusDados,
   atualizarPreferenciasPrivacidade,
+  obterPreferenciasPrivacidade,
 } from '@/contextos/governanca/infrastructure/http/ajustesCadastrais';
 
 interface MeuPerfilPrivacidadeModalProps {
@@ -55,9 +56,26 @@ export const MeuPerfilPrivacidadeModal: React.FC<MeuPerfilPrivacidadeModalProps>
   }
 
   const [usoImagemAutorizado, setUsoImagemAutorizado] = useState(false);
-  const [permitirDivulgacaoAniversario, setPermitirDivulgacaoAniversario] = useState(true);
+  const [permitirDivulgacaoAniversario, setPermitirDivulgacaoAniversario] = useState(false);
+  const [tipoTitular, setTipoTitular] = useState<'FIEL' | 'CLERIGO' | undefined>(undefined);
   const [baixandoPortabilidade, setBaixandoPortabilidade] = useState(false);
   const [salvandoPreferencias, setSalvandoPreferencias] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    let ativo = true;
+    obterPreferenciasPrivacidade()
+      .then((prefs) => {
+        if (!ativo || !prefs) return;
+        setTipoTitular(prefs.tipoTitular);
+        setUsoImagemAutorizado(prefs.usoImagemAutorizado);
+        setPermitirDivulgacaoAniversario(prefs.permitirDivulgacaoAniversario);
+      })
+      .catch(() => undefined);
+    return () => {
+      ativo = false;
+    };
+  }, [open]);
 
   const handleBaixarDados = async () => {
     try {
@@ -87,7 +105,7 @@ export const MeuPerfilPrivacidadeModal: React.FC<MeuPerfilPrivacidadeModalProps>
       await atualizarPreferenciasPrivacidade({
         usoImagemAutorizado,
         permitirDivulgacaoAniversario,
-      });
+      }, tipoTitular);
       showSuccess('Preferências de privacidade atualizadas com sucesso.');
     } catch {
       showError('Erro ao atualizar preferências de privacidade.');

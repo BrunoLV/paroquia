@@ -5,8 +5,10 @@ import br.com.nsfatima.gestao.dizimo.domain.model.SorteioDizimo;
 import br.com.nsfatima.gestao.dizimo.domain.model.SorteioDizimoId;
 import br.com.nsfatima.gestao.dizimo.domain.type.CriterioElegibilidadeSorteio;
 import br.com.nsfatima.gestao.dizimo.domain.type.StatusEntregaSorteio;
+import br.com.nsfatima.gestao.support.infrastructure.crypto.EncryptedStringConverter;
 import br.com.nsfatima.gestao.support.infrastructure.persistence.entity.BaseAuditableEntity;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -47,7 +49,8 @@ public class SorteioDizimoEntity extends BaseAuditableEntity {
     @Column(name = "dizimista_ganhador_id", nullable = false)
     private UUID dizimistaGanhadorId;
 
-    @Column(name = "nome_ganhador_exibicao", nullable = false, length = 150)
+    @Convert(converter = EncryptedStringConverter.class)
+    @Column(name = "nome_ganhador_exibicao", nullable = false, length = 512)
     private String nomeGanhadorExibicao;
 
     @Enumerated(EnumType.STRING)

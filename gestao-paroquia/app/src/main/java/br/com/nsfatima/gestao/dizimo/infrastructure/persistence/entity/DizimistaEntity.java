@@ -6,8 +6,11 @@ import br.com.nsfatima.gestao.dizimo.domain.model.Dizimista;
 import br.com.nsfatima.gestao.dizimo.domain.model.DizimistaId;
 import br.com.nsfatima.gestao.dizimo.domain.type.MeioDevolucao;
 import br.com.nsfatima.gestao.dizimo.domain.type.StatusDizimista;
+import br.com.nsfatima.gestao.support.infrastructure.crypto.EncryptedLocalDateConverter;
+import br.com.nsfatima.gestao.support.infrastructure.crypto.EncryptedStringConverter;
 import br.com.nsfatima.gestao.support.infrastructure.persistence.entity.BaseAuditableEntity;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -35,10 +38,12 @@ public class DizimistaEntity extends BaseAuditableEntity {
     @Column(name = "codigo_dizimista", nullable = false, unique = true, length = 20)
     private String codigoDizimista;
 
-    @Column(name = "nome_para_intencao", length = 150)
+    @Convert(converter = EncryptedStringConverter.class)
+    @Column(name = "nome_para_intencao", length = 512)
     private String nomeParaIntencao;
 
-    @Column(name = "data_aniversario_matrimonio")
+    @Convert(converter = EncryptedLocalDateConverter.class)
+    @Column(name = "data_aniversario_matrimonio", length = 512)
     private LocalDate dataAniversarioMatrimonio;
 
     @Column(name = "dia_preferencial")
