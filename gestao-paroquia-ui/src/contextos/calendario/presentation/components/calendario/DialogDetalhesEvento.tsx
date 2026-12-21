@@ -91,14 +91,7 @@ const DialogDetalhesEvento = ({
   <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
     {event && (
       <>
-        <DialogTitle sx={{ py: 2.5, px: { xs: 2.5, sm: 3.5 }, fontWeight: 700 }}>
-          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-            <Typography variant="h6" component="div" sx={{ fontWeight: 700 }}>
-              Detalhes do evento
-            </Typography>
-            <StatusIcon {...getEventoStatusMeta(event.status)} />
-          </Stack>
-        </DialogTitle>
+        <DialogTitle>Detalhes do evento</DialogTitle>
         <DialogContent dividers sx={{ ...DIALOG_CONTENT_SCROLL_SX, p: { xs: 2.5, sm: 3.5 } }}>
           <Stack spacing={3.5}>
             {/* Quando este evento tem uma solicitação de aprovação em aberto
@@ -145,6 +138,7 @@ const DialogDetalhesEvento = ({
                   {getOrgName(event.organizacaoResponsavelId, event.igrejaVinculoId)}
                 </Typography>
                 <Stack direction="row" spacing={1.5} sx={{ mt: 1, flexWrap: 'wrap', gap: 0.5 }}>
+                  <StatusIcon {...getEventoStatusMeta(event.status)} />
                   <StatusIcon
                     label={getFormatoEventoLabel(event.formato)}
                     color="default"

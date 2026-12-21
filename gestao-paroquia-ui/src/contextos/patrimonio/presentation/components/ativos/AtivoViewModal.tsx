@@ -71,17 +71,7 @@ export const AtivoViewModal: React.FC<AtivoViewModalProps> = ({
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-      <DialogTitle>
-        <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
-          <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
-            <AccountBalanceIcon color="primary" sx={{ fontSize: 28 }} />
-            <Typography variant="h6" component="div">
-              {ativo.nome}
-            </Typography>
-          </Stack>
-          <StatusIcon {...statusMeta} />
-        </Stack>
-      </DialogTitle>
+      <DialogTitle>{ativo.nome}</DialogTitle>
 
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Grid container spacing={2}>
@@ -118,6 +108,7 @@ export const AtivoViewModal: React.FC<AtivoViewModalProps> = ({
                   Tombamento: {ativo.codigoTombamento}
                 </Typography>
                 <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: 'wrap', gap: 0.5 }}>
+                  <StatusIcon {...statusMeta} />
                   <StatusIcon {...categoriaMeta} />
                   {ativo.isReservavel && (
                     <StatusIcon label="Reservável" color="primary" icon={<BookmarkIcon />} tooltip="Este bem pode ser reservado para eventos" />

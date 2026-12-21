@@ -338,5 +338,5 @@ export function getSolemnitiesForYear(year: number): SolemnityInfo[] {
     { chave: 'NATAL_DO_SENHOR', nome: 'Natal do Senhor', date: new Date(year, 11, 25), corLiturgica: 'BRANCO', fatorDemanda: 3.0, tipo: 'FIXA' },
   ];
 
-  return [...movel, ...fixas].sort((a, b) => a.date.getTime() - b.date.getTime());
+  return [...movel, ...fixas].toSorted((a, b) => a.date.getTime() - b.date.getTime());
 }

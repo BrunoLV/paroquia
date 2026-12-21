@@ -10,7 +10,6 @@ import {
   Chip,
   Alert,
 } from '@mui/material';
-import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import EventBusyIcon from '@mui/icons-material/EventBusy';
 import EditCalendarIcon from '@mui/icons-material/EditCalendar';
 import HowToVoteIcon from '@mui/icons-material/HowToVote';
@@ -69,12 +68,7 @@ export const EventoConflitoRecursoDialog: React.FC<EventoConflitoRecursoDialogPr
 
   return (
     <Dialog open={open} onClose={() => !isSubmitting && onClose()} maxWidth="md" fullWidth>
-      <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1.5, color: 'warning.main' }}>
-        <WarningAmberIcon color="warning" sx={{ fontSize: 28 }} />
-        <Typography variant="h6" component="span" sx={{ fontWeight: 700 }}>
-          Conflitos Identificados com Eventos/Reservas Aprovados
-        </Typography>
-      </DialogTitle>
+      <DialogTitle>Conflitos Identificados com Eventos/Reservas Aprovados</DialogTitle>
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Alert severity="warning" sx={{ mb: 2.5 }}>
           {mensagem ||

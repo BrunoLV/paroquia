@@ -203,7 +203,7 @@ export const formatarHorarioEvento = (
     .filter((p) => p && p !== 'PERSONALIZADO' && p !== 'DIA_INTEIRO');
 
   if (periodosLimpos.length > 1) {
-    const ordenados = [...periodosLimpos].sort((a, b) => {
+    const ordenados = periodosLimpos.toSorted((a, b) => {
       const ordem: Record<string, number> = { MADRUGADA: 1, MANHA: 2, TARDE: 3, NOITE: 4 };
       return (ordem[a] || 99) - (ordem[b] || 99);
     });

@@ -90,4 +90,22 @@ describe('NotificationProvider', () => {
     const alert = screen.getByRole('alert');
     expect(alert).toHaveStyle({ whiteSpace: 'pre-line' });
   });
+
+  it('queues consecutive notifications without losing messages', () => {
+    render(
+      <NotificationProvider>
+        <TestComponent />
+      </NotificationProvider>
+    );
+
+    fireEvent.click(screen.getByText('Success Button'));
+    expect(screen.getByRole('alert')).toHaveTextContent('Success message');
+
+    fireEvent.click(screen.getByText('Error Button'));
+    act(() => {
+      jest.runOnlyPendingTimers();
+    });
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Error message');
+  });
 });

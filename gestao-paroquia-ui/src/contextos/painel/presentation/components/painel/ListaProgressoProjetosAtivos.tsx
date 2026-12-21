@@ -48,7 +48,7 @@ const ListaProgressoProjetosAtivos: React.FC<ListaProgressoProjetosAtivosProps> 
 
   // Projetos em risco recebem prioridade máxima no topo da lista
   const projetosOrdenados = React.useMemo(() => {
-    return [...projects].sort((a, b) => {
+    return projects.toSorted((a, b) => {
       if (a.emRisco === b.emRisco) return 0;
       return a.emRisco ? -1 : 1;
     });

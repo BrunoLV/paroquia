@@ -1,5 +1,5 @@
 import React, {useRef, useState} from 'react';
-import {CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem} from '@mui/material';
+import {Box, CircularProgress, ListItemIcon, ListItemText, Menu, MenuItem} from '@mui/material';
 import FileDownloadIcon from '@mui/icons-material/FileDownload';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import ImageIcon from '@mui/icons-material/Image';
@@ -37,7 +37,7 @@ export const OrganogramaExportButton: React.FC<OrganogramaExportButtonProps> = (
 
   return (
     <>
-      <span ref={anchorRef} style={{ display: 'inline-block' }}>
+      <Box component="span" ref={anchorRef} sx={{ display: 'inline-block' }}>
         <ActionButton
           title={buttonTitle}
           icon={
@@ -58,7 +58,7 @@ export const OrganogramaExportButton: React.FC<OrganogramaExportButtonProps> = (
           disabled={isExporting}
           onClick={handleClick}
         />
-      </span>
+      </Box>
 
       <Menu
         anchorEl={anchorEl}

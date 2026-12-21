@@ -3,6 +3,7 @@ import { Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@
 import DeleteIcon from '@mui/icons-material/Delete';
 import CloseIcon from '@mui/icons-material/Close';
 import ActionButton from '@/shared/presentation/components/ActionButton';
+import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import { Local } from '@/shared/domain/types/types';
 
 interface LocalDeleteConfirmDialogProps {
@@ -27,7 +28,7 @@ export const LocalDeleteConfirmDialog: React.FC<LocalDeleteConfirmDialogProps> =
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
       <DialogTitle>Excluir Local</DialogTitle>
-      <DialogContent>
+      <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Typography sx={{ pt: 1 }}>
           Tem certeza que deseja excluir o local <strong>{local?.nome}</strong>?
         </Typography>

@@ -28,7 +28,7 @@ export const MetricasEstrategicasWidget: React.FC = () => {
   const { taxaProjetos, slaDespacho, impactoSocial, concorrenciaInterpastoral } = data;
 
   return (
-    <Card sx={{ mb: 3, bgcolor: theme.custom?.subtlePanelBg ?? '#F8F9FA' }}>
+    <Card sx={{ mb: 3, bgcolor: theme.custom?.subtlePanelBg ?? 'action.hover' }}>
       <CardContent>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, flexWrap: 'wrap' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>

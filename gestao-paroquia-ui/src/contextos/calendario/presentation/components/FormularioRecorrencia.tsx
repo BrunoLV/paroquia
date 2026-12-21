@@ -90,7 +90,7 @@ export const FormularioRecorrencia: React.FC<FormularioRecorrenciaProps> = ({ ru
   };
 
   return (
-    <Box sx={{ p: 2, bgcolor: theme.custom?.subtlePanelBg ?? '#F8F9FA', border: '1px solid', borderColor: 'divider' }}>
+    <Box sx={{ p: 2, bgcolor: theme.custom?.subtlePanelBg ?? 'action.hover', border: '1px solid', borderColor: 'divider' }}>
       <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 600 }}>
         Configurações de Repetição
       </Typography>

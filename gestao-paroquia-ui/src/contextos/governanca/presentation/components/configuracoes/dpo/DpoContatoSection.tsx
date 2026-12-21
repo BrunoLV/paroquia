@@ -70,7 +70,7 @@ export const DpoContatoSection: React.FC = () => {
           </Alert>
         )}
 
-        <form onSubmit={handleSalvarDpo}>
+        <form onSubmit={handleSalvarDpo} noValidate>
           <Grid container spacing={2}>
             <Grid size={{ xs: 12, sm: 4 }}>
               <TextField

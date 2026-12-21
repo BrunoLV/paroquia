@@ -64,7 +64,7 @@ export const VisualizacaoHojeCalendario = ({
   const seasonStyle = getLiturgicalSeasonStyle(season);
 
   // Ordenação cronológica dos eventos do dia
-  const sortedEvents = [...events].sort(
+  const sortedEvents = events.toSorted(
     (a, b) => new Date(a.inicio).getTime() - new Date(b.inicio).getTime()
   );
 

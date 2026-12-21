@@ -6,9 +6,7 @@ import {
   AccordionSummary,
   Box,
   CircularProgress,
-  IconButton,
   Stack,
-  Tooltip,
   Typography,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
@@ -16,6 +14,7 @@ import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineOutlin
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 import EventRepeatIcon from '@mui/icons-material/EventRepeat';
 import { getAprovacaoOcorrencias } from '@/contextos/aprovacao/infrastructure/http/aprovacoes';
+import IconActionButton from '@/shared/presentation/components/IconActionButton';
 import StatusIcon from '@/shared/presentation/components/StatusIcon';
 import { getAprovacaoStatusMeta } from '@/shared/utils/statusMeta/aprovacaoStatus';
 
@@ -104,30 +103,22 @@ const OcorrenciasRecorrenciaAprovacao: React.FC<OcorrenciasRecorrenciaAprovacaoP
 
                   {item.status === 'PENDENTE' && statusPai === 'PENDENTE' && (
                     <Stack direction="row" spacing={1}>
-                      <Tooltip title="Aprovar esta data">
-                        <span>
-                          <IconButton
-                            size="small"
-                            color="success"
-                            disabled={disabled}
-                            onClick={() => onDecidirOcorrencia(item.id, 'APROVADA')}
-                          >
-                            <CheckCircleOutlineIcon fontSize="small" />
-                          </IconButton>
-                        </span>
-                      </Tooltip>
-                      <Tooltip title="Rejeitar esta data">
-                        <span>
-                          <IconButton
-                            size="small"
-                            color="error"
-                            disabled={disabled}
-                            onClick={() => onDecidirOcorrencia(item.id, 'REPROVADA')}
-                          >
-                            <HighlightOffIcon fontSize="small" />
-                          </IconButton>
-                        </span>
-                      </Tooltip>
+                      <IconActionButton
+                        title="Aprovar esta data"
+                        size="small"
+                        color="success"
+                        disabled={disabled}
+                        icon={<CheckCircleOutlineIcon fontSize="small" />}
+                        onClick={() => onDecidirOcorrencia(item.id, 'APROVADA')}
+                      />
+                      <IconActionButton
+                        title="Rejeitar esta data"
+                        size="small"
+                        color="error"
+                        disabled={disabled}
+                        icon={<HighlightOffIcon fontSize="small" />}
+                        onClick={() => onDecidirOcorrencia(item.id, 'REPROVADA')}
+                      />
                     </Stack>
                   )}
                 </Box>

@@ -1,6 +1,5 @@
 import React, { useRef, useState } from 'react';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CircularProgress from '@mui/material/CircularProgress';
@@ -8,6 +7,8 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import SaveIcon from '@mui/icons-material/Save';
+import ActionButton from '@/shared/presentation/components/ActionButton';
 import logger from '@/shared/infrastructure/logging/logger';
 
 interface LogoUploadCardProps {
@@ -113,25 +114,25 @@ export const LogoUploadCard: React.FC<LogoUploadCardProps> = ({
               accept="image/png,image/jpeg,image/webp,image/svg+xml"
               style={{ display: 'none' }}
             />
-            <Button
+            <ActionButton
+              title="Escolher Imagem"
               variant="outlined"
               size="small"
-              startIcon={<CloudUploadIcon />}
+              color="primary"
+              icon={<CloudUploadIcon />}
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploading}
-            >
-              Escolher Imagem
-            </Button>
+            />
             {selectedFile && (
-              <Button
+              <ActionButton
+                title={isUploading ? 'Enviando...' : 'Salvar'}
                 variant="contained"
                 size="small"
+                color="primary"
                 onClick={handleSalvar}
                 disabled={isUploading}
-                startIcon={isUploading ? <CircularProgress size={16} color="inherit" /> : undefined}
-              >
-                {isUploading ? 'Enviando...' : 'Salvar'}
-              </Button>
+                icon={isUploading ? <CircularProgress size={16} color="inherit" /> : <SaveIcon />}
+              />
             )}
             {uploadSuccess && (
               <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', color: 'success.main' }}>

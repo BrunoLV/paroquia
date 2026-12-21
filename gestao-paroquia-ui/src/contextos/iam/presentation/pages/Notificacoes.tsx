@@ -8,6 +8,7 @@ import { Paper, Skeleton, Stack, Table, TableBody, TableCell, TableContainer, Ta
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { listarNotificacoes, marcarNotificacaoLida } from '@/contextos/iam/infrastructure/http/notificacoes';
 import PageHeader from '@/shared/presentation/components/PageHeader';
+import EmptyState from '@/shared/presentation/components/EmptyState';
 import StatusIcon from '@/shared/presentation/components/StatusIcon';
 import { useNotification } from '@/shared/presentation/context/NotificationContext';
 
@@ -60,10 +61,12 @@ const Notificacoes = () => {
               <TableBody>
                 {lista.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={4} align="center">
-                      <Typography variant="body2" color="text.secondary" sx={{ py: 3 }}>
-                        Nenhuma notificação encontrada.
-                      </Typography>
+                    <TableCell colSpan={4} align="center" sx={{ py: 0 }}>
+                      <EmptyState
+                        icon={<NotificacaoIcon />}
+                        title="Nenhuma notificação encontrada."
+                        description="Quando houver avisos ou solicitações, eles aparecerão aqui."
+                      />
                     </TableCell>
                   </TableRow>
                 ) : (

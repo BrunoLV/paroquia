@@ -222,7 +222,7 @@ export const DpoSolicitacoesSection: React.FC = () => {
           maxWidth="sm"
           fullWidth
         >
-          <form onSubmit={handleSalvarRespostaSolicitacao}>
+          <form onSubmit={handleSalvarRespostaSolicitacao} noValidate>
             <DialogTitle>Atender Solicitação de Titular</DialogTitle>
             <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
               <Stack spacing={2}>

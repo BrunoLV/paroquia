@@ -26,6 +26,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import GroupAddIcon from '@mui/icons-material/GroupAdd';
+import GroupsIcon from '@mui/icons-material/Groups';
 import SaveIcon from '@mui/icons-material/Save';
 import {
   createPastoralOficial,
@@ -40,6 +41,7 @@ import {
 } from '@/shared/domain/types/types';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import ConfirmDialog from '@/shared/presentation/components/ConfirmDialog';
+import EmptyState from '@/shared/presentation/components/EmptyState';
 import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
 import SearchableTablePagination from '@/shared/presentation/components/SearchableTablePagination';
 import TableActionMenu from '@/shared/presentation/components/TableActionMenu';
@@ -228,8 +230,12 @@ export const CatalogoOficialTab: React.FC = () => {
                 ))}
               {pastoraisOficiais.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={4} align="center" sx={{ py: 3, color: 'text.secondary' }}>
-                    Nenhum tipo cadastrado.
+                  <TableCell colSpan={4} align="center" sx={{ py: 0 }}>
+                    <EmptyState
+                      icon={<GroupsIcon />}
+                      title="Nenhum tipo cadastrado."
+                      description="Cadastre pastorais orgânicas ou movimentos apostólicos oficiais."
+                    />
                   </TableCell>
                 </TableRow>
               )}

@@ -54,7 +54,7 @@ export const ReservaDevolucaoModal: React.FC<ReservaDevolucaoModalProps> = ({
 
   return (
     <Dialog open={open} onClose={handleClose} maxWidth="sm" fullWidth>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <DialogTitle sx={{ fontWeight: 700 }}>
           Registro de Devolução de Ativo
         </DialogTitle>

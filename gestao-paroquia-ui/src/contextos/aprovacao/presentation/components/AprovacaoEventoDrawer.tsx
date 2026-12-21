@@ -170,7 +170,7 @@ export const AprovacaoEventoDrawer: React.FC<AprovacaoEventoDrawerProps> = ({
             DETALHES DA PROPOSTA
           </Typography>
           <Box
-            sx={{ mb: 3, p: 2.5, borderRadius: 2, bgcolor: theme.custom?.subtlePanelBg ?? '#F8F9FA' }}
+            sx={{ mb: 3, p: 2.5, borderRadius: 2, bgcolor: theme.custom?.subtlePanelBg ?? 'action.hover' }}
           >
             {aprovacao.tipoSolicitacao === 'CANCELAMENTO' ? (
               <>
@@ -371,7 +371,7 @@ export const AprovacaoEventoDrawer: React.FC<AprovacaoEventoDrawerProps> = ({
                       : ''
                   }
                 >
-                  <span>
+                  <Box component="span">
                     <ActionButton
                       title={temConflitoRecurso ? 'Aprovação Bloqueada' : 'Aprovar solicitação'}
                       icon={<CheckCircleIcon />}
@@ -380,7 +380,7 @@ export const AprovacaoEventoDrawer: React.FC<AprovacaoEventoDrawerProps> = ({
                       disabled={isDecidindo || isDecidindoOcorrencia || temConflitoRecurso}
                       sx={{ border: '1px solid', borderColor: 'success.main' }}
                     />
-                  </span>
+                  </Box>
                 </Tooltip>
                 <ActionButton
                   title="Rejeitar solicitação"

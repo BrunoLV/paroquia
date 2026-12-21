@@ -174,7 +174,7 @@ export const ImportModal: React.FC<ImportModalProps> = ({
               <ActionButton title="Baixar Template Excel (.xlsx)" icon={<DownloadIcon />} color="primary" onClick={() => handleDownload('XLSX')} />
             </Box>
 
-            <Box sx={{ border: '2px dashed', borderColor: 'divider', p: 3, textAlign: 'center', bgcolor: theme.custom?.subtlePanelBg ?? '#F8F9FA' }}>
+            <Box sx={{ border: '2px dashed', borderColor: 'divider', p: 3, textAlign: 'center', bgcolor: theme.custom?.subtlePanelBg ?? 'action.hover' }}>
               <ActionButton title="Selecionar Arquivo CSV ou Excel" icon={<UploadIcon />} color="primary" component="label">
                 <input
                   type="file"
