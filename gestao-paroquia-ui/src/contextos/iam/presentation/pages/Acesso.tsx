@@ -55,6 +55,7 @@ const rotasRetomaveis = new Set([
   '/projetos',
   '/reservas',
   '/sacramentos',
+  '/dizimo',
   '/ativos',
   '/locais',
   '/organizacoes',

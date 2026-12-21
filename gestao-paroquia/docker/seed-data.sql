@@ -1600,3 +1600,91 @@ SET telefone = '(11) 9' || LPAD((ABS(('x' || SUBSTR(MD5(id::text), 1, 7))::bit(2
                LPAD((ABS(('x' || SUBSTR(MD5(nome), 1, 7))::bit(28)::int) % 10000)::text, 4, '0')
 WHERE telefone IS NULL AND tipo <> 'CONSELHO';
 UPDATE calendario.organizacao SET contato = COALESCE(email, telefone);
+
+-- ==============================================================================
+-- Módulo Dízimo (CNBB Doc. 106, CIC 1983 e LGPD Art. 11, I)
+-- ==============================================================================
+INSERT INTO calendario.membro_grupo (id, fiel_id, organizacao_id, tipo_organizacao, papel, igreja_vinculo_id, ativo, criado_em_utc, atualizado_em_utc)
+SELECT '96000000-0000-0000-0000-000000000001', '1f000000-0000-0000-0000-000000000022', '00000000-0000-0000-0000-0000000002d1', 'PASTORAL', 'coordenador', '00000000-0000-0000-0000-000000000200', TRUE, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+WHERE NOT EXISTS (
+    SELECT 1 FROM calendario.membro_grupo
+    WHERE fiel_id = '1f000000-0000-0000-0000-000000000022' AND organizacao_id = '00000000-0000-0000-0000-0000000002d1'
+);
+
+INSERT INTO calendario.dizimistas (
+    id, fiel_id, unidade_territorial_id, codigo_dizimista, nome_para_intencao, data_aniversario_matrimonio,
+    dia_preferencial, valor_compromisso, meio_preferencial, status, data_adesao,
+    consentimento_aceito, consentimento_data_hora_utc, consentimento_versao,
+    autorizar_intencao_aniversario, autorizar_participacao_sorteio, motivo_status,
+    criado_em_utc, atualizado_em_utc, criado_por, atualizado_por
+)
+VALUES
+    ('d1000000-0000-0000-0000-000000000001', '1f000000-0000-0000-0000-000000000002', '00000000-0000-0000-0000-000000000100', 'DZ-0001', 'Maria Oliveira e Família', DATE '2010-05-15', 10, 200.00, 'PIX', 'ATIVO', (CURRENT_DATE - INTERVAL '14 months')::date, TRUE, CURRENT_TIMESTAMP, 'v1.0', TRUE, TRUE, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed'),
+    ('d1000000-0000-0000-0000-000000000002', '1f000000-0000-0000-0000-000000000005', '00000000-0000-0000-0000-000000000100', 'DZ-0002', 'Maria do Conselho', NULL, 5, 150.00, 'TRANSFERENCIA', 'ATIVO', (CURRENT_DATE - INTERVAL '12 months')::date, TRUE, CURRENT_TIMESTAMP, 'v1.0', TRUE, TRUE, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed'),
+    ('d1000000-0000-0000-0000-000000000003', '1f000000-0000-0000-0000-000000000009', '00000000-0000-0000-0000-000000000100', 'DZ-0003', 'Lúcia de Oliveira', NULL, 15, 100.00, 'ENVELOPE', 'ATIVO', (CURRENT_DATE - INTERVAL '10 months')::date, TRUE, CURRENT_TIMESTAMP, 'v1.0', TRUE, FALSE, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed'),
+    ('d1000000-0000-0000-0000-000000000004', '1f000000-0000-0000-0000-000000000012', '00000000-0000-0000-0000-000000000100', 'DZ-0004', 'Pedro Finanças', DATE '2008-12-10', 20, 250.00, 'PIX', 'PAUSADO', (CURRENT_DATE - INTERVAL '18 months')::date, TRUE, CURRENT_TIMESTAMP, 'v1.0', FALSE, FALSE, 'Pausa temporária solicitada pelo fiel.', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed'),
+    ('d1000000-0000-0000-0000-000000000005', '1f000000-0000-0000-0000-000000000015', '00000000-0000-0000-0000-000000000200', 'DZ-0005', 'Casal Gabriel e Família', DATE '2014-03-22', 10, 180.00, 'PIX', 'ATIVO', (CURRENT_DATE - INTERVAL '12 months')::date, TRUE, CURRENT_TIMESTAMP, 'v1.0', TRUE, TRUE, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed'),
+    ('d1000000-0000-0000-0000-000000000006', '1f000000-0000-0000-0000-000000000022', '00000000-0000-0000-0000-000000000200', 'DZ-0006', 'Paulo Dízimo e Esposa', DATE '2005-12-18', 8, 120.00, 'DINHEIRO', 'ATIVO', (CURRENT_DATE - INTERVAL '15 months')::date, TRUE, CURRENT_TIMESTAMP, 'v1.0', TRUE, TRUE, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed'),
+    ('d1000000-0000-0000-0000-000000000007', '1f000000-0000-0000-0000-000000000021', '00000000-0000-0000-0000-000000000200', 'DZ-0007', 'Marta Acolhida', NULL, 12, 80.00, 'ENVELOPE', 'ATIVO', (CURRENT_DATE - INTERVAL '9 months')::date, TRUE, CURRENT_TIMESTAMP, 'v1.0', TRUE, TRUE, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed'),
+    ('d1000000-0000-0000-0000-000000000008', '1f000000-0000-0000-0000-000000000025', '00000000-0000-0000-0000-000000000300', 'DZ-0008', 'Clara Fiel', NULL, 10, 140.00, 'PIX', 'ATIVO', (CURRENT_DATE - INTERVAL '11 months')::date, TRUE, CURRENT_TIMESTAMP, 'v1.0', TRUE, TRUE, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed'),
+    ('d1000000-0000-0000-0000-000000000009', '1f000000-0000-0000-0000-000000000014', '00000000-0000-0000-0000-000000000300', 'DZ-0009', 'Lúcia Fernandes', NULL, 18, 90.00, 'PIX', 'ATIVO', (CURRENT_DATE - INTERVAL '8 months')::date, TRUE, CURRENT_TIMESTAMP, 'v1.0', FALSE, TRUE, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed'),
+    ('d1000000-0000-0000-0000-000000000010', '1f000000-0000-0000-0000-000000000023', '00000000-0000-0000-0000-000000000300', 'DZ-0010', 'Teresa Social', NULL, 25, 110.00, 'DINHEIRO', 'ATIVO', (CURRENT_DATE - INTERVAL '10 months')::date, TRUE, CURRENT_TIMESTAMP, 'v1.0', TRUE, TRUE, NULL, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 'seed', 'seed')
+ON CONFLICT (id) DO NOTHING;
+
+-- Devoluções mensais (últimos 6 meses): DZ-0001/0002/0005/0006/0008 assíduos; DZ-0003/0009 sem devolução no mês atual; DZ-0007/0010 atenção pastoral (3+ meses)
+INSERT INTO calendario.devolucoes_dizimo (
+    id, dizimista_id, competencia, tipo_devolucao, valor, data_devolucao, meio_pagamento,
+    unidade_territorial_id, numero_recibo, status, observacao_interna,
+    criado_em_utc, atualizado_em_utc, criado_por, atualizado_por
+)
+SELECT
+    ('d2000000-0000-0000-0000-' || LPAD((ROW_NUMBER() OVER (ORDER BY dz.codigo_dizimista, m.off))::text, 12, '0'))::uuid,
+    dz.id,
+    TO_CHAR((CURRENT_DATE - (m.off || ' months')::interval)::date, 'YYYY-MM'),
+    'MENSAL',
+    dz.valor_compromisso,
+    (DATE_TRUNC('month', CURRENT_DATE - (m.off || ' months')::interval) + INTERVAL '9 days')::date,
+    COALESCE(dz.meio_preferencial, 'PIX'),
+    dz.unidade_territorial_id,
+    'DZ-SEED-' || dz.codigo_dizimista || '-' || TO_CHAR((CURRENT_DATE - (m.off || ' months')::interval)::date, 'YYYYMM'),
+    'CONFIRMADA',
+    NULL,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP,
+    'seed',
+    'seed'
+FROM calendario.dizimistas dz
+CROSS JOIN (VALUES (0), (1), (2), (3), (4), (5)) AS m(off)
+WHERE dz.codigo_dizimista IN ('DZ-0001', 'DZ-0002', 'DZ-0005', 'DZ-0006', 'DZ-0008')
+   OR (dz.codigo_dizimista IN ('DZ-0003', 'DZ-0009') AND m.off BETWEEN 1 AND 5)
+   OR (dz.codigo_dizimista IN ('DZ-0007', 'DZ-0010') AND m.off BETWEEN 4 AND 5)
+ON CONFLICT (numero_recibo) DO NOTHING;
+
+INSERT INTO calendario.sorteios_dizimo (
+    id, competencia, unidade_territorial_id, descricao_presente, criterio_elegibilidade,
+    excluir_ganhadores_meses, total_elegiveis, dizimista_ganhador_id, nome_ganhador_exibicao,
+    status_entrega, data_entrega, entregue_por, observacao_entrega,
+    realizado_em_utc, realizado_por, criado_em_utc, atualizado_em_utc, criado_por, atualizado_por
+)
+VALUES (
+    'd3000000-0000-0000-0000-000000000001',
+    TO_CHAR((CURRENT_DATE - INTERVAL '1 month')::date, 'YYYY-MM'),
+    NULL,
+    'Bíblia Ave-Maria Edição Pastoral',
+    'COM_DEVOLUCAO_NA_COMPETENCIA',
+    12,
+    5,
+    'd1000000-0000-0000-0000-000000000001',
+    'Maria Oliveira e Família',
+    'ENTREGUE',
+    (CURRENT_DATE - INTERVAL '15 days')::date,
+    'padre.pedro',
+    'Entregue ao final da Santa Missa dominical.',
+    CURRENT_TIMESTAMP - INTERVAL '20 days',
+    'padre.pedro',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP,
+    'seed',
+    'seed'
+)
+ON CONFLICT (id) DO NOTHING;

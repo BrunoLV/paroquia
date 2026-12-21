@@ -1,5 +1,6 @@
 package br.com.nsfatima.gestao.fiel.api.v1.controller;
 
+import br.com.nsfatima.gestao.support.application.port.out.ProvedorPortabilidadeTitularPort;
 import br.com.nsfatima.gestao.support.application.port.out.ResolvedorAtorPort;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.DecidirAjusteCadastralRequest;
 import br.com.nsfatima.gestao.fiel.api.v1.dto.FielResponse;
@@ -20,7 +21,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -46,18 +49,23 @@ public class AjusteCadastralController {
     private final ConsultaFielDoUsuarioPort consultaFielDoUsuario;
     private final ObterFielUseCase getFiel;
     private final PreferenciasPrivacidadeFielPort preferenciasPrivacidade;
+    private final List<ProvedorPortabilidadeTitularPort> provedoresPortabilidade;
 
     public AjusteCadastralController(
             GerenciarAjusteCadastralUseCase useCase,
             ResolvedorAtorPort ator,
             ConsultaFielDoUsuarioPort consultaFielDoUsuario,
             ObterFielUseCase getFiel,
-            PreferenciasPrivacidadeFielPort preferenciasPrivacidade) {
+            PreferenciasPrivacidadeFielPort preferenciasPrivacidade,
+            List<ProvedorPortabilidadeTitularPort> provedoresPortabilidade) {
         this.useCase = useCase;
         this.ator = ator;
         this.consultaFielDoUsuario = consultaFielDoUsuario;
         this.getFiel = getFiel;
         this.preferenciasPrivacidade = preferenciasPrivacidade;
+        this.provedoresPortabilidade = provedoresPortabilidade == null
+                ? List.of()
+                : List.copyOf(provedoresPortabilidade);
     }
 
     @GetMapping("/meu-perfil")
@@ -86,7 +94,14 @@ public class AjusteCadastralController {
     public PortabilidadeTitularResponse portabilidade() {
         UUID fielId = obterFielIdAtual();
         FielResponse dados = getFiel.execute(fielId);
-        return PortabilidadeTitularResponse.de(dados);
+        Map<String, Object> extras = new LinkedHashMap<>();
+        for (ProvedorPortabilidadeTitularPort provedor : provedoresPortabilidade) {
+            Object payload = provedor.exportarParaFiel(fielId);
+            if (payload != null) {
+                extras.put(provedor.chave(), payload);
+            }
+        }
+        return PortabilidadeTitularResponse.de(dados, extras);
     }
 
     @PatchMapping("/meu-perfil/preferencias-privacidade")

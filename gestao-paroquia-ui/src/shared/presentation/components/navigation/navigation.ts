@@ -16,9 +16,10 @@ import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
 import MenuBookIcon from '@mui/icons-material/MenuBook';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import PeopleIcon from '@mui/icons-material/People';
+import SavingsIcon from '@mui/icons-material/Savings';
 import SettingsIcon from '@mui/icons-material/Settings';
 import CruzPastoralIcon from '@/shared/presentation/components/icons/CruzPastoralIcon';
-import { canApprove, canManageAnoParoquial, canManageLocais, canManageOrganizacoes, canManageUnidadesTerritoriais, canViewSacramentos, type User } from '@/contextos/iam/presentation/auth/permissions';
+import { canApprove, canManageAnoParoquial, canManageLocais, canManageOrganizacoes, canManageUnidadesTerritoriais, canViewDizimo, canViewSacramentos, type User } from '@/contextos/iam/presentation/auth/permissions';
 
 export interface NavigationItem {
   readonly label: string;
@@ -49,6 +50,7 @@ const sections: readonly NavigationSection[] = [
     { label: 'Calendário', path: '/calendario', icon: CalendarIcon },
     { label: 'Projetos', path: '/projetos', icon: AssignmentTurnedInIcon },
     { label: 'Sacramentos', path: '/sacramentos', icon: MenuBookIcon, visible: canViewSacramentos },
+    { label: 'Dízimo', path: '/dizimo', icon: SavingsIcon, visible: canViewDizimo },
   ] },
   { id: 'governo-paroquial', title: 'Governo paroquial', items: [
     { label: 'Governo & Território', path: '/governo-territorio', icon: ChurchIcon, visible: canManageUnidadesTerritoriais },

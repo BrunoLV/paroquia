@@ -34,6 +34,7 @@ Este diretório centraliza a documentação viva (*Living Documentation*) das re
 | **Calendário** | [`calendario.md`](./calendario.md) | Agendamento paroquial, integração litúrgica (Meeus/Jones/Butcher), precedência e choque de agenda e recorrência. |
 | **Clero** | [`clero.md`](./clero.md) | Cadastro do clero, encargos, governo eclesiástico, diocese e paridade LGPD. |
 | **Conselho** | [`conselho.md`](./conselho.md) | Atas de reunião por tipo (CPP, CPC, CAEP, assembleias e demais), deliberações, quórum, homologação do Pároco, ata retificadora, exportação em Word e PDF e trilha de auditoria. |
+| **Dízimo** | [`dizimo.md`](./dizimo.md) | Cadastro pastoral de dizimistas (opt-in LGPD), devoluções imutáveis com estorno auditado, assiduidade não punitiva (CNBB Doc. 106), aniversariantes, sorteio mensal (`SecureRandom`) e relatórios sintético e gerencial. |
 | **Fiel** | [`fiel.md`](./fiel.md) | Cadastro civil, vida sacramental, vocacional, consentimento LGPD e blindagem de dados sensíveis. |
 | **Governança** | [`governanca.md`](./governanca.md) | Auditoria automática de entidades (`BaseAuditableEntity`), trilhas de auditoria e conformidade. |
 | **IAM (Segurança)** | [`iam.md`](./iam.md) | Autenticação JWT, usuários, papéis (RBAC), credenciais e políticas de acesso. |

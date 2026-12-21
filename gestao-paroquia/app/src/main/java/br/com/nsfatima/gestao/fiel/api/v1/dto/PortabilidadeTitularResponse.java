@@ -1,6 +1,7 @@
 package br.com.nsfatima.gestao.fiel.api.v1.dto;
 
 import java.time.Instant;
+import java.util.Map;
 import java.util.UUID;
 
 /**
@@ -12,15 +13,21 @@ public record PortabilidadeTitularResponse(
         Instant exportadoEmUtc,
         String versaoFormato,
         String finalidade,
-        FielResponse dadosCadastrais
+        FielResponse dadosCadastrais,
+        Map<String, Object> dadosAdicionais
 ) {
     public static PortabilidadeTitularResponse de(FielResponse dados) {
+        return de(dados, Map.of());
+    }
+
+    public static PortabilidadeTitularResponse de(FielResponse dados, Map<String, Object> dadosAdicionais) {
         return new PortabilidadeTitularResponse(
                 dados.fielId(),
                 Instant.now(),
-                "1.0-JSON",
+                "1.1-JSON",
                 "Portabilidade de dados pessoais (Art. 18, V da Lei 13.709/2018)",
-                dados
+                dados,
+                dadosAdicionais == null ? Map.of() : Map.copyOf(dadosAdicionais)
         );
     }
 }

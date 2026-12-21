@@ -149,6 +149,7 @@ sequenceDiagram
 ## 5. Integrações com outros Bounded Contexts
 
 - **`fiel`:** Aplicação da cifragem de PII civil, blind index de CPF e persistência de consentimento.
+- **`dizimo`:** Exigência de consentimento específico destacado (Art. 11, I) para cadastro, duplo opt-in para intenções de aniversariantes, contribuição interoperável ao payload de portabilidade (`ProvedorPortabilidadeTitularPort`), isolamento do `ADMIN` técnico e anonimização reativa ao `FielAnonimizadoEvent` preservando lançamentos contábeis anônimos (Cân. 1284).
 - **`clero`:** Aplicação do princípio da paridade para ministros sagrados e seus dependentes.
 - **`sacramento`:** Harmonização entre preservação histórica perpétua e direitos de privacidade (fé pública canônica).
 - **`iam`:** Desativação imediata de credenciais de acesso de titulares anonimizados e controle de papéis (RBAC).

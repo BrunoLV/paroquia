@@ -375,3 +375,52 @@ export const canManageIdentidadeVisual = (user: User | null): boolean => {
   return hasRole(user, 'ADMIN', 'PAROCO', 'BISPO_DIOCESANO');
 };
 
+// ─── Módulo Dízimo (CNBB Doc. 106, CIC 1983 e LGPD Art. 11, I) ───────────────
+
+const hasPastoralDizimoOrg = (user: User | null): boolean => {
+  if (!user || !Array.isArray(user.organizations)) return false;
+  return user.organizations.some((org) => {
+    const normalized = org.nome.normalize('NFD').replaceAll(/\p{M}+/gu, '').toLowerCase();
+    return org.ativo && normalized.includes('dizimo');
+  });
+};
+
+/**
+ * Acesso ao módulo Dízimo.
+ * O ADMIN técnico é estritamente bloqueado (RN-IAM-04 / LGPD); fiéis acessam "Meu Dízimo".
+ */
+export const canViewDizimo = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return user.roles.length > 0;
+};
+
+/** Alçada para gerenciar cadastro de dizimistas e registrar devoluções. */
+export const canManageDizimo = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return isParoco(user) || hasRole(user, 'SECRETARIA_PAROQUIAL') || hasPastoralDizimoOrg(user);
+};
+
+/** Leitura de valores financeiros consolidados e Relatório Gerencial (Cân. 537 / LGPD). */
+export const canViewDizimoGerencial = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return isParoco(user) || hasRole(user, 'SECRETARIA_PAROQUIAL') || isMembroCae(user);
+};
+
+/** Leitura de aniversariantes e histórico de sorteios (exclui ADMIN e fiel comum). */
+export const canViewDizimoAniversariantes = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return isParoco(user) || hasRole(user, 'SECRETARIA_PAROQUIAL') || isClero(user) || hasPastoralDizimoOrg(user);
+};
+
+/** Execução de sorteio mensal de lembranças comunitárias e confirmação de entrega. */
+export const canExecuteSorteioDizimo = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return isParoco(user) || hasRole(user, 'SECRETARIA_PAROQUIAL') || (isCoordenador(user) && hasPastoralDizimoOrg(user));
+};
+
+/** Verdadeiro quando o usuário acessa exclusivamente o autoatendimento "Meu Dízimo". */
+export const isDizimoOnlyFiel = (user: User | null): boolean => {
+  if (!user || isAdmin(user)) return false;
+  return !canManageDizimo(user) && !canViewDizimoGerencial(user) && !canViewDizimoAniversariantes(user);
+};
+

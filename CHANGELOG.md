@@ -8,6 +8,25 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-20
+
+### Adicionado
+- **Banco & Seed (`V044__modulo_dizimo.sql`):** criação de `calendario.dizimistas`, `calendario.devolucoes_dizimo` e `calendario.sorteios_dizimo` com constraints, índices sargáveis e `COMMENT ON` em tabelas e colunas; massa de dados idempotente em `gestao-paroquia/docker/seed-data.sql` (dizimistas assíduos, pausado, sem devolução no mês, atenção pastoral 3+ meses, vínculo Pastoral do Dízimo e sorteio entregue).
+- **Backend — Bounded Context `dizimo` (CIC 1983, CNBB Doc. 106 e LGPD):**
+  - Domínio puro com agregados `Dizimista`, `DevolucaoDizimo` (imutável, sem `DELETE` físico — estorno formal auditado) e `SorteioDizimo`, Value Object `ConsentimentoDizimo` (LGPD Art. 11, I) e vocabulário pastoral não punitivo.
+  - Policies stateless: `PoliticaAssiduidadeDizimista` (janela de 6 meses elegíveis + grade de 12 meses), `PoliticaAcessoDizimo` (bloqueio estrito do `ADMIN` técnico; estorno pleno `PAROCO`/`BISPO_DIOCESANO` e mês corrente `SECRETARIA_PAROQUIAL`; leitura gerencial CAEP; escopo comunitário da Pastoral do Dízimo sem valores nem relatório gerencial) e `PoliticaElegibilidadeSorteio` (`SecureRandom`, padrão `COM_DEVOLUCAO_NA_COMPETENCIA` e rodízio de `12` meses).
+  - API REST em `/api/v1/dizimo` (`DizimoController` + `DizimoExceptionHandler`) cobrindo dizimistas, devoluções/estorno, assiduidade, aniversariantes com duplo opt-in (sem ano/idade/CPF/valores), sorteios e entrega, relatório sintético anônimo (Cân. 1287 §2), relatório gerencial auditado (Cân. 537 / LGPD) e autoatendimento `Meu Dízimo`.
+  - Integrações desacopladas: `PortabilidadeDizimoAdapter` (`ProvedorPortabilidadeTitularPort` sob chave `dizimo` em `GET /api/v1/meu-perfil/portabilidade`), `AnonimizarDizimistaAoAnonimizarFielListener` reagindo a `FielAnonimizadoEvent` disparado por `AgendadorAnonimizacaoCadastroFielJob` (preservando construtores congelados de `GerenciarCicloVidaFielUseCase`), e portas `ConsultaFielResumoPort` e `listarOrganizacoesAtivasDoFiel`.
+  - Testes unitários, `DizimoIntegrationTest` (Testcontainers PostgreSQL 16) e atualização de `SeedDataSqlIntegrityTest` (`42` migrações Flyway) e `HexagonalArchitectureTest` (`dizimo.application..` no gate estrito).
+- **Frontend — Módulo `/dizimo` (`gestao-paroquia-ui/src/contextos/dizimo/`):**
+  - Página orquestradora `Dizimo.tsx` com `SavingsIcon` (MUI Filled) sob *Vida pastoral* (`navigation.ts`), rota lazy `/dizimo` (`AppRoutes.tsx`, `Acesso.tsx`) e predicados em `permissions.ts` (`ADMIN` bloqueado; `FIEL` direcionado ao `MeuDizimoView`).
+  - Componentes: `AssiduidadeTab` (4 KPIs clicáveis destacando *Sem devolução no mês*, barra de cobertura e lançamento rápido), `DizimistasTab`, `DevolucoesTab`, `AniversariantesSorteiosTab` (lista litúrgica + prévia e execução de sorteio + entrega), `RelatoriosDizimoTab` (sintético com `BarChart` Recharts + gerencial restrito), `MeuDizimoView`, `GradeAssiduidade12Meses`, modais (`DizimistaFormModal`, `DizimistaViewModal`, `DizimistaStatusDialog`, `DevolucaoFormModal`, `EstornoDevolucaoDialog`, `ReciboDevolucaoModal`) e exportação CSV/PDF/DOCX (`dizimoExport.ts`).
+  - Testes unitários e de página (`dizimoSchemas.test.ts`, `DizimistaFormModal.test.tsx`, `DevolucaoFormModal.test.tsx`, `Dizimo.test.tsx`) e atualização de `SidebarNavigation.test.tsx` e `navigation.test.ts`.
+- **Living Documentation & Grafo:** criação de `docs/business-rules/dizimo.md`, atualização de `docs/business-rules/README.md` e `docs/business-rules/lgpd.md`, e reconstrução do grafo `graphify-out/` (`16.791` nós, `51.113` arestas, `574` comunidades).
+
+### Corrigido
+- **Backend (`FielMapper.toResponse`):** proteção contra `unidadeTerritorialId` nulo ao montar resposta de perfil/portabilidade (`GET /api/v1/meu-perfil/portabilidade`), evitando `InvalidDataAccessApiUsageException` (HTTP `503`).
+
 ## [0.13.6] - 2026-12-20
 
 ### Adicionado

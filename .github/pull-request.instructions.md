@@ -46,6 +46,7 @@ Descreva sucintamente o problema resolvido, o objetivo de negócio ou a motivaç
 - [ ] calendario
 - [ ] clero
 - [ ] conselho
+- [ ] dizimo
 - [ ] fiel
 - [ ] governanca
 - [ ] iam
