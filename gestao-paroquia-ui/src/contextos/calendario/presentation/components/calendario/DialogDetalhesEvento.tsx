@@ -29,6 +29,7 @@ import RepeatIcon from '@mui/icons-material/Repeat';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import StatusIcon from '@/shared/presentation/components/StatusIcon';
+import { InfoField } from '@/shared/presentation/components/InfoField';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import ObservacoesEvento from '@/contextos/calendario/presentation/components/ObservacoesEvento';
 import AtivosAlocadosSection from '@/contextos/patrimonio/presentation/components/AtivosAlocadosSection';
@@ -53,8 +54,6 @@ const SETOR_PASTORAL_LABELS: Record<SetorPastoral, string> = {
   FORMACAO_ENSINAR: 'Formação / Ensino',
   SOCIAL_CARIDADE: 'Social / Caridade',
 };
-
-import { InfoField } from '@/shared/presentation/components/InfoField';
 
 export interface DialogDetalhesEventoProps {
   open: boolean;
@@ -87,7 +86,12 @@ const DialogDetalhesEvento = ({
   onCancel,
   getOrgName,
   getLocalName,
-}: EventoDetailsDialogProps) => (
+}: EventoDetailsDialogProps) => {
+  const isPendingCreation = Boolean(
+    event && (event.status === 'PENDENTE_CRIACAO' || event.id.startsWith('pending-creation-'))
+  );
+
+  return (
   <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
     {event && (
       <>
@@ -244,9 +248,11 @@ const DialogDetalhesEvento = ({
                       )}
                     </Paper>
                   </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <AtivosAlocadosSection eventoId={event.id} />
-                  </Grid>
+                  {!isPendingCreation && (
+                    <Grid size={{ xs: 12 }}>
+                      <AtivosAlocadosSection eventoId={event.id} />
+                    </Grid>
+                  )}
                 </Grid>
               </CardContent>
             </Card>
@@ -323,7 +329,13 @@ const DialogDetalhesEvento = ({
             </Card>
 
             {/* Event Observations */}
-            <ObservacoesEvento eventoId={event.id} />
+            {isPendingCreation ? (
+              <Alert severity="info">
+                Observações e reservas de ativos ficam disponíveis após a aprovação e criação definitiva do evento.
+              </Alert>
+            ) : (
+              <ObservacoesEvento eventoId={event.id} />
+            )}
           </Stack>
         </DialogContent>
         <DialogActions sx={{ px: { xs: 2.5, sm: 3.5 }, py: 2, flexWrap: 'wrap', gap: 1.25 }}>
@@ -338,7 +350,8 @@ const DialogDetalhesEvento = ({
       </>
     )}
   </Dialog>
-);
+  );
+};
 
 export const EventoDetailsDialog = DialogDetalhesEvento;
 export default DialogDetalhesEvento;

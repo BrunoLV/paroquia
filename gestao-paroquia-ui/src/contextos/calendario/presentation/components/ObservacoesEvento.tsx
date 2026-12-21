@@ -53,7 +53,14 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
   const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  const isPendingCreation = !eventoId || eventoId.startsWith('pending-creation-');
+
   const fetchObservations = useCallback(async () => {
+    if (isPendingCreation) {
+      setObservations([]);
+      setIsLoading(false);
+      return;
+    }
     setIsLoading(true);
     try {
       const data = await getObservacoes(eventoId);
@@ -67,13 +74,11 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
     } finally {
       setIsLoading(false);
     }
-  }, [eventoId]);
+  }, [eventoId, isPendingCreation]);
 
   useEffect(() => {
-    if (eventoId) {
-      fetchObservations();
-    }
-  }, [eventoId, fetchObservations]);
+    fetchObservations();
+  }, [fetchObservations]);
 
   const handleAddNote = async (e: React.FormEvent) => {
     e.preventDefault();
