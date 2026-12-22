@@ -273,7 +273,7 @@ services:
   # 7. Prometheus - Coleta e Armazenamento de Métricas (v3 LTS)
   # ----------------------------------------------------------------------------
   prometheus:
-    image: prom/prometheus:v3.2.1
+    image: prom/prometheus:v3.17.0
     container_name: gestao-prometheus
     restart: unless-stopped
     networks:
