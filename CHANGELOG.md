@@ -8,6 +8,12 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.16.3] - 2026-12-22
+
+### Alterado
+- **Atualização de dependências (Dependabot):** Spring Boot 4.2.0 → 4.2.1, `openpdf` 3.0.5 → 4.0.1, `@types/node` 22 → 26, `actions/upload-artifact` 4 → 7, `docker/setup-buildx-action` 3 → 4, `docker/build-push-action` 6 → 7, Grafana 13.2.4 → 13.4.0 e Prometheus v3.2.1 → v3.17.0.
+- `eslint` 10 não adotado: `eslint-plugin-jsx-a11y` ainda não suporta a versão (PR #79 fechado).
+
 ## [0.16.2] - 2026-12-21
 
 ### Alterado
