@@ -96,8 +96,8 @@ const DialogDetalhesEvento = ({
     {event && (
       <>
         <DialogTitle>Detalhes do evento</DialogTitle>
-        <DialogContent dividers sx={{ ...DIALOG_CONTENT_SCROLL_SX, p: { xs: 2.5, sm: 3.5 } }}>
-          <Stack spacing={3.5}>
+        <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
+          <Stack spacing={2.5}>
             {/* Quando este evento tem uma solicitação de aprovação em aberto
                 (ver merge em useCalendarData/combinedEvents), avisamos qual tipo de mudança está
                 pendente — o conteúdo abaixo ainda reflete o estado atual/salvo do
@@ -164,14 +164,14 @@ const DialogDetalhesEvento = ({
 
             {/* Agenda */}
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent sx={{ p: { xs: 2.5, sm: 3 }, '&:last-child': { pb: { xs: 2.5, sm: 3 } } }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                   <ScheduleIcon color="primary" fontSize="small" />
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
                     Agenda
                   </Typography>
                 </Stack>
-                <Grid container spacing={2.5}>
+                <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 3 }}>
                     <InfoField
                       label="Formato"
@@ -209,14 +209,14 @@ const DialogDetalhesEvento = ({
 
             {/* Organização e vínculos */}
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent sx={{ p: { xs: 2.5, sm: 3 }, '&:last-child': { pb: { xs: 2.5, sm: 3 } } }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                   <BusinessIcon color="primary" fontSize="small" />
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
                     Organização e vínculos
                   </Typography>
                 </Stack>
-                <Grid container spacing={2.5}>
+                <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: event.nomeProjeto ? 6 : 12 }}>
                     <InfoField
                       label="Organização responsável"
@@ -259,14 +259,14 @@ const DialogDetalhesEvento = ({
 
             {/* Classificação e prioridade */}
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent sx={{ p: { xs: 2.5, sm: 3 }, '&:last-child': { pb: { xs: 2.5, sm: 3 } } }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                   <PriorityHighIcon color="primary" fontSize="small" />
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
                     Classificação e prioridade
                   </Typography>
                 </Stack>
-                <Grid container spacing={2.5}>
+                <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 4 }}>
                     <InfoField
                       label="Prioridade da agenda"
@@ -299,8 +299,8 @@ const DialogDetalhesEvento = ({
             {/* Recorrência — só aparece quando o evento pertence a uma série */}
             {event.recorrenciaId && (
               <Card variant="outlined" sx={{ borderRadius: 2 }}>
-                <CardContent sx={{ p: { xs: 2.5, sm: 3 }, '&:last-child': { pb: { xs: 2.5, sm: 3 } } }}>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1.5 }}>
+                <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                     <RepeatIcon color="primary" fontSize="small" />
                     <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
                       Recorrência
@@ -315,8 +315,8 @@ const DialogDetalhesEvento = ({
 
             {/* Descrição */}
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent sx={{ p: { xs: 2.5, sm: 3 }, '&:last-child': { pb: { xs: 2.5, sm: 3 } } }}>
-                <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1.5 }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                   <DescriptionIcon color="primary" fontSize="small" />
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
                     Descrição
@@ -338,7 +338,7 @@ const DialogDetalhesEvento = ({
             )}
           </Stack>
         </DialogContent>
-        <DialogActions sx={{ px: { xs: 2.5, sm: 3.5 }, py: 2, flexWrap: 'wrap', gap: 1.25 }}>
+        <DialogActions sx={{ flexWrap: 'wrap', gap: 1 }}>
           <ActionButton title="Fechar" icon={<CloseIcon />} onClick={onClose} color="secondary" />
           {event.status !== 'CANCELADO' && !event.aprovacaoPendenteId && canEdit && (
             <>

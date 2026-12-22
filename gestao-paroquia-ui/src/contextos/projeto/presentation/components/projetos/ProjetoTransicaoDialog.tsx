@@ -11,6 +11,7 @@ import {
   DialogTitle,
   FormControlLabel,
   Typography,
+  Stack,
 } from '@mui/material';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
@@ -47,26 +48,28 @@ export const ProjetoTransicaoDialog = ({
       {transitionType === 'CANCELAR' && 'Cancelar Projeto'}
     </DialogTitle>
     <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-      <Typography variant="body2" sx={{ mb: transitionType === 'CANCELAR' ? 2 : 0 }}>
-        {transitionType === 'INICIAR' &&
-          'Tem certeza de que deseja iniciar este projeto? O status passará para Em Andamento.'}
-        {transitionType === 'CONCLUIR' &&
-          'Tem certeza de que deseja concluir este projeto? O status passará para Concluído e não será mais possível vincular eventos a ele.'}
-        {transitionType === 'CANCELAR' && 'Tem certeza de que deseja cancelar este projeto?'}
-      </Typography>
-      {transitionType === 'CANCELAR' && (
-        <FormControlLabel
-          control={
-            <Checkbox
-              checked={cancelarEventos}
-              onChange={(e) => onCancelarEventosChange(e.target.checked)}
-              color="primary"
-            />
-          }
-          label="Deseja cancelar também todos os eventos vinculados a este projeto?"
-          sx={{ '& .MuiFormControlLabel-label': { fontSize: '0.875rem' } }}
-        />
-      )}
+      <Stack spacing={2.5}>
+        <Typography variant="body2" sx={{ mb: transitionType === 'CANCELAR' ? 2 : 0 }}>
+          {transitionType === 'INICIAR' &&
+            'Tem certeza de que deseja iniciar este projeto? O status passará para Em Andamento.'}
+          {transitionType === 'CONCLUIR' &&
+            'Tem certeza de que deseja concluir este projeto? O status passará para Concluído e não será mais possível vincular eventos a ele.'}
+          {transitionType === 'CANCELAR' && 'Tem certeza de que deseja cancelar este projeto?'}
+        </Typography>
+        {transitionType === 'CANCELAR' && (
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={cancelarEventos}
+                onChange={(e) => onCancelarEventosChange(e.target.checked)}
+                color="primary"
+              />
+            }
+            label="Deseja cancelar também todos os eventos vinculados a este projeto?"
+            sx={{ '& .MuiFormControlLabel-label': { fontSize: '0.875rem' } }}
+          />
+        )}
+      </Stack>
     </DialogContent>
     <DialogActions>
       <ActionButton

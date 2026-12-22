@@ -12,6 +12,7 @@ import {
   Paper,
   TextField,
   Typography,
+  Stack,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import LockResetIcon from '@mui/icons-material/LockReset';
@@ -329,17 +330,19 @@ const Acesso = () => {
       >
         <DialogTitle>Recuperação de Acesso</DialogTitle>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-            Informe seu nome de usuário ou e-mail cadastrado. Uma solicitação de redefinição será registrada para liberação pela administração da paróquia.
-          </Typography>
-          <TextField
-            label="Nome de Usuário ou E-mail"
-            size="small"
-            fullWidth
-            required
-            value={resetUsername}
-            onChange={(e) => setResetUsername(e.target.value)}
-          />
+          <Stack spacing={2.5}>
+            <Typography variant="body2" color="text.secondary">
+              Informe seu nome de usuário ou e-mail cadastrado. Uma solicitação de redefinição será registrada para liberação pela administração da paróquia.
+            </Typography>
+            <TextField
+              label="Nome de Usuário ou E-mail"
+              size="small"
+              fullWidth
+              required
+              value={resetUsername}
+              onChange={(e) => setResetUsername(e.target.value)}
+            />
+          </Stack>
         </DialogContent>
         <DialogActions>
           <ActionButton

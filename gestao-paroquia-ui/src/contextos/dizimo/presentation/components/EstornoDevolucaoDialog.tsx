@@ -52,7 +52,7 @@ export const EstornoDevolucaoDialog = ({ devolucao, isPending, onClose, onConfir
         })}
       >
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <Stack spacing={2}>
+          <Stack spacing={2.5}>
             <Alert severity="warning">
               O lançamento <strong>{devolucao?.numeroRecibo}</strong> não é excluído fisicamente (Cân. 1284). Ele ficará registrado como <strong>Estornado</strong> com justificativa auditada.
             </Alert>

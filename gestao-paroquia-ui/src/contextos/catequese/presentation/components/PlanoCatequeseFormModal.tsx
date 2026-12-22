@@ -4,6 +4,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Box, Card, CardContent, Dialog, DialogActions, DialogContent, DialogTitle, Grid, MenuItem, Stack, TextField, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import SaveIcon from '@mui/icons-material/Save';
+import DescriptionIcon from '@mui/icons-material/Description';
+import SchoolIcon from '@mui/icons-material/School';
+import CakeIcon from '@mui/icons-material/Cake';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
@@ -67,8 +70,11 @@ export const PlanoCatequeseFormModal = ({ open, editing, unidades, isPending, on
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
           <Stack spacing={2.5}>
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 700 }}>Identificação e Âmbito</Typography>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                  <DescriptionIcon color="primary" fontSize="small" />
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Identificação e Âmbito</Typography>
+                </Stack>
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 3 }}>
                     <Controller
@@ -105,8 +111,11 @@ export const PlanoCatequeseFormModal = ({ open, editing, unidades, isPending, on
             </Card>
 
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 700 }}>Diretrizes e Formação (Cân. 774 e 780)</Typography>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                  <SchoolIcon color="primary" fontSize="small" />
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Diretrizes e Formação (Cân. 774 e 780)</Typography>
+                </Stack>
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12 }}>
                     <Controller name="diretrizDiocesana" control={control} render={({ field }) => (
@@ -133,8 +142,11 @@ export const PlanoCatequeseFormModal = ({ open, editing, unidades, isPending, on
             </Card>
 
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 700 }}>Idades Referenciais (orientativas)</Typography>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                  <CakeIcon color="primary" fontSize="small" />
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Idades Referenciais (orientativas)</Typography>
+                </Stack>
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 4 }}>
                     <Controller name="idadeMinimaInfantil" control={control} render={({ field }) => (

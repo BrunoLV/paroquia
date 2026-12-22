@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogTitle, Typography, Stack } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ActionButton from '@/shared/presentation/components/ActionButton';
@@ -25,13 +25,15 @@ export const AtivoExcluirConfirmDialog: React.FC<AtivoExcluirConfirmDialogProps>
   <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
     <DialogTitle>Excluir Ativo</DialogTitle>
     <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-      <Typography sx={{ pt: 1 }}>
-        Tem certeza que deseja excluir o ativo <strong>{ativo?.nome}</strong>?
-      </Typography>
-      <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-        O registro será desincorporado do patrimônio (exclusão lógica) e sairá das listagens.
-        Ativos com manutenção em aberto ou reservas futuras confirmadas não podem ser excluídos.
-      </Typography>
+      <Stack spacing={2.5}>
+        <Typography>
+          Tem certeza que deseja excluir o ativo <strong>{ativo?.nome}</strong>?
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          O registro será desincorporado do patrimônio (exclusão lógica) e sairá das listagens.
+          Ativos com manutenção em aberto ou reservas futuras confirmadas não podem ser excluídos.
+        </Typography>
+      </Stack>
     </DialogContent>
     <DialogActions sx={{ px: 3, py: 2 }}>
       <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={onClose} />

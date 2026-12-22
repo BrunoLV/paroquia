@@ -37,7 +37,7 @@ export const ItinerarioViewModal = ({ itinerario, onClose, onEditar }: Props) =>
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Stack spacing={2.5}>
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 2, flexWrap: 'wrap', gap: 1 }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                   <AutoStoriesIcon color="primary" fontSize="small" />
@@ -55,7 +55,7 @@ export const ItinerarioViewModal = ({ itinerario, onClose, onEditar }: Props) =>
           </Card>
 
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                 <MenuBookIcon color="primary" fontSize="small" />
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Materiais Impressos e Subsídios ({itinerario.materiais.length})</Typography>
@@ -81,7 +81,7 @@ export const ItinerarioViewModal = ({ itinerario, onClose, onEditar }: Props) =>
           </Card>
 
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                 <AutoStoriesIcon color="primary" fontSize="small" />
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Etapas e Conteúdos Planejados ({itinerario.etapas.length})</Typography>
@@ -127,10 +127,10 @@ export const ItinerarioViewModal = ({ itinerario, onClose, onEditar }: Props) =>
         </Stack>
       </DialogContent>
       <DialogActions>
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
         {onEditar && (
           <ActionButton title="Editar itinerário" label="Editar" variant="outlined" color="primary" icon={<EditIcon />} onClick={() => { onClose(); onEditar(itinerario); }} />
         )}
-        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

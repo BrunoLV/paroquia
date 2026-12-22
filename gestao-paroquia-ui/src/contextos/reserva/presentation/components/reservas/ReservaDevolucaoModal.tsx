@@ -7,8 +7,7 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-  TextField,
-} from '@mui/material';
+  TextField, Stack } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ActionButton from '@/shared/presentation/components/ActionButton';
@@ -59,21 +58,24 @@ export const ReservaDevolucaoModal: React.FC<ReservaDevolucaoModalProps> = ({
           Registro de Devolução de Ativo
         </DialogTitle>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <DialogContentText sx={{ mb: 2 }}>
-            Inspeção e devolução física do bem <strong>{itemNome}</strong>.
-            Descreva detalhadamente as condições de integridade física e operacional do equipamento.
-          </DialogContentText>
-          <TextField
-            {...register('checkAvarias')}
-            fullWidth
-            size="small"
-            multiline
-            rows={3}
-            label="Relatório de Inspeção (Check de Avarias)"
-            placeholder="Ex: Cabos enrolados, aparelho testado, sem avarias..."
-            error={Boolean(errors.checkAvarias)}
-            helperText={errors.checkAvarias?.message}
-          />
+          <Stack spacing={2.5}>
+            <DialogContentText>
+              Inspeção e devolução física do bem <strong>{itemNome}</strong>.
+              Descreva detalhadamente as condições de integridade física e operacional do equipamento.
+            </DialogContentText>
+            <TextField
+              {...register('checkAvarias')}
+              fullWidth
+              size="small"
+              multiline
+              rows={3}
+              label="Relatório de Inspeção (Check de Avarias)"
+              placeholder="Ex: Cabos enrolados, aparelho testado, sem avarias..."
+              error={Boolean(errors.checkAvarias)}
+              helperText={errors.checkAvarias?.message}
+            />
+        
+          </Stack>
         </DialogContent>
         <DialogActions sx={{ p: 2 }}>
           <ActionButton title="Voltar" icon={<CloseIcon />} color="secondary" onClick={handleClose} disabled={isSubmitting} />

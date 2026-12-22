@@ -8,6 +8,12 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 ## [Unreleased]
 
+## [0.16.2] - 2026-12-21
+
+### Alterado
+- **Padronização visual de modais e diálogos (`fix/padronizacao-visual-modais`):** seções dos formulários da Catequese e do `MeuPerfilPrivacidadeModal` passam ao cabeçalho canônico (ícone + `subtitle2` em `primary.main`); `CardContent` com `sx={{ p: 2, '&:last-child': { pb: 2 } }}` nos modais de Catequese, Local, Patrimônio, Calendário e Perfil; modais de visualização de Catequese e Dízimo passam a ordenar `Fechar` antes da ação principal; espaçamento `Stack 2.5` / `Grid 2` aplicado em `CadastroEventoModal`, `DialogDetalhesEvento`, `DizimistaViewModal`, `EstornoDevolucaoDialog`, `IdoneidadeModal` e diálogos de confirmação (`Stack` raiz); `Box`+`gap` substituídos por `Stack` em `DialogExportarCalendario` e `UsuarioVinculosModal`; `maxWidth` nos diálogos de confirmação que não o tinham; `Fechar` do painel de vínculos sacramentais em `color="secondary"`.
+- Novo guardrail `dialogLayoutArchitecture.test.ts` (ordem dos botões, cor de Cancelar/Fechar, `CardContent` e `Grid` dos modais) e regra de ordem registrada em `DESIGN_SYSTEM.md`.
+
 ## [0.16.1] - 2026-12-21
 
 ### Corrigido

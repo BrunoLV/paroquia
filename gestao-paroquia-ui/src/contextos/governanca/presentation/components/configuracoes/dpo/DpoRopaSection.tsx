@@ -260,54 +260,56 @@ export const DpoRopaSection: React.FC = () => {
         <form onSubmit={handleSalvar} noValidate>
           <DialogTitle>{editId ? 'Editar Operação ROPA' : 'Nova Operação ROPA'}</DialogTitle>
           <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-            <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Grid container spacing={2}>
-                  <Grid size={{ xs: 12, sm: 4 }}>
-                    <TextField required fullWidth size="small" label="Código" value={form.codigo}
-                      onChange={(e) => setForm({ ...form, codigo: e.target.value })} />
+            <Stack spacing={2.5}>
+              <Card variant="outlined" sx={{ borderRadius: 2 }}>
+                <CardContent>
+                  <Grid container spacing={2}>
+                    <Grid size={{ xs: 12, sm: 4 }}>
+                      <TextField required fullWidth size="small" label="Código" value={form.codigo}
+                        onChange={(e) => setForm({ ...form, codigo: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 8 }}>
+                      <TextField required fullWidth size="small" label="Processo" value={form.processo}
+                        onChange={(e) => setForm({ ...form, processo: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <TextField required fullWidth multiline rows={2} size="small" label="Finalidade" value={form.finalidade}
+                        onChange={(e) => setForm({ ...form, finalidade: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <TextField required fullWidth size="small" label="Base Legal" value={form.baseLegal}
+                        onChange={(e) => setForm({ ...form, baseLegal: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <TextField required fullWidth size="small" label="Categorias de Titulares" value={form.categoriaTitulares}
+                        onChange={(e) => setForm({ ...form, categoriaTitulares: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <TextField required fullWidth size="small" label="Categorias de Dados" value={form.categoriaDados}
+                        onChange={(e) => setForm({ ...form, categoriaDados: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <TextField required fullWidth size="small" label="Compartilhamento" value={form.compartilhamento}
+                        onChange={(e) => setForm({ ...form, compartilhamento: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12, sm: 6 }}>
+                      <TextField required fullWidth size="small" label="Prazo de Guarda" value={form.prazoGuarda}
+                        onChange={(e) => setForm({ ...form, prazoGuarda: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <TextField required fullWidth multiline rows={2} size="small" label="Medidas de Segurança" value={form.medidasSeguranca}
+                        onChange={(e) => setForm({ ...form, medidasSeguranca: e.target.value })} />
+                    </Grid>
+                    <Grid size={{ xs: 12 }}>
+                      <FormControlLabel
+                        control={<Switch size="small" checked={form.ativo} onChange={(e) => setForm({ ...form, ativo: e.target.checked })} />}
+                        label="Operação ativa no inventário"
+                      />
+                    </Grid>
                   </Grid>
-                  <Grid size={{ xs: 12, sm: 8 }}>
-                    <TextField required fullWidth size="small" label="Processo" value={form.processo}
-                      onChange={(e) => setForm({ ...form, processo: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <TextField required fullWidth multiline rows={2} size="small" label="Finalidade" value={form.finalidade}
-                      onChange={(e) => setForm({ ...form, finalidade: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField required fullWidth size="small" label="Base Legal" value={form.baseLegal}
-                      onChange={(e) => setForm({ ...form, baseLegal: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField required fullWidth size="small" label="Categorias de Titulares" value={form.categoriaTitulares}
-                      onChange={(e) => setForm({ ...form, categoriaTitulares: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <TextField required fullWidth size="small" label="Categorias de Dados" value={form.categoriaDados}
-                      onChange={(e) => setForm({ ...form, categoriaDados: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField required fullWidth size="small" label="Compartilhamento" value={form.compartilhamento}
-                      onChange={(e) => setForm({ ...form, compartilhamento: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12, sm: 6 }}>
-                    <TextField required fullWidth size="small" label="Prazo de Guarda" value={form.prazoGuarda}
-                      onChange={(e) => setForm({ ...form, prazoGuarda: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <TextField required fullWidth multiline rows={2} size="small" label="Medidas de Segurança" value={form.medidasSeguranca}
-                      onChange={(e) => setForm({ ...form, medidasSeguranca: e.target.value })} />
-                  </Grid>
-                  <Grid size={{ xs: 12 }}>
-                    <FormControlLabel
-                      control={<Switch size="small" checked={form.ativo} onChange={(e) => setForm({ ...form, ativo: e.target.checked })} />}
-                      label="Operação ativa no inventário"
-                    />
-                  </Grid>
-                </Grid>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </Stack>
           </DialogContent>
           <DialogActions sx={{ px: 3, py: 2 }}>
             <ActionButton title="Cancelar" icon={<CloseIcon />} onClick={() => setModalOpen(false)} color="secondary" />

@@ -4,6 +4,9 @@ import AddIcon from '@mui/icons-material/Add';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
 import SaveIcon from '@mui/icons-material/Save';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
+import AutoStoriesIcon from '@mui/icons-material/AutoStories';
+import ListAltIcon from '@mui/icons-material/ListAlt';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import IconActionButton from '@/shared/presentation/components/IconActionButton';
 import SearchableSelect from '@/shared/presentation/components/SearchableSelect';
@@ -69,8 +72,11 @@ export const ItinerarioFormModal = ({ open, editing, isPending, onClose, onSave 
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
           <Stack spacing={2.5}>
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Typography variant="subtitle2" sx={{ mb: 2, fontWeight: 700 }}>Dados do Itinerário</Typography>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                  <MenuBookIcon color="primary" fontSize="small" />
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Dados do Itinerário</Typography>
+                </Stack>
                 <Grid container spacing={2}>
                   <Grid size={{ xs: 12, sm: 4 }}>
                     <TextField size="small" fullWidth required label="Código" value={codigo} onChange={(e) => setCodigo(e.target.value)} error={Boolean(erro && !codigo.trim())} />
@@ -100,9 +106,12 @@ export const ItinerarioFormModal = ({ open, editing, isPending, onClose, onSave 
             </Card>
 
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Materiais Impressos e Subsídios</Typography>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                    <AutoStoriesIcon color="primary" fontSize="small" />
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Materiais Impressos e Subsídios</Typography>
+                  </Stack>
                   <ActionButton title="Adicionar material" size="small" variant="outlined" icon={<AddIcon />}
                     onClick={() => setMateriais((prev) => [...prev, { titulo: '', editora: '', tipoMaterial: 'LIVRO_CATEQUIZANDO' }])} />
                 </Stack>
@@ -137,9 +146,12 @@ export const ItinerarioFormModal = ({ open, editing, isPending, onClose, onSave 
             </Card>
 
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
-                <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>Etapas e Conteúdos Planejados (guia flexível)</Typography>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                    <ListAltIcon color="primary" fontSize="small" />
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Etapas e Conteúdos Planejados (guia flexível)</Typography>
+                  </Stack>
                   <ActionButton title="Adicionar etapa" size="small" variant="outlined" icon={<AddIcon />}
                     onClick={() => setEtapas((prev) => [...prev, { ordem: prev.length + 1, nome: '', conteudos: [] }])} />
                 </Stack>

@@ -34,7 +34,7 @@ export const CelebracaoCatequeseViewModal = ({ celebracao, canGerarRascunhos, on
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Stack spacing={2.5}>
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 2, flexWrap: 'wrap', gap: 1 }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                   <EventIcon color="primary" fontSize="small" />
@@ -54,7 +54,7 @@ export const CelebracaoCatequeseViewModal = ({ celebracao, canGerarRascunhos, on
           </Card>
 
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                 <GroupsIcon color="primary" fontSize="small" />
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Participantes ({celebracao.participantes.length})</Typography>
@@ -93,6 +93,7 @@ export const CelebracaoCatequeseViewModal = ({ celebracao, canGerarRascunhos, on
         </Stack>
       </DialogContent>
       <DialogActions>
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
         {celebracao.tipoCelebracao === 'PRIMEIRA_EUCARISTIA' && celebracao.participantes.length > 0 && (
           <ActionButton
             title="Certificado pastoral (1ª Eucaristia)"
@@ -111,7 +112,6 @@ export const CelebracaoCatequeseViewModal = ({ celebracao, canGerarRascunhos, on
             onClick={() => onGerarRascunhos(celebracao.id)}
           />
         )}
-        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

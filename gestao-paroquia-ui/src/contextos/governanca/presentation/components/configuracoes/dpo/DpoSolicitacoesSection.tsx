@@ -236,7 +236,7 @@ export const DpoSolicitacoesSection: React.FC = () => {
                 <Typography variant="body2">
                   <strong>Tipo:</strong> {solicitacaoSelecionada.tipoSolicitacao}
                 </Typography>
-                <Card variant="outlined" sx={{ p: 1.5, bgcolor: 'action.hover' }}>
+                <Card variant="outlined" sx={{ borderRadius: 2, p: 1.5, bgcolor: 'action.hover' }}>
                   <Typography
                     variant="caption"
                     color="text.secondary"

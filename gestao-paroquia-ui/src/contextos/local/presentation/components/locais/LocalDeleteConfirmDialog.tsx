@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dialog, DialogActions, DialogContent, DialogTitle, Typography } from '@mui/material';
+import { Dialog, DialogActions, DialogContent, DialogTitle, Typography, Stack } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 import CloseIcon from '@mui/icons-material/Close';
 import ActionButton from '@/shared/presentation/components/ActionButton';
@@ -29,12 +29,14 @@ export const LocalDeleteConfirmDialog: React.FC<LocalDeleteConfirmDialogProps> =
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
       <DialogTitle>Excluir Local</DialogTitle>
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-        <Typography sx={{ pt: 1 }}>
-          Tem certeza que deseja excluir o local <strong>{local?.nome}</strong>?
-        </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-          O registro será desativado e removido das listagens operacionais. Locais com eventos futuros agendados não podem ser excluídos.
-        </Typography>
+        <Stack spacing={2.5}>
+          <Typography>
+            Tem certeza que deseja excluir o local <strong>{local?.nome}</strong>?
+          </Typography>
+          <Typography variant="body2" color="text.secondary">
+            O registro será desativado e removido das listagens operacionais. Locais com eventos futuros agendados não podem ser excluídos.
+          </Typography>
+        </Stack>
       </DialogContent>
       <DialogActions sx={{ px: 3, py: 2 }}>
         <ActionButton

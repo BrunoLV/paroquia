@@ -185,7 +185,7 @@ export const AnoParoquialTab: React.FC = () => {
         </TableContainer>
       </Box>
 
-      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)}>
+      <Dialog open={confirmOpen} onClose={() => setConfirmOpen(false)} maxWidth="sm" fullWidth>
         <DialogTitle>Confirmar Conclusão do Ano Paroquial</DialogTitle>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
           <DialogContentText>

@@ -191,7 +191,7 @@ export const DialogExportarCalendario: React.FC<DialogExportarCalendarioProps> =
             )}
           </Box>
 
-          <Box sx={{ borderTop: '1px dashed', borderColor: 'divider', pt: 2, display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <Stack spacing={2} sx={{ borderTop: '1px dashed', borderColor: 'divider', pt: 2 }}>
             <FormControl fullWidth size="small">
 
               <SearchableSelect
@@ -229,7 +229,7 @@ export const DialogExportarCalendario: React.FC<DialogExportarCalendarioProps> =
                 ))}
               </SearchableSelect>
             </FormControl>
-          </Box>
+          </Stack>
 
         </Stack>
       </DialogContent>

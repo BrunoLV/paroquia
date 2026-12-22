@@ -284,7 +284,7 @@ const ObservacoesEvento = ({ eventoId }: ObservacoesEventoProps) => {
       </Box>
 
       {/* Delete confirmation dialog */}
-      <Dialog open={!!deleteConfirmId} onClose={() => setDeleteConfirmId(null)}>
+      <Dialog open={!!deleteConfirmId} onClose={() => setDeleteConfirmId(null)} maxWidth="sm" fullWidth>
         <DialogTitle>Excluir Observação?</DialogTitle>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
           <DialogContentText>

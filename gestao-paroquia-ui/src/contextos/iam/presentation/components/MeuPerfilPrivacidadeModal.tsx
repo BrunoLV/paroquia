@@ -18,6 +18,7 @@ import PersonIcon from '@mui/icons-material/Person';
 import DownloadIcon from '@mui/icons-material/Download';
 import SaveIcon from '@mui/icons-material/Save';
 import CloseIcon from '@mui/icons-material/Close';
+import PrivacyTipIcon from '@mui/icons-material/PrivacyTip';
 import ActionButton from '@/shared/presentation/components/ActionButton';
 import { DIALOG_CONTENT_SCROLL_SX } from '@/shared/presentation/theme/dialogStyles';
 import { useAuth } from '@/contextos/iam/presentation/auth/AuthContext';
@@ -156,10 +157,11 @@ export const MeuPerfilPrivacidadeModal: React.FC<MeuPerfilPrivacidadeModalProps>
 
           {/* Portabilidade de Dados - Art. 18, V */}
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
-                Portabilidade de Dados (Art. 18, V, LGPD)
-              </Typography>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                <DownloadIcon color="primary" fontSize="small" />
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Portabilidade de Dados (Art. 18, V, LGPD)</Typography>
+              </Stack>
               <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
                 Você pode solicitar e baixar uma cópia completa dos seus dados pessoais e registros
                 armazenados no sistema em formato legível por máquina (JSON).
@@ -177,10 +179,11 @@ export const MeuPerfilPrivacidadeModal: React.FC<MeuPerfilPrivacidadeModalProps>
 
           {/* Gestão de Consentimento e Preferências - Art. 8, § 5 */}
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1 }}>
-                Preferências e Consentimento (Art. 8º, § 5º, LGPD)
-              </Typography>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
+                <PrivacyTipIcon color="primary" fontSize="small" />
+                <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Preferências e Consentimento (Art. 8º, § 5º, LGPD)</Typography>
+              </Stack>
               <Typography variant="caption" color="text.secondary" sx={{ mb: 1.5, display: 'block' }}>
                 Gerencie permissões para finalidades pastorais opcionais. Você pode revogar ou conceder
                 seu consentimento livremente a qualquer momento.

@@ -58,7 +58,7 @@ export const DizimistaViewModal = ({ dizimistaId, onClose, onRegistrarDevolucao 
       <DialogTitle>Ficha do dizimista</DialogTitle>
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         {isLoading || !dz ? (
-          <Stack spacing={2}>
+          <Stack spacing={2.5}>
             <Skeleton variant="rounded" height={120} />
             <Skeleton variant="rounded" height={160} />
           </Stack>
@@ -161,6 +161,7 @@ export const DizimistaViewModal = ({ dizimistaId, onClose, onRegistrarDevolucao 
         )}
       </DialogContent>
       <DialogActions>
+        <ActionButton title="Fechar" icon={<CloseIcon />} color="secondary" onClick={onClose} />
         {onRegistrarDevolucao && dz && dz.status === 'ATIVO' && (
           <ActionButton
             title="Registrar devolução"
@@ -170,7 +171,6 @@ export const DizimistaViewModal = ({ dizimistaId, onClose, onRegistrarDevolucao 
             onClick={() => onRegistrarDevolucao(dz.id)}
           />
         )}
-        <ActionButton title="Fechar" icon={<CloseIcon />} color="secondary" onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

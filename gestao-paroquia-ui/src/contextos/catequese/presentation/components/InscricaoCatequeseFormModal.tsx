@@ -184,7 +184,7 @@ export const InscricaoCatequeseFormModal = ({
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
           <Stack spacing={2.5}>
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                   <PersonIcon color="primary" fontSize="small" />
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
@@ -279,7 +279,7 @@ export const InscricaoCatequeseFormModal = ({
             </Card>
 
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                   <MenuBookIcon color="primary" fontSize="small" />
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
@@ -315,7 +315,7 @@ export const InscricaoCatequeseFormModal = ({
             </Card>
 
             <Card variant="outlined" sx={{ borderRadius: 2 }}>
-              <CardContent>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                   <ShieldIcon color="primary" fontSize="small" />
                   <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>

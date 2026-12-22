@@ -17,6 +17,7 @@ import {
   TableHead,
   TableRow,
   Typography,
+  Stack,
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -111,7 +112,7 @@ export const UsuarioVinculosModal: React.FC<UsuarioVinculosModalProps> = ({
             <CircularProgress size={24} />
           </Box>
         ) : (
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3, pt: 1 }}>
+          <Stack spacing={2.5} sx={{ pt: 1 }}>
             <TableContainer component={Paper} variant="outlined">
               <Table size="small">
                 <TableHead sx={{ backgroundColor: 'action.hover' }}>
@@ -252,7 +253,7 @@ export const UsuarioVinculosModal: React.FC<UsuarioVinculosModalProps> = ({
                 disabled={!newVinculoOrgId || !newVinculoPapel || addVinculoMutation.isPending}
               />
             </Box>
-          </Box>
+          </Stack>
         )}
       </DialogContent>
       <DialogActions>

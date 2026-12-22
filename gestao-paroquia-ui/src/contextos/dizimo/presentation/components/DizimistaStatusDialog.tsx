@@ -54,26 +54,28 @@ export const DizimistaStatusDialog = ({
         }}
       >
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-              <Stack spacing={2}>
-                <Typography variant="body2">
-                  Confirmar alteração de status de <strong>{nomeDizimista}</strong> para <strong>{novoStatus}</strong>?
-                </Typography>
-                {novoStatus !== 'ATIVO' && (
-                  <TextField
-                    fullWidth
-                    size="small"
-                    multiline
-                    minRows={2}
-                    label="Motivo (opcional)"
-                    value={motivo}
-                    onChange={(e) => setMotivo(e.target.value)}
-                  />
-                )}
-              </Stack>
-            </CardContent>
-          </Card>
+          <Stack spacing={2.5}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack spacing={2}>
+                  <Typography variant="body2">
+                    Confirmar alteração de status de <strong>{nomeDizimista}</strong> para <strong>{novoStatus}</strong>?
+                  </Typography>
+                  {novoStatus !== 'ATIVO' && (
+                    <TextField
+                      fullWidth
+                      size="small"
+                      multiline
+                      minRows={2}
+                      label="Motivo (opcional)"
+                      value={motivo}
+                      onChange={(e) => setMotivo(e.target.value)}
+                    />
+                  )}
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
         </DialogContent>
         <DialogActions>
           <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={onClose} />

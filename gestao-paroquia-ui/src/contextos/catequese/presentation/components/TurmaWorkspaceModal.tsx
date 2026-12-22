@@ -202,7 +202,7 @@ export const TurmaWorkspaceModal = ({
           {tab === 'DETALHES' && (
             <Stack spacing={2.5}>
               <Card variant="outlined" sx={{ borderRadius: 2 }}>
-                <CardContent>
+                <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 2, flexWrap: 'wrap', gap: 1 }}>
                     <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>{turma.nome}</Typography>
                     <Stack direction="row" spacing={1}>
@@ -223,7 +223,7 @@ export const TurmaWorkspaceModal = ({
                 </CardContent>
               </Card>
               <Card variant="outlined" sx={{ borderRadius: 2 }}>
-                <CardContent>
+                <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                     <GroupsIcon color="primary" fontSize="small" />
                     <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
@@ -244,7 +244,7 @@ export const TurmaWorkspaceModal = ({
           {tab === 'AGENDA' && (
             <Stack spacing={2.5}>
               <Card variant="outlined" sx={{ borderRadius: 2 }}>
-                <CardContent>
+                <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                   <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                     <EventIcon color="primary" fontSize="small" />
                     <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
@@ -322,7 +322,7 @@ export const TurmaWorkspaceModal = ({
           {tab === 'DIARIO' && (
             <Stack spacing={2.5}>
               <Card variant="outlined" sx={{ borderRadius: 2 }}>
-                <CardContent>
+                <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                   <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
                     <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                       <EditNoteIcon color="primary" fontSize="small" />
@@ -440,7 +440,7 @@ export const TurmaWorkspaceModal = ({
             <Stack spacing={2.5}>
               {canManageTurma && (
                 <Card variant="outlined" sx={{ borderRadius: 2 }}>
-                  <CardContent>
+                  <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
                     <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                       <GroupsIcon color="primary" fontSize="small" />
                       <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>
@@ -485,10 +485,10 @@ export const TurmaWorkspaceModal = ({
         </Stack>
       </DialogContent>
       <DialogActions>
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
         {canManageTurma && onEditar && (
           <ActionButton title="Editar turma" label="Editar" variant="outlined" color="primary" icon={<EditIcon />} onClick={() => { onClose(); onEditar(turma); }} />
         )}
-        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

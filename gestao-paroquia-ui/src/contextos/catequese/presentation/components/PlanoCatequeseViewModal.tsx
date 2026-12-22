@@ -34,7 +34,7 @@ export const PlanoCatequeseViewModal = ({ plano, onClose, onEditar }: Props) => 
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
         <Stack spacing={2.5}>
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 2, flexWrap: 'wrap', gap: 1 }}>
                 <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
                   <MenuBookIcon color="primary" fontSize="small" />
@@ -60,7 +60,7 @@ export const PlanoCatequeseViewModal = ({ plano, onClose, onEditar }: Props) => 
           </Card>
 
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                 <DescriptionIcon color="primary" fontSize="small" />
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Diretrizes e Planejamento Pastoral</Typography>
@@ -75,7 +75,7 @@ export const PlanoCatequeseViewModal = ({ plano, onClose, onEditar }: Props) => 
           </Card>
 
           <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent>
+            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
               <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 2 }}>
                 <GroupsIcon color="primary" fontSize="small" />
                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: 'primary.main' }}>Idades Referenciais (orientativas)</Typography>
@@ -90,10 +90,10 @@ export const PlanoCatequeseViewModal = ({ plano, onClose, onEditar }: Props) => 
         </Stack>
       </DialogContent>
       <DialogActions>
+        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
         {onEditar && (
           <ActionButton title="Editar plano" label="Editar" variant="outlined" color="primary" icon={<EditIcon />} onClick={() => { onClose(); onEditar(plano); }} />
         )}
-        <ActionButton title="Fechar" color="secondary" icon={<CloseIcon />} onClick={onClose} />
       </DialogActions>
     </Dialog>
   );

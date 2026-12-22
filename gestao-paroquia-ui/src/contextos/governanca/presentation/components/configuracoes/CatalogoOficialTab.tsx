@@ -263,78 +263,80 @@ export const CatalogoOficialTab: React.FC = () => {
       <Dialog open={modalOpen} onClose={() => setModalOpen(false)} maxWidth="sm" fullWidth>
         <DialogTitle>{selectedPO ? 'Editar Tipo Oficial' : 'Novo Tipo Oficial'}</DialogTitle>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <Card variant="outlined" sx={{ borderRadius: 2, p: 2, mt: 1 }}>
-            <Stack spacing={2.5}>
-              <TextField
-                label="Nome do Tipo Oficial"
-                fullWidth
-                size="small"
-                required
-                value={poNome}
-                onChange={(e) => setPoNome(e.target.value)}
-                error={!!poErrors.nome}
-                helperText={poErrors.nome}
-              />
-              <FormControl fullWidth size="small">
-                <SearchableSelect
-                  labelId="po-tipo-label"
-                  value={poTipo}
-                  label="Tipo"
-                  onChange={(e) => setPoTipo(e.target.value as 'PASTORAL' | 'MOVIMENTO')}
-                >
-                  <MenuItem value="PASTORAL">Pastoral Orgânica</MenuItem>
-                  <MenuItem value="MOVIMENTO">Movimento Apostólico</MenuItem>
-                </SearchableSelect>
-              </FormControl>
-              <FormControl fullWidth size="small">
-                <SearchableSelect
-                  labelId="po-ambito-label"
-                  value={poAmbito}
-                  label="Âmbito"
-                  onChange={(e) => setPoAmbito(e.target.value as AmbitoOrganismo | '')}
-                >
-                  <MenuItem value="">
-                    <em>Não informado</em>
-                  </MenuItem>
-                  {Object.entries(AMBITO_ORGANISMO_LABELS).map(([valor, rotulo]) => (
-                    <MenuItem key={valor} value={valor}>
-                      {rotulo}
+          <Stack spacing={2.5}>
+            <Card variant="outlined" sx={{ borderRadius: 2, p: 2 }}>
+              <Stack spacing={2.5}>
+                <TextField
+                  label="Nome do Tipo Oficial"
+                  fullWidth
+                  size="small"
+                  required
+                  value={poNome}
+                  onChange={(e) => setPoNome(e.target.value)}
+                  error={!!poErrors.nome}
+                  helperText={poErrors.nome}
+                />
+                <FormControl fullWidth size="small">
+                  <SearchableSelect
+                    labelId="po-tipo-label"
+                    value={poTipo}
+                    label="Tipo"
+                    onChange={(e) => setPoTipo(e.target.value as 'PASTORAL' | 'MOVIMENTO')}
+                  >
+                    <MenuItem value="PASTORAL">Pastoral Orgânica</MenuItem>
+                    <MenuItem value="MOVIMENTO">Movimento Apostólico</MenuItem>
+                  </SearchableSelect>
+                </FormControl>
+                <FormControl fullWidth size="small">
+                  <SearchableSelect
+                    labelId="po-ambito-label"
+                    value={poAmbito}
+                    label="Âmbito"
+                    onChange={(e) => setPoAmbito(e.target.value as AmbitoOrganismo | '')}
+                  >
+                    <MenuItem value="">
+                      <em>Não informado</em>
                     </MenuItem>
-                  ))}
-                </SearchableSelect>
-              </FormControl>
-              {poTipo === 'MOVIMENTO' && (
-                <>
-                  <TextField
-                    label="Autoridade que reconheceu o estatuto"
-                    fullWidth
-                    size="small"
-                    value={poEstatutoAutoridade}
-                    onChange={(e) => setPoEstatutoAutoridade(e.target.value)}
-                    helperText="Movimento só pode ser instanciado com estatuto reconhecido (Cân. 299 e 304)."
-                  />
-                  <TextField
-                    label="Data do reconhecimento"
-                    type="date"
-                    fullWidth
-                    size="small"
-                    value={poEstatutoData}
-                    onChange={(e) => setPoEstatutoData(e.target.value)}
-                    error={!!poErrors.estatuto}
-                    helperText={poErrors.estatuto}
-                    slotProps={{ inputLabel: { shrink: true } }}
-                  />
-                  <TextField
-                    label="Decreto / documento de referência"
-                    fullWidth
-                    size="small"
-                    value={poEstatutoReferencia}
-                    onChange={(e) => setPoEstatutoReferencia(e.target.value)}
-                  />
-                </>
-              )}
-            </Stack>
-          </Card>
+                    {Object.entries(AMBITO_ORGANISMO_LABELS).map(([valor, rotulo]) => (
+                      <MenuItem key={valor} value={valor}>
+                        {rotulo}
+                      </MenuItem>
+                    ))}
+                  </SearchableSelect>
+                </FormControl>
+                {poTipo === 'MOVIMENTO' && (
+                  <>
+                    <TextField
+                      label="Autoridade que reconheceu o estatuto"
+                      fullWidth
+                      size="small"
+                      value={poEstatutoAutoridade}
+                      onChange={(e) => setPoEstatutoAutoridade(e.target.value)}
+                      helperText="Movimento só pode ser instanciado com estatuto reconhecido (Cân. 299 e 304)."
+                    />
+                    <TextField
+                      label="Data do reconhecimento"
+                      type="date"
+                      fullWidth
+                      size="small"
+                      value={poEstatutoData}
+                      onChange={(e) => setPoEstatutoData(e.target.value)}
+                      error={!!poErrors.estatuto}
+                      helperText={poErrors.estatuto}
+                      slotProps={{ inputLabel: { shrink: true } }}
+                    />
+                    <TextField
+                      label="Decreto / documento de referência"
+                      fullWidth
+                      size="small"
+                      value={poEstatutoReferencia}
+                      onChange={(e) => setPoEstatutoReferencia(e.target.value)}
+                    />
+                  </>
+                )}
+              </Stack>
+            </Card>
+          </Stack>
         </DialogContent>
         <DialogActions>
           <ActionButton

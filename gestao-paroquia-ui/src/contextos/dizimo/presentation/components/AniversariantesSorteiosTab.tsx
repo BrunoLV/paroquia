@@ -448,22 +448,24 @@ export const AniversariantesSorteiosTab = ({
       <Dialog open={Boolean(entregaAlvo)} onClose={() => setEntregaAlvo(null)} maxWidth="sm" fullWidth>
         <DialogTitle>Confirmar entrega de lembrança</DialogTitle>
         <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-          <Card variant="outlined" sx={{ borderRadius: 2 }}>
-            <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
-              <Stack spacing={2}>
-                <Typography variant="body2">
-                  Confirmar entrega de <strong>{entregaAlvo?.descricaoPresente}</strong> para <strong>{entregaAlvo?.nomeGanhadorExibicao}</strong>?
-                </Typography>
-                <TextField
-                  fullWidth
-                  size="small"
-                  label="Observação da entrega (opcional)"
-                  value={obsEntrega}
-                  onChange={(e) => setObsEntrega(e.target.value)}
-                />
-              </Stack>
-            </CardContent>
-          </Card>
+          <Stack spacing={2.5}>
+            <Card variant="outlined" sx={{ borderRadius: 2 }}>
+              <CardContent sx={{ p: 2, '&:last-child': { pb: 2 } }}>
+                <Stack spacing={2}>
+                  <Typography variant="body2">
+                    Confirmar entrega de <strong>{entregaAlvo?.descricaoPresente}</strong> para <strong>{entregaAlvo?.nomeGanhadorExibicao}</strong>?
+                  </Typography>
+                  <TextField
+                    fullWidth
+                    size="small"
+                    label="Observação da entrega (opcional)"
+                    value={obsEntrega}
+                    onChange={(e) => setObsEntrega(e.target.value)}
+                  />
+                </Stack>
+              </CardContent>
+            </Card>
+          </Stack>
         </DialogContent>
         <DialogActions>
           <ActionButton title="Cancelar" icon={<CloseIcon />} color="secondary" onClick={() => setEntregaAlvo(null)} />

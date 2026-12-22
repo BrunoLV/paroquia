@@ -70,60 +70,62 @@ export const EventoConflitoRecursoDialog: React.FC<EventoConflitoRecursoDialogPr
     <Dialog open={open} onClose={() => !isSubmitting && onClose()} maxWidth="md" fullWidth>
       <DialogTitle>Conflitos Identificados com Eventos/Reservas Aprovados</DialogTitle>
       <DialogContent dividers sx={DIALOG_CONTENT_SCROLL_SX}>
-        <Alert severity="warning" sx={{ mb: 2.5 }}>
-          {mensagem ||
-            'Foram identificadas sobreposições de horário ou de intervalo de preparação e desocupação com eventos ou reservas já confirmados. Você pode retornar para ajustar os horários ou submeter o evento para discussão e deliberação do Conselho Paroquial.'}
-        </Alert>
+        <Stack spacing={2.5}>
+          <Alert severity="warning">
+            {mensagem ||
+              'Foram identificadas sobreposições de horário ou de intervalo de preparação e desocupação com eventos ou reservas já confirmados. Você pode retornar para ajustar os horários ou submeter o evento para discussão e deliberação do Conselho Paroquial.'}
+          </Alert>
 
-        <Stack spacing={2}>
-          {detalhes.map((c, idx) => {
-            const dataInicio = c.dataHoraInicio || c.inicioUtc || c.inicioOcupado;
-            const dataFim = c.fimComBuffer || c.fimUtc || c.fimOcupadoComBuffer;
-            const nomeRecurso = c.itemNome || c.recursoNome || 'Recurso / Espaço';
-            const eventoConcorrente = c.eventoConcorrenteTitulo || c.motivo || c.descricaoReserva || c.detalhe;
-            const responsavel = c.responsavelNome || c.solicitanteOuResponsavel || c.solicitanteNome;
+          <Stack spacing={2}>
+            {detalhes.map((c, idx) => {
+              const dataInicio = c.dataHoraInicio || c.inicioUtc || c.inicioOcupado;
+              const dataFim = c.fimComBuffer || c.fimUtc || c.fimOcupadoComBuffer;
+              const nomeRecurso = c.itemNome || c.recursoNome || 'Recurso / Espaço';
+              const eventoConcorrente = c.eventoConcorrenteTitulo || c.motivo || c.descricaoReserva || c.detalhe;
+              const responsavel = c.responsavelNome || c.solicitanteOuResponsavel || c.solicitanteNome;
 
-            return (
-              <Box
-                key={idx}
-                sx={{
-                  p: 2,
-                  borderRadius: 2,
-                  bgcolor: 'background.paper',
-                  border: '1px solid',
-                  borderColor: 'warning.light',
-                  boxShadow: 1,
-                }}
-              >
-                <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1, justifyContent: 'space-between', flexWrap: 'wrap' }}>
-                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                    <EventBusyIcon fontSize="small" color="warning" />
-                    <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
-                      {nomeRecurso}
-                    </Typography>
+              return (
+                <Box
+                  key={idx}
+                  sx={{
+                    p: 2,
+                    borderRadius: 2,
+                    bgcolor: 'background.paper',
+                    border: '1px solid',
+                    borderColor: 'warning.light',
+                    boxShadow: 1,
+                  }}
+                >
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1, justifyContent: 'space-between', flexWrap: 'wrap' }}>
+                    <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+                      <EventBusyIcon fontSize="small" color="warning" />
+                      <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+                        {nomeRecurso}
+                      </Typography>
+                    </Stack>
+                    <Chip label={getTipoLabel(c)} color={getTipoColor(c)} size="small" variant="outlined" />
                   </Stack>
-                  <Chip label={getTipoLabel(c)} color={getTipoColor(c)} size="small" variant="outlined" />
-                </Stack>
 
-                <Typography variant="body2" color="text.primary" sx={{ mb: 0.5 }}>
-                  <strong>Período Ocupado (com intervalo de preparação):</strong>{' '}
-                  {formatarData(dataInicio)} às {formatarData(dataFim)}
-                </Typography>
-
-                {eventoConcorrente && (
-                  <Typography variant="body2" color="text.secondary" sx={{ mb: 0.5 }}>
-                    <strong>Evento ou Reserva Concorrente:</strong> {eventoConcorrente}
+                  <Typography variant="body2" color="text.primary" sx={{ mb: 0.5 }}>
+                    <strong>Período Ocupado (com intervalo de preparação):</strong>{' '}
+                    {formatarData(dataInicio)} às {formatarData(dataFim)}
                   </Typography>
-                )}
 
-                {responsavel && (
-                  <Typography variant="body2" color="text.secondary">
-                    <strong>Responsável / Solicitante:</strong> {responsavel}
-                  </Typography>
-                )}
-              </Box>
-            );
-          })}
+                  {eventoConcorrente && (
+                    <Typography variant="body2" color="text.secondary" sx={{ mb: 0.5 }}>
+                      <strong>Evento ou Reserva Concorrente:</strong> {eventoConcorrente}
+                    </Typography>
+                  )}
+
+                  {responsavel && (
+                    <Typography variant="body2" color="text.secondary">
+                      <strong>Responsável / Solicitante:</strong> {responsavel}
+                    </Typography>
+                  )}
+                </Box>
+              );
+            })}
+          </Stack>
         </Stack>
       </DialogContent>
       <DialogActions sx={{ p: 2, justifyContent: 'space-between', gap: 1 }}>
