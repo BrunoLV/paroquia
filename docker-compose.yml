@@ -21,7 +21,7 @@ services:
   # 1. Banco de Dados Relacional - PostgreSQL 16 Alpine
   # ----------------------------------------------------------------------------
   db:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: gestao-db
     restart: unless-stopped
     networks:
@@ -146,7 +146,7 @@ services:
   # ambiente real: `docker compose --profile dev up db-seeder` ou `./docker-env.sh seed`.
   # ----------------------------------------------------------------------------
   db-seeder:
-    image: postgres:16-alpine
+    image: postgres:19-alpine
     container_name: gestao-db-seeder
     profiles: ["dev"]
     networks:
